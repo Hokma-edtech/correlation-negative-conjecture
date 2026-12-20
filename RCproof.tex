@@ -1,0 +1,335 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{153458}
+\definecolor{teal}{HTML}{006E6B}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Negative edge correlation}
+\fancyhead[R]{\small\color{navy}Wheels and excluded minors}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\km}{K_5^{-}}
+\newcommand{\sect}[1]{\section*{\color{navy}#1}}
+\allowdisplaybreaks
+\begin{document}
+\noindent{\color{teal}\small\bfseries RESEARCH NOTE \hfill 20 DECEMBER 2026}
+\par\vspace{9pt}
+\noindent{\color{navy}\LARGE\bfseries Negative edge correlation on wheels\\[2pt]
+and graphs with no \(K_5^{-}\) minor\par}
+\vspace{9pt}
+\noindent
+Write \(\km\) for the complete graph on five vertices with one edge deleted.
+Given a connected finite graph \(G=(V,E)\), write \(k(A)\) for the number of
+components of \((V,A)\), including isolated vertices, and \(w^A=\prod_{e\in A}w_e\).
+We consider
+\[
+ Z_q(G)=\sum_{A\subseteq E}q^{k(A)-1}w^A,\qquad
+ F(G)=\sum_{A\subseteq E\ \mathrm{acyclic}}w^A .
+\]
+For \(0<q<1\), the first polynomial defines the random-cluster law.
+At \(q=0\), with \(0^0=1\), it counts connected spanning subgraphs.
+The second counts all unrooted spanning forests. All edge weights may vary independently.
+Put \(\dd_{ef} H=H_eH_f-HH_{ef}\), where subscripts denote partial derivatives.
+For either polynomial the covariance of the edge indicators equals
+\(-w_ew_f\dd_{ef}H/H^2\).
+
+\begin{theorem}
+For every wheel \(W_n=K_1+C_n\) with \(n\ge3\), and for every finite
+connected graph without a \(\km\) minor, each difference
+\(\dd_{ef}Z_q\) for \(0\le q<1\), and each \(\dd_{ef}F\), is a sum of monomials in
+the weights times squares of real polynomials, with nonnegative multipliers.
+For positive weights and distinct edges the covariance is strictly negative
+exactly when a cycle contains both edges. Otherwise it is zero.
+\end{theorem}
+\noindent
+This is an algebraic certificate. No prescribed combinatorial indexing of the
+squares is asserted. The wheel argument extends the uniform case of
+Bado~\cite{Bado}, in particular answering the question in Remark~7.2.
+Only the triangular prism and \(K_{3,3}\) use a finite computer check.
+The accompanying \texttt{RCcheck.py} performs it in integer arithmetic.
+
+\sect{1. A transfer formula for three measures}
+Write \(x_i\) for the weight of spoke \(hv_i\) and \(y_i\) for that of rim edge
+\(v_iv_{i+1}\), with cyclic indices. Put \(t_i=y_i^{-1}\), and set
+\[
+ U(x)=\begin{pmatrix}1+\rho x&x\\0&1\end{pmatrix}=I+xA,\qquad
+ V(t)=\begin{pmatrix}1&0\\t&1+\sigma t\end{pmatrix}=I+tB.
+\]
+Use \((\rho,\sigma)=(1,q)\) for \(Z_q\) and \((0,1)\) for \(F\).
+Henceforth \(q=\rho\sigma\), also in the forest calculation. Then
+\begin{equation}\label{trace}
+ H=\tr\!\left(\prod_{i=1}^nU(x_i)V(t_i)\right)-(2-q),
+ \qquad \left(\prod_i y_i\right)H=
+ \begin{cases} Z_q(W_n)&\rho=1,\\ F(W_n)&\rho=0.\end{cases}
+\end{equation}
+To see this, choose the factors \(t_iB\) for the missing rim edges.
+For a nonempty set of cuts, \(B=e_2(1,\sigma)\) gives a product over the
+resulting paths. The factor on path \(J\) is
+\((1,\sigma)\prod_{j\in J} U(x_j)e_2\).
+It equals \(q-1+\prod_{j\in J}(1+x_j)\) in the first case and
+\(1+\sum_{j\in J}x_j\) in the second. These count respectively a path
+weighted by \(q\) if detached from the hub, and a path taking at most one
+spoke. Without cuts the corrected trace gives
+\(q-1+\prod_i(1+x_i)\) or zero, as required.
+\newpage
+
+\sect{2. Three exact differences}
+For a polynomial affine in each of two variables, with coefficients
+\(a+bu+cv+duv\), the difference is \(bc-ad\). Replacing \(u\) by \(1/u\)
+and multiplying the polynomial by \(u\) reverses its sign. Thus the
+mixed spoke--cut difference must be nonpositive. For rim--rim pairs
+the sign is unchanged. All undistinguished rim weights contribute their
+squares under the reversal in~\eqref{trace}.
+
+Rotate the trace to write it as
+\(\tr((I+uC)P(I+vD)Q)\), with \(C,D\) each equal to \(A\) or \(B\).
+The two intervening words \(P,Q\) may be empty. For a word \(P\) define
+\[
+ P=\begin{pmatrix}p&r\\ z&s\end{pmatrix},\quad d=\det P,\qquad
+ \begin{array}{lll}
+ L=\rho p+z,&R=\rho r+s,&h=L-\rho R,\\
+ K=p+\sigma z,&W=r+\sigma s,&k=W-\sigma K,\\
+ a=s-\sigma z,&b=p-\rho r.&
+ \end{array}
+\]
+Primes denote the corresponding entries for \(Q\).
+Writing \(\dd_{CD}\) for the difference of the corrected trace, we obtain
+\begin{align}
+ \dd_{AA}&=(2-q)LL'-\rho^2dd'+d'zh+dz'h',\label{aa}\\
+ \dd_{BB}&=(2-q)WW'-\sigma^2dd'+d'rk+dr'k',\label{bb}\\
+ -\dd_{AB}&=d'Ra+dK'b'-qdd'-(2-q)RK'.\label{ab}
+\end{align}
+Indeed, expanding the two affine factors and using
+\(\adj M=(\tr M)I-M\) in dimension two gives
+\[
+ \dd_{CD}=(2-q)\tr(CPDQ)
+  +d'\tr(CP\adj(D)\adj(P))-d\tr(C\adj(Q)DQ).
+\]
+Substitute \(A=e_1(\rho,1)\), \(B=e_2(1,\sigma)\).
+For example, in the mixed case the three traces are \(RK'\),
+\(s(\sigma L-R)=qd-Ra\), and \(b'K'\), using \(Ls-zR=\rho d\).
+
+All entries of \(P\) and \(d=\prod_U(1+\rho x)\prod_V(1+\sigma t)\)
+have nonnegative coefficients. The following inequalities hold coefficientwise:
+\[
+ L\ge \rho d,\qquad W\ge \sigma d,\qquad h\ge0,\qquad k\ge0 .
+\]
+For the first two, prepend factors. Prepending \(U(x)\) multiplies \(L\)
+by \(1+\rho x\) and sends \(W\) to \((1+\rho x)W+(1-q)xs\).
+Prepending \(V(t)\) multiplies \(W\) by \(1+\sigma t\) and sends \(L\)
+to \((1+\sigma t)L+(1-q)tp\).
+For the last two, append factors. Appending \(U(x)\) fixes \(h\)
+and adds \((1-q)xK\) to \(k\). Appending \(V(t)\) fixes \(k\)
+and adds \((1-q)tR\) to \(h\). Start at the identity matrix.
+This proves coefficientwise nonnegativity in~\eqref{aa} and~\eqref{bb}.
+They dominate \((1-q)LL'\) and \((1-q)WW'\), respectively.
+Each arc between two spokes contains a \(V\), and each arc between two cuts
+contains a \(U\). Both lower bounds are therefore strictly positive for
+positive weights, including when one parameter vanishes.
+\newpage
+
+\sect{3. A sum of squares for the mixed pair}
+A subword is a set of selected positions, read in order. For \(M\) a set
+of positions of \(P\), let \(d_M\) be the monomial in the expansion of \(d\)
+obtained by choosing \(\rho x\) or \(\sigma t\) at those positions and \(1\)
+elsewhere, so \(d=\sum_M d_M\).
+
+\begin{lemma}\label{mask}
+There are polynomials \(X_M\), supported on variables outside \(M\), such that
+\[
+ R=\sum_M d_M X_M,\qquad 1\le X_M\le a
+\]
+coefficientwise. There are analogous \(Y_N\) for \(Q\) with
+\(K'=\sum_N d'_N Y_N\) and \(1\le Y_N\le b'\).
+\end{lemma}
+\begin{proof}
+Fix a selected word \(w\) with \(i\) letters \(U\), \(j\) letters \(V\),
+and \(m\) consecutive \(VU\) transitions within the selected word.
+The coefficient of its monomial in \(R\) is
+\(\rho^{i-m}\sigma^{j-m}\). Indeed, evaluate
+\((\rho,1)C_1\cdots C_{i+j} e_2\) with \(C_\ell=A\) or \(B\).
+Every \(U\) contributes \(\rho\) unless preceded by \(V\), and every \(V\)
+contributes \(\sigma\) unless followed by \(U\).
+The constant of \(a\) is one. Its nonconstant coefficients, obtained from
+\(e_2^{\mathsf T}C_1\cdots C_{i+j}(-\sigma,1)^{\mathsf T}\), vanish unless
+\(w\) starts with \(V\) and ends with \(U\), in which case they equal
+\((1-q)\rho^{i-m}\sigma^{j-m}\).
+
+Define \(X_M\) to be one plus the nonconstant terms of \(a\) whose
+subword \(J\) satisfies three conditions. No element of \(M\) is in the
+closed span from the first to the last position of \(J\). All elements
+of \(M\) before that span are \(U\)'s. The first element of \(M\)
+after it, if present, is a \(V\).
+For the coefficient of \(w\) in \(\sum_M d_M X_M\), one contribution
+comes from \(M=w\). All other choices take \(J\) from the first \(V\)
+in \(w\) to the last \(U\) of any one of the \(m\) runs of \(U\)'s
+following a \(V\), leaving \(M=w\setminus J\). The total coefficient is
+\[
+ \rho^{i-m}\sigma^{j-m}
+ \left(q^m+(1-q)\sum_{\ell=1}^{m}q^{m-\ell}\right)
+ =\rho^{i-m}\sigma^{j-m}.
+\]
+All exponents are nonnegative, including at \(q=0\). Interchange \(U,V\)
+and \(\rho,\sigma\), equivalently conjugate by the coordinate permutation,
+to get the assertion for \(K'\) and \(b'\).
+\end{proof}
+
+Insert the lemma into~\eqref{ab}. The resulting identity is
+\begin{align*}
+ -\dd_{AB}=\sum_{M,N}d_M d'_N\big[&(X_M-Y_N)^2+q(X_MY_N-1)\\
+ &+X_M(a-X_M)+Y_N(b'-Y_N)\big].
+\end{align*}
+The last three terms have nonnegative coefficients. At least one arc
+contains a \(VU\) in \(P\) or a \(UV\) in \(Q\). In the first case mark
+one position of that pair whose determinant factor has positive nonconstant
+coefficient, and take \(N=\varnothing\). This excludes a term of \(a\)
+with coefficient \(1-q>0\) from \(X_M\), giving strictness. The second
+case is symmetric. Marked variables do not occur inside the square.
+Consequently multiplying by the undistinguished \(y_i^2\) when reversing
+\(t_i\) yields monomials times polynomial squares. Each correction term
+has degree at most two in each variable, so it also reverses polynomially.
+\newpage
+
+\sect{4. Two finite certificates}
+For \(G=K_{3,3}\) or the triangular prism, orient the two selected edges
+as \(e=ab,\ f=cd\), and write \(E_0=E\setminus\{e,f\}\).
+For \(I\subseteq E_0\), let \(\epsilon_I=1\) when one component contains
+\(a,c\) and a different one contains \(b,d\). Use \(-1\) for the reverse
+pairing \(a,d\) and \(b,c\), and zero otherwise. First subtract
+\[
+ (1-q)\left(\sum_{\epsilon_I\ne 0}
+       \epsilon_I q^{k(I)-2}w^I\right)^2
+\]
+from \(\dd_{ef}Z_q\). The exponents are nonnegative.
+For three of the eight orbits the checker subtracts additional squares
+specified by rows \((S,h,t_1,\ldots,t_j)\) in \texttt{CASES}. Each row denotes
+\[
+ (1-q)q^h w^S\left(\sum_{\ell=1}^j
+      \operatorname{sgn}(t_\ell) w^{|t_\ell|}\right)^2 ,
+\]
+where unsigned integers are bit masks of subsets of the seven remaining
+edges, in the listed order starting at bit zero. Edge indices also start at zero.
+
+For clarity, the verification first expands the difference over ordered pairs
+\(I,J\subseteq E_0\), recording the coefficient of \(w^I w^J\) as
+\[
+ q^{k(I+e)+k(J+f)-2}-q^{k(I)+k(J+e+f)-2}.
+\]
+After subtracting the squares, for each of the \(3^7\) monomials
+the residual coefficient \(c(q)=\sum_j c_j q^j\) has degree at most 12.
+The checker verifies nonnegativity of all the integers
+\[
+ b_\ell=\sum_{j\le\ell}c_j\binom{12-j}{\ell-j},\qquad
+ c(q)=\sum_{\ell=0}^{12} b_\ell q^\ell(1-q)^{12-\ell}.
+\]
+The table counts distinct nonzero residual monomials and those surviving
+in each endpoint law. Automorphisms are checked by enumerating all six-vertex
+permutations. The program requires only Python 3.10 or later.
+\begin{center}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Graph&Pair&Orbit size&Extra squares&Nonzero&Forest&Connected\\
+\midrule
+\(K_{3,3}\)&\(0,1\)&18&0&1157&511&202\\
+&\(0,4\)&18&7&887&282&120\\
+Prism&\(0,1\)&6&0&1161&477&222\\
+&\(0,3\)&3&0&801&279&116\\
+&\(0,4\)&6&7&646&151&70\\
+&\(0,6\)&12&0&1057&426&163\\
+&\(0,8\)&6&6&762&178&78\\
+&\(6,7\)&3&0&1093&456&159\\
+\bottomrule
+\end{tabular}
+\end{center}
+At \(q=0\) retain \(b_0\). For forests, \(q^{-5} Z_q(G;q w)\to F(G;w)\)
+because \(|I|+k(I)\ge 6\) with equality exactly for forests.
+Hence the difference is scaled by \(q^{-8}\) after substituting \(qw\).
+A residual term of edge degree \(m\) survives exactly when \(\ell+m=8\).
+The checker excludes smaller exponents. Each square also has a finite
+limit after scaling, since a divergent leading square would force divergence
+at some positive weights, contradicting the finite limit of the sum.
+Its limit is zero or its lowest-order polynomial square times a monomial.
+Positive endpoint counts prove strictness throughout.
+\newpage
+
+\sect{5. Assembly along two vertices}
+Work first in a simple 2-connected graph with a separating pair of vertices
+\(u,v\). Split its edges into two sides meeting only in \(u,v\), each with
+at least one internal vertex. Assign any edge \(uv\) to one side. Add a
+virtual edge of weight \(z\) between \(u\) and \(v\) on each side. The
+augmented graphs are minors of the original graph, since the opposite
+side supplies a \(u\)--\(v\) path. Both are 2-connected, as paths through
+the opposite side can be replaced by the virtual edge, also after deleting
+one vertex. Write \(H_i(z)\) for their polynomials, and \(H\) for that of
+the original graph.
+
+For \(Z_q\) write \(A_i\) for the sum over subsets of side \(i\) joining the
+terminals, with weights \(q^{k-1}w^I\), and \(B_i\) for the sum over subsets
+separating them, with weights \(q^{k-2}w^I\). For \(F\), use the same division
+into two types of forests with weights \(w^I\). Counting components gives
+\[
+\begin{array}{c|ll}
+ & H_i(z)& H\\ \hline
+ Z_q &(1+z)A_i+(q+z)B_i&A_1A_2+A_1B_2+B_1A_2+qB_1B_2\\
+ F &A_i+(1+z)B_i&A_1B_2+B_1A_2+B_1B_2 .
+\end{array}
+\]
+Both \(A_i,B_i\) are positive at positive weights, including at \(q=0\),
+by taking a spanning tree and cutting its terminal path.
+In either row \(H=B_2 H_1(A_2/B_2)\).
+For edges on the same side this gives
+\(\dd_{ef}H=B_2^2(\dd_{ef}H_1)(A_2/B_2)\).
+The substitution preserves the stated certificates. In each summand
+\(m z^j P(z)^2\) with \(m\) independent of \(z\), one has
+\(j+2\deg_z P\le2\), since highest powers cannot cancel in a sum of
+monomial-weighted squares on the positive orthant. Consequently
+the prefactor clears denominators, with any remaining factors \(A_2,B_2\)
+having nonnegative coefficients.
+
+For opposite sides expansion of the two-by-two determinant gives
+\[
+ \dd_{ef}H=\frac{(\dd_{ez}H_1)(\dd_{fz}H_2)}{\lambda},
+ \qquad
+ \lambda=1-q\ \text{for } Z_q,\qquad \lambda=1\ \text{for } F .
+\]
+Thus both strictness and the certificates pass through the split.
+
+Parallel edges of weights \(c,d\) may be collapsed to \(z=c+d+cd\)
+for \(Z_q\), or \(z=c+d\) for \(F\). If the collapsed polynomial is
+\(a+bz\), their mutual difference is \(b(b-a)\) or \(b^2\), respectively.
+Here \(b-a=(1-q)B\) for \(Z_q\), with \(B\) the separating sum defined
+above. It is positive since a spanning tree containing the collapsed edge
+can be cut there. Differences with a third edge acquire the positive factor
+\(\partial_c z\) or \(\partial_d z\). Loops give independent factors.
+
+The 3-connected simple graphs excluding \(\km\) are wheels, the prism,
+and \(K_{3,3}\) by Wagner's theorem~\cite[Theorem 3.3]{DL}. For a triangle
+with remaining edge weight \(w\), the differences are
+\((1-q)w(q+w)\) and \(w(1+w)\).
+Induction on the number of edges now proves the result for 2-connected graphs.
+Finally the polynomials factor over blocks, so edges in different blocks have
+zero covariance. Two distinct nonloop edges are in a common cyclic block
+exactly when a cycle contains them both. \(\square\)
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{Bado} I.~O. Bado, Negative edge correlation for uniform random forests
+on wheel graphs, \emph{Statist. Probab. Lett.} \textbf{241} (2027), 110960.
+\href{https://doi.org/10.1016/j.spl.2026.110960}{doi:10.1016/j.spl.2026.110960}.
+\bibitem{DL} G. Ding and C. Liu,
+\href{https://www.math.lsu.edu/~ding/smallgraphs.pdf}{Excluding a small minor},
+manuscript of 20 August 2012, Theorem 3.3, citing K. Wagner (1960).
+\end{thebibliography}
+\endgroup
+\end{document}

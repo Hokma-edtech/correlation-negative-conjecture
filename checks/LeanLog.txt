@@ -1,0 +1,13 @@
+'ForestReduction.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestReduction.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestReduction.nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestReduction.negative_iff_fourTerminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestReduction.third_edge_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestReduction.negative_iff_crossingBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestReduction.approximate_of_mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalObstruction.witness' does not depend on any axioms
+'ForestReduction.covariance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestReduction.K4_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricProbe.square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricProbe.all_symmetric_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricProbe.violates_target' does not depend on any axioms

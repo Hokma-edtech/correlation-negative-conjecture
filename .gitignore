@@ -1,0 +1,8 @@
+*.aux
+*.out
+*.log
+*.olean
+*.ilean
+.lake/
+__pycache__/
+.venv/

@@ -1,0 +1,7 @@
+Additional shift minus the all-ones matrix verified on all 15 states.
+Abstract ratio 2427/2401 passes every test in the full four-parameter family.
+Abstract partition law with ratio 81/80 passes the restricted shift family.
+15 partitions, all cancellations, separate affinity and range verified.
+Covered 32661 closed interval and unordered tetrahedron-pair cases.
+Uses of the 29 tests in the listed order: [11562, 7271, 3860, 2670, 2032, 1949, 833, 620, 589, 274, 259, 171, 152, 93, 61, 66, 43, 42, 26, 27, 20, 15, 12, 5, 3, 1, 2, 1, 2]
+All signs certified by integers. The bound is 81/80.

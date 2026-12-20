@@ -1,0 +1,673 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{142C49}
+\definecolor{accent}{HTML}{006C6C}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Une borne uniforme pour les correlations des forets aleatoires}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Forêts couvrantes non enracinées}
+\fancyhead[R]{\small\color{accent}Corrélations de deux arêtes}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{thm}{Théorème}
+\newtheorem{lem}{Lemme}
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\refname}{Références}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\boldone}{\mathbf 1}
+\newcommand{\Ray}{\mathcal R}
+\newcommand{\co}{\operatorname{Cov}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\conv}{\operatorname{conv}}
+\setlength{\parindent}{1em}
+\begin{document}
+\noindent{\color{accent}\small\bfseries NOTE DE RECHERCHE \hfill 20 DÉCEMBRE 2026}
+\par\vspace{11pt}
+\noindent{\color{ink}\LARGE\bfseries Une borne uniforme pour les corrélations\\[2pt]
+des arêtes d'une forêt aléatoire\par}
+\vspace{10pt}
+\noindent
+Soit $G=(V,E)$ un multigraphe fini, muni de poids $w_e\ge 0$. On choisit un ensemble
+acyclique $F\subseteq E$ suivant la loi
+\[
+ \PP_G(F)=\frac{w^F}{Z_G},\qquad
+ w^F=\prod_{e\in F}w_e,\qquad Z_G=\sum_{F\text{ acyclique}}w^F.
+\]
+Tous les sommets sont conservés. Les composantes n'ont pas de racine. La forêt vide
+a poids un. On pose $p_e=\PP_G(e\in F)$ et $p_{ef}=\PP_G(e,f\in F)$.
+
+\begin{thm}\label{main}
+Pour tout graphe fini et toutes arêtes distinctes $e,f$, on a
+\[
+ \boxed{\displaystyle p_{ef}\le \frac{81}{80}\,p_e p_f.}
+\]
+En particulier, cette borne vaut pour la loi uniforme sur toutes les forêts couvrantes de $G$.
+\end{thm}
+
+La conjecture de Kahn, Grimmett et Winkler demande le facteur $1$.
+Leake et Li~\cite{LL} obtiennent $4/3$. Le théorème 1.2 de~\cite{IK} donne
+$1{,}018780536\ldots$. Le facteur ci-dessus vaut $1{,}0125$.
+La preuve combine trois résultats de~\cite{IK} et un certificat polynomial
+en arithmétique exacte. Les sections 9 à 12 donnent le facteur $1$ sous des conditions locales sur les quatre extrémités.
+
+\sect{1. Les quatre masses à comparer}
+Une boucle ou une arête de poids nul ne peut appartenir à la forêt avec probabilité
+positive. Deux arêtes parallèles ne peuvent être prises ensemble. Pour deux arêtes
+incidentes, l'inégalité avec facteur $1$ suit de la stabilité du polynôme des marques
+de sommets~\cite[section 4.1]{IK}. En effet, si l'on enlève le sommet commun,
+chaque arbre restant reçoit au plus une arête issue de ce sommet. Son facteur est donc
+un plus la somme des poids des arêtes qui le joignent au sommet enlevé.
+L'inégalité de Rayleigh pour deux variables diagonales donne le résultat.
+
+Il reste $e=01$ et $f=23$ à quatre extrémités distinctes. Supprimons ces deux
+arêtes pour obtenir $H$, et notons $D$ la masse des forêts de $H$ séparant les
+quatre sommets. On a $D\ge 1$. Toutes les masses qui suivent sont divisées par $D$.
+Pour $x=w_e$ et $y=w_f$, écrivons
+\begin{equation}\label{z}
+ Z_G/D=n+Ax+By+uxy .
+\end{equation}
+Ainsi $n=Z_H/D$, et $A,B,u$ comptent respectivement les forêts auxquelles on peut
+ajouter $e$, $f$, ou les deux à la fois. Chacune de ces masses est au moins un.
+
+\newpage
+\sect{2. Le domaine des paramètres}
+En dérivant~\eqref{z}, pour $x,y>0$, on obtient
+\begin{equation}\label{ratio}
+ \frac{p_{ef}}{p_ep_f}
+ =1+\frac{nu-AB}{(A+uy)(B+ux)}
+ \le 1+\max(0,\delta),\qquad \delta=\frac{nu}{AB}-1 .
+\end{equation}
+La conjecture équivaut à $nu\le AB$. Nous allons montrer $\delta<1/80$.
+
+Notons $x_{ij}$ la masse de la partition où $ij$ est le seul bloc de taille
+supérieure à un. Posons
+\[
+ a=x_{01},\quad b=x_{23},\qquad
+ r_i=x_{i2}+x_{i3}\ (i=0,1),\qquad s_i=x_{0i}+x_{1i}\ (i=2,3).
+\]
+On peut ajouter les deux arêtes exactement pour la partition discrète et les
+quatre partitions ayant une seule paire croisée. En particulier
+\[
+ u=1+r_0+r_1=1+s_2+s_3,\qquad j=(r_0-r_1)/2,\quad j'=(s_2-s_3)/2.
+\]
+Posons $V_0=(u+1)^2/4$ et $L=(u-1)^2/4$. Les deux excès
+\begin{equation}\label{excess}
+ E_B=B-ua-V_0+j^2,\qquad E_A=A-ub-V_0+(j')^2
+\end{equation}
+sont positifs ou nuls. En effet, identifions $2$ et $3$ en un sommet $*$.
+Les forêts du quotient correspondent aux forêts de $H$ séparant $2$ et $3$.
+Les masses des cinq partitions de $0,1,*$ sont $1,a,r_0,r_1$ et
+$B-1-a-r_0-r_1$. Par le théorème 1.3 de~\cite{IK}, la dernière masse est au
+moins $ar_0+ar_1+r_0r_1$. Il vient $B\ge ua+(1+r_0)(1+r_1)$.
+L'autre inégalité se déduit en échangeant les deux arêtes.
+
+\begin{lem}\label{tetra}
+Si $u>1$, les deux points
+\[
+ X=(p,\rho,m)=\left(\frac1A,\frac bA,\frac{(j')^2}A\right),
+ \qquad
+ Y=(q,\tau,\ell)=\left(\frac1B,\frac aB,\frac{j^2}B\right)
+\]
+appartiennent au tétraèdre de sommets
+\[
+ O=(0,1/u,0),\quad E=(0,0,0),\quad
+ P=(1/V_0,0,0),\quad I=(1/u,0,L/u).
+\]
+\end{lem}
+\begin{proof}
+Pour $Y$, les coordonnées barycentriques dans cet ordre sont
+\[
+ u\tau,\quad E_B/B,\quad V_0(q-\ell/L),\quad u\ell/L.
+\]
+Elles sont positives ou nulles car $j^2\le L$. Leur somme vaut un puisque
+$V_0-u=L$. Elles redonnent $Y$ par combinaison affine. Le calcul pour $X$
+est symétrique.
+\end{proof}
+
+\noindent La notation $p,q$ sans indice désigne ici les inverses de deux masses
+et ne désigne pas les probabilités des arêtes.
+
+\newpage
+\sect{3. Le décalage matriciel et les deux paires}
+Pour une partition $\pi$ des quatre sommets, la matrice $C_\pi$ a une ligne
+indicatrice par bloc. Écrivons $m_\pi$ pour sa masse normalisée. Le polynôme
+\[
+ \Ray(M)=\sum_\pi m_\pi\det(I+C_\pi M C_\pi\T)
+\]
+est le polynôme matriciel de~\cite[équation (2.1)]{IK}, restreint à ces quatre
+sommets et divisé par $D$. Les autres blocs contribuent des facteurs un.
+
+Posons $h=(1,-1,0,0)\T$ et $k=(0,0,1,-1)\T$. Pour un quadruplet
+$\theta=(\lambda,\beta,t,g)\in\R^4$, choisissons
+\begin{align*}
+ i&=\lambda+(\lambda+1)gj, &r&=\lambda-(\lambda+1)gj,\\
+ v_0&=\beta+(\beta+1)gj, &v_1&=\beta-(\beta+1)gj.
+\end{align*}
+Avec $v=(v_0,v_1,1,1)\T$, formons
+\[
+ M=\diag(i,r,0,0)+\tfrac12(tvv\T+zhh\T+wkk\T),\qquad
+ \Ray(M)=D_0+Uz+Ww+Jzw .
+\]
+Les deux directions de rang un associées à $z,w$ sont positives. Par le
+corollaire 2.4 de~\cite{IK}, valable pour tout décalage symétrique réel,
+\begin{equation}\label{true}
+ UW-D_0J\ge0 .
+\end{equation}
+
+\paragraph{Réduction des quinze déterminants.}
+Un mot de quatre chiffres donne les étiquettes des blocs. Ainsi $0102$ désigne
+la partition $02|1|3$. Notons $P_\pi=\det(I+C_\pi M C_\pi\T)$ et
+$\eta=t(\lambda-\beta)$. Le développement donne
+\begin{align*}
+ P_{0102}&=P_{0120},&P_{0112}&=P_{0121},&P_{0001}&=P_{0010},\\
+ P_{0100}&=P_{0111},&P_{0101}&=P_{0110},&P_{0011}&=P_{0000}+4\eta.
+\end{align*}
+On a de plus $P_{0101}+P_{0000}=P_{0100}+P_{0001}-2\eta$.
+Posons $l=m_{0011}$, $Y_*=m_{0101}+m_{0110}$, $T=A-b-u$ et $S=B-a-u$.
+Les masses des deux paires croisées figurent à la fois dans $T$ et $S$.
+La dernière identité corrige ce double comptage et donne
+\begin{align}
+ \Ray(M)={}&P_{0123}+r_0P_{0102}+r_1P_{0112}+aP_{0012}+bP_{0122}\notag\\
+ &+TP_{0100}+SP_{0001}+(n-u-a-b-T-S)P_{0000}\notag\\
+ &+\eta(4l-2Y_*).\label{collapse}
+\end{align}
+Les termes de correction ne dépendent ni de $z$ ni de $w$. Ainsi, choisir
+$\lambda\ne\beta$ permet de faire intervenir les masses des partitions en deux
+paires sans modifier $U,W,J$ lors du remplacement de ces masses.
+
+\newpage
+\sect{4. Une inégalité affine en chaque point}
+Les forêts dans lesquelles aucune composante ne rencontre à la fois $\{0,1\}$
+et $\{2,3\}$ ont les quatre masses $1,a,b,l$. L'inégalité conditionnelle
+de~\cite[théorème 1.5]{IK} donne
+\[
+ l(1+a+b+l)\le(a+l)(b+l),\qquad\text{donc}\qquad l\le ab .
+\]
+Remplaçons dans~\eqref{collapse} le terme $\eta(4l-2Y_*)$ par $4\eta ab$.
+La constante ainsi obtenue est
+$\widetilde D_0=D_0+\eta(4ab-4l+2Y_*)$. Si $J\eta\le0$, la quantité
+suivante est donc positive ou nulle par~\eqref{true}.
+\begin{equation}\label{relaxed}
+ R_\theta(X,Y;u,\delta)
+ =\frac{UW-\widetilde D_0J}{AB}
+ \ge \frac{UW-D_0J}{AB}\ge0.
+\end{equation}
+La condition $J\eta\le0$ se vérifie à partir des seuls paramètres du test
+et de $u$. En effet,
+\[
+ J=\frac{3u+1}{4}+\frac{\lambda(u+1)}2+
+     t\left(\lambda+\frac{u(\beta+1)^2+(\beta-1)^2}{2}\right).
+\]
+
+\paragraph{Calcul de $R_\theta$.}
+Dans le développement de~\eqref{collapse}, les puissances impaires de $j$
+s'annulent et son degré est au plus deux. Dans la formule corrigée, substituons
+\[
+ n=AB(1+\delta)/u,\quad a=B\tau,\quad b=A\rho,\quad j^2=B\ell,
+ \qquad A=1/p,\quad B=1/q .
+\]
+Les dénominateurs en $p,q$ s'annulent. Le polynôme $uR_\theta$ est de degré
+total au plus un en $(p,\rho,m)$ et au plus un en $(q,\tau,\ell)$ séparément.
+Il est affine en $\delta$, de pente indépendante de $X,Y$. Le programme vérifie
+ces propriétés avant de fixer les paramètres. Les points avec $p=0$ ou $q=0$
+sont évalués par cette extension polynomiale.
+
+\paragraph{Intervalle à traiter.}
+Pour $\theta_0=(-1-u,-1-u,0,2/u)$, on retrouve le calcul diagonal
+de~\cite[section 4.4]{IK},
+\begin{equation}\label{base}
+ 4u R_{\theta_0}
+ =u-1-(2u+1)(2u^2+u+1)\delta-4u(u+1)E_B/B .
+\end{equation}
+Ainsi $u=1$ entraîne $\delta\le0$. Si $\delta\ge1/80$, alors
+$K(u)=80(u-1)-(2u+1)(2u^2+u+1)\ge0$. Or $K$ est strictement concave
+sur $[1,\infty)$ et négatif en $6/5$ et $311/100$, avec dérivée positive
+au premier point et négative au second. Il suffit donc de traiter
+$6/5\le u\le311/100$.
+
+\newpage
+\sect{5. Les vingt-neuf tests rationnels}
+Échanger les deux arêtes échange $X,Y$ sans changer $u,\delta,J$ ou $\eta$.
+On peut donc utiliser les deux orientations de~\eqref{relaxed} pour obtenir
+\[
+ S_\theta=R_\theta(X,Y;u,\delta)+R_\theta(Y,X;u,\delta)\ge0
+ \qquad\text{si }J\eta\le0.
+\]
+Les paramètres ci-dessous ont été choisis par exploration numérique. Le
+certificat utilise seulement les valeurs rationnelles indiquées.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{rrrrr@{\hspace{7mm}}rrrrr}
+\toprule
+&$\lambda$&$\beta$&$t$&$g$&&$\lambda$&$\beta$&$t$&$g$\\
+\midrule
+\textcolor{accent}{1}&$-18$&$-18$&$111/2500$&$1$&\textcolor{accent}{16}&$15/4$&$15/4$&$-2/5$&$6/5$\\
+\textcolor{accent}{2}&$1/10$&$28/25$&$-100/39$&$1$&\textcolor{accent}{17}&$7/4$&$7/4$&$-22857/5000$&$8/5$\\
+\textcolor{accent}{3}&$11$&$11$&$-1091/10000$&$1$&\textcolor{accent}{18}&$30$&$30$&$-367/10000$&$7/5$\\
+\textcolor{accent}{4}&$6$&$6$&$-4167/10000$&$9/5$&\textcolor{accent}{19}&$2/5$&$28/25$&$-100/13$&$6/5$\\
+\textcolor{accent}{5}&$9$&$9$&$-1667/10000$&$1$&\textcolor{accent}{20}&$15/4$&$15/4$&$-12/25$&$6/5$\\
+\textcolor{accent}{6}&$8$&$8$&$-3/20$&$6/5$&\textcolor{accent}{21}&$-9/4$&$-9/4$&$289/2500$&$6/5$\\
+\textcolor{accent}{7}&$11/2$&$11/2$&$-2727/10000$&$6/5$&\textcolor{accent}{22}&$-11/4$&$-11/4$&$727/10000$&$1$\\
+\textcolor{accent}{8}&$1/5$&$28/25$&$-100/17$&$1$&\textcolor{accent}{23}&$1/10$&$24/25$&$-100/39$&$1$\\
+\textcolor{accent}{9}&$-9$&$-9$&$139/2500$&$1$&\textcolor{accent}{24}&$1/5$&$24/25$&$-100/17$&$1$\\
+\textcolor{accent}{10}&$17/4$&$17/4$&$-1647/5000$&$6/5$&\textcolor{accent}{25}&$13/4$&$13/4$&$-2769/5000$&$6/5$\\
+\textcolor{accent}{11}&$-8$&$-8$&$7/80$&$1$&\textcolor{accent}{26}&$3/10$&$24/25$&$-100/7$&$6/5$\\
+\textcolor{accent}{12}&$2/5$&$28/25$&$-20$&$6/5$&\textcolor{accent}{27}&$1/10$&$26/25$&$-100/37$&$1$\\
+\textcolor{accent}{13}&$1/10$&$1$&$-100/39$&$1$&\textcolor{accent}{28}&$4$&$4$&$-3/8$&$6/5$\\
+\textcolor{accent}{14}&$-16$&$-16$&$219/5000$&$2$&\textcolor{accent}{29}&$1979/10000$&$5291/5000$&$-16467/10000$&$33/25$\\
+\textcolor{accent}{15}&$1/10$&$28/25$&$-100/27$&$4/5$&&&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Subdivision du domaine.}
+Divisons $[6/5,311/100]$ en $191$ intervalles fermés
+$[L_0/100,(L_0+1)/100]$ avec $120\le L_0\le310$. Dans chacun des
+tétraèdres du lemme~\ref{tetra}, considérons les points
+$P_\alpha=(1-\alpha)O+\alpha P$ où $100\alpha$ parcourt
+\[
+ 0,22,36,44,50,55,58,61,63,65,67,69,71,74,77,81,86,91,100 .
+\]
+Deux valeurs successives $\alpha,\gamma$ définissent le tétraèdre
+$\conv(E,I,P_\alpha,P_\gamma)$. Les dix-huit tétraèdres obtenus
+couvrent le domaine. En effet, dans toute combinaison convexe, la part
+portée par $O$ et $P$ se regroupe sur l'un des sous-segments de $OP$.
+
+\newpage
+\sect{6. Certificat de signe et conclusion}
+\begin{lem}[Calcul entier]\label{cover}
+Pour chaque intervalle et chaque paire non ordonnée de petits tétraèdres,
+il existe un même quadruplet $\theta$ du tableau tel que, sur tout l'intervalle,
+\[
+ J\eta\le0,\quad
+ \partial_\delta S_\theta<0,\quad
+ S_\theta(X_i,Y_j;u,1/80)<0
+\]
+pour les seize paires de sommets des deux petits tétraèdres.
+\end{lem}
+\begin{proof}
+Le programme joint \texttt{ForestCertificate.py} fournit le calcul complet.
+Écrivons $uS_\theta=(1,X)M_0(1,Y)\T$ avec $M_0$ de taille
+quatre, en considérant les coordonnées de $X,Y$ comme des lignes.
+Les lignes de la matrice suivante sont les vecteurs homogènes de $O,E,P,I$
+multipliés par $W_0=4u(u+1)^2>0$.
+\[
+ C=\begin{pmatrix}
+ W_0&0&4(u+1)^2&0\\
+ W_0&0&0&0\\
+ W_0&16u&0&0\\
+ W_0&4(u+1)^2&0&(u+1)^2(u-1)^2
+ \end{pmatrix}.
+\]
+On teste les entrées de $-CM_0 C\T$ à $\delta=1/80$ après interpolation
+sur les sommets retenus, ainsi que $-\partial_\delta (M_0)_{11}$ avec indexation
+à partir de un. La pente est indépendante des sommets. On teste en outre
+le polynôme $-J\eta$ pour justifier la majoration~\eqref{relaxed}.
+
+On chasse les dénominateurs par un entier positif. Pour chaque polynôme $P$
+à tester, de degré au plus $N$, on calcule les coefficients de
+\[
+ [100(1+z)]^N P\!\left(\frac{L_0+(L_0+1)z}{100(1+z)}\right).
+\]
+On exige que tous les coefficients soient strictement positifs, sauf pour
+$-J\eta$ où la positivité au sens large suffit. Cela couvre $z\ge0$ et
+l'extrémité droite par le coefficient de $z^N$. Le calcul aboutit pour
+$191\binom{19}{2}=32\,661$ cas sur $32\,661$.
+\end{proof}
+
+Les valeurs de $S_\theta$ dans un produit de tétraèdres sont des combinaisons
+convexes des seize valeurs aux sommets, par affinité séparée. Le lemme~\ref{cover}
+entraîne donc $S_\theta<0$ si $\delta\ge1/80$. Puisque le même test vérifie
+$J\eta\le0$, on contredit~\eqref{relaxed} et sa version symétrique. Ainsi
+$\delta<1/80$. L'équation~\eqref{ratio} conclut la preuve du
+théorème~\ref{main}. \hfill$\square$
+
+\newpage
+\sect{7. Le rôle des partitions en deux paires}
+Considérons les masses abstraites ci-dessous. Pour chaque ligne, la masse
+indiquée s'applique à chacune des partitions du type correspondant.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Type de partition & Nombre & Masse unitaire\\
+\midrule
+Quatre singletons & 1 & $1$\\
+Seule paire $01$ ou $23$ & 2 & $25/48$\\
+Seule paire croisée & 4 & $1/8$\\
+Un triple et un singleton & 4 & $7/48$\\
+Deux paires $01|23$ & 1 & $625/2304$\\
+Deux paires croisées & 2 & $1/64$\\
+Un seul bloc & 1 & $20671/73728$\\
+\bottomrule
+\end{tabular}
+\end{center}
+On trouve $u=3/2$, $A=B=75/32$, $n=30375/8192$, $E_A=E_B=0$ et
+$nu/(AB)=81/80$. Pourtant $UW-D_0J>0$ pour \emph{toute} la sous-famille $v=(i,r,1,1)\T$, même en laissant $i,r$ indépendants. Pour le vérifier, posons
+$i=-5c/4+s$, $r=-5c/4-s$. La différence vaut $P(c,t)+s^2Q(c,t)$.
+Pour chacun de ces deux polynômes quadratiques en $t$, le coefficient
+dominant et l'opposé du discriminant sont strictement positifs en $c=0$
+et n'ont aucune racine réelle, ce que vérifie le programme par calcul exact.
+Ces tests restreints permettent donc une loi abstraite de rapport $81/80$.
+
+\paragraph{Un décalage qui écarte cette distribution.}
+Pour $\theta=(0,1,-2,0)$, le décalage vaut $-\boldone\boldone\T$.
+Écrivons $l=m_{0011}$ et $Y_*=m_{0101}+m_{0110}$. Le développement donne
+\begin{align*}
+ D_0&=-15n+6(A+B)+4(a+b)+8l-4Y_*-2(u-1),\\
+ U&=-7A+2b+(5u+3)/2,\qquad W=-7B+2a+(5u+3)/2,\\
+ J&=(1-13u)/4.
+\end{align*}
+Pour le tableau, $UW-D_0J=-440629/589824<0$. Ainsi \textbf{aucun graphe}
+ne réalise ces masses. Le nouveau décalage fait intervenir les masses des deux paires, absentes lorsque $\beta=\lambda$. La section suivante étudie la famille complète.
+
+\newpage
+\sect{8. Une limite de toute la famille de tests}
+Augmenter le nombre de quadruplets dans le certificat ne suffira pas pour
+atteindre $1$. Pour le voir, reprenons les sept lignes du tableau précédent
+avec les masses unitaires suivantes, dans le même ordre,
+\[
+  1,\quad 1,\quad 1/8,\quad 17/64,\quad 1,\quad 1/64,\quad 93/128 .
+\]
+On trouve $128(n,A,B,u)=(809,392,392,192)$, $j=j'=0$, $E_A=E_B=0$,
+$l=ab$ et $nu/(AB)=2427/2401>1$.
+
+\paragraph{Tous les tests sont satisfaits.}
+Posons $L=(1,1,0,0)\T$, $R=(0,0,1,1)\T$. Prenons le décalage
+\[
+ M_0=tLL\T+sRR\T+c(LR\T+RL\T),\qquad s,t,c\in\R.
+\]
+Cette famille suffit ici pour couvrir tous les tests de la section 3.
+En effet, lorsque $j=0$, le vecteur $v$ est $\beta L+R$ et la diagonale
+est $\lambda(LL\T+hh\T)/2$. Une translation de $z$ laisse $UW-D_0J$
+invariant. Écrivons $d=ts-c^2$ et $v_*=(1,t,s,c,d)\T$. En développant les
+quinze déterminants au décalage $M_0$, on obtient
+\[
+ 128\begin{pmatrix}D_0\\U\\W\\J\end{pmatrix}
+ =\begin{pmatrix}
+ 809&2452&2452&1432&5344\\
+ 392&784&1008&416&1664\\
+ 392&1008&784&416&1664\\
+ 176&320&320&128&512
+ \end{pmatrix}v_* .
+\]
+La relation $d=ts-c^2$ donne alors
+\[
+ 1024(UW-D_0J)=v_*\T
+ \begin{pmatrix}
+705&376&376&-920&32\\
+376&352&320&-832&512\\
+376&320&352&-832&512\\
+-920&-832&-832&2560&-1024\\
+32&512&512&-1024&2048
+ \end{pmatrix}v_* .
+\]
+Les cinq mineurs principaux de tête sont $705$, $106784$, $6112256$,
+$3052339200$ et $298634444800$. La matrice est définie positive. Ainsi
+la différence exacte est strictement positive pour tout choix réel, de même
+que la majoration de la section 4 lorsqu'elle s'applique. La table est
+invariante par échange des deux arêtes.
+
+\paragraph{Pourquoi cette table est impossible pour un graphe.}
+Chacune des quatre masses triples vaut $17/64=2(1/8)+(1/8)^2$.
+Le cas d'égalité de~\cite[théorème 3.1]{IK} implique que chaque composante
+du support positif hors des quatre sommets est voisine d'au plus deux d'entre
+eux. Chaque morceau se réduit alors à une arête de poids égal au rapport des
+masses connectée et séparée, avec un facteur commun qui disparaît à la
+normalisation. Les arêtes parallèles s'additionnent. Il reste le $K_4$ de
+poids $1,1$ sur $01,23$ et $1/8$ ailleurs. La formule des arbres couvrants
+donne pour le bloc unique la masse $(5/4-1/8)^2/2=81/128$, incompatible avec
+$93/128$. Cette obstruction concerne les seuls tests, et non la conjecture.
+\newpage
+\sect{9. Le facteur exact pour des attaches de rang un}
+Désormais $T=\{0,1,2,3\}$ est l'ensemble des extrémités de $e=01$ et $f=23$.
+On efface les arêtes de poids nul. Les arêtes parallèles non marquées se
+regroupent en sommant leurs poids. Pour une composante $C$ de $G-T$, la
+matrice d'attache a pour entrée $(i,v)$ le poids total entre $i\in T$ et
+$v\in C$. Une absence d'arête donne une entrée nulle.
+
+\begin{thm}\label{exact}
+On a $p_{ef}\le p_e p_f$ si chaque composante de $G-T$ vérifie au moins
+l'une des conditions suivantes.
+\begin{enumerate}
+\item Elle est voisine d'au plus trois sommets de $T$.
+\item Sa matrice d'attache est de rang un.
+\item Elle se compose de deux sommets joints, l'un relié à $0,1$ et l'autre
+à $2,3$, sans autre attache.
+\end{enumerate}
+Aucune borne n'est imposée au nombre de composantes, ni aux poids des arêtes
+entre les quatre extrémités.
+\end{thm}
+En particulier, le résultat vaut si les quatre extrémités forment une
+couverture des arêtes de $G$. Le théorème porte sur la paire choisie.
+
+\paragraph{Réduction à des morceaux élémentaires.}
+Par le théorème 4.2 de Schubr~\cite{rank}, une composante de rang un peut
+être remplacée par des sommets isolés reliés à $T$, sans changer la loi
+jointe des arêtes conservées. En effet, les poids d'attache s'écrivent
+$s_i r_v$ avec $s_i,r_v\ge0$. On met les autres coefficients $s_i$ à zéro et
+on garde tout le reste du graphe dans la partie extérieure. On applique ce
+remplacement successivement. Les arêtes $e,f$ restent toujours extérieures.
+Nous devons traiter des réseaux à trois sommets de contact, des étoiles
+à quatre branches et les doubles étoiles de la troisième condition.
+
+\paragraph{Calcul des états.}
+On décrit un morceau par les masses des quinze partitions de $T$, divisées
+par celle de la partition discrète. Les sommets de $T$ non touchés sont
+isolés. Pour multiplier deux états, on joint leurs partitions et on écarte
+le résultat si les rangs ne s'additionnent pas, le rang valant quatre moins
+le nombre de blocs. En effet, après identification des quatre sommets, le
+nombre de cycles indépendants créés est la somme des rangs moins celui de
+la partition jointe. Cette règle s'étend par bilinéarité. Le coefficient
+discret d'un produit est un. Dans cette algèbre, $1+v[ij]$ représente une
+arête de poids $v$, où $[ij]$ est l'état avec seule paire $ij$. Les produits
+de quatre états de rang positif s'annulent.
+
+\newpage
+\sect{10. Les masses de chaque morceau}
+\paragraph{Trois contacts.}
+Si nécessaire, ajoutons un sommet de contact isolé. Écrivons les cinq masses
+$1,X,Y,H_0,T_0$ en plaçant les deux paires croisées en premier parmi les paires.
+Le morceau est un triangle de poids $X,Y,H_0$ auquel on ajoute l'état triple
+avec coefficient $d=T_0-X Y-H_0(X+Y)$. Le théorème 1.3 de~\cite{IK} et le
+lemme 2.1 de~\cite{three} donnent
+\[
+ 0\le d,\qquad d^2+d(XY+H_0(X+Y))\le XYH_0.
+\]
+Donc $0\le d\le XY/(X+Y)$, avec valeur zéro si $X+Y=0$. Si $H_0=0$,
+la première inégalité et la seconde donnent directement $d=0$.
+
+\paragraph{Étoiles.}
+Pour une double étoile, notons $a_0,a_1,b_2,b_3$ les poids de ses branches,
+$\lambda>0$ celui de l'arête centrale, $U=a_0+a_1$, $V=b_2+b_3$. Posons
+\[
+ D_*=(1+U)(1+V)+\lambda(1+U+V),\quad
+ s=\lambda UV/D_*,\quad r_i=a_i/U,\quad h_j=b_j/V .
+\]
+Les masses des paires seules sont $x_{ij}=s r_i h_j$ pour $i=0,1$,
+$j=2,3$, et $a_0a_1(1+V+\lambda)/D_*$, $b_2b_3(1+U+\lambda)/D_*$
+pour $01,23$. On obtient l'étoile simple en faisant tendre $\lambda$ vers
+l'infini, ce qui revient à contracter l'arête centrale. Définissons
+\[
+ R=r_0r_1,\quad C=h_2h_3,\quad P=s^2RC,\quad
+ \alpha=V(1+U+\lambda)/D_*,\quad \beta=U(1+V+\lambda)/D_*,
+\]
+\[
+ \eta=1-\alpha-\beta+s/\lambda=(1+\lambda)/D_*,
+ \qquad L=P/\lambda,\qquad 2K=2P\eta+L .
+\]
+En particulier $0\le\alpha,\beta\le1$ et $\alpha\beta=s(\eta+1/\lambda)$.
+
+\paragraph{Comparaison avec le graphe complet.}
+Prenons le produit des six facteurs d'arêtes correspondant aux paires seules,
+puis multiplions-le par $1+\sum_i F_i[i23]+\sum_j G_j[01j]$, avec
+\[
+ F_i=\alpha s r_i C,\qquad G_j=\beta s h_j R .
+\]
+L'état réel moins ce produit a les coefficients suivants.
+\[
+\begin{array}{c|ccccc}
+ &\text{rang }0,1&\text{chaque triple}&01|23&02|13,\ 03|12&\text{bloc unique}\\
+\hline
+ &0&P&-P-L&-P&2K-P-Ls
+\end{array}
+\]
+Pour vérifier le tableau, l'étoile double a pour masses triples
+$\lambda a_i b_2b_3/D_*$ et $\lambda a_0a_1 b_j/D_*$, pour double paire
+$01|23$ la masse $a_0a_1b_2b_3/D_*$, pour les deux autres zéro et pour
+le bloc unique $\lambda a_0a_1b_2b_3/D_*$. On soustrait les produits indiqués.
+Le calcul symbolique est joint.
+
+\newpage
+\sect{11. Du produit des morceaux à la différence}
+Pour les morceaux à trois contacts, la même écriture s'applique sans reste.
+Pour $i23$, la matrice croisée ne comporte que la ligne $i$ de poids $X,Y$.
+Prenons $s=X+Y$, $r_i=1$, $(h_2,h_3)=(X,Y)/s$ et
+$\alpha=d/(sC)$ si $sC>0$, zéro sinon, avec $\beta=0$. Le cas $01j$ se traite
+en échangeant lignes et colonnes. On met $1/\lambda=0$ pour ces morceaux et
+pour les étoiles simples. Un morceau avec $s=0$ n'apporte que des arêtes
+$01,23$ et un facteur de normalisation, et peut être omis dans les sommes.
+
+Le reste du tableau a masse totale $2K-L(1+s)$. Multiplié par une seule
+paire, il donne seulement un bloc unique, de coefficient $-L$ pour une
+paire croisée, zéro sinon. En effet deux triples et deux doubles paires
+acceptent cet ajout. Tout produit du reste avec un état de rang au moins
+deux s'annule. En sommant les matrices croisées des morceaux, écrivons
+\[
+ Z=\begin{pmatrix}x&y\\z&w\end{pmatrix},\quad
+ S=x+y+z+w,\quad u=1+S,
+\]
+et notons $m_i,n_j$ ses sommes de lignes et de colonnes. Une barre sur un
+indice désigne l'autre indice du même côté. Le reste de chaque morceau
+ajoute donc $2K-Lu$ à $n$ et ne change ni $A$, ni $B$, ni $u$.
+
+Les coefficients triples s'ajoutent, car deux états triples ont produit
+nul. Notons $F_i,G_j$ leurs sommes et $F=F_0+F_1$, $G=G_2+G_3$.
+Les poids totaux sur $01,23$ peuvent être supprimés puisque l'ajout d'une
+arête parallèle translate une variable de~\eqref{z} et laisse $AB-nu$
+invariant. Pour les quatre arêtes croisées seules, $A_0=u+n_2n_3$,
+$B_0=u+m_0m_1$ et $n_0=(1+x)(1+y)(1+z)(1+w)-xyzw$. On a
+\begin{align*}
+ A&=A_0+F,\qquad B=B_0+G,\\
+ n&=n_0+\sum_i F_i(1+m_{\bar i})+\sum_j G_j(1+n_{\bar j})
+          +\sum_\nu (2K_\nu-L_\nu u).
+\end{align*}
+Ces égalités concernent les coefficients après translation. L'indice $\nu$
+parcourt les morceaux. En développant,
+\begin{align}
+ AB-nu&=(xw-yz)^2+Q+\sum_\nu (C_\nu+L_\nu u^2-2K_\nu u),\label{master}\\
+ Q&=xw+yz-\sum_i m_{\bar i} F_i-\sum_j n_{\bar j}G_j+FG .\notag
+\end{align}
+Pour un morceau de matrice $X$ et de coefficients locaux $f_i,g_j$, on a
+\[
+ C_\nu=\sum_{ij} X_{ij} Z_{\bar i\bar j}^{\,2}
+     -\sum_i f_i m_{\bar i}^2-\sum_j g_j n_{\bar j}^2.
+\]
+
+\newpage
+\sect{12. Positivité et conclusion du théorème \ref{exact}}
+\paragraph{Termes cubiques.}
+Fixons un morceau et omettons son indice. Nous montrons
+\begin{equation}\label{anova}
+ C_\nu+ L S^2\ge (P/s)\eta S^2 .
+\end{equation}
+Si toutes les coordonnées de $r,h$ sont positives, divisons par $P/s=sRC$.
+La différence des deux membres devient
+\[
+ \sum_{ij}\frac{Z_{ij}^2}{r_i h_j}
+ -\alpha\sum_i\frac{m_i^2}{r_i}
+ -\beta\sum_j\frac{n_j^2}{h_j}
+ -(1-\alpha-\beta)S^2 .
+\]
+Sous la loi produit $r_i h_j$, la variable $Y_{ij}=Z_{ij}/(r_i h_j)$ a
+moyenne $S$. L'expression est sa variance moins $\alpha$ fois la variance
+de sa moyenne conditionnelle selon la ligne et $\beta$ fois celle selon
+la colonne. Les deux moyennes centrées sont orthogonales par indépendance,
+et leur somme est la projection orthogonale sur les fonctions additives
+centrées. L'expression est donc positive ou nulle. Le cas des coordonnées
+nulles suit par continuité de~\eqref{anova} en gardant $\alpha,\beta,s,Z$
+fixés, après annulation des termes $LS^2$ de part et d'autre.
+
+Pour une étoile, l'inégalité $S^2\ge 2sS-s^2$ et les relations de la section 10
+donnent
+\[
+ C_\nu+Lu^2-2Ku\ge LS-P\eta(s+2)
+ = L(S-s)-Q_{\nu\nu},
+\]
+où $Q_{\nu\nu}=2P(1-\alpha-\beta)+P\alpha\beta$ est la valeur de $Q$
+sur ce seul morceau. Pour un morceau à trois contacts les deux expressions
+de droite valent zéro et~\eqref{anova} suffit.
+
+\paragraph{Termes mixtes.}
+Il reste dans~\eqref{master} la somme des contributions de paires de morceaux
+distincts, en plus du carré. Utilisons des primes pour le second morceau.
+Posons $D_r=R+R'+(r_0-r'_0)^2$ et $D_h=C+C'+(h_2-h'_2)^2$.
+En divisant la contribution mixte de $Q$ augmentée de $Ls'+L's$ par $ss'$,
+on trouve
+\begin{align*}
+ &(D_r-\beta R-\beta'R')(D_h-\alpha C-\alpha'C')\\
+ &\hspace{12mm}-(\alpha\beta-s/\lambda)RC
+ -(\alpha'\beta'-s'/\lambda')R'C'.
+\end{align*}
+En effet le terme $xw+yz$ fournit $D_rD_h$ et les deux produits croisés
+de $FG$ donnent $\alpha C\beta'R'+\alpha'C'\beta R$. Les facteurs de la
+première ligne sont sommes de termes positifs ou nuls. En ne gardant que
+les produits associés à un même morceau, on obtient la borne inférieure
+$\eta RC+\eta'R'C'\ge0$. Ainsi $AB-nu\ge(xw-yz)^2\ge0$.
+L'équation~\eqref{ratio} achève la preuve. \hfill$\square$
+\newpage
+\sect{13. Ce qui reste à démontrer}
+Une éventuelle violation pour $01,23$ exige une composante de $G-T$ qui
+touche les quatre sommets, dont la matrice d'attache a rang au moins deux
+et qui ne se réduit pas au troisième cas du théorème~\ref{exact}.
+L'obstruction de la section 8 montre que les tests de la section 3 seuls
+ne peuvent exclure toutes les violations abstraites. Pour des graphes, il
+reste à exploiter les contraintes sur les masses issues d'une telle composante.
+
+Une formulation probabiliste du même problème permet de localiser le terme
+manquant. Dans $H$, posons $C_e=\{0\leftrightarrow1\}$,
+$C_f=\{2\leftrightarrow3\}$ et notons $B_\times$ l'événement où la partition
+induite est $02|13$ ou $03|12$. Les deux arêtes peuvent être ajoutées
+ensemble exactement sur $(C_e^c\cap C_f^c)\setminus B_\times$. Il suit que
+\[
+ \frac{nu-AB}{n^2}
+ = \co_H(\boldone_{C_e},\boldone_{C_f})-\PP_H(B_\times).
+\]
+Il suffirait donc de majorer cette covariance par la probabilité des deux
+appariements croisés, pour toute composante restante et tout recollement.
+
+\paragraph{Portée des vérifications.}
+\texttt{ForestReduction.lean} vérifie la réduction de comptage, l'identité
+précédente après suppression des dénominateurs et la transmission d'une borne
+sur les masses, en poids entiers naturels. Il vérifie aussi une identité en
+somme de carrés pour la section 8 sur les rationnels.
+\texttt{Interface.lean} vérifie des inégalités rationnelles pour les morceaux
+à trois contacts. Les deux fichiers utilisent Lean 4.36 et sa bibliothèque
+standard. \texttt{ForestCertificate.py} traite les déterminants, les signes
+de la section 6 et les deux tables abstraites. \texttt{DoubleStar.py} vérifie
+les identités algébriques des sections 10 à 12. Les deux programmes utilisent
+Python et SymPy en calcul exact. Les arguments de stabilité et de remplacement
+sont invoqués dans les références ci-dessous. Les deux théorèmes de cette note
+ne sont pas intégralement formalisés en Lean.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{IK} I. Kortchemski (dir.), \emph{Connectivity inequalities and approximate
+negative correlation in random spanning forests}, 14 décembre 2026,
+\href{https://hexagonmath.org/2612.02026v1}{Hexagon 2612.02026v1}.
+\bibitem{LL} J. Leake et A. Li, \emph{Beyond the Bochner Method}, section 5,
+\href{https://arxiv.org/abs/2611.05228}{arXiv:2611.05228}, 2026.
+\bibitem{three} S. Schubr, \emph{Negative edge correlation across a three-terminal
+forest interface}, édition 15, 16 décembre 2026, lemme 2.1,
+\href{https://doi.org/10.5281/zenodo.25313022}{doi:10.5281/zenodo.25313022}.
+\bibitem{rank} S. Schubr, \emph{Stable stars, rank-one replacement and negative
+edge correlation in random forests}, édition 2, 16 décembre 2026, théorème 4.2,
+\href{https://doi.org/10.5281/zenodo.25314130}{doi:10.5281/zenodo.25314130}.
+\end{thebibliography}
+\endgroup
+\end{document}

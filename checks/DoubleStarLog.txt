@@ -1,0 +1,6 @@
+Single hub verified.
+Aligned double star verified.
+Gluing residual verified.
+Global Rayleigh difference verified.
+Tangent, self and mixed identities verified.
+Weighted variance identities verified.

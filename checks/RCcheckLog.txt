@@ -1,0 +1,10 @@
+Graph    pair    orbit  extra-squares  nonzero  forest  connected
+K33      (0, 1)   18         0          1157     511     202
+K33      (0, 4)   18         7           887     282     120
+Prism    (0, 1)    6         0          1161     477     222
+Prism    (0, 3)    3         0           801     279     116
+Prism    (0, 4)    6         7           646     151      70
+Prism    (0, 6)   12         0          1057     426     163
+Prism    (0, 8)    6         6           762     178      78
+Prism    (6, 7)    3         0          1093     456     159
+PASS. All 72 pairs covered. Integer arithmetic only.
