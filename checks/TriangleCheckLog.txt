@@ -1,0 +1,16 @@
+All seven forests and the four affine numerators verified.
+Polynomial, monomials, minimum and maximum nonzero coefficients
+R11 13 1 2
+R12 7 1 1
+R22 13 1 2
+T11 58 2 20
+T12 35 2 10
+T22 58 2 20
+u1 27 1 4
+u2 27 1 4
+detR 105 1 10
+detT 900 4 1244
+first diagonal 3714 4 27420
+second diagonal 3714 4 27420
+determinant 1184 4 2448
+Triangle certificate verified.

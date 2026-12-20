@@ -1,0 +1,4 @@
+Symmetric perturbation, block formula and completed squares verified.
+a, b, epsilon = 1 1/8 3/32 margin = 39/16384 ratio = 2427/2401
+a, b, epsilon = 9/8 3/23 5/46 margin = 95/2238728 ratio = 197438745/195244729
+Propagation identities verified.

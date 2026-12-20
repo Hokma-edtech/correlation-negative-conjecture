@@ -1,13 +1,77 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking ForestReduction.lean
+Checking Interface.lean
+Checking Assembly.lean
+Checking Gluing.lean
+Checking RankConvolution.lean
+Checking Stars.lean
+Checking StarsEnumeration.lean
+Checking ExactTerminal.lean
+Checking Mixture.lean
+Checking IntegerCriterion.lean
+Checking Inertia.lean
+Checking OrientedStar.lean
+Checking MatrixBarrier.lean
+Checking Pinned.lean
+Checking Profile.lean
+Checking TreePinning.lean
+Checking VertexSum.lean
+Checking CrossSquare.lean
+Checking Audit.lean
 'ForestReduction.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestReduction.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestReduction.nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestReduction.negative_iff_fourTerminal' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ForestReduction.third_edge_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestReduction.negative_iff_crossingBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestReduction.approximate_of_mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'TerminalObstruction.witness' does not depend on any axioms
-'ForestReduction.covariance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ForestReduction.K4_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SymmetricProbe.square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestReduction.third_edge_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SymmetricProbe.all_symmetric_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SymmetricProbe.violates_target' does not depend on any axioms
+'ForestMixture.Masses.mix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestMixture.all_nonnegative_iff_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestMixture.integer_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestMixture.negative_of_smaller_integer_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestInertia.positive_definite_of_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestInertia.mixed_of_transverse_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrientedStar.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestAssembly.environment_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestAssembly.determinant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestGluing.RankConvolution.convolve_eq_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestStars.Piece.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestStars.Enumeration.table_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactTerminal.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPinned.connection_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPinned.negative_iff_connection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPinned.incident_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPinned.connection_diagonal' depends on axioms: [propext, Quot.sound]
+'ForestPinned.E_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPinned.slack_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPinned.pinned_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPinned.negative_minor_of_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPinned.negative_of_one_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPinned.negative_of_pinned_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPinned.negative_of_incident_and_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPinned.negative_iff_with_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixBarrier.contrast_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixBarrier.square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixBarrier.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixBarrier.violates_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proportional.profile_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proportional.profile_rayleigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proportional.shifted_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proportional.Jet.split_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proportional.Jet.shifted_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proportional.centered_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proportional.Data.score_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proportional.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreePinning.branch_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreePinning.branch_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreePinning.weighted_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreePinning.root_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreePinning.combine_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreePinning.tree_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VertexSum.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VertexSum.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestMixture.conditional_signs_are_insufficient' does not depend on any axioms
+'CrossSquare.tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossSquare.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossSquare.critical' depends on axioms: [propext, Classical.choice, Quot.sound]

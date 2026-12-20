@@ -1,0 +1,1471 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{accent}{HTML}{17465A}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={Edge correlations and matrix stability in weighted random forests},pdfauthor={Idriss Olivier Bado}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Edge correlations in weighted random forests}
+\fancyhead[R]{\small I. O. Bado}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\Ray}{\mathcal R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\conv}{\operatorname{conv}}
+\DeclareMathOperator{\Cov}{Cov}
+\allowdisplaybreaks[2]
+\raggedbottom
+\emergencystretch=1.5em
+\title{\bfseries Edge correlations and matrix stability\\in weighted random forests}
+\author{Idriss Olivier Bado\\[3pt]\small Aix-Marseille University, Marseille, France}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a random unrooted spanning forest with nonnegative edge weights,
+we prove that the joint inclusion probability of two distinct edges is
+at most $81/80$ times the product of their marginal probabilities.
+The proof combines matrix stability with a finite certificate in integer
+arithmetic. We exhibit a positive law on the partitions of four terminals
+whose full matrix polynomial is stable although its limiting inclusion
+ratio exceeds $90/89$. No weighted graph realizes this law.
+For graphs assembled from specified four-terminal pieces, we bound the
+Rayleigh difference below by a squared determinant. A separate derivative
+argument proves the exact sign when removal of one marked endpoint from
+the background leaves only bridges, triangles and isolated vertices as blocks.
+Finally, we reduce a possible failure of the general inequality to a
+strict discriminant inequality on a deletion and a contraction.
+Selected algebraic and combinatorial arguments are verified in Lean.
+\end{abstract}
+
+\section{Introduction}
+Let $G=(V,E)$ be a finite multigraph with edge weights $w_e\ge0$.
+We retain every vertex and choose an acyclic edge set $F$ with law
+\[
+ \PP_G(F)=\frac{w^F}{Z_G},\qquad
+ w^F=\prod_{e\in F}w_e,\qquad Z_G=\sum_{F\text{ acyclic}}w^F.
+\]
+The empty forest has weight one. There is no choice of roots. Write
+$p_e=\PP_G(e\in F)$ and $p_{ef}=\PP_G(e,f\in F)$.
+The weighted Kahn--Grimmett--Winkler conjecture asks whether
+$p_{ef}\le p_ep_f$ for every pair of distinct edges
+\cite{GW,KN,IK}. Unit weights give the uniform forest measure.
+
+\begin{theorem}\label{main}
+For all such graphs, weights and distinct edges,
+\[
+ p_{ef}\le \frac{81}{80}\,p_ep_f .
+\]
+\end{theorem}
+
+Leake and Li \cite{LL} obtained the factor $4/3$. The matrix method
+of \cite[Theorem 1.2]{IK} gives $1.018780536\ldots$, compared with $1.0125$ here. We retain the matrix polynomial of \cite{IK}
+and allow a rank-one perturbation of a diagonal shift. Certain choices
+of perturbation detect the masses of the two-pair partitions.
+After normalization the bound is affine separately in two points
+of a tetrahedron. This permits a finite covering argument in which
+every sign is certified on an interval.
+
+Theorem~\ref{thm:matrix-barrier} shows why matrix stability alone cannot
+give the conjectured constant. The example also explains the role of
+a graph-specific equality condition. We then study exact inequalities
+under gluing. Earlier work includes the wheel case \cite{Bado}, the
+vertex-cover case \cite{Chen}, three-terminal and rank-one reductions
+\cite{three,rank}, and variance identities for four terminals
+\cite{Titov}. We give a direct algebraic proof for a family of pieces
+in Theorem~\ref{exact}. Theorem~\ref{thm:profileglue} allows different
+attachment profiles on the two sides and reduces the sign to smaller
+graphs. Theorem~\ref{thm:pinblock} gives an independent result for graphs
+built by vertex sums after removing one marked endpoint. The unrestricted
+factor $1$ remains open here.
+
+\section{Four terminals}
+Loops and zero-weight edges have zero inclusion probability.
+Parallel edges cannot be included together. If the marked edges
+share a vertex, remove that vertex. Each remaining tree receives
+at most one edge from the removed vertex. Its factor in the sum is
+one plus the total weight of the available edges to that tree.
+The diagonal Rayleigh inequality of \cite[Section 4.1]{IK} gives
+$p_{ef}\le p_ep_f$.
+
+Suppose henceforth that $e=01$ and $f=23$ have distinct endpoints.
+Let $H=G\setminus\{e,f\}$. Each forest of $H$ induces a partition
+of $T=\{0,1,2,3\}$ by connectivity. Divide all masses by the mass
+$D\ge1$ of the discrete partition and denote the resulting entries
+by $m_\pi$. With $x=w_e,y=w_f$ the partition function becomes
+\begin{equation}\label{z}
+ Z_G/D=n+Ax+By+uxy.
+\end{equation}
+Here $n$ is the total normalized mass. The quantities $A,B,u$
+count forests to which one can add $e$, $f$, or both, respectively.
+Each is at least one. For $x,y>0$,
+\begin{equation}\label{ratio}
+ \frac{p_{ef}}{p_ep_f}=1+\frac{nu-AB}{(A+uy)(B+ux)}
+ \le 1+\max(0,\delta),\qquad \delta=\frac{nu}{AB}-1 .
+\end{equation}
+The ratio tends to $1+\delta$ as $x,y\downarrow0$. The exact sign
+is equivalent to $AB-nu\ge0$.
+
+Write $x_{ij}$ for the mass with $ij$ the only nonsingleton block.
+Put $a=x_{01}$, $b=x_{23}$, $r_i=x_{i2}+x_{i3}$ for $i=0,1$, and
+$s_j=x_{0j}+x_{1j}$ for $j=2,3$. Both edges can be added precisely
+on the discrete partition and the four single cross pairs. Thus
+\[
+ u=1+r_0+r_1=1+s_2+s_3,\quad j=(r_0-r_1)/2,\quad j'=(s_2-s_3)/2.
+\]
+Let $V_0=(u+1)^2/4$ and $L=(u-1)^2/4$. We have
+\begin{equation}\label{excess}
+ E_B=B-ua-V_0+j^2\ge0,\qquad E_A=A-ub-V_0+(j')^2\ge0.
+\end{equation}
+Indeed, identifying $2$ with $3$ gives a graph whose forests correspond
+to forests separating these vertices. The five masses on the three
+remaining terminals are $1,a,r_0,r_1,B-1-a-r_0-r_1$. By
+\cite[Theorem 1.3]{IK}, the last is at least $a(r_0+r_1)+r_0r_1$.
+This gives $B\ge ua+(1+r_0)(1+r_1)$. Interchange the marked edges
+to obtain the second inequality.
+
+\begin{lemma}\label{tetra}
+For $u>1$ the two points
+\[
+ X=(p,\rho,m)=\left(1/A,b/A,(j')^2/A\right),\qquad
+ Y=(q,\tau,\ell)=\left(1/B,a/B,j^2/B\right)
+\]
+belong to the tetrahedron with vertices
+\[
+ O=(0,1/u,0),\quad E=(0,0,0),\quad P=(1/V_0,0,0),\quad I=(1/u,0,L/u).
+\]
+\end{lemma}
+\begin{proof}
+The barycentric coordinates of $Y$ in the given order are
+$u\tau,E_B/B,V_0(q-\ell/L),u\ell/L$.
+They are nonnegative by \eqref{excess} and $j^2\le L$.
+They sum to one since $V_0-u=L$, and their affine combination gives $Y$.
+The same calculation applies to $X$.
+\end{proof}
+
+\section{A finite certificate for the uniform bound}
+\subsection{Perturbed shifts}
+For each partition $\pi$ let $C_\pi$ have one indicator row per block.
+Consider the matrix polynomial
+\begin{equation}\label{polynomial}
+ \Ray(M)=\sum_\pi m_\pi\det(I+C_\pi M C_\pi\T).
+\end{equation}
+It is the restriction of \cite[Eq.~(2.1)]{IK} to the four terminals,
+divided by $D$. All other blocks contribute factors of one.
+Set $h=(1,-1,0,0)\T$, $k=(0,0,1,-1)\T$.
+For $\theta=(\lambda,\beta,t,g)\in\R^4$ define
+\begin{align*}
+ i&=\lambda+(\lambda+1)gj,&r&=\lambda-(\lambda+1)gj,\\
+ v_0&=\beta+(\beta+1)gj,&v_1&=\beta-(\beta+1)gj .
+\end{align*}
+With $v=(v_0,v_1,1,1)\T$, write
+\[
+ M=\diag(i,r,0,0)+\tfrac12(tvv\T+zhh\T+wkk\T),\qquad
+ \Ray(M)=D_0+Uz+Ww+Jzw .
+\]
+The two directions in $z,w$ are positive semidefinite of rank one.
+By \cite[Corollary 2.4]{IK}, for every real symmetric shift,
+\begin{equation}\label{true}
+ UW-D_0J\ge0 .
+\end{equation}
+Label a partition by the block labels of $0,1,2,3$ in that order,
+so $0102$ means $02|1|3$. Set $P_\pi=\det(I+C_\pi M C_\pi\T)$
+and $\eta=t(\lambda-\beta)$. Expansion gives
+\begin{align*}
+ P_{0102}&=P_{0120},&P_{0112}&=P_{0121},&P_{0001}&=P_{0010},\\
+ P_{0100}&=P_{0111},&P_{0101}&=P_{0110},&P_{0011}&=P_{0000}+4\eta.
+\end{align*}
+Also $P_{0101}+P_{0000}=P_{0100}+P_{0001}-2\eta$.
+Put $l=m_{0011}$, $Y_*=m_{0101}+m_{0110}$, $T_*=A-b-u$, $S_*=B-a-u$.
+Each crossed double pair contributes to both $T_*$ and $S_*$.
+Correcting for this double count gives
+\begin{align}
+ \Ray(M)={}&P_{0123}+r_0P_{0102}+r_1P_{0112}+aP_{0012}+bP_{0122}\notag\\
+ &+T_*P_{0100}+S_*P_{0001}+(n-u-a-b-T_*-S_*)P_{0000}\notag\\
+ &+\eta(4l-2Y_*).\label{collapse}
+\end{align}
+Condition on the event that no tree meets both sides $\{0,1\}$ and
+$\{2,3\}$. Its four masses are $1,a,b,l$. The conditional inequality
+of \cite[Theorem 1.5]{IK} gives $l(1+a+b+l)\le(a+l)(b+l)$, so $l\le ab$.
+Replacing the last term in \eqref{collapse} by $4\eta ab$ changes only
+the constant coefficient, to $\widetilde D_0=D_0+\eta(4ab-4l+2Y_*)$.
+Whenever $J\eta\le0$ we obtain
+\begin{equation}\label{relaxed}
+ R_\theta(X,Y;u,\delta)=
+ \frac{UW-\widetilde D_0J}{AB}\ge \frac{UW-D_0J}{AB}\ge0 .
+\end{equation}
+The sign condition depends only on $\theta,u$, since
+\[
+ J=\frac{3u+1}{4}+\frac{\lambda(u+1)}2+
+ t\left(\lambda+\frac{u(\beta+1)^2+(\beta-1)^2}{2}\right).
+\]
+
+\subsection{Separate affinity and the parameter range}
+Insert $r_0=(u-1)/2+j$ and $r_1=(u-1)/2-j$ in the modified expression.
+The odd powers of $j$ cancel and the degree is at most two.
+Substitute
+\[
+ n=AB(1+\delta)/u,\quad a=B\tau,\quad b=A\rho,\quad
+ j^2=B\ell,\quad A=1/p,\quad B=1/q .
+\]
+Expansion cancels the denominators in $p,q$ in $R_\theta$.
+In particular, $uR_\theta$ is polynomial and affine separately
+in $X$ and $Y$. Its dependence on $\delta$ is affine with slope
+independent of $X,Y$. These statements are polynomial identities,
+checked symbolically before any specialization of $\theta$.
+We use this polynomial extension also at $p=0$ or $q=0$.
+
+Taking $\theta_0=(-1-u,-1-u,0,2/u)$ gives the diagonal estimate of
+\cite[Section 4.4]{IK} in the form
+\begin{equation}\label{base}
+ 4uR_{\theta_0}
+ =u-1-(2u+1)(2u^2+u+1)\delta-4u(u+1)E_B/B .
+\end{equation}
+This also holds for $u=1$, where it gives $\delta\le0$.
+If $\delta\ge1/80$, we must have
+$K(u)=80(u-1)-(2u+1)(2u^2+u+1)\ge0$.
+The polynomial $K$ is strictly concave for $u\ge1$, negative at
+$6/5$ and $311/100$, with positive derivative at the former and
+negative derivative at the latter. Thus it suffices to consider
+$6/5\le u\le311/100$.
+
+\subsection{The covering calculation}
+Interchanging the marked edges exchanges $X$ and $Y$ and preserves
+$u,\delta,J,\eta$. Whenever $J\eta\le0$, we therefore have
+\[
+ S_\theta=R_\theta(X,Y;u,\delta)+R_\theta(Y,X;u,\delta)\ge0.
+\]
+For each integer $120\le L_0\le310$ use the closed interval
+$[L_0/100,(L_0+1)/100]$. In each tetrahedron of Lemma~\ref{tetra}
+put $P_\alpha=(1-\alpha)O+\alpha P$ for the following values of $100\alpha$,
+\[
+ 0,22,36,44,50,55,58,61,63,65,67,69,71,74,77,81,86,91,100 .
+\]
+Consecutive $\alpha,\gamma$ give $18$ tetrahedra
+$\conv(E,I,P_\alpha,P_\gamma)$. They cover the original one because
+the combined contribution from $O,P$ in a convex combination lies,
+after normalization, on one of the indicated subsegments of $OP$.
+
+\begin{table}[htbp]
+\caption{Rational shifts used in the certificate.}\label{tests}
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{rrrrr@{\hspace{7mm}}rrrrr}
+\toprule
+&$\lambda$&$\beta$&$t$&$g$&&$\lambda$&$\beta$&$t$&$g$\\
+\midrule
+\textcolor{accent}{1}&$-18$&$-18$&$111/2500$&$1$&\textcolor{accent}{16}&$15/4$&$15/4$&$-2/5$&$6/5$\\
+\textcolor{accent}{2}&$1/10$&$28/25$&$-100/39$&$1$&\textcolor{accent}{17}&$7/4$&$7/4$&$-22857/5000$&$8/5$\\
+\textcolor{accent}{3}&$11$&$11$&$-1091/10000$&$1$&\textcolor{accent}{18}&$30$&$30$&$-367/10000$&$7/5$\\
+\textcolor{accent}{4}&$6$&$6$&$-4167/10000$&$9/5$&\textcolor{accent}{19}&$2/5$&$28/25$&$-100/13$&$6/5$\\
+\textcolor{accent}{5}&$9$&$9$&$-1667/10000$&$1$&\textcolor{accent}{20}&$15/4$&$15/4$&$-12/25$&$6/5$\\
+\textcolor{accent}{6}&$8$&$8$&$-3/20$&$6/5$&\textcolor{accent}{21}&$-9/4$&$-9/4$&$289/2500$&$6/5$\\
+\textcolor{accent}{7}&$11/2$&$11/2$&$-2727/10000$&$6/5$&\textcolor{accent}{22}&$-11/4$&$-11/4$&$727/10000$&$1$\\
+\textcolor{accent}{8}&$1/5$&$28/25$&$-100/17$&$1$&\textcolor{accent}{23}&$1/10$&$24/25$&$-100/39$&$1$\\
+\textcolor{accent}{9}&$-9$&$-9$&$139/2500$&$1$&\textcolor{accent}{24}&$1/5$&$24/25$&$-100/17$&$1$\\
+\textcolor{accent}{10}&$17/4$&$17/4$&$-1647/5000$&$6/5$&\textcolor{accent}{25}&$13/4$&$13/4$&$-2769/5000$&$6/5$\\
+\textcolor{accent}{11}&$-8$&$-8$&$7/80$&$1$&\textcolor{accent}{26}&$3/10$&$24/25$&$-100/7$&$6/5$\\
+\textcolor{accent}{12}&$2/5$&$28/25$&$-20$&$6/5$&\textcolor{accent}{27}&$1/10$&$26/25$&$-100/37$&$1$\\
+\textcolor{accent}{13}&$1/10$&$1$&$-100/39$&$1$&\textcolor{accent}{28}&$4$&$4$&$-3/8$&$6/5$\\
+\textcolor{accent}{14}&$-16$&$-16$&$219/5000$&$2$&\textcolor{accent}{29}&$1979/10000$&$5291/5000$&$-16467/10000$&$33/25$\\
+\textcolor{accent}{15}&$1/10$&$28/25$&$-100/27$&$4/5$&&&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{lemma}[Integer certificate]\label{cover}
+For each of the $191$ intervals and each unordered pair of small
+tetrahedra there exists a single row $\theta$ of Table~\ref{tests}
+such that, throughout the interval,
+\[
+ J\eta\le0,\qquad \partial_\delta S_\theta<0,\qquad
+ S_\theta(X_i,Y_j;u,1/80)<0
+\]
+for all sixteen pairs of vertices $X_i,Y_j$.
+\end{lemma}
+\begin{proof}
+We specify the full finite calculation implemented in
+\texttt{ForestCertificate.py}. Write $uS_\theta=(1,X)M_0(1,Y)\T$
+with $X,Y$ as row vectors. The rows of the following matrix are
+the homogeneous coordinates of $O,E,P,I$ multiplied by
+$W_0=4u(u+1)^2>0$,
+\[
+ C=\begin{pmatrix}
+ W_0&0&4(u+1)^2&0\\
+ W_0&0&0&0\\
+ W_0&16u&0&0\\
+ W_0&4(u+1)^2&0&(u+1)^2(u-1)^2
+ \end{pmatrix}.
+\]
+At $\delta=1/80$ take the entries of $-CM_0 C\T$ interpolated
+bilinearly to the indicated vertices. Include $-\partial_\delta(M_0)_{11}$
+with indices starting at one, and $-J\eta$. Clear denominators by
+a positive integer. For each resulting polynomial $P$ of degree at most
+$N$ compute the coefficients of
+\[
+ [100(1+z)]^N P\!\left(\frac{L_0+(L_0+1)z}{100(1+z)}\right).
+\]
+Require that every coefficient be positive, allowing zero only for
+the test of $-J\eta$. This certifies all $z\ge0$ and also the right
+endpoint by the coefficient of $z^N$. Testing the rows in order
+until one succeeds for the whole cell covers
+$191\binom{19}{2}=32\,661$ out of $32\,661$ cases.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose $\delta\ge1/80$. Equation~\eqref{base} puts $u$ in a covered
+interval. Choose a pair of small tetrahedra containing $X,Y$.
+For the row given by Lemma~\ref{cover}, separate affinity expresses
+$S_\theta$ at $\delta=1/80$ as a convex combination of the sixteen
+negative vertex values. Its slope is negative, so it remains negative
+at the actual $\delta$. This contradicts \eqref{relaxed} in the two
+orientations. Equation~\eqref{ratio} completes the proof.
+\end{proof}
+
+\section{A limit of full matrix stability}
+Which part of the argument could fail at factor one? A graph gives a
+stable polynomial \eqref{polynomial}. The converse fails even for
+a perturbation of a single entry of the partition table. We use the
+term \emph{matrix stable} for nonvanishing on complex symmetric
+matrices with positive definite imaginary part.
+% Requires amsmath, amssymb, amsthm, a theorem environment, and bibliography keys IK and Branden.
+\begin{theorem}\label{thm:matrix-barrier}
+There is a positive table of masses on the fifteen partitions of four
+terminals for which
+\[
+ \frac{nu}{AB}=\frac{197438745}{195244729}>\frac{90}{89}.
+\]
+Its matrix polynomial is nonzero at every complex symmetric matrix
+with positive definite imaginary part. It therefore satisfies the
+matrix Rayleigh inequalities at every real symmetric shift and for
+every pair of positive semidefinite rank-one directions. The table
+is not realizable by a weighted graph.
+\end{theorem}
+
+\begin{proof}
+Start with a weighted $K_4$ on $0,1,2,3$, with weights $a$ on $01,23$
+and $b$ on all four cross edges, where $a,b>0$ and $a\ne b$.
+The discrete partition has mass one. Increase the mass of the
+one-block partition by $\varepsilon>0$, leaving every other mass
+unchanged. The four-mass formula for the perturbed table reads
+\begin{align*}
+ u&=1+4b,\qquad A=B=(1+2b)^2+a(1+4b),\\
+ nu-AB&=(1+4b)\varepsilon-2b^2(1+2b).
+\end{align*}
+Indeed, adding the two weight-$a$ edges translates the two marked
+variables and hence leaves the difference unchanged. With just
+the four weight-$b$ edges the total mass is $(1+b)^4-b^4$ before
+the perturbation. The increment changes $n$ alone.
+
+We shall prove matrix stability whenever
+\begin{equation}\label{eq:matrix-margin}
+ \Xi=4(a-b)^2b^2-(3\varepsilon-2ab)^2
+       -4\varepsilon^2(a+b)^2/a>0 .
+\end{equation}
+The following two choices illustrate the criterion.
+\[
+\begin{array}{c|c|c|c|c}
+ a& b&\varepsilon&\Xi&nu/(AB)\\ \hline
+ 1&1/8&3/32&39/16384&2427/2401\\
+ 9/8&3/23&5/46&95/2238728&197438745/195244729
+\end{array}
+\]
+The first example also admits the rational sum-of-squares check in
+\texttt{ForestReduction.lean}.
+
+Write $P_0(M)$ for the matrix polynomial of the unperturbed $K_4$ and
+$P(M)$ for that of the new table. Thus
+\[
+ P(M)-P_0(M)=\varepsilon(1+\mathbf{1}^{\mathsf T}M\mathbf{1}).
+\]
+By \cite[Proposition 2.3]{IK}, $P_0$ is stable on the indicated matrix
+domain. The proof transfers this property to $P$ in two steps.
+
+\paragraph{Two contrasts and a two-dimensional block.}
+Let $L$ be the weighted Laplacian of the unperturbed graph.
+Work with $N=M+I+L$, which has the same imaginary part as $M$.
+Use the ordered orthonormal basis
+\[
+ (e_0-e_1)/\sqrt{2},\quad (e_2-e_3)/\sqrt{2},\quad
+ (e_0+e_1)/\sqrt{2},\quad (e_2+e_3)/\sqrt{2}.
+\]
+First take $N=\operatorname{diag}(x,y,V)$ in this basis, where
+$V=\left(\begin{smallmatrix}p&r\\r&q\end{smallmatrix}\right)$
+and $d=pq-r^2$. The restriction of $P(M)$ is
+\begin{align}
+ f={}&xy(d-b)-x(ap+bq)-y(aq+bp)-bd\notag\\
+     &+2\varepsilon(p+q+2r)+a^2+2b^2-3\varepsilon .
+ \label{eq:matrix-block}
+\end{align}
+For example, by \cite[Lemma 2.1]{IK} the unperturbed polynomial is
+$\det N-\sum_{i<j}w_{ij}\det N_{\widehat{ij}}+a^2+2b^2$,
+where the two rows and columns are deleted in the original terminal
+basis. The two within-pair minors sum to $xp+yq$ and the four cross
+minors sum to $xy+xq+yp+d$. Also $L\mathbf{1}=0$.
+This proves~\eqref{eq:matrix-block}.
+
+Set $u_*=(p+q)/2$, $v=d-b$, $J=ab(a-b)^2$ and
+$H=ab^2(a-b)^2-\varepsilon^2(a+b)^2$. Denote the Rayleigh difference
+of a scalar polynomial by $\Delta_{ij}f=f_i f_j-ff_{ij}$. Direct
+completion of squares yields
+\begin{align*}
+ J\Delta_{xy}f
+   &=(a-b)^2(2ab u_*-\varepsilon v)^2
+      +ab\big((a-b)^2r-2\varepsilon v\big)^2\\
+   &\quad+Hv^2+J(3\varepsilon-2ab)v+Jb(a-b)^2 .
+\end{align*}
+The last quadratic has positive constant term and discriminant
+$-aJb(a-b)^2\Xi<0$. Hence $\Delta_{xy}f>0$ at every real symmetric $V$.
+
+To prove stability on the block domain, fix a real orthonormal basis
+$\ell,m$ of $\mathbb{R}^2$ and a real symmetric $V_0$. Substitute
+$V=V_0+z\ell\ell^{\mathsf T}+wmm^{\mathsf T}$.
+Now $f$ is multiaffine in $x,y,z,w$. Its derivatives $f_x,f_y$ coincide
+with those of the unperturbed restriction, so they are real stable.
+Indeed, send the corresponding variable to $i\infty$ after dividing
+by that variable and apply Hurwitz's theorem. The coefficient of
+$xyzw$ is one.
+
+We use an elementary propagation rule. For a multiaffine polynomial
+$g$ in distinct variables $i,j,k$ and possibly others, expansion of its
+eight coefficients in the three variables gives
+\[
+ \operatorname{disc}_{k}\Delta_{ij}g=\operatorname{disc}_{j}\Delta_{ik}g,
+ \qquad [j^2]\Delta_{ik}g=\Delta_{ik}(g_j).
+\]
+The discriminant of $At^2+Bt+C$ here means $B^2-4AC$ even for $A=0$.
+If $\Delta_{ij}g$ is nonnegative at all real arguments, then so is
+$\Delta_{ik}g$ provided that $\Delta_{ik}(g_j)$ is nonnegative and
+not identically zero. The discriminant is nonpositive, and the new
+quadratic is nonnegative on the dense set where its leading coefficient
+is positive. Continuity treats the remaining points.
+
+By Br\"and\'en's criterion~\cite[Theorem 5.6]{Branden}, all pairwise
+differences of $f_x$ and $f_y$ are nonnegative.
+For instance, $f_x=y(d-b)-ap-bq$ gives
+$[w^2]\Delta_{yz}(f_x)=a m_1^2+b m_2^2>0$,
+using $\partial_z d=m^{\mathsf T}Vm$.
+The analogous nonvanishing for $\Delta_{yw}(f_x)$,
+$\Delta_{xz}(f_y)$ and $\Delta_{xw}(f_y)$ follows by interchanging
+$\ell,m$ or $a,b$. From $\Delta_{xy}f$ the propagation rule therefore
+gives all four differences involving one of $x,y$ and one of $z,w$.
+Finally
+\[
+ [y^2]\Delta_{zw}(f_x)=\Delta_{zw}(d-b)
+                     =(\ell^{\mathsf T}Vm)^2+b>0.
+\]
+Starting from $\Delta_{zx}f$ gives $\Delta_{zw}f\ge0$.
+Br\"and\'en's criterion now proves real stability of $f$.
+Diagonalizing $\operatorname{Im} V$ by a real orthogonal matrix covers
+every complex symmetric $V$ with positive definite imaginary part.
+
+\paragraph{Restoring the off-diagonal entries.}
+First allow the second contrast to couple to the two-dimensional block,
+keeping the first contrast separate. Then allow the first contrast to
+couple to all three remaining coordinates. Both steps use the same
+argument. Put the contrast being restored first and write
+\[
+ N=\begin{pmatrix}\xi&c^{\mathsf T}\\ c&B\end{pmatrix}.
+\]
+The permitted entries of $c$ are arbitrary complex numbers, with all
+other entries fixed to zero. In these coordinates
+\[
+ P=\xi D(B)+F(B)+Q_B(c),\qquad
+ P_0=\xi D(B)+F_0(B)+Q_B(c),
+\]
+where $Q_B$ is homogeneous quadratic in $c$.
+Indeed, the minors of $N$ use its first row and column at most once
+each. Interchanging the two terminals of the contrast negates $c$
+and preserves both polynomials, so there is no linear term. The
+perturbation is independent of $\xi,c$ by orthogonality to
+$\mathbf{1}$. For $\operatorname{Im}B\succ0$ one has $D(B)\ne0$.
+To see this, take $c=0$, divide $P_0$ by $\xi$ and send $\xi$ to
+$i\infty$ on the allowed block domain. Hurwitz's theorem applies,
+and the leading term $\det B$ rules out identical vanishing.
+Stability already proved at $c=0$ implies
+$\operatorname{Im}(F(B)/D(B))\ge0$.
+
+Suppose $\operatorname{Im}N\succ0$. Choose $\delta>0$ small enough
+that replacing $\xi$ by $\xi-i\delta$ preserves this condition.
+For $t>0$ scale the first row and column by $t$. This real congruence
+preserves positive definiteness of the imaginary part. The zero of
+$P_0$ in the first diagonal variable at fixed $tc,B$ has imaginary
+part no larger than that of $t^2(\xi-i\delta)$, since any larger
+value is still in the domain. Consequently
+\[
+ t^2\operatorname{Im}\left(\xi-i\delta+Q_B(c)/D(B)\right)
+                   +\operatorname{Im}(F_0(B)/D(B))\ge0 .
+\]
+Divide by $t^2$ and take $t\to\infty$ to obtain
+$\operatorname{Im}(\xi+Q_B(c)/D(B))\ge\delta$. Thus $P/D(B)$ has
+strictly positive imaginary part. This finishes both restoration steps.
+The matrix Rayleigh inequalities follow by the two-variable boundary
+argument of~\cite[Corollary 2.4]{IK}.
+
+\paragraph{Nonrealizability.}
+Each triple mass equals $2ab+b^2$, exactly the sum of the three
+pairwise products of the corresponding single-pair masses.
+By the equality case of~\cite[Theorem 3.1]{IK}, in a graph realizing
+this table every component outside the four terminals in the positive
+support would be adjacent to at most two terminals. A two-terminal
+piece is equivalent, after normalizing its separated mass to one,
+to one edge weighted by the ratio of connected to separated mass.
+A piece with at most one terminal contributes only a scalar factor.
+The resulting effective edge weights are prescribed by the single-pair
+masses. They give the original $K_4$ and hence its original one-block
+mass, contrary to $\varepsilon>0$.
+\end{proof}
+
+\section{An exact determinant bound for assembled graphs}\label{sec:exact}
+Remove the zero-weight edges and combine parallel unmarked edges by
+summing weights. For a component $J$ of $G-T$, its attachment matrix
+has entries $w_{iv}$ for $i\in T,v\in J$, with missing entries zero.
+Let $Z=(x_{ij})_{i=0,1;\,j=2,3}$ be the matrix of normalized single
+cross-pair masses of the background $H$.
+
+\begin{theorem}\label{exact}
+Suppose that each component of $G-T$ satisfies at least one of the
+following conditions.
+\begin{enumerate}
+\item It is adjacent to at most three terminals.
+\item Its attachment matrix has rank one.
+\item It consists of two adjacent vertices, one attached only to
+$0,1$ and the other only to $2,3$.
+\end{enumerate}
+Then $AB-nu\ge(\det Z)^2$. In particular, $p_{ef}\le p_ep_f$,
+strictly if both marked weights are positive and $\det Z\ne0$.
+\end{theorem}
+
+A piece consists of a component and its attachments, or of an edge
+on $T$. Its partition vector is normalized by its own discrete mass.
+Multiply two partitions by taking their join if the ranks add, and
+return zero otherwise. The rank is four minus the number of blocks.
+Indeed the cycle rank created on gluing two forests along $T$ equals
+the sum of the partition ranks minus the rank of their join, by the
+edge and component count. The rule extends bilinearly, with unit the
+discrete partition. It is associative by the same cycle count.
+Products of four positive ranks vanish. A terminal edge contributes
+$1+v[ij]$, where $[ij]$ denotes the partition with just this pair.
+
+By \cite[Theorem 4.2]{rank}, a rank-one piece may be replaced by a
+collection of stars preserving the joint law of exterior edges.
+We spell out why the data of the theorem are preserved. Add probe
+edges on $T$ before replacement. Coefficients of the polynomial in
+the probe weights are proportional before and after replacement by
+the common ratio of the constant terms, by the exterior law.
+The replacement depends only on the piece. The coefficient of a
+probe spanning tree is the discrete mass. A probe forest with two
+components spanning $T$ gives, after normalization, one plus the sum
+of all single-pair masses crossing the associated cut. These cut
+sums determine every pair weight by taking half the sum of two
+singleton cuts minus half their union cut. Thus the normalized
+four masses and $Z$ agree.
+
+\subsection{Local coefficients}
+For a three-contact piece, add an isolated terminal if necessary
+to complete a triple. Its five masses are $1,X,Y,H_0,T_0$, with
+$X,Y$ the two cross pairs. Put $d=T_0-XY-H_0(X+Y)$.
+By \cite[Theorem 1.3]{IK} and \cite[Lemma 2.1]{three},
+\begin{equation}\label{three}
+ d\ge0,\qquad d^2+d(XY+H_0(X+Y))\le XYH_0.
+\end{equation}
+Thus $d(X+Y)\le XY$ by dropping nonnegative terms if $H_0>0$,
+while $H_0=0$ forces $d=0$. Its vector is the product of the three
+edge factors plus $d$ times the triple partition.
+
+For a double star write $a_0,a_1,b_2,b_3$ for the arm weights and
+$t$ for the reciprocal central weight. The case $t=0$ contracts
+the central edge and gives a single star. Define
+\begin{align*}
+ U&=a_0+a_1,\quad V=b_2+b_3,\quad D_*=1+U+V+t(1+U)(1+V),\\
+ s&=UV/D_*,\quad r_i=a_i/U,\quad h_j=b_j/V,\quad
+ R=r_0r_1,\quad C=h_2h_3,\quad P=s^2RC,\\
+ \alpha&=V(1+t(1+U))/D_*,\qquad \beta=U(1+t(1+V))/D_*,\\
+ \eta&=1-\alpha-\beta+st=(1+t)/D_*,\qquad L=Pt,\qquad 2K=2P\eta+L.
+\end{align*}
+We may take $U,V>0$ since other cases have at most two contacts.
+Then $0\le\alpha,\beta\le1$ and $\alpha\beta=s(\eta+t)$.
+The cross matrix of the piece is $X_{ij}=sr_ih_j$.
+The same-side pair weights are $a_0a_1(1+t(1+V))/D_*$
+and $b_2b_3(1+t(1+U))/D_*$.
+
+Multiply the six edge factors for the single pairs by
+\[
+ 1+\sum_i f_i[i23]+\sum_j g_j[01j],
+ \qquad f_i=\alpha s r_i C,\qquad g_j=\beta s h_j R .
+\]
+Subtract this product from the actual partition vector. The remainder is
+\[
+\begin{array}{c|ccccc}
+ &\text{ranks }0,1&\text{each triple}&01|23&02|13,\ 03|12&0123\text{ together}\\
+\hline
+ &0&P&-P-L&-P&2K-P-Ls .
+\end{array}
+\]
+For verification the actual triple masses are $a_i b_2b_3/D_*$
+and $a_0a_1 b_j/D_*$. The first pairing has mass
+$t a_0a_1b_2b_3/D_*$ and the other two vanish. The one-block mass
+is $a_0a_1b_2b_3/D_*$. Subtraction gives the displayed entries.
+
+For a piece with contacts $i,2,3$ set $s=X+Y$, $r_i=1$,
+$(h_2,h_3)=(X,Y)/s$, $\alpha=d/(sC)$ if $sC>0$ and zero otherwise,
+and $\beta=t=0$. The other row has weight zero. Equation~\eqref{three}
+gives $\alpha\le1$. The transposed construction covers $0,1,j$.
+The remainder vanishes since $P=0$. Pieces with $s=0$ contribute
+only same-side edges and common factors.
+
+\subsection{Addition of the local data}
+Write $Z=\sum_\nu X^\nu=\left(\begin{smallmatrix}x&y\\z&w\end{smallmatrix}\right)$,
+$S=x+y+z+w$, $u=1+S$ and denote the row and column sums by $m_i,n_j$.
+A bar on an index denotes the other index on that side.
+Here $x,y$ are entries of $Z$ and the marked weights no longer occur.
+Use $F_i=\sum_\nu f_i^\nu$, $G_j=\sum_\nu g_j^\nu$,
+$F=\sum_iF_i$, $G=\sum_jG_j$.
+A remainder has total mass $2K-L(1+s)$. Multiplied by a single pair,
+it contributes only to the one-block state, with coefficient $-L$
+for a cross pair and zero for a same-side pair. Indeed two triples and
+two pairings accept the added edge. All higher products with a remainder
+vanish. Thus its global contribution to $n$ is $2K-Lu$ and its contributions
+to $A,B,u$ vanish.
+
+Same-side edge factors translate the marked variables in \eqref{z}
+and leave $AB-nu$ and $Z$ unchanged. With these factors removed,
+the remaining four edge factors give the cycle of length four.
+Products of two triple corrections vanish. Consequently
+\begin{align*}
+ A&=u+n_2n_3+F,\qquad B=u+m_0m_1+G,\\
+ n&=(1+x)(1+y)(1+z)(1+w)-xyzw\\
+ &\quad+\sum_iF_i(1+m_{\bar i})+\sum_jG_j(1+n_{\bar j})
+       +\sum_\nu(2K_\nu-L_\nu u).
+\end{align*}
+For the aggregate data define the quadratic form
+\[
+ Q=xw+yz-\sum_iF_i m_{\bar i}-\sum_jG_j n_{\bar j}
+       +FG+S\sum_\nu L_\nu .
+\]
+For one piece with superscripts suppressed put
+\[
+ B_\nu(Z)=\sum_{ij}X_{ij} Z_{\bar i\bar j}^2
+ -\sum_i f_i m_{\bar i}^2-\sum_j g_j n_{\bar j}^2
+ +Lu^2-2Ku-LS.
+\]
+Expansion of the preceding masses gives
+\begin{equation}\label{eq:assembly}
+ AB-nu=(xw-yz)^2+Q+\sum_\nu B_\nu(Z).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{exact}]
+Apply $Q$ to the data of just one piece, writing $Q_\nu$ for the result.
+With $r=r_0$, $h=h_2$, direct expansion yields
+\begin{align*}
+ Q_\nu+B_\nu(Z)
+  ={}&s\big(x-r(x+z)-h(x+y)+rhS\big)^2\\
+ &+s(1-\alpha)C(x+y-rS)^2+s(1-\beta)R(x+z-hS)^2\\
+ &+sRC\eta(S-s)^2+P\big(\alpha\beta-s(\eta+t)\big).
+\end{align*}
+The last term vanishes for stars and double stars by the identity
+for $\alpha\beta$, and for the other pieces because $P=0$.
+For the mixed terms put $D_1=R(1-\beta)$ and $D_2=C(1-\alpha)$.
+Primes denote a second piece. The contribution to $Q$ from this
+unordered pair, obtained by subtracting the two separate values, is
+\begin{align*}
+ ss'\big[&\eta RC+\eta'R'C'+D_1D'_2+D'_1D_2\\
+ &+(r-r')^2(D_2+D'_2)+(h-h')^2(D_1+D'_1)
+ +(r-r')^2(h-h')^2\big].
+\end{align*}
+All terms are nonnegative. Equation~\eqref{eq:assembly} proves the claim.
+\end{proof}
+
+\section{Reduction to two merged vertices}\label{sec:profiles}
+
+Fix the marked edges $01,23$, with four distinct ends, and delete them.
+A piece meets other pieces only in $T=\{0,1,2,3\}$. Say that it has
+\emph{proportional attachments on each side} if its edges to the interior
+$J$ have weights
+\[
+  w_{iv}=r_i a_v\quad (i=0,1),\qquad
+  w_{jv}=h_j b_v\quad (j=2,3),\qquad
+  r_0+r_1=h_2+h_3=1.
+\]
+All parameters are nonnegative. The two vectors $a,b$ may be unrelated.
+Weights between terminals are treated as separate edges. Parallel
+attachments are first summed. Write $R=r_0r_1$ and $C=h_2h_3$.
+
+Identify $0,1$ to form a vertex $u_*$ and $2,3$ to form $v_*$. In the resulting
+graph let $W(x,y)$ count forests with weights $x a_i$ at $u_*$ and $y b_i$
+at $v_*$, and let $D(x,y)$ count just those separating $u_*$ and $v_*$. Thus
+$W+zD$ is the forest polynomial after adding an edge $u_*v_*$ of weight $z$.
+Below, derivatives are evaluated at $x=y=1$, keeping $z$ fixed. Put
+\[
+ \mathcal D(J)=J_xJ_y-JJ_{xy},\qquad
+ \mu=W/D-1,\qquad Z=-\partial_x\partial_y\log D.
+\]
+
+\begin{lemma}\label{lem:profilesplit}
+For a single piece the four masses, normalized by the all-apart mass,
+satisfy
+\[
+ AB-nu=RC\,\mathcal D(W)/D^2 .
+\]
+Here $u$ in the product $nu$ denotes the coefficient of the two marked
+edges. Furthermore $0\le\mu_x,\mu_y\le\mu$ and $Z\ge0$.
+\end{lemma}
+\begin{proof}
+Splitting the first merged vertex, with no marked edge, applies the operator
+\[
+  L_x=1+R\left(x\sum_i a_i-x\partial_x\right).
+\]
+Indeed, conditional on the graph with this vertex removed, each tree $K$
+contributes a factor $1+x a(K)$ before splitting. After splitting there
+may be one tree taking two incident edges, one from each copy, and no other
+tree can take two. Its factor becomes $R x^2 a(K)^2$ for this choice,
+including the case of two edges to one vertex. The product rule gives the
+operator. Define $L_y$ similarly with $C,b$. The operators commute.
+The four masses multiplied by $D$ are
+$L_xL_yW,L_yW,L_xW,W$ in order $n,A,B,u$. The all-apart mass is $D$,
+since separating forests on the two merged vertices lift uniquely once
+edge labels are retained. Cancellation proves the identity.
+
+For a forest $I$ of the interior, write $d_K=1+x a(K)+y b(K)$ on each
+of its trees. Then
+\[
+ D=\sum_I w^I\prod_{K\in I}d_K,\qquad
+ \mu=xy\,a^{\mathsf T} M b,\qquad
+ M_{ij}=\mathbb E\left[\frac{\mathbf 1_{i\leftrightarrow j}}{d_{K(i)}}\right],
+\]
+where the expectation uses these summands of $D$. In the second identity
+the unique tree joining the two vertices is distinguished. For
+$m=xa+yb$ the matrix satisfies $M m=\mathbf 1-\operatorname{diag}M$,
+where $\operatorname{diag}M$ denotes the diagonal vector. By
+\cite[Proposition 2.6]{IK}, $K_a=-\partial_x M$ has nonnegative entries.
+Differentiation gives
+\[
+ \mu_x=b^{\mathsf T} M a-b^{\mathsf T}K_a a
+      =b^{\mathsf T}(\operatorname{diag}K_a+K_a b).
+\]
+This proves both bounds for $\mu_x$ and the other two follow by symmetry.
+Finally $\partial_y\log D=b^{\mathsf T}\operatorname{diag}M$, so
+$Z=b^{\mathsf T}\operatorname{diag}K_a\ge0$.
+\end{proof}
+
+\begin{theorem}\label{thm:profileglue}
+Suppose the exterior consists of pieces with proportional attachments on
+each side, with independently chosen parameters, arbitrary pieces meeting
+at most three terminals, and any edges on $T$. For each proportional
+piece $i$, use its own $D_i,W_i,\mu_i$. Let $M_*$ be the sum of the
+normalized single-pair masses across the two sides, over all pieces.
+Then
+\begin{equation}\label{eq:profileestimate}
+ AB-nu\ \ge\ \sum_{i\ \mathrm{proportional}}
+ \frac{R_i C_i}{D_i^2}
+ \mathcal D\big(W_i+(M_*-\mu_i)D_i\big) .
+\end{equation}
+In particular the desired edge inequality follows if, for each such piece,
+all pairs of edges, one at each merged vertex and neither the added edge,
+satisfy the edge inequality after an edge of weight $M_*-\mu_i$ is added.
+\end{theorem}
+
+\begin{proof}
+We specialize the four-terminal composition identity of
+Titov~\cite{Titov}. For a related two-hub calculation see
+Zhang and Cui~\cite{ZC}. Use the partition product
+in which a join contributes zero unless ranks add, and normalize each
+piece by its all-apart mass. The logarithm of a normalized vector
+$1+N$ is $N-N^2/2+N^3/3$. It is additive under gluing, since products
+of four positive ranks vanish. Write $Q_{ij}$ for the cross-pair
+coefficients in this logarithm, $t_i$ for the triple missing $i$,
+$\ell_0,\ell_+,\ell_-$ for $01|23,02|13,03|12$, respectively, and $k$
+for the single block. The coefficients of $01,23$ can be removed by
+multiplying by formal parallel-edge factors, leaving $AB-nu$ unchanged.
+We shall have $\ell_+=\ell_-=\ell$. Define
+\[
+ G_i=t_i+\ell,\qquad L=\ell-\ell_0,\qquad
+ \kappa=k+\ell_0-2\ell.
+\]
+All these coordinates are additive. For either a piece or their product,
+denote the sum of entries of $Q$ by $m_*$, its row and column sums by
+$d_i$, and set $p=d_0/m_*$, $q=d_2/m_*$. Pieces with zero cross mass
+have no positive cross path and contribute only parallel-edge factors
+and scalars. We omit them and assume $m_*>0$. Put $I_0=I_2=1$,
+$I_1=I_3=0$ and
+\begin{align*}
+ V_1&=m_*p(1-p)-G_2-G_3,\qquad
+ V_2=m_*q(1-q)-G_0-G_1,\qquad c=Q_{02}-m_*pq,\\
+ B_*(s,t)&=\sum_{ij}Q_{ij}(I_i-s)^2(I_j-t)^2
+ -G_0s^2-G_1(1-s)^2-G_2t^2-G_3(1-t)^2+L .
+\end{align*}
+Here $i$ ranges over $0,1$ and $j$ over $2,3$. The identity is
+\begin{equation}\label{eq:profiletitov}
+ AB-nu=V_1 V_2+(1+m_*)\big[m_* B_*(p,q)+(2+m_*)c^2-\kappa\big].
+\end{equation}
+Indeed, after removing the parallel factors, expansion of the exponential
+gives $u=1+m_*$, $A=u+d_2d_3+G_0+G_1$,
+$B=u+d_0d_1+G_2+G_3$ and
+\[
+ n=u+e_2(Q)+e_3(Q)+\sum_i G_i(1+d_i)+\kappa-m_*L ,
+\]
+where $e_j$ is the elementary symmetric polynomial of the four entries.
+Substitution gives~\eqref{eq:profiletitov}.
+
+\paragraph{Coordinates of a proportional piece.}
+Condition on the interior forest with the law used in
+Lemma~\ref{lem:profilesplit}. Its trees act as independent stars under
+the partition product. For each tree write $a_K=a(K)$, $b_K=b(K)$,
+$d=d_K=1+a_K+b_K$ and $m_K=a_K b_K/d$. For a fixed interior forest set
+\[
+ m=\sum_K m_K,\quad U=\sum_K a_K/d,\quad V=\sum_K b_K/d,
+\]
+\[
+ f=\sum_K m_K b_K/d,\quad g=\sum_K m_K a_K/d,\quad
+ Y=RC\sum_K m_K^2.
+\]
+In its conditional logarithm the entries are
+\[
+ Q_{ij}=m r_i h_j,\quad
+ t_{1-i}=C r_i f+Y,\quad t_{5-j}=R h_j g+Y,\qquad
+ \ell_0=\ell_+=\ell_-=-Y .
+\]
+The two same-side pair masses are
+$A'=R(\sum a_i-U-m)$ and $B'=C(\sum b_i-V-m)$, now summed over all
+trees. These formulas follow by counting the choices of one star.
+A pair has weight the product of its two spokes divided by $d$, a triple
+has the corresponding product of three spokes divided by $d$, and a star
+cannot form two disjoint pairs.
+
+Take expectations of the normalized partition vectors before taking the
+logarithm. For every rank-two coordinate this adds the covariance of
+every admissible product of two rank-one terms to its mean logarithmic
+coefficient. In particular
+\[
+ \ell=-\mathbb E Y+RC\operatorname{Var}m,\qquad
+ \ell_0=-\mathbb E Y+\operatorname{Cov}(A',B').
+\]
+For $t_{1-i}$ the additional terms are
+$C r_i^2\operatorname{Var}m+r_i\operatorname{Cov}(m,B')$.
+Since $r_i^2+R=r_i$, we get
+\[
+ G_{1-i}=C r_i\big(\mathbb E f-\operatorname{Cov}(m,V)\big)
+          =C r_i(\mu-\mu_y),\qquad
+ G_{5-j}=R h_j(\mu-\mu_x).
+\]
+Indeed, differentiating $\mu=\mathbb E\sum_K xy a_K b_K/d_K$ with respect
+to $y$ differentiates the summand to $m-f$ and the probability weight to
+its product with $V-\mathbb E V$. Similarly
+\[
+ Z=\mathbb E\sum_K m_K/d-\operatorname{Cov}(U,V),\qquad
+ L=RC(Z+\mu-\mu_x-\mu_y).
+\]
+Consequently $m_*=\mu$, $p=r_0$, $q=h_2$, $c=0$,
+$V_1=R\mu_x$, $V_2=C\mu_y$, and
+\[
+ B_*(s,t)=\mu(s-p)^2(t-q)^2+
+ R\mu_x(t-q)^2+C\mu_y(s-p)^2+RC Z .
+\]
+Comparing~\eqref{eq:profiletitov} with Lemma~\ref{lem:profilesplit} and
+using $W=D(1+\mu)$ gives $\kappa=RC(\mu_{xy}-Z)$.
+For every fixed $z\ge\mu$, this proves
+\begin{equation}\label{eq:profilelocal}\begin{aligned}
+ V_1V_2+(1+z)[z B_*(s,t)-\kappa]
+&\ge RC\big[\mu_x\mu_y+(1+z)((1+z)Z-\mu_{xy})\big]
+ \\
+ &=\frac{RC}{D^2}\mathcal D(W+(z-\mu)D).
+\end{aligned}\end{equation}
+The added weight $z-\mu$ here is the constant $z-\mu(1,1)$.
+
+\paragraph{Three contacts and gluing.}
+A piece on $0,2,3$ has pair coefficients $X,Y,A'$ on $02,03,23$
+and normalized triple weight $T'$. Write
+$g=T'-XY-A'(X+Y)$. By~\cite[Lemma 2.1]{three},
+$g^2+g(XY+A'(X+Y))\le A'XY$, hence $g\le XY/(X+Y)$ when $X+Y>0$.
+Here $V_1=0$, $V_2=XY/(X+Y)-g\ge0$, $\kappa=0$ and
+$B_*(s,t)=(1-s)^2[(X+Y)(t-q)^2+V_2]\ge0$.
+The other cases follow by relabelling.
+
+Finally $B_*$ is additive at fixed arguments. For the product,
+$V_1=\sum_i(V_{1,i}+m_{*,i}(p_i-p)^2)$, and similarly for $V_2$.
+Thus $V_1V_2\ge\sum_i V_{1,i}V_{2,i}$. Drop the square in
+\eqref{eq:profiletitov} and apply~\eqref{eq:profilelocal} with
+$z=M_*$ and the global centers as arguments to get~\eqref{eq:profileestimate}.
+Expanding the two derivatives of the merged graph shows that
+$\mathcal D$ is the sum of its edge Rayleigh differences between the two
+families, each multiplied by the product of its two edge weights.
+\end{proof}
+
+If every proportional interior has at most five vertices, each merged
+graph has at most seven vertices. Erickson's result
+\cite[Corollary 5.3.2]{Erickson} gives the required inequalities. More generally, in a counterexample on the fewest
+possible vertices, at least one component off $T$ must meet all four
+terminals and fail proportionality on at least one side. Otherwise
+each graph on the right of~\eqref{eq:profileestimate} is strictly smaller.
+
+The unrestricted sign of the degree covariance in the merged graphs
+would itself imply the full conjecture. To see this, replace two disjoint
+edges $ab,cd$ by edges $ub,vd$ of the same weights at two new vertices.
+Add edges $ua,vc$ of weight $T$. As $T\to\infty$ these last edges are both
+present with probability tending to one, and conditioning on their
+presence contracts them. The covariance of the two new vertex degrees
+therefore tends to the covariance of the original indicators. The gain in
+Theorem~\ref{thm:profileglue} comes from the decrease in the number of
+vertices for the specified pieces.
+
+\section{Connection derivatives and deletion of one endpoint}
+We next give a sufficient condition that does not require proportional
+attachments. We change notation locally, using $G$ for the graph
+before either marked edge is inserted.
+\subsection{A two-by-two derivative criterion}\label{sec:pinned}
+Let $G$ be the background graph with both marked edges removed.
+Consider two disjoint marked edges $f=ab$ and $e=ij$, and insert first
+$f$ with activity $t$. Write $G_t=G+f$, $H=G-a$ and let $r_v$ be
+the total weight of edges from $a$ to $v$ in $G$, increased by $t$
+when $v=b$. Define
+\[
+ \rho(r)=\sum_{F\subseteq E(H)\text{ acyclic}}w^F
+           \prod_{C\in\mathcal C(F)} (1+r(C)),
+ \qquad
+ M_{ij}=\mathbb E_r\frac{\mathbf 1_{C_i=C_j}}{1+r(C_i)}.
+\]
+Here $\mathcal C(F)$ is the set of trees of $F$, $C_i$ is the tree
+containing $i$, $r(C)=\sum_{i\in C}r_i$, and the expectation uses
+the summands of $\rho$ as unnormalized weights. All derivatives below
+are evaluated at $r$. Set
+\[
+ v_i=1-M_{ii},\qquad c_i=-\partial_b M_{ii},\qquad
+ D_b=-2\partial_b M-\nabla^2 M_{bb}.
+\]
+
+\begin{proposition}\label{prop:pinned}
+If $D_{b,ii}D_{b,jj}\ge D_{b,ij}^2$ for $i,j\in H$, then
+\[
+ \partial_t\mathbb P_{G_t}(i\leftrightarrow j)
+ \ge (\sqrt{v_i c_j}-\sqrt{v_j c_i})^2.
+\]
+Consequently, nonnegativity of the principal minors of order two of
+$D_b$ for every $H,r,b$ implies the negative edge correlation
+conjecture.
+\end{proposition}
+
+\begin{proof}
+Given the forest of $H$, its trees independently receive either no
+edge from $a$ or a single edge from $a$. This gives $\rho=Z_{G_t}$,
+$M_{ii}=\partial_i\log\rho$ and $v_i=\mathbb P_{G_t}(i\leftrightarrow a)$.
+The Rayleigh inequalities for the diagonal marks
+\cite[Corollary 2.4]{IK} give $c_i\ge0$.
+Conditional on the forest of $H$, $i,j$ are connected in $G_t$ if they
+are already in the same tree or their distinct trees both receive
+an edge from $a$. Inclusion--exclusion gives
+\[
+ \mathbb P_{G_t}(i\leftrightarrow j)
+ =1-M_{ii}-M_{jj}+2M_{ij}
+   +\frac{\partial_i\partial_j\rho}{\rho}
+ =v_iv_j+2M_{ij}+\partial_i\partial_j\log\rho .
+\]
+Indeed, the mixed derivative divided by $\rho$ is the probability
+that the two trees are distinct and neither receives an edge.
+The probability that they are the same and receive no edge is $M_{ij}$.
+The formulas also hold on the diagonal by multiaffinity. Differentiating with
+respect to $r_b$ gives
+\[
+ \partial_t\mathbb P_{G_t}(i\leftrightarrow j)=v_ic_j+v_jc_i-D_{b,ij}.
+\]
+In particular $D_{b,ii}=2v_ic_i$ since the diagonal probability
+is constant. The asserted estimate follows by taking square roots.
+For completeness write $p(t)=\mathbb P_{G_t}(i\leftrightarrow j)$.
+Adding $e$ with activity $x$ yields
+$Z(x,t)=Z_{G_t}[1+x(1-p(t))]$, and hence
+\[
+ \partial_x Z\,\partial_t Z-Z\,\partial_x\partial_t Z
+ = Z_{G_t}^2 p'(t).
+\]
+This proves the equivalence of the connection derivative sign and the
+required Rayleigh inequality. Incident pairs already follow from the
+diagonal Rayleigh inequalities applied with the common vertex removed.
+\end{proof}
+
+The principal minor condition is sufficient and may be stronger than
+the required sign. The exact condition for this pair is
+$D_{b,ij}\le v_ic_j+v_jc_i$. A violation would force a strictly
+negative principal minor of order two since
+$(v_ic_j+v_jc_i)^2-4v_iv_jc_ic_j=(v_ic_j-v_jc_i)^2$.
+\subsection{An exact result when deleting an endpoint leaves a forest}
+\label{sec:tree-pinning}
+The matrix of Proposition~\ref{prop:pinned} can be controlled on a
+forest by passing from a vertex to its branches. For a vertex $b$
+of a marked graph write
+\[
+ K_b=-\partial_bM,\qquad k_b=\operatorname{diag}K_b,
+ \qquad S_b=K_b-\tfrac12\nabla^2M_{bb}=D_b/2.
+\]
+The symbol $\operatorname{diag}$ here denotes the vector of diagonal entries.
+
+\begin{theorem}\label{thm:tree-pinning}
+If $H$ is a forest, then $S_b$ is positive semidefinite for every
+vertex $b$ and every nonnegative mark vector. In the notation of
+Proposition~\ref{prop:pinned}, the two marked edges are therefore
+negatively correlated whenever $G-a$ is a forest.
+\end{theorem}
+
+\begin{proof}
+We give the proof for positive marks and pass to zero marks by continuity.
+Different components factor, so we may root a tree at $b$ and induct on
+its size. We record two identities valid on any graph.
+Fix a vertex $j$, and put $m=M_{\cdot j}$, $t=M_{jj}$, $k=k_j$,
+$S=S_j$. A superscript $+$ denotes an increase of the mark at $j$
+by $w\ge0$. With $q=(1+wt)^{-1}$,
+\begin{equation}\label{eq:markshiftlocal}
+ m^+=qm,\quad K_j^+=q^2K_j,\quad k^+=q^2 k,\quad
+ S^+=q^2(S+wqkk^{\mathsf T}).
+\end{equation}
+Indeed, $\rho M$ is affine in each mark and its $j$th column is
+independent of the $j$th mark. The first two identities follow by
+division by $\rho^+=(1+wt)\rho$. For the last, differentiate
+$t^+=t/(1+wt)$ twice in the full mark vector and use
+$\nabla t=-k$. Furthermore, $K_j e_j=t m$ and
+$(\nabla^2 t)e_j=2tk$ since $\partial_j t=-t^2$.
+Thus $Se_j=t(m-k)$ and $S_{jj}=t^2(1-t)$. Whenever $S\succeq0$,
+Cauchy--Schwarz gives
+\begin{equation}\label{eq:rootbound}
+ S\succeq (m-k)(m-k)^{\mathsf T}/(1-t).
+\end{equation}
+
+Consider a branch rooted at a child $j$ joined to $b$ by weight $w>0$.
+In this branch use the preceding notation with the original marks.
+Set
+\[
+ v_j=w m^+,\qquad d_j=w(1+w)k^+,\qquad C_j=w(1-(1+w)t^+)=wq(1-t).
+\]
+Here $v_j,d_j$ are branch vectors, and $C_j>0$.
+The induction hypothesis on the branch implies
+\begin{equation}\label{eq:branchbound}
+ B_j:=w(1+w)S^+-v_jv_j^{\mathsf T}
+ \succeq (v_j-d_j)(v_j-d_j)^{\mathsf T}/C_j.
+\end{equation}
+Indeed, substituting~\eqref{eq:markshiftlocal} gives the exact identity
+\[
+ B_j-\frac{(v_j-d_j)(v_j-d_j)^{\mathsf T}}{C_j}
+ =wq^2(1+w)
+ \left(S-\frac{(m-k)(m-k)^{\mathsf T}}{1-t}\right).
+\]
+Its right-hand side is positive semidefinite by~\eqref{eq:rootbound}.
+
+We now compute the matrices at $b$. Concatenate the branch vectors
+into $v$ and $d$. Put $g=1+r_b+\sum_j C_j$. The two branch identities are
+\begin{align}
+ M_{bb}&=1/g,\label{eq:branchroot}\\
+ g^2 K_b&=\binom{1}{v}\binom{1}{v}^{\mathsf T}
+ +\operatorname{blockdiag}\big(0,\,
+      (w_j(1+w_j)K_j^+-v_jv_j^{\mathsf T})_{j}\big).
+ \label{eq:branchK}
+\end{align}
+Here $w_j$ denotes the weight on branch $j$.
+For a direct derivation, sample branch forests independently under the
+marks increased by $w_j$ at their roots. Conditional on those forests,
+let $A_j$ be the component of $j$, put $p_j=1+r(A_j)$ with the
+original marks, and let $Y_j$ be the matrix of that branch forest
+whose entries on each tree are the reciprocal of one plus its
+increased mark sum and are zero between trees. In particular
+$(Y_j)_{jj}=1/(p_j+w_j)$. Choose independently whether to join
+$A_j$ to $b$, with probability $w_j/(p_j+w_j)$. Relative to these
+choices the full law has one extra factor
+$1+r_b+\sum_{j\text{ joined}}(p_j-1)$. Its conditional mean is
+\[
+ g_F=1+r_b+\sum_j \left(w_j-w_j(1+w_j)(Y_j)_{jj}\right).
+\]
+Its mean is $g$. Canceling the factor in the entry at $b$ gives
+\eqref{eq:branchroot}. The same cancellation gives $g M_{\cdot b}=(1,v)^{\mathsf T}$
+and $g M_{j\ell}=v_j v_\ell^{\mathsf T}$ on distinct branch blocks.
+Within a branch the conditional numerator for $gM$ is
+\[
+ g_F Y_j+w_j(1+w_j)(Y_j e_j)(Y_j e_j)^{\mathsf T}.
+\]
+Indeed, only entries on $A_j$ have a correction. For those entries
+the numerator is $(g_{F,-j}+w_j)/(p_j+w_j)$, where $g_{F,-j}$
+omits the summand of branch $j$ in $g_F$.
+Taking the expectation gives $g M^++w_j(1+w_j)K_j^+$,
+since
+$K_j^+=\mathbb E[(Y_j e_j)(Y_j e_j)^{\mathsf T}]
+ -\operatorname{Cov}(Y_j,(Y_j)_{jj})$ by differentiation.
+Differentiating the resulting blocks of $M$ in $r_b$ proves
+\eqref{eq:branchK}.
+
+Finally $\nabla g=(1,d)^{\mathsf T}$ and the branch blocks of
+$\nabla^2g$ are $-w_j(1+w_j)\nabla^2 t_j^+$, with all other blocks
+zero. Differentiating $1/g$ twice gives
+\[
+ g^2 S_b=
+ \binom{1}{v}\binom{1}{v}^{\mathsf T}
+ +\operatorname{blockdiag}(0,(B_j)_j)
+ -\frac1g\binom{1}{d}\binom{1}{d}^{\mathsf T}.
+\]
+For a test vector $(x_0,(x_j)_j)$ set
+$y=x_0+\sum_j v_j^{\mathsf T}x_j$ and
+$z_j=(d_j-v_j)^{\mathsf T}x_j$. By \eqref{eq:branchbound},
+the quadratic form is bounded below by
+\[
+ y^2+\sum_j z_j^2/C_j-\frac{(y+\sum_j z_j)^2}{g}\ge0
+\]
+by weighted Cauchy--Schwarz, since $g\ge1+\sum_j C_j$.
+This also proves the base case of an empty branch list.
+\end{proof}
+
+The induction step applies without change when deleting $b$ leaves
+arbitrary components with exactly one neighbour of $b$ in each of
+them, provided the positive semidefinite bound is known at each such
+neighbour in its component.
+
+\subsection{A stronger inequality preserved by vertex sums}
+\label{sec:pinblocks}
+A refinement of the preceding estimate permits cycles.
+In this subsection $A[z]=z^{\mathsf T}Az$ for a symmetric matrix $A$.
+At a vertex $b$ use the notation
+\[
+ K=-\partial_b M,\qquad k=\operatorname{diag}K,\qquad
+ L=\tfrac12\nabla^2 M_{bb}.
+\]
+Consider the following inequality for every pair of real vectors $x,y$.
+\begin{equation}\label{eq:strongpin}
+ L[x]\le K[y]+\sum_i \frac{k_i}{r_i}(x_i-y_i)^2 .
+\end{equation}
+For a zero mark impose $x_i=y_i$ and omit its summand. Choosing $x=y$
+recovers $D_b\succeq0$.
+
+\begin{theorem}\label{thm:pinblock}
+Suppose every block of $H$ is a single vertex, a bridge or a triangle.
+Then~\eqref{eq:strongpin} holds at each vertex $b$ and for every
+nonnegative mark vector. In particular the conclusion of
+Proposition~\ref{prop:pinned} applies to these graphs.
+\end{theorem}
+
+\begin{proof}
+We establish closure under a vertex sum, then check the blocks.
+It suffices to treat positive marks in the conclusion, since all
+the matrices extend continuously to zero marks. Distinct components
+factor independently.
+
+\paragraph{Vertex sums.}
+Let $H=X\cup Y$, where $X\cap Y=\{v\}$, and suppose
+$b\in X$. Give the common mark to $X$. Write $N$ for the connection
+matrix on $Y$ with zero mark at $v$, and put
+\[
+ t=N_{vv},\quad c=1/t-1,\quad
+ w=N_{Y',v}/t,\quad d=(k_Y)_{Y'}/t^2,\qquad Y'=Y\setminus\{v\}.
+\]
+Here $K_Y,k_Y,L_Y$ are taken at $v$ on $Y$.
+We can discard zero-weight edges and assume $Y$ is connected with at least one edge, so $0<t<1$ for positive marks
+on $Y'$. Use a subscript $X$ for matrices on $X$ taken at $b$ with
+its mark at $v$ increased by $c$. This change does not affect the
+other marks. Since $c=1/t-1$,
+\[
+ \nabla_{Y'}c=d,\qquad
+ \tfrac12\nabla^2_{Y'}c=tdd^{\mathsf T}-(L_Y)_{Y',Y'}/t^2.
+\]
+For a vector $z$ on $H$ write $z'=z|_{Y'}$ and
+$z_u=z|_X+e_v(u^{\mathsf T}z')$. With $\kappa=(k_X)_v$ one has
+\begin{align}
+ K[y]&=K_X[y_w]+\kappa\big(K_Y[(0,y')]/t^2-(w^{\mathsf T}y')^2\big),
+ \label{eq:sumK}\\
+ L[x]&=L_X[x_d]+\kappa\big(L_Y[(0,x')]/t^2-t(d^{\mathsf T}x')^2\big).
+ \label{eq:sumL}
+\end{align}
+In this notation $(0,y')$ has zero $v$-coordinate on $Y$.
+
+To justify these identities, sum first over the forests of $Y$.
+Their weights with the factor of the tree of $v$ removed sum to
+$t\rho_Y$. Restoring the factor adds the expected mark $c$ to the
+tree of $v$ in $X$. Hence the $X$ block of $M$ is $M_X$ and
+the cross block is $(M_X)_{\cdot v} w^{\mathsf T}$, since in
+a cross entry the factor of the tree of $v$ cancels.
+Conversely, summing over $X$ gives $N$ with an increased mark
+$u$ at $v$, where $u=1/M^0_{X,vv}-1$ and $M^0_X$ uses the original
+marks on $X$. By affinity of $\rho_Y N$ in that mark, the derivative
+of this matrix with respect to $u$ is $-K_Y/(1+ut)^2$.
+Its $vv$ entry is $t/(1+ut)$, so differentiating that entry with
+respect to $r_b$ gives
+$\partial_b u/(1+ut)^2=\kappa/t^2$.
+These block formulas give~\eqref{eq:sumK}, with
+$k_i=\kappa(k_Y)_i/t^2$ for $i\in Y'$ and $k_i=(k_X)_i$ for $i\in X$.
+The chain rule applied to $M_{bb}=(M_X)_{bb}$ gives~\eqref{eq:sumL}.
+
+Apply~\eqref{eq:strongpin} on $Y$ with vectors $(z,x')$ and $(z,y')$
+for arbitrary $z\in\mathbb R$. Since
+$K_Y e_v=tN_{\cdot v}$ and $L_Y e_v=t k_Y$, the resulting
+quadratic in $z$, divided by $t^2$, has leading coefficient $1-t$
+and linear coefficient $2(W-tD)$, where $W=w^{\mathsf T}y'$ and
+$D=d^{\mathsf T}x'$. Its constant term is therefore at least
+$(W-tD)^2/(1-t)$. After adding $-W^2+tD^2$, the lower bound becomes
+$(D-W)^2/c$. Thus the terms on $Y'$ in~\eqref{eq:sumK}--\eqref{eq:sumL},
+together with their mark costs, contribute at least
+$\kappa(D-W)^2/c$. Here $\kappa\ge0$ by diagonal Rayleigh.
+Combining this with the cost at $v$ uses
+\[
+ \frac{(x_v-y_v)^2}{r_v}+\frac{(D-W)^2}{c}
+ \ge\frac{(x_v-y_v+D-W)^2}{r_v+c}.
+\]
+The right side gives precisely the required cost at $v$ for the
+inequality on $X$ with vectors $x_d,y_w$. This proves closure.
+
+\paragraph{Triangle.}
+Write the vertices as $0,1,2$, with distinguished vertex $0$, and
+let $a,b,c$ be the activities of $01,02,12$, all positive.
+Write the marks as $(z,x,y)$. Set
+\begin{align*}
+ d&=ab+bc+ca,\\
+ Q&=(1+x)(1+y)(1+a+b)+(c+d)(1+x+y),\\
+ P&=(1+x)(1+y)+a(1+y)+b(1+x)+c(1+x+y)+d.
+\end{align*}
+Direct counting gives $\rho=Q+zP$ and $M_{00}=P/\rho$.
+Write $x_1=x$, $x_2=y$, $u_i=P\partial_i Q-Q\partial_i P$,
+$v_1=a(1+y)+d$, $v_2=b(1+x)+d$. Then
+$k_i=u_i/\rho^2$ and $M_{0i}=v_i/\rho$ for $i=1,2$.
+Define the two-by-two matrices
+\[
+ R=\begin{pmatrix}u_1&(c+d)P-cQ\\(c+d)P-cQ&u_2\end{pmatrix}
+     -vv^{\mathsf T},\qquad
+ T_{ij}=2u_i\partial_j P-P\partial_j u_i .
+\]
+The Schur complements of the $00$ entries of $K,L$ are
+$R/\rho^2$ and $T/(2P\rho^2)$, respectively.
+For $K$ this follows from $M_{12}=(c(1+z)+d)/\rho$ and
+$K e_0=M_{00}M_{\cdot0}$. For $L$ use
+$L e_0=M_{00}k$ and differentiate $1/M_{00}=Q/P+z$ twice.
+
+We verify below that $R,T$ are positive definite, so $K,L$ are
+positive definite as well. For $J=\operatorname{diag}(k_i/r_i)$
+the minimum of $K[y]+J[x-y]$ over $y$ is
+$(K^{-1}+J^{-1})^{-1}[x]$, by completing the square.
+Thus~\eqref{eq:strongpin} is equivalent to
+$L^{-1}-K^{-1}-J^{-1}\succeq0$.
+The vector $k$ is in the kernel of this difference.
+Indeed $Mr+\operatorname{diag}M=\mathbf 1$ by summing within
+each tree, and differentiation gives $Kr+k=M_{\cdot0}$.
+Consequently $K^{-1}k=e_0/M_{00}-r$ and $L^{-1}k=e_0/M_{00}$.
+Since $k_0>0$, it suffices to check the lower principal block.
+Dividing by $\rho^2$ gives
+\[
+ 2P T^{-1}-R^{-1}-\operatorname{diag}(x/u_1,y/u_2).
+\]
+Let $d_R=\det R$, $d_T=\det T$ and $B=2P d_R T-d_T R$.
+After clearing positive denominators the two diagonal entries have
+numerators $u_1 B_{22}-x d_Rd_T$ and $u_2 B_{11}-y d_Rd_T$.
+The determinant has numerator
+\[
+ u_1u_2\big(4P^2d_R+d_T-2P\operatorname{tr}(\operatorname{adj}(R)T)\big)
+ -x u_2 B_{11}-y u_1 B_{22}+xy d_Rd_T .
+\]
+All these polynomials, as well as $u_1,u_2,R_{11},T_{11},d_R,d_T$,
+are nonzero with nonnegative integer coefficients.
+The accompanying \texttt{TriangleCheck.py} verifies the expansions in
+$\mathbb Z[a,b,c,x,y]$. The two diagonal numerators have $3714$ monomials
+each and the determinant numerator has $1184$.
+This proves the triangle case. A bridge and a single vertex follow
+by letting edge activities tend to zero and discarding isolated
+vertices. Repeated vertex sums prove the theorem.
+\end{proof}
+
+The vertex-sum proof also explains where a general proof by this method
+would have to act. A smallest connected graph violating
+\eqref{eq:strongpin} would have no cut vertex and at least four vertices.
+Inequality~\eqref{eq:strongpin} is only a sufficient condition for the
+edge sign. The next section gives an equivalent condition.
+
+\section{The remaining discriminant inequality}\label{sec:critical}
+Here is one precise condition equivalent to the full conjecture.
+All masses in this section are \emph{unnormalized}. In particular
+deletion and contraction must be compared on their original scales.
+
+Let $H$ be a finite weighted background graph and $e,f$ two marked
+edge labels to be inserted. For an additional nonloop $g$ let $H_0=H$
+and let $H_1$ identify the endpoints of $g$ in $H$, including the
+corresponding relabelling of $e,f$. Loops formed in the process cannot
+be used. Define the two tables by
+\[
+ Z_{H_i+e+f}(x,y)=n_i+A_ix+B_iy+u_i xy\qquad(i=0,1).
+\]
+Adding $g$ at activity $t$ combines the two tables linearly with
+coefficients $1,t$. Hence the new Rayleigh difference is
+\begin{equation}\label{eq:critical}
+ a+bt+ct^2,\quad
+ \begin{aligned}
+ a&=A_0 B_0-n_0u_0,\qquad c=A_1 B_1-n_1u_1,\\
+ b&=A_0B_1+A_1B_0-n_0u_1-n_1u_0 .
+ \end{aligned}
+\end{equation}
+
+\begin{problem}\label{prob:critical}
+For every finite background graph $H$ with nonnegative integer weights
+and every such choice of $e,f,g$, prove
+\[
+ \boxed{\quad a\ge0,\quad c\ge0,\quad b<0\quad\Longrightarrow\quad b^2\le4ac.\quad}
+\]
+\end{problem}
+
+\begin{proposition}\label{prop:critical}
+Problem~\ref{prob:critical} is equivalent to the weighted negative
+edge correlation conjecture. If an integer-weight instance fails,
+a violation of the displayed implication occurs with strictly fewer
+background edges.
+\end{proposition}
+\begin{proof}
+For $a,c\ge0$ the quadratic in \eqref{eq:critical} is nonnegative on
+$[0,\infty)$ exactly when $b\ge0$ or $b^2\le4ac$. For $b<0$ and $c>0$
+evaluate at $-b/(2c)$. For $c=0$ and $b<0$ take $t$ large.
+This proves necessity.
+
+Conversely suppose there is an integer-weight failure. Choose a failing
+minor with a minimum number of background edges by deleting or contracting
+background edges. With no background edges the claim holds since the two
+marks are either independent, incompatible, or include a loop. Loops in
+the background can be discarded. Choose a remaining edge $g$ and let
+$H$ be the result of deleting it. Minimality gives $a,c\ge0$ for the
+two minors. The actual weight of $g$ makes \eqref{eq:critical} negative,
+so $b<0$ and $b^2>4ac$. This gives the asserted smaller obstruction.
+
+For rational background weights, replace an edge of weight $q/p>0$
+by a path with $p$ edges of weights $q,q+1,\ldots,q+p-1$ and fresh
+interior vertices. Its total mass divided by the mass of the complete
+path is $\prod_{i=0}^{p-1}(q+i+1)/(q+i)=(q+p)/q$. Its connected to
+separated mass ratio is therefore $q/p$. In any exterior the replacement
+multiplies all four masses by the same positive factor. The sign for
+positive marked weights is independent of their values. Polynomial
+continuity now gives the claim for all nonnegative real weights.
+\end{proof}
+
+\paragraph{A negative middle coefficient on a graph.}
+Take $e=01$, $f=23$, $g=02$ and background edges $03,12,13$ of weights
+$k,k,1$. For integer $k\ge2$ the two tables, in the order $(n,A,B,u)$, are
+\[
+ \begin{aligned}
+ X&=\big(2(k+1)^2,(k+1)(k+2),(k+1)(k+2),2(k+1)\big),\\
+ Y&=\big(k^2+4k+2,k+2,k+2,1\big).
+ \end{aligned}
+\]
+They follow by counting the subsets of the three edges before and
+after identifying $0,2$. The coefficients are
+\[
+ a=k^2(k+1)^2,\qquad b=2-2k^2,\qquad c=2 .
+\]
+In particular $b$ is unbounded below, while
+$4ac-b^2=4(k+1)^2(k^2+2k-1)>0$.
+The graph enumeration and both inequalities are verified by
+\texttt{CrossSquare.lean}. It would therefore be too strong to
+require coefficientwise nonnegativity of \eqref{eq:critical}.
+
+\paragraph{What the endpoint signs miss.}
+One can see the limitation of endpoint signs even with all six
+two-variable restrictions of a three-variable table. Take the
+abstract coefficient vectors, in the order $(n,A,B,u)$,
+\[
+ (28,12,12,5),\qquad(15,4,4,1).
+\]
+They give $a=4$, $c=1$ and $b=-7$, hence $a+b+c=-2$.
+For each of the other two pairs, the two endpoint differences are
+$12\cdot15-28\cdot4=68$ and $5\cdot4-12\cdot1=8$.
+Thus all six differences are positive. No realization of these two
+vectors as a deletion and a contraction is asserted.
+
+The missing step is to exploit the fact that the two tables come
+from identifying two vertices in the \emph{same} weighted graph.
+Theorem~\ref{thm:matrix-barrier} concerns an abstract table and gives
+no graph violating Problem~\ref{prob:critical}.
+
+\section*{Verification and availability}
+The source, programs and verification logs are available in the
+\href{https://github.com/Hokma-edtech/correlation-negative-conjecture}{companion repository}.
+The calculations in Lemma~\ref{cover} use Python and SymPy with integers
+and rational numbers. The script reconstructs the fifteen determinants,
+checks the substitutions and verifies the full interval covering.
+The scripts for the matrix example and the star pieces check algebraic
+identities independently. The finite examples in \texttt{ProfileCheck.py}
+are consistency checks.
+
+We use Lean 4.36.0 with its standard library. The theorem
+\texttt{ExactTerminal.negative} proves the probability inequality after
+clearing denominators for every finite list of the specified rational
+pieces. The calculation includes enumeration of the arm choices and
+cycle rejection in the product of partition tables. For the three-contact
+pieces, \eqref{three} is part of the input. The graph reductions from
+the cited work, the real stability arguments and the interval covering
+are outside this formal theorem. The module \texttt{Profile.lean}
+proves the algebraic estimate of Theorem~\ref{thm:profileglue} given
+the local parameters and derivative identities. The module
+\texttt{Pinned.lean} verifies the integer mass version of the derivative
+test and its precise slack. For Theorem~\ref{thm:tree-pinning},
+\texttt{TreePinning.tree\_sign} verifies the scalar recursion for
+arbitrary finite rooted trees over the rationals. Its interpretation
+via derivatives is proved on paper. The module \texttt{VertexSum.lean}
+checks the two scalar inequalities used in the vertex-sum argument.
+The triangle calculation is a separate exact polynomial certificate.
+
+The Lean theorem \texttt{ForestMixture.integer\_obstruction} proves
+the smaller-instance implication of Proposition~\ref{prop:critical}.
+The homogeneous version, with each background edge assigned two
+nonnegative integer weights for exclusion and inclusion, is verified
+in \texttt{Mixture.lean}. Neither theorem assumes a proof of the
+conjecture. The implication in Problem~\ref{prob:critical} remains
+to be proved for arbitrary graphs.
+
+\paragraph{Use of AI tools.}
+OpenAI Codex assisted with the literature search, mathematical exploration,
+preparation of the text and implementation of the verification programs.
+
+\clearpage
+\begingroup
+\begin{thebibliography}{99}
+\bibitem{Bado} I. O. Bado, Negative edge correlation for uniform random
+forests on wheel graphs, \emph{Statist. Probab. Lett.} \textbf{241}
+(2027), 110960. \href{https://doi.org/10.1016/j.spl.2026.110960}{doi:10.1016/j.spl.2026.110960}.
+\bibitem{Branden} P. Br\"and\'en, Polynomials with the half-plane property
+and matroid theory, \emph{Adv. Math.} \textbf{216} (2007), 302--320.
+\href{https://arxiv.org/abs/math/0605678}{arXiv:math/0605678}.
+\bibitem{Chen} B. Chen, Arbitrary-weight Rayleigh sum-of-squares proof
+of negative forest edge covariance whenever the marked endpoints form a
+vertex cover, OpenRSI Physics Commons,
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/782}{contribution 782}
+and \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1016}{Lean formalization 1016}, December 2026.
+\bibitem{Erickson} A. Erickson, \emph{Negative Correlation Properties for
+Matroids}, Master of Mathematics thesis, University of Waterloo, 2008.
+\href{https://hdl.handle.net/10012/4165}{hdl:10012/4165}.
+\bibitem{GW} G. R. Grimmett and S. N. Winkler, Negative association in uniform
+forests and connected graphs, \emph{Random Structures Algorithms}
+\textbf{24} (2004), 444--460.
+\href{https://arxiv.org/abs/math/0302185}{arXiv:math/0302185}.
+\bibitem{KN} J. Kahn and M. Neiman, Negative correlation and log-concavity,
+\emph{Random Structures Algorithms} \textbf{37} (2010), 367--388.
+\href{https://arxiv.org/abs/0712.3507}{arXiv:0712.3507}.
+\bibitem{IK} I. Kortchemski (contributor), \emph{Connectivity inequalities and
+approximate negative correlation in random spanning forests}, 14 December 2026.
+\href{https://hexagonmath.org/2612.02026v1}{Hexagon 2612.02026v1}.
+\bibitem{LL} J. Leake and A. Li, \emph{Beyond the Bochner method: Optimal
+spectral gaps for block dynamics of spin systems like the $O(N)$ model}, 2026.
+\href{https://arxiv.org/abs/2611.05228}{arXiv:2611.05228}.
+\bibitem{three} S. Schubr, \emph{Negative edge correlation across a
+three-terminal forest interface}, version 15, 16 December 2026.
+\href{https://doi.org/10.5281/zenodo.25313022}{doi:10.5281/zenodo.25313022}.
+\bibitem{rank} S. Schubr, \emph{Stable stars, rank-one replacement and
+negative edge correlation in random forests}, version 2, 16 December 2026.
+\href{https://doi.org/10.5281/zenodo.25314130}{doi:10.5281/zenodo.25314130}.
+\bibitem{Titov} D. Titov, A variance identity and strict edge correlation for
+weighted forests with separating vertices in the exterior, and Strict
+negative forest correlation for arbitrary mixtures of linked cross paths
+and separated networks, OpenRSI Physics Commons,
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1032}{contribution 1032}
+and \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1068}{contribution 1068},
+15 December 2026.
+\bibitem{ZC} X. Zhang and Z. Cui, Linked-tree proof, quantitative gluing
+and a cyclic two-hub extension, OpenRSI Physics Commons,
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2143}{review 2143},
+December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
