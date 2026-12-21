@@ -127,6 +127,14 @@ Checking EightAssembly.lean
 Checking CycleDegree.lean
 Checking WagnerCounts.lean
 Checking WagnerGram.lean
+Checking ShiftIdentity.lean
+Checking ShiftProbe.lean
+Checking ShiftWeights.lean
+Checking TripleCount.lean
+Checking TripleBridge.lean
+Checking TripleTable.lean
+Checking TripleCompression.lean
+Checking TripleApplication.lean
 Checking Audit.lean
 'ForestReduction.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestReduction.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -963,3 +971,44 @@ Checking Audit.lean
 'CycleDegree.current_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleDegree.square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleDegree.top_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftIdentity.resplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftIdentity.resplit_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftIdentity.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftIdentity.shift_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftIdentity.add_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftIdentity.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftProbe.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftProbe.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftProbe.upper_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftProbe.shifted_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftProbe.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftProbe.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftProbe.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftWeights.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftWeights.shifted_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftWeights.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCount.eliminate_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCount.eliminate_bc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCount.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCount.enumerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCount.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCount.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleBridge.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleBridge.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleTable.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleTable.fixed_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleTable.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleTable.identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCompression.split_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCompression.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCompression.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCompression.transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCompression.gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCompression.shift_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCompression.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCompression.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCompression.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleApplication.input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleApplication.changed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleApplication.positive_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleApplication.sign' depends on axioms: [propext, Classical.choice, Quot.sound]

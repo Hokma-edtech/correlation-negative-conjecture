@@ -1,3 +1,4 @@
+import TripleApplication
 import CycleDegree
 import WagnerCounts
 import ShiftTables
@@ -1000,3 +1001,45 @@ import OrientedStar
 #print axioms CycleDegree.current_correction
 #print axioms CycleDegree.square_sum
 #print axioms CycleDegree.top_cancellation
+
+#print axioms ShiftIdentity.resplit
+#print axioms ShiftIdentity.resplit_probe
+#print axioms ShiftIdentity.shift
+#print axioms ShiftIdentity.shift_probe
+#print axioms ShiftIdentity.add_link
+#print axioms ShiftIdentity.aggregate
+#print axioms ShiftProbe.chain
+#print axioms ShiftProbe.change
+#print axioms ShiftProbe.upper_identity
+#print axioms ShiftProbe.shifted_identity
+#print axioms ShiftProbe.nonnegative
+#print axioms ShiftProbe.upper
+#print axioms ShiftProbe.shifted
+#print axioms ShiftWeights.initial
+#print axioms ShiftWeights.shifted_partition
+#print axioms ShiftWeights.bounds
+#print axioms TripleCount.eliminate_ac
+#print axioms TripleCount.eliminate_bc
+#print axioms TripleCount.step
+#print axioms TripleCount.enumerate
+#print axioms TripleCount.identity
+#print axioms TripleCount.aggregate
+#print axioms TripleBridge.compatible
+#print axioms TripleBridge.shift
+#print axioms TripleTable.compatible
+#print axioms TripleTable.fixed_total
+#print axioms TripleTable.linked
+#print axioms TripleTable.identities
+#print axioms TripleCompression.split_product
+#print axioms TripleCompression.moment
+#print axioms TripleCompression.direction
+#print axioms TripleCompression.transform
+#print axioms TripleCompression.gap_identity
+#print axioms TripleCompression.shift_identity
+#print axioms TripleCompression.margins
+#print axioms TripleCompression.absorb
+#print axioms TripleCompression.compression
+#print axioms TripleApplication.input
+#print axioms TripleApplication.changed
+#print axioms TripleApplication.positive_rows
+#print axioms TripleApplication.sign

@@ -1,0 +1,4 @@
+excess=0, kappa=27, Rayleigh difference=385986318643613/784
+excess=0, kappa=-17/20, Rayleigh difference=125333841165599525093/578027520000
+excess=1/16, kappa=-3/8, Rayleigh difference=339274711269/8192
+excess=0, kappa=0, Rayleigh difference=769781507066353/1524096

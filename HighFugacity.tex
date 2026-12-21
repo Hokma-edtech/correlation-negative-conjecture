@@ -38,11 +38,13 @@ We study the covariance of two edge indicators in a random unrooted
 spanning forest with edge activities $\lambda w_g$. For edges on a
 common cycle, let $k$ be the order of vanishing of their covariance
 at $\lambda=\infty$. We prove nonpositive covariance at every
-positive fugacity when their common block has at most $2k+5$ vertices.
-At the next size, using the eight-vertex bound of a companion
-paper, we reduce any failure to a ten-vertex network consisting
-of two marked triples and four shared terminals. Both attachment
-matrices must have rank two. More generally, for fixed $d\ge6$, any violation
+positive fugacity when their common block has at most $2k+6$ vertices.
+The proof uses an eight-vertex cycle inequality and a replacement
+of a marked triple by two vertices. This replacement applies with
+arbitrarily many exterior neighbours. It yields strict negativity
+for two separated harmonic triples attached to four common
+vertices whenever the marks lie on a common cycle.
+More generally, for fixed $d\ge6$, any violation
 with $n\le2k+d$ already occurs with $n\le\max(d+4,3d-10)$.
 Our proof of Kortchemski's large-fugacity theorem by harmonic
 extension produces a sequence of interfaces and gives the sharp
@@ -109,34 +111,36 @@ calculation with integer coefficients verifies the inequalities
 for the directions on one side. Proposition~\ref{prop:four-cap}
 gives a further family that includes a ten-vertex block with $k=2$.
 
-We next ask what can happen with one more vertex. When $k\ge1$,
-solve the electrical network equations with conductances $w$
-and unit current from one endpoint of $e$ to the other.
-Set the potential to zero at one endpoint of $f$. It is then
-zero at both endpoints by the transfer-current formula. Let $D$
-be the set of vertices of nonzero potential, and define $F$
-by interchanging $e,f$.
+The next theorem uses the eight-vertex cycle bound
+\cite[Theorem~1.1]{Eight} in addition to the preceding results.
 
 \begin{theorem}\label{thm:frontier}
-If positive covariance occurs for $n\le2k+6$, it occurs for
-$n=10$, $k=2$, with $D,F$ disjoint triples having no edges
-between them. Each has all four remaining vertices as exterior
-neighbours, and each of the two $3$ by $4$ attachment matrices
-has rank two.
+With $n,k$ as in Theorem~\ref{thm:main}, if $n\le2k+6$, then
+$\Cov_{\lambda w}(X_e,X_f)\le0$ for every $\lambda>0$.
 \end{theorem}
 
-For any fixed integer $d\ge6$, a failure with $n\le2k+d$ would
-already occur with $n\le\max(d+4,3d-10)$
-(Theorem~\ref{thm:finite}). The key step replaces a marked triple
-with three exterior neighbours by a single star and direct edges,
-carrying a violation to the smaller graph.
-The eight-vertex bound used in Theorem~\ref{thm:frontier} comes
-from a cycle expansion and a local quadratic inequality
-\cite[Theorem~1.1]{Eight}. We also give a direct proof for the
-case of a harmonic triple, in which the remainder of the cycle
-expansion is itself a sum of three weighted squares. The
-ten-vertex class in Theorem~\ref{thm:frontier} still involves
-arbitrary real activities subject to the harmonicity equations.
+For example, the vanishing of the constant and linear terms in
+$1/\lambda$ suffices on ten vertices. More generally, a failure
+with $n\le2k+d$ for any fixed integer $d\ge7$ would already
+occur with $n\le\max(d+4,3d-10)$ (Theorem~\ref{thm:finite}).
+For $d=7$ this leaves only nine vertices with $k=1$ or eleven
+with $k=2$.
+
+When $k\ge1$, solve the electrical network equations with
+conductances $w$ and unit current across $e$. Ground one endpoint
+of $f$. Both endpoints of $f$ then have voltage zero by the
+transfer-current formula. Let $D$ be the support of this voltage
+and define $F$ by interchanging the two marks.
+The critical case of Theorem~\ref{thm:frontier} has two such
+supports of size three, separated by four vertices. We merge
+each marked pair and redistribute its attachments to the exterior
+while keeping their total at each exterior vertex fixed.
+A change in the activity of the link between the two remaining
+vertices compensates for the second derivative created by the
+merge. Theorem~\ref{thm:two-centres} carries out this operation
+with any number of exterior vertices. When the marked triple
+has just three neighbours, Theorem~\ref{thm:remove-triple}
+gives a different replacement that saves two vertices.
 
 There are two other ways in which local structure yields information
 at finite activities. First, Theorem~\ref{thm:decorated-chain} allows
@@ -1850,10 +1854,8 @@ Proposition~\ref{prop:three-three}, give a failure in the family
 just treated. This contradicts Theorem~\ref{thm:nine}.
 \end{proof}
 
-In particular a counterexample in a common block must satisfy
-$n\ge 2k+6$. This restriction still allows arbitrarily large blocks
-with small $k$.
-
+The proof up to this point uses only the seven-vertex bound.
+We will improve the size criterion in Section~\ref{sec:next-boundary}.
 
 \subsection{A four-vertex interior beyond the size bound}
 
@@ -2884,6 +2886,226 @@ This gives $k\le d-5$ and $n\le3d-10$. When $k\le2$ the result
 is immediate from $n\le d+4$.
 \end{proof}
 
+\subsection{Changing the attachments of a marked triple}
+\label{sec:two-centres}
+
+We now give a replacement that imposes no bound on the number
+of exterior neighbours. It saves one vertex. This is useful when
+the operation can be performed at both ends.
+
+\begin{theorem}\label{thm:two-centres}
+Let an arbitrary exterior graph $J$ contain the edge $f$.
+Add vertices $a,b,c$, with marked edge $ab$ and activities
+$p,q$ on $ac,bc$. The attachments from $a,b,c$ to the vertices
+of $J$ are respectively
+\[
+ X,\qquad rX+sY,\qquad Y,\qquad
+ X,Y\ge0,\quad r,s>0.
+\]
+Write $y=\sum_i Y_i$ and $z=p+q$. Suppose
+\begin{equation}\label{eq:one-sided-harmonic}
+ rp-q\ge s(z+y).
+\end{equation}
+If $ab,f$ have positive covariance, there is a violation involving
+$f$ and an edge incident to a new vertex after adjoining at most
+two vertices to $J$. The new vertices attach only to the support
+of $X+Y$ and possibly to each other.
+\end{theorem}
+
+\begin{proof}
+We give the proof for $z>0$. The case $z=0$ forces $Y=0$,
+and the proportional attachments at $a,b$ are handled by
+the merging argument of Proposition~\ref{prop:smaller}.
+Assume all the smaller tests in the statement have the required sign.
+Write $[L,H]=H\partial_f L-L\partial_f H$ for forest sums and
+their linear combinations. For a graph with sum $L$ and a probe
+$g$ we thus have $[L,\partial_gL]=\Delta_{gf}$. This also works
+for a nonnegative linear combination of probe derivatives.
+Probes at zero activity are allowed by multiaffinity.
+
+\smallskip\noindent\emph{The merged graph.}
+Let $N,M$ be the sums with $ab$ deleted and contracted.
+Then $\Delta_{ab,f}=[N,M]$. In $M$ the new vertices $h,c$
+have rows $m=(1+r)X+sY,Y$ and link $hc$ of activity $z$.
+Write $M_v$ for the derivative when $m$ increases in direction
+$v$. Contracting $hc$ gives a single star with row $m+Y$.
+Denote its sum by $U$, and its first and second derivatives in
+direction $Y$ by $D,E$. Put
+\[
+ \eta=(rp-q)/s-z-y,\qquad G=r^2p+q+s^2(1-\eta)^2,\qquad
+ F(H)=[M,H].
+\]
+We first establish
+\begin{equation}\label{eq:triple-bracket}
+ (1+r)^2\Delta_{ab,f}=
+ F\big(r(1+r)M_X+s(1+s)M_Y+GU+2s^2(\eta-1)D+s^2E\big).
+\end{equation}
+
+On the vertices other than $h$ put
+\[
+ Z_c=z,\quad Z_i=m_i,\qquad
+ H_c=z+y+\eta,\quad H_i=-Y_i\quad(i\in J).
+\]
+Before merging, the attachment rows at $a,b$, including the
+entries at $c$, were $(Z+sH)/(1+r)$ and $(rZ-sH)/(1+r)$.
+For a fixed forest off $h$ use subscripts $I$ for sums over
+its trees. The merged factor is $\prod_I(1+Z_I)$.
+At most one tree can attach to both split vertices. Thus the
+factor for $N$ is the merged factor times
+\[
+ 1+\frac{1}{(1+r)^2}
+ \sum_I\frac{r Z_I^2+(r-1)s Z_I H_I-s^2H_I^2}{1+Z_I}.
+\]
+Let $R$ be the sum over forests counted by $M$, with their
+weights, of $\sum_{I\not\ni h}H_I^2$ after attaching $h$.
+For the last term above this is precisely the required sum,
+since the indicated tree must avoid $h$. Write $\equiv$ for
+equality up to a multiple of $M$ independent of the activity of $f$.
+Using $Z_I/(1+Z_I)=1-1/(1+Z_I)$ gives
+\begin{equation}\label{eq:before-moment}
+ -(1+r)^2N\equiv r(M_m+zU)+(r-1)((rp-q)U-sM_Y)+s^2R .
+\end{equation}
+
+We compute $R$ by fixing the forest on $J$ alone. In the
+following calculation the same letters denote conditional
+contributions, with the exterior weight suppressed. Sum each
+row within each exterior tree, now indexed by $i$. Set
+\[
+ V_i=1+m_i+Y_i,\quad
+ \beta=1+z+\sum_i m_iY_i/V_i,\quad
+ L=\sum_i Y_i^2/V_i,\quad v=\sum_i Y_i/V_i .
+\]
+Here $U=\prod_i V_i$ and $M=\beta U$, since a connection
+of $h,c$ uses their link or a unique tree receiving both attachments.
+An exterior tree disjoint from $h,c$ contributes
+$Y_i^2 U(\beta-m_iY_i/V_i)/V_i$ to $R$.
+When $h,c$ are separate the component of $c$ contributes
+$U$ times the second moment of $z+y+\eta-\sum_i Y_i I_i$,
+where the $I_i$ are independent indicators with means $Y_i/V_i$.
+Combining gives
+\[
+ R/U=\beta L+(z+y+\eta-L)^2+\sum_iY_i^3/V_i^2.
+\]
+Now $z+y-L=\beta-1+v$, $D/U=v$ and
+\[
+ M_Y/U=\beta v+\sum_i Y_i^2(1+Y_i)/V_i^2,\qquad
+ E/U=v^2-\sum_iY_i^2/V_i^2 .
+\]
+Consequently
+\[
+ R=(z+y-1+2\eta)M+M_Y+(1-\eta)^2U+2(\eta-1)D+E .
+\]
+This identity survives summation over the exterior forests.
+Substitution into \eqref{eq:before-moment} proves
+\eqref{eq:triple-bracket}, since $F(-N)=[N,M]$.
+
+\smallskip\noindent\emph{Moving the attachments.}
+Set $T=1+s$. Keep the total row $m+Y$ fixed and redistribute
+it as $m-sY=(1+r)X$ and $TY$ on two vertices with no link.
+Write $A$ for this forest sum and $P$ for the derivative of its
+first row in direction $Y$. Define
+\[
+ \kappa=T^2 z+Ts y-s^2 .
+\]
+We have
+\begin{align}
+ A+\kappa U&=T^2M+sT(D-2U),\label{eq:resplit-a}\\
+ P+\kappa D&=T^2M_Y+sT(E-2D).\label{eq:resplit-p}
+\end{align}
+Indeed, for the fixed exterior forest,
+$A/U=1+\sum_i(m_i-sY_i)TY_i/V_i$. Subtract $T^2\beta$
+and use $\sum_i(m_i+Y_i)Y_i/V_i=y-v$ to obtain
+\eqref{eq:resplit-a}. Differentiation in $m$ along $Y$ gives
+\eqref{eq:resplit-p}. The same calculation gives
+$M+D\le(1+y+z)U$, since $L\ge0$.
+
+\smallskip\noindent\emph{Comparison of the probes.}
+Return to the full sums. Put $\ell=F(U)$ and $g=F(D)$.
+The link probes in $M,A$ and the arm probes on the star give
+$\ell,[A,U],[U,D]\ge0$. Therefore
+\begin{equation}\label{eq:star-sandwich}
+ 0\le s g\le T(1+y+z)\ell .
+\end{equation}
+Indeed $Ug=D\ell+M[U,D]$, while
+\eqref{eq:resplit-a} gives $[A,U]=T^2\ell-sT[U,D]$.
+Eliminate $[U,D]$ and use $M+D\le (1+y+z)U$.
+
+The number $\kappa$ in \eqref{eq:resplit-a} can be negative.
+Use the nonnegative link activity $b=\max(\kappa,0)$ and set
+\[
+ B=A+bU,\qquad Q=P+bD .
+\]
+The first-row probes on this graph give $[B,Q]\ge0$, and
+$0\le Q\le yB$ by deleting the probed edge. Thus
+\[
+ B F(Q)=M[B,Q]+Q F(B),\qquad
+ F(B)=(b-\kappa)\ell+sT(g-2\ell)
+\]
+imply $F(Q)\ge-2sTy\ell$.
+
+Multiply \eqref{eq:triple-bracket} by $T$ and use
+\eqref{eq:resplit-p}. We obtain
+\begin{align*}
+ T(1+r)^2\Delta_{ab,f}
+ &=Tr(1+r)F(M_X)+TG\ell+2Ts^2\eta g\\
+ &\qquad + sF(Q)+s(\kappa-b)g .
+\end{align*}
+Here $F(M_X)\ge0$ by the arm tests in $M$. Since $\eta\ge0$,
+the two bounds just proved yield
+\begin{equation}\label{eq:positive-margin}
+ (1+r)^2\Delta_{ab,f}
+ \ge r(1+r)F(M_X)+
+ \big(G-2s^2y+\min(\kappa,0)(1+y+z)\big)\ell .
+\end{equation}
+The coefficient of $\ell$ is strictly positive. In fact,
+$z(r^2p+q)=(rp-q)^2+(1+r)^2pq$, so
+\[
+ z(G-2s^2y)=(1+r)^2pq+
+ s^2\big(z^2+z+y^2+2y\eta+(1+z)\eta^2\big).
+\]
+For $\kappa<0$ use also
+\begin{align*}
+ &s^2(z^2+z+y^2)+z\kappa(1+y+z)\\
+ &\qquad=s^2 y^2+z\big(T^2z(1+y+z)+sy+Ts y(y+z)\big)>0 .
+\end{align*}
+This proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:two-centres}
+Suppose one marked triple as in Theorem~\ref{thm:two-centres}
+has at most six exterior vertices, with the other mark in the
+exterior. Alternatively suppose two disjoint such triples have
+no edges between them and at most four other vertices in total.
+The edges among these other vertices are arbitrary.
+In both cases the marked indicators have nonpositive covariance,
+strictly negative if the marks lie on a common cycle.
+\end{corollary}
+
+\begin{proof}
+In the first case all the tests use at most eight vertices.
+In the second, the first replacement leaves the attachments and
+the internal activities of the opposite triple unchanged, with
+at most six exterior vertices. Thus the first case applies.
+For the eight-vertex tests we use \cite[Theorem~1.1]{Eight},
+whose lower bound is positive on a common cycle.
+
+To see that strictness is preserved, contract $ab$ on such
+a cycle. The edge following $a$ away from $b$ gives either
+the link $hc$ or an arm $hi$ with $X_i>0$ in the contracted
+cycle through $f$. Hence $\ell>0$ or $F(M_X)>0$ at the step
+in question, by strictness on the smaller graphs. Apply
+\eqref{eq:positive-margin}. For $z=0$ the same argument uses
+the positive coefficient in the proportional merging formula
+of Proposition~\ref{prop:smaller}.
+\end{proof}
+
+In particular, a nine-vertex block with $k=1$ satisfies the
+sign whenever one of its voltage supports has size at most three.
+A pair has proportional exterior rows. For a triple the voltage
+normalization in Proposition~\ref{prop:three-three} gives
+\eqref{eq:one-sided-harmonic} with equality, independently of
+the number of neighbours.
+
 \begin{proof}[Proof of Theorem~\ref{thm:frontier}]
 Take $d=6$ and choose a minimum violation as in
 Theorem~\ref{thm:finite}. Theorem~\ref{thm:slack} forces
@@ -2895,25 +3117,14 @@ Consequently at least one support has size three. By the proof of
 Theorem~\ref{thm:finite} it needs at least four neighbours outside
 it, all outside the other support. This forces two triples and
 exactly four remaining vertices, each adjacent to both triples.
-The two attachment matrices have rank at most two by harmonicity.
-If one has rank one, separate off its triple. Its internal
-network consists of a marked edge and up to two other edges.
-The local tests hold by Erickson's theorem and the derivative of
-its triple connection probability is nonnegative by
-Lemma~\ref{lem:triple-connection} applied to a direct pair
-direction. The other network has seven vertices even after
-arbitrary additions among its four contacts. Thus
-Theorem~\ref{thm:scalar-cut} rules out this possibility. Both
-matrices must have rank two.
+Orient the voltages separately on the two supports
+as in Proposition~\ref{prop:three-three}. On each triple,
+harmonicity at the four exterior neighbours gives the rows
+$X,rX+sY,Y$ with $r=s+t$, and harmonicity at its third
+vertex gives $rp-q=s(p+q+y)$. These relations persist at
+every common scale. Corollary~\ref{cor:two-centres} now gives
+strictly negative covariance, a contradiction.
 \end{proof}
-
-This is a reduction for the existence of a violation. For example,
-a ten-vertex block with $k=2$ and support sizes four and three
-satisfies the sign inequality. Indeed, the triple then has at most
-three exterior neighbours. With three neighbours its removal
-leaves tests on at most eight vertices, and a boundary of size
-two is handled by Proposition~\ref{prop:smaller}. The case of
-two triples with four shared terminals remains open here.
 
 \section{A bound in terms of edges outside a cycle}\label{sec:outside}
 We give an activity test independent of the order of cancellation.
