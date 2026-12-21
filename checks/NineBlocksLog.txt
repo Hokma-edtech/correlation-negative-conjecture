@@ -1,0 +1,2 @@
+Cycle substitutions agree for all six orders.
+Term counts by degree [[8, 24, 0], [24, 96, 24], [24, 96, 24], [48, 192, 24], [48, 240, 192]]

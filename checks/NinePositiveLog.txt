@@ -1,0 +1,6 @@
+Row norms [16104, 13356, 13356, 13356, 4932, 4932, 4932, 9204, 9204, 9204, 2415, 2415, 2415, 6096]
+All pivots positive. Determinant at unit weights 151176876040250938361115842877849600000
+Nonzero coefficients 6343618 in 1068576 orbits
+Negative coefficients 630 in 128 orbits
+Both orders passed for 438 binary groups in 114 orbits.
+Lean input matches every coefficient of the 114 representatives.

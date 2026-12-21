@@ -1,3 +1,6 @@
+import NineCertificate
+import NineContact
+import NineBinaryData
 import TripleApplication
 import CycleDegree
 import WagnerCounts
@@ -1043,3 +1046,27 @@ import OrientedStar
 #print axioms TripleApplication.changed
 #print axioms TripleApplication.positive_rows
 #print axioms TripleApplication.sign
+
+#print axioms NineBinary.length_push
+#print axioms NineBinary.length_shift
+#print axioms NineBinary.form_push
+#print axioms NineBinary.translate
+#print axioms NineBinary.form_append
+#print axioms NineBinary.swap
+#print axioms NineBinary.eval_nonneg
+#print axioms NineBinary.ray
+#print axioms NineBinary.positive
+#print axioms NineContact.lift
+#print axioms NineContact.second
+#print axioms NineContact.polarization
+#print axioms NineContact.local_bound
+#print axioms NineContact.sum_bound
+#print axioms NineContact.contacts
+#print axioms NineBinaryData.checked
+#print axioms NineBinaryData.count
+#print axioms NineBinaryData.nonnegative
+#print axioms NineCertificate.bounds
+#print axioms NineCertificate.unique
+#print axioms NineCertificate.sum_nonnegative
+#print axioms NineCertificate.determinant
+#print axioms NineCertificate.next_range

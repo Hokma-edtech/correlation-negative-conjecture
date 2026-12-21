@@ -135,6 +135,10 @@ Checking TripleBridge.lean
 Checking TripleTable.lean
 Checking TripleCompression.lean
 Checking TripleApplication.lean
+Checking NineContact.lean
+Checking NineBinary.lean
+Checking NineBinaryData.lean
+Checking NineCertificate.lean
 Checking Audit.lean
 'ForestReduction.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestReduction.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1012,3 +1016,26 @@ Checking Audit.lean
 'TripleApplication.changed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TripleApplication.positive_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TripleApplication.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineBinary.length_push' depends on axioms: [propext]
+'NineBinary.length_shift' depends on axioms: [propext]
+'NineBinary.form_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineBinary.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineBinary.form_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineBinary.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineBinary.eval_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineBinary.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineBinary.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineContact.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineContact.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineContact.polarization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineContact.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineContact.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineContact.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineBinaryData.checked' depends on axioms: [propext]
+'NineBinaryData.count' does not depend on any axioms
+'NineBinaryData.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineCertificate.bounds' does not depend on any axioms
+'NineCertificate.unique' depends on axioms: [propext, Quot.sound]
+'NineCertificate.sum_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineCertificate.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineCertificate.next_range' depends on axioms: [propext, Classical.choice, Quot.sound]

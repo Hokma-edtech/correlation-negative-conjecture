@@ -35,22 +35,21 @@
 \maketitle
 
 \begin{abstract}
-We prove a quantitative negative correlation inequality for edge
-indicators in random unrooted spanning forests on at most eight
-vertices, with arbitrary nonnegative edge activities. The same bound
-holds in every size if deleting the endpoints of the two edges
-leaves a graph of matching number at most one. In particular, we
-obtain the weighted correlation inequality for every graph with
-a vertex cover of size at most three. Each simple
-cycle through the two edges contributes an explicit lower bound to
-the Rayleigh difference, and these bounds add. We also disprove the
-cycle sum of squares conjecture attributed to Wagner. On the
-eight-vertex M\"obius ladder the proposed identity fails even with
-arbitrary real vectors in place of signs. Our proof of the inequality
-uses an exact finite polynomial calculation. The remaining terms are
-controlled by grouping cycles through a third edge and completing
-four squares. A degree bound for the remainder of the cycle
-expansion gives the extension to arbitrarily many vertices.
+We prove negative correlation of distinct edge indicators in random
+unrooted spanning forests on at most nine vertices with arbitrary
+nonnegative edge activities. For disjoint edges we bound the
+Rayleigh difference below by an explicit sum over all simple cycles
+containing the two edges. The bound holds for all pairs on at most
+eight vertices, and in every size if deleting the endpoints of the
+two edges leaves a graph of matching number at most one. In
+particular, the correlation inequality holds on every graph with
+a vertex cover of size at most three. We also disprove the cycle
+sum of squares conjecture attributed to Wagner. On the eight-vertex
+M\"obius ladder the proposed identity fails even with arbitrary real
+vectors in place of signs. Our proof groups cycles through a third
+edge. On nine vertices the three remaining vertices give a quadratic
+form in fourteen signed cycle sums. We prove its positivity by exact
+interpolation of a determinant and a comparison of binary forms.
 \end{abstract}
 
 \noindent\textit{Keywords.} Random forests, negative correlation,
@@ -93,7 +92,14 @@ covariance is strictly negative exactly when the two edges lie on a
 common cycle.
 \end{theorem}
 
-For the second result there is no restriction on the number of
+For disjoint marks, Theorem~\ref{thm:nine-positive} extends
+\eqref{eq:bound} to a common block on nine vertices. In particular,
+the strict sign on a common cycle persists for these pairs.
+Together with the incident-edge theorem of Purbhoo
+\cite[Theorem~1.2]{Purbhoo}, this gives nonpositive covariance
+for \emph{every} pair whose common block has at most nine vertices.
+
+For the next result there is no restriction on the number of
 vertices. We call a vertex unmarked if it is an endpoint of neither
 $e$ nor $f$.
 
@@ -113,8 +119,8 @@ Grimmett and Winkler \cite{GW} verified the uniform inequality on
 graphs with at most eight vertices and on nine-vertex graphs with
 at most eighteen edges. Erickson \cite[Corollary~5.3.2]{Erickson}
 proved the weighted inequality through seven vertices using a
-cycle sum of squares. For incident edges the sign is known without
-a size restriction, for example by Purbhoo \cite[Theorem~1.2]{Purbhoo}.
+cycle sum of squares. Purbhoo's result for incident edges has no
+size restriction.
 Our lower bound keeps the entire contribution of each completed
 cycle, including the square of the mass of its possible extensions.
 
@@ -135,7 +141,11 @@ of the two-edge squares suffices to make this form nonnegative.
 
 Section~\ref{sec:nine-lift} gives a formula on nine vertices in
 which the same eight-vertex polynomial is evaluated after a
-rank-one update of the joining activities. Section~\ref{sec:arbitrary}
+rank-one update of the joining activities. To control the new terms
+we group the cycles according to the positions of the three remaining
+vertices. The resulting form is positive definite, although its
+determinant has some negative coefficients. We absorb these by
+comparing two activities at a time. Section~\ref{sec:arbitrary}
 uses this formula as the base case of an induction. The key point
 is that the first two homogeneous parts of the Rayleigh difference
 are already accounted for by the squares for the empty set and
@@ -173,7 +183,7 @@ For $c(S)\le3$ define
  H=\Delta_{ef}-\sum_{c(S)\le3}w^S B_S^2 .
 \]
 
-Here is the sign convention. Label the vertices $0,\ldots,7$ and
+Here is the sign convention. Number the vertices starting at zero and
 orient each edge from smaller to larger endpoint. Order the edges
 with $e$ first, $f$ second, then the remaining edges in any fixed
 order. Traverse $C_A$ in the direction of $e$. In each selected
@@ -225,7 +235,7 @@ the joining activities cyclically. The sign is the product of the
 orientation signs for $23,cd$, reversed if $cd$ precedes $23$.
 
 \begin{lemma}\label{lem:finite}
-For incident marks $H=0$. For disjoint marks,
+On eight vertices $H=0$ for incident marks. For disjoint marks on eight vertices,
 \begin{equation}\label{eq:rem}
  2H=\sum_{h=cd} w_{cd}w_{ab}\big(U^2-4XY+4VF\big),
 \end{equation}
@@ -653,13 +663,295 @@ disjoint, so $w^S=0$. Proposition~\ref{prop:nine-lift} gives
 $H=0$ and \eqref{eq:complete} proves the result.
 \end{proof}
 
-When two such edges are present, the terms in
-\eqref{eq:nine-lift} can have either sign. Section~\ref{sec:pos}
-uses the fact that fixing a third edge on eight vertices leaves
-exactly two vertices to attach. On nine vertices one must also
-account for their interactions with a third vertex. The expansion
-alone does not establish the general nine-vertex inequality.
+When two disjoint unmarked edges are present, individual terms
+in \eqref{eq:nine-lift} can be negative. The next argument
+compensates for these terms using squares from the same cycle
+expansion.
 
+\subsection{A local form in fourteen variables}
+\label{sec:nine-positive}
+
+\begin{theorem}\label{thm:nine-positive}
+For disjoint marks in a common block on nine vertices, the bound
+\eqref{eq:bound} holds for all nonnegative activities.
+\end{theorem}
+
+\begin{proof}
+By Section~\ref{sec:cycles} we may take the simple graph on
+nine vertices. We may also assume all activities positive by
+continuity. Fix an
+unmarked edge $h$ disjoint from the marks, and let $I$ be the six
+endpoints of $e,f,h$. Label the three other vertices $1,2,3$
+locally. Whenever $k$ is specified, let $i,j$ denote the other
+two indices. Set
+\[
+ m_k=\sum_{a\in I}w_{ak},\quad w_k=w_{ij},\quad
+ d_k=1+m_k+w_i+w_j,\quad D_k=d_id_j-w_k(w_k+1),
+\]
+and $D_*=d_1d_2d_3-\sum_k w_k(w_k+1)d_k-2w_1w_2w_3$.
+
+Use the signed cycle sums for the three distinguished edges as
+in Section~\ref{sec:cycles}. Omit their activities and those of
+all edges internal to the three remaining vertices. These omissions apply only to the cycle sums in the next array.
+We classify the cycles by the segments of remaining vertices between consecutive
+distinguished edges. A vertical bar separates different segments,
+and we allow either direction on each segment. The following
+array defines the fourteen sums, with the order of distinct
+segments unrestricted.
+\[
+\begin{array}{c|ccccccc}
+\text{segments}&\varnothing & k & ij & i\mid j & ij\mid k &
+ i\mid j\mid k & ikj \\
+\text{sum}& F & X_k & U_k & V_k & W_k & R & U_k
+\end{array}
+\]
+The last entry follows by suppressing the middle vertex of the
+segment. Adding the unused vertices back as forests gives
+\[
+ B=B_{\{h\}}=D_*F+R+\sum_k\big(
+ D_kX_k+(w_kd_k+w_iw_j)U_k+d_kV_k+w_kW_k\big).
+\]
+Indeed, with all three vertices unused, each component on them
+can have at most one attachment to $I$. Summing over the empty
+graph, the three single edges and the three trees gives $D_*$.
+The same count for one or two unused vertices gives $d_k,D_k$.
+
+Write $\psi(f,x,y,u,v)=u^2-4xy+4fv$ in cycle coordinates. Define
+\begin{align*}
+ A_k={}&\psi\big(d_k F+X_k,\ d_k X_i+V_j+w_jU_j,\
+ d_k X_j+V_i+w_iU_i,\\
+ &\hspace{38mm} d_k U_k+W_k+w_jU_i+w_iU_j,\
+ d_k V_k+R+w_jW_j+w_iW_i\big)\\
+ &+4X_k(w_iw_jU_k-w_i^2X_i-w_j^2X_j)
+   +4F(w_j^2V_i+w_i^2V_j-w_iw_j W_k),\\
+ C_k={}&\psi(F,X_i,X_j,U_k,V_k).
+\end{align*}
+Here $A_k$ is precisely the lifted polynomial with vertex $k$
+unused, and $C_k$ is the polynomial for the extension $ikj$.
+For the first assertion, substitute $w_{ab}+t w_{ak}w_{kb}$
+in the five cycle sums on the eight vertices. The constant vector
+is $(F,X_i,X_j,U_k,V_k)$. The linear vector is the part independent
+of $d_k$ in the five arguments of $\psi$ defining $A_k$. The
+quadratic vector is
+\[
+ (0,\ w_j^2 X_k,\ w_i^2 X_k,\ 2w_iw_jX_k,\
+ w_j^2V_i+w_i^2V_j-w_iw_jW_k).
+\]
+These short identities may be verified by the block enumeration
+of Section~\ref{sec:cycles}. For each cycle in each of the five lists,
+replace each single joining edge in turn, then each unordered pair
+of joining edges, by the two incident edges through $k$, keeping
+the original sign. In the fourth list exclude the omitted edge
+$ij$ from replacement. Collection gives the two displayed orders.
+Higher orders in $\psi$ vanish as shown above.
+
+For a contact $b=ak$ with $a\in I$, extend the distinguished
+path at $a$ by $b$. Suppress the internal vertex $a$ of this path
+for the cycle enumeration. Denote the five cycle sums on the six
+path endpoints and $i,j$ by $v_b$, with $i,j$ playing the roles
+of the two remaining vertices in Section~\ref{sec:cycles}. Use
+the signs of
+$e,f,h$. Write $t_b=(D_k,d_j,d_i,w_k,1)v_b$ as a row times
+a column. This is $B_{\{h,b\}}$ up to sign, by the same
+attachment count, including attachments to the internal vertex $a$.
+The weighted sum $v_k=\sum_{a\in I}w_{ak}v_{ak}$ is
+\[
+ \begin{split}
+ (2X_k,\ 2V_j+w_jU_j,\ 2V_i+w_iU_i,\
+ 2W_k+w_jU_i+w_iU_j,\ 2R+w_jW_j+w_iW_i).
+ \end{split}
+\]
+Indeed a singleton segment at $k$ gives two choices of its
+contact, while an end of a longer segment gives one. Write
+$t_k=(D_k,d_j,d_i,w_k,1)v_k$.
+
+Set $\alpha_b=1$ if $a$ belongs to a mark and $\alpha_b=1/2$
+otherwise. Proposition~\ref{prop:nine-lift} gives
+\[
+ 2H=\sum_h w_h\sum_k\left(w_k A_k+w_iw_j C_k+
+             w_k\sum_{a\in I}\alpha_{ak}w_{ak}\psi(v_{ak})\right).
+\]
+An unused vertex or an extension of a mark gives two choices
+of $h$. For an unmarked path of length two, its opposite edge
+contributes once and its own two edges contribute one half each.
+
+For each contact $b$, the quadratic form
+\[
+ Q_k(v_b)=w_k\psi(v_b)+2t_b^2+
+  \frac{w_k}{D_k-w_k}\big((0,d_j,d_i,w_k,2)v_b\big)^2
+\]
+is positive semidefinite by \eqref{eq:sos}. The last square
+with its coefficient is at most
+$\tfrac14\sum_l w_l B_{\{h,b,l\}}^2$, by the same contact
+count as in \eqref{eq:sum} and Cauchy--Schwarz. Here $l$ joins
+$i$ or $j$ to $I\cup\{k\}$, with edges impossible on the cycle
+contributing zero. Indeed the two sums of available attachment
+weights are at most $m_i+w_j$ and $m_j+w_i$, and
+$D_k-w_k\ge w_k(m_i+w_j+m_j+w_i)$.
+Therefore, after using these squares and
+$2t_b^2$ with multipliers $w_h\alpha_b w_b$, we have for each $k$
+the lower bound
+\[
+ \sum_{a\in I}\alpha_b w_b Q_k(v_b)
+ \ \ge\ \frac{Q_k(v_k)}{\sum_{a\in I} w_b/\alpha_b}
+ \ \ge\ \frac{w_k\psi(v_k)+2t_k^2}{2m_k}.
+\]
+The first inequality is Cauchy--Schwarz for the seminorm given by
+$Q_k$, with weights $\alpha_b w_b$. The last step uses
+$Q_k(v_k)\ge0$ before dropping its last square.
+
+We next use the remaining squares with three path components.
+For fixed $h$, select two or three further edges from the contacts
+to $I$ and edges among $1,2,3$. Require that they form paths
+extending the distinguished edges, each path of further edges
+meeting $I$ at just one end. In units of the doubled difference
+$2\Delta_{ef}$, assign coefficient $1/2$ for each choice of $h$,
+increasing it to one when all three further edges are contacts.
+
+Here are the multiplicity checks. A two-edge set has already
+received coefficient $2$ for one choice of $h$ or coefficient $1$
+for each of two choices. In a three-edge set with at most two
+edges disjoint from both marks, at most two can serve as $h$.
+The earlier use for $Q_k$ costs at most $2(1+1/2)/4$ in total,
+since at most one of the other edges can be a contact to a mark
+when there are two choices. With one choice the cost is at most
+$2/4$. If all three edges avoid the marks, they must form one
+path. There are four orders of extending the anchor, each
+costing $1/8$, leaving $3/2$ for its three choices. A four-edge
+set has no earlier charge. Only the edges in its path avoiding
+both marks can serve as anchors. With four edges on this path,
+no anchor has three contacts. With three edges, only the middle
+one can have three contacts. With at most two edges the bound is
+immediate. Thus the charge is always at most two.
+
+Each of the new groups of squares is bounded below by
+Cauchy--Schwarz, summing over the ends in $I$ of the specified
+contacts, with signs given by the original distinguished edges.
+For example, if two contacts at $i,j$ are required, a pair
+of incompatible choices contributes zero, and the sum of the
+products of their activities is at most $m_i m_j$. Thus the
+square of the weighted sum divided by $m_i m_j$ is a lower
+bound for the weighted sum of squares. Put
+\[
+ J_k=4(d_k V_k+R)+2(w_i W_i+w_j W_j)+
+          w_iw_j U_k+w_k(d_k U_k+W_k).
+\]
+This is the weighted sum after omitting $w_h$. Each cycle is
+counted with the product of the numbers of contacts available at
+$i,j$. For instance a singleton at each gives four choices and
+the segment $ij$ gives one. Similarly, for three contacts the
+sum is $J_*=8R+2\sum_k w_k W_k$. If the edge $ij$ is required
+with a contact at $l\in\{i,j\}$, write $r$ for the other endpoint.
+After omitting the required activity $w_k$, the sum is
+$d_k U_k+W_k+w_l U_r$, according as $k$ is unused, isolated in a
+segment or joined to $r$. Requiring also a contact at $k$ changes
+this to $2W_k+w_l U_r$. For a required path $ikj$ with one
+contact at either end, the sum after omitting the two activities
+is just $U_k$.
+
+Including the singleton square for $h$, the resulting lower bound
+for the part of $2\Delta_{ef}$ allocated above is $\sum_h w_h L$,
+where $L$ is a quadratic form in the fourteen sums. In the last line
+$r$ denotes the element of $\{i,j\}$ different from $l$.
+\begin{align*}
+ L={}&2B^2+\frac{J_*^2}{m_1m_2m_3}\\
+ &+\sum_k\left(w_k A_k+w_iw_j C_k+
+       \frac{w_k\psi(v_k)+2t_k^2}{2m_k}+\frac{J_k^2}{2m_i m_j}\right)\\
+ &+\sum_k\sum_{l\in\{i,j\}}
+  \left(\frac{w_k(d_k U_k+W_k+w_l U_r)^2}{2m_l}
+  +\frac{w_k(2W_k+w_l U_r)^2}{2m_l m_k}
+  +\frac{w_iw_j U_k^2}{2m_l}\right).
+\end{align*}
+Lemma~\ref{lem:fourteen} proves that $L$ is positive definite. All squares
+corresponding to entire cycles are unused, so that
+\[
+ 2\left(\Delta_{ef}-
+ \sum_{C\in\mathcal C_{ef}} w^{C\setminus\{e,f\}}Z_{G/C}^2\right)
+ \ \ge\ \sum_h w_h L_h\ \ge\ 0 ,
+\]
+where $L_h$ is the displayed form for the chosen $h$.
+\end{proof}
+
+\begin{lemma}\label{lem:fourteen}
+The form $L$ is positive definite for all $m_i,w_i>0$.
+\end{lemma}
+\begin{proof}
+We give the exact finite calculation. Let $G$ be the symmetric
+matrix of $6L$, in the order $F,X,U,V,W,R$ with increasing
+indices within each group. Apply successively for $k=1,2,3$
+the simultaneous substitutions
+\[
+ X_k\gets X_k-m_k F,\quad V_i\gets V_i-m_k X_j,\quad
+ V_j\gets V_j-m_k X_i,\quad W_k\gets W_k-m_k U_k,\quad
+ R\gets R-m_k V_k .
+\]
+These are triangular with determinant one. In the transformed
+matrix the row sums of absolute values of Laurent coefficients,
+in the six groups above, are respectively
+\[
+ 16104,\quad 13356,\quad 4932,\quad 9204,\quad 2415,\quad 6096.
+\]
+For clarity, these counts are obtained by expanding products of
+linear forms in $6L$, assigning half each mixed coefficient to
+the two symmetric positions and collecting exponents. In the same
+expansion, positive powers of $m_k$ occur only in the principal
+block $F,X_i,X_j,U_k,V_k$, and negative powers only in the
+complementary principal block. Their exponents are $1,-1$
+respectively. The degree in $w_k$ at position $a,b$ is at most
+$2-\one_{a\in S_k}-\one_{b\in S_k}$ with
+$S_k=\{V_k,W_i,W_j,R\}$.
+Thus $P=(m_1m_2m_3)^9\det G$ has integral coefficients, degree
+at most fourteen in each $m_k$ and twenty in each $w_k$.
+Indeed the possible positive and negative exponents of each
+$m_k$ in a determinant term are bounded by $5$ and $9$ in absolute
+value. The four indices in $S_k$ lower the bound $28$ on the
+$w_k$ degree by eight. The product of the fourteen row sums bounds
+the sum of the absolute coefficients of the determinant, since
+dropping the distinct-column condition only enlarges the bound.
+This product is less than $2^{190}$.
+
+Evaluate the determinant on the Cartesian grid $1,\ldots,15$
+in each $m_k$ and $1,\ldots,21$ in each $w_k$, then multiply by
+the monomial in $P$. Permuting the three pairs $(m_k,w_k)$
+preserves the determinant. Interpolate by the univariate Lagrange
+formula successively in the six variables. All operations may be
+performed modulo each of the seven primes $10^9+r$ for
+$r=7,9,21,33,87,93,97$, recovering each coefficient as the
+centered residue modulo their product, which exceeds $2^{191}$. The resulting polynomial
+has $6\,343\,618$ nonzero coefficients in $1\,068\,576$ orbits,
+of which $630$ coefficients in $128$ orbits are negative.
+
+For every negative coefficient exactly one $m$ exponent is at
+least six, the other two being at most three. With $m_k$ the
+unique such variable, group the terms by the three $m$ exponents,
+the exponent of $w_k$ and the sum $b$ of the two other $w$
+exponents. This gives $438$ disjoint groups containing a negative
+coefficient, or $114$ up to permutations. For each such group
+write the remaining binary form as
+$\sum_{a=0}^b c_a w_i^a w_j^{b-a}$. For every $0\le r\le b$,
+both sums
+\[
+ \sum_{a=r}^b\binom ar c_a,\qquad
+ \sum_{a=r}^b\binom ar c_{b-a}
+\]
+are nonnegative, as checked by integer addition on the interpolated
+coefficients, taking $c_a=0$ when $a$ or $b-a$ exceeds twenty.
+For example, the group with $m$ exponents $(6,2,1)$, $w_1$
+exponent $2$ and $b=33$ has binary factor
+\[
+ 7703510787293184\,w_2^{14} w_3^{15}(w_2^2-w_3^2)^2.
+\]
+In general the two lists of sums are precisely the coefficients after putting
+the larger of $w_i,w_j$ equal to the smaller plus a nonnegative
+increment. Thus each group is nonnegative. The polynomial has a
+positive coefficient with all three $m$ exponents below six,
+hence outside the groups. It follows that $P>0$.
+At all six activities equal to one the transformed matrix has
+fourteen positive Gaussian pivots and determinant
+$151176876040250938361115842877849600000$.
+Since the determinant never vanishes on the connected positive
+orthant, the inertia is constant. This proves the lemma.
+\end{proof}
 
 \section{An arbitrary number of vertices}\label{sec:arbitrary}
 

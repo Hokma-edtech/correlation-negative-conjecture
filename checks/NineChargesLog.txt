@@ -1,0 +1,6 @@
+Sign comparisons: 103040 over 4810 anchor and set pairs
+All signed contact and forest extension identities agree.
+Contact vectors: 18 singleton monomials: 14144
+Four-path sets with coefficient two: 105
+Charged sets of sizes 2, 3, 4: [150, 900, 2100]
+Total charged sets: 3150 maximum charge: 16/8

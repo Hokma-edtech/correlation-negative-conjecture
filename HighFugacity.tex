@@ -46,6 +46,8 @@ for two separated harmonic triples attached to four common
 vertices whenever the marks lie on a common cycle.
 More generally, for fixed $d\ge6$, any violation
 with $n\le2k+d$ already occurs with $n\le\max(d+4,3d-10)$.
+For $d=7$ we reduce a possible violation to two configurations
+of voltage supports on eleven vertices.
 Our proof of Kortchemski's large-fugacity theorem by harmonic
 extension produces a sequence of interfaces and gives the sharp
 lower bound $4k+2$ on the number of edges in the block. We establish
@@ -123,8 +125,11 @@ For example, the vanishing of the constant and linear terms in
 $1/\lambda$ suffices on ten vertices. More generally, a failure
 with $n\le2k+d$ for any fixed integer $d\ge7$ would already
 occur with $n\le\max(d+4,3d-10)$ (Theorem~\ref{thm:finite}).
-For $d=7$ this leaves only nine vertices with $k=1$ or eleven
-with $k=2$.
+For $d=7$, the nine-vertex bound of \cite[Theorem~5.3]{Eight}
+for disjoint marks and the incident-edge result of
+\cite[Theorem~1.2]{Purbhoo} leave only eleven vertices with $k=2$.
+Corollary~\ref{cor:seven} restricts the sizes of the two voltage
+supports and the vertices between them to two possibilities.
 
 When $k\ge1$, solve the electrical network equations with
 conductances $w$ and unit current across $e$. Ground one endpoint
@@ -3099,13 +3104,6 @@ the positive coefficient in the proportional merging formula
 of Proposition~\ref{prop:smaller}.
 \end{proof}
 
-In particular, a nine-vertex block with $k=1$ satisfies the
-sign whenever one of its voltage supports has size at most three.
-A pair has proportional exterior rows. For a triple the voltage
-normalization in Proposition~\ref{prop:three-three} gives
-\eqref{eq:one-sided-harmonic} with equality, independently of
-the number of neighbours.
-
 \begin{proof}[Proof of Theorem~\ref{thm:frontier}]
 Take $d=6$ and choose a minimum violation as in
 Theorem~\ref{thm:finite}. Theorem~\ref{thm:slack} forces
@@ -3124,6 +3122,57 @@ $X,rX+sY,Y$ with $r=s+t$, and harmonicity at its third
 vertex gives $rp-q=s(p+q+y)$. These relations persist at
 every common scale. Corollary~\ref{cor:two-centres} now gives
 strictly negative covariance, a contradiction.
+\end{proof}
+
+\subsection{The next size bound}
+
+The preceding proof uses the cycle bound on eight vertices.
+For the next step we use the sign on nine vertices. This follows
+from \cite[Theorems~1.1 and~5.3]{Eight} for disjoint marks and
+\cite[Theorem~1.2]{Purbhoo} for incident marks.
+
+\begin{corollary}\label{cor:seven}
+On a block of at most ten vertices with $k\ge1$, the sign holds
+at every positive scale if either voltage support has at most
+three vertices. If a violation exists with $n\le2k+7$, there is
+one with $n=11$ and $k=2$. In a smallest such violation, put
+$S=V\setminus(D\cup F)$. No edge joins $D$ to $F$, and, up to
+interchanging the marks,
+\[
+ (|D|,|S|,|F|)\in\{(3,4,4),(4,3,4)\}.
+\]
+In the first case all four vertices of $S$ have neighbours in $D$,
+and at least three have neighbours in $F$. In the second case
+each vertex of $S$ has neighbours on both sides.
+\end{corollary}
+\begin{proof}
+An exterior neighbour of a voltage support has voltage zero.
+If the support consists of the two marked endpoints, its
+attachment rows are proportional and Lemma~\ref{lem:twins}
+applies. On a support of size three, normalize as in the proof of
+Proposition~\ref{prop:three-three}. Harmonicity at the exterior
+vertices and at the third vertex gives \eqref{eq:one-sided-harmonic}
+with equality. The other mark belongs to the exterior.
+Theorem~\ref{thm:two-centres} would therefore transfer a violation
+on at most ten vertices to at most nine. This proves the first
+claim.
+
+Now choose a violation minimizing $n$ in the stated range.
+The proof of Theorem~\ref{thm:finite} gives $k\le2$.
+The nine-vertex result and Theorem~\ref{thm:frontier} force
+$n=2k+7=11$. As in the proof of Theorem~\ref{thm:frontier},
+$D$ and $F$ are disjoint and no edge joins them. Each contains
+at least three vertices and has at least three exterior
+neighbours, all in $S$. A support of size three has at least
+four exterior neighbours by Theorem~\ref{thm:remove-triple}
+and minimality. If both supports were triples, the first
+application of Theorem~\ref{thm:two-centres} would leave the
+other triple and its attachments unchanged, with its new
+opposite mark in the exterior. A second application would
+give a violation on at most nine vertices. Thus if one support
+is a triple, the other has size at least four, and the only
+possible sizes are $(3,4,4)$. Otherwise the sizes are $(4,3,4)$.
+The neighbour assertions follow from the same counts.
 \end{proof}
 
 \section{A bound in terms of edges outside a cycle}\label{sec:outside}
