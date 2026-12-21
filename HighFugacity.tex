@@ -101,7 +101,8 @@ vertices \cite{Erickson}. The remaining nine-vertex case has a
 three-vertex separator. We split each marked derivative into two
 directions and compare the two sides by a sum of squares. A finite
 calculation with integer coefficients verifies the inequalities
-for the directions on one side.
+for the directions on one side. Proposition~\ref{prop:four-cap}
+gives a further family that includes a ten-vertex block with $k=2$.
 
 There are two other ways in which local structure yields information
 at finite activities. First, Theorem~\ref{thm:decorated-chain} allows
@@ -1815,6 +1816,145 @@ just treated. This contradicts Theorem~\ref{thm:nine}.
 In particular a counterexample in a common block must satisfy
 $n\ge 2k+6$. This restriction still allows arbitrarily large blocks
 with small $k$.
+
+
+\subsection{A four-vertex interior beyond the size bound}
+
+The comparison in Proposition~\ref{prop:two-tables} can apply even
+when balancing two rates would destroy the condition $Q(v)\ge0$.
+Here is a family on the other side of the bound in
+Theorem~\ref{thm:slack}. Use terminals $1,2,3$ and interior vertices
+$A,B,C,D$. Mark $AB$. In the order $A,B,C,D$ give the attachments
+to the terminals the rows
+\[
+ \lambda(0,0,3),\qquad \lambda(4,3,17),\qquad
+ \lambda(2,2,0),\qquad \lambda(0,33,33).
+\]
+The only other interior edges are $AC$ and $BD$, of activities
+$2\lambda$ and $33\lambda/16$, respectively.
+
+\begin{proposition}\label{prop:four-cap}
+For every $\lambda>0$ this network can be joined at its three
+terminals to any one side of Proposition~\ref{prop:three-three},
+or to another copy of itself with an independent scale and any
+permutation of terminals. The marked edges have nonpositive
+covariance for all choices of their own activities and of the
+three direct terminal activities.
+\end{proposition}
+\begin{proof}
+Use pair order $13,23,12$. Scale both tables by $16$ and write
+$U=(n,x,y,z,r)$, $V=(m,X,Y,Z,R)$. The entries in the following
+array are coefficients in ascending powers of $\lambda$.
+\[
+\begin{array}{c|rrrrrrr}
+ &0&1&2&3&4&5&6\\ \hline
+ n&16&1617&41987&293124&736164&0&0\\
+ x&0&0&1088&88392&751636&2378376&0\\
+ y&0&0&18240&695784&5274804&14157000&0\\
+ z&0&0&256&25364&304524&1019304&0\\
+ r&0&0&0&3264&1954016&19805176&68633136\\ \hline
+ m&16&1617&40835&198198&0&0&0\\
+ X&0&0&1280&100436&640332&0&0\\
+ Y&0&0&18384&708356&3811500&0&0\\
+ Z&0&0&256&25236&274428&0&0\\
+ R&0&0&0&3840&2221520&18478152&0
+\end{array}
+\]
+For example, to obtain either table, first delete or contract
+$AB$. For each subset of $\{AC,BD\}$ contract its edges and
+multiply by their activities. Sum the attachment rows within each
+contracted vertex and multiply their star tables as in
+Lemma~\ref{lem:balanced-arm}. The four contributions give the
+indicated table after scaling.
+
+Define $a,\ldots,j$ from $U\wedge V$ as before. Set
+\[
+ N=a(d+c)+e(a+c)+f(a+b),\quad E=ag+ef,\quad
+ T=aN+(a+b)E .
+\]
+Multiplication of the rows above gives nonnegative coefficients
+in each of the following polynomials, with the indicated numbers
+of nonzero terms.
+\[
+ \begin{array}{c|rrrrrrrrrr}
+ & a&b&-c&-e&-f&a+c&b+c&Q(v)&N&T\\ \hline
+ &6&6&5&5&5&6&6&11&11&17
+ \end{array}
+\]
+Hence $v=(a,b,c)$ has $c<0$ and satisfies the pair and quadratic
+conditions. Take $\tau=x/(na)$. Then $P=(0,-e/a,-f/a)\ge0$, so
+this is a minimizing shift. In the notation of
+Proposition~\ref{prop:two-tables}, $H=a+b$, $aD=N$ and
+$-a^2\sigma_*=E$. Consequently
+\[
+ a^2(D-H\sigma_*)=T\ge0.
+\]
+This verifies \eqref{eq:two-tables} directly. The other side has
+either the same property or the decomposition used in
+Theorem~\ref{thm:nine}.
+\end{proof}
+
+At $\lambda=1$ the polynomial $L=x(b+c)+yc$ of
+Lemma~\ref{lem:balanced-arm} equals $-2983731656802336$.
+In particular the change $a\mapsto bx/y$ would give
+$Q_0=bL/y<0$. The failure concerns only that change of direction.
+
+Join this interior to the opposite side in the example following
+Corollary~\ref{cor:arm-test}, scaling the weights of that side
+by $\lambda$. Use no direct terminal edges. The resulting graph
+has ten vertices and remains connected on removal of any one vertex.
+We compute its order of cancellation below.
+
+\paragraph{Varying the fourth row.}
+In Proposition~\ref{prop:four-cap} one may replace the last row
+by $\lambda(0,w,w)$ and the activity of $BD$ by
+$2\lambda w/(w-1)$ for every $w\ge2$. Each copy may use its own
+value of $w$. To check this, put $u=w-2$ and replace the scaling
+factor $16$ on both tables by $w-1$. In the preceding enumeration,
+if $m$ of the two terminal edges from $D$ occur, their contribution
+together with the scaling factor and the edge $BD$ is
+\[
+ \lambda^m(2+u)^m
+ \begin{cases}
+  1+u,&BD\ \text{absent},\\
+  2\lambda(2+u),&BD\ \text{present}.
+ \end{cases}
+\]
+All other weights are unchanged. The resulting polynomials in
+$\lambda,u$ have nonnegative coefficients in the following cases.
+The second row counts nonzero coefficients.
+\[
+ \begin{array}{c|rrrrrrrrr}
+ &a&b&-e&-f&a+c&b+c&Q(v)&N&T\\ \hline
+ &27&27&29&22&27&27&89&89&200
+ \end{array}
+\]
+In $-c$ the only negative coefficient is $-256$ at
+$\lambda^6u^4$. The adjacent powers $\lambda^5u^4$ and
+$\lambda^7u^4$ have coefficients $64$ and $9984$. These three
+terms sum to $64\lambda^5u^4((1-2\lambda)^2+152\lambda^2)$.
+Thus $c\le0$ and the same argument applies.
+
+
+In fact the ten-vertex example above has $k=2$ for every $w\ge2$.
+To see this, join the two tables just obtained to the same
+opposite side as before. For clarity, write $[a_0,\ldots,a_j]$
+for $\sum_i a_i\lambda^i$. The five entries on the opposite side
+in the order $0,13,23,12,4$ are
+\begin{align*}
+ U'&=\big([1,35,260,676],P,P,[0,0,20,268,936],[0,0,0,288,3192,13104]\big),\\
+ V'&=\big([1,35,182],R,R,[0,0,20,252],[0,0,0,336,3528]\big),
+\end{align*}
+where $P=[0,0,72,660,2184]$ and $R=[0,0,84,588]$.
+Taking the negative determinant of the four compatible sums
+and restoring the factor $(w-1)^{-2}$ gives
+\begin{align*}
+ [\lambda^{16}]\Delta_{ef}&=[\lambda^{15}]\Delta_{ef}=0,\\
+ [\lambda^{14}]\Delta_{ef}
+ &=\frac{389376\,w^3}{(w-1)^2}
+   (289u^3+13924u^2+318125u+586730)>0 .
+\end{align*}
+This proves the assertion by \eqref{eq:ray}.
 
 \section{A bound in terms of edges outside a cycle}\label{sec:outside}
 We give an activity test independent of the order of cancellation.

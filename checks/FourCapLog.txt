@@ -1,0 +1,6 @@
+Both scaled tables match FourCap.lean coefficient by coefficient.
+One ten-vertex block. Rayleigh coefficients at degrees 16, 15, 14: 0 0 443282666153184
+Order k = 2. All coefficients from degree 4 to degree 14 are positive.
+All ten two-variable inputs match FourCapFamily.lean.
+Two parameters checked from forest counts. Final polynomial: 200 positive coefficients.
+Ten-vertex family: degree 14 for every w >= 2. Leading polynomial verified.

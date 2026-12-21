@@ -37,6 +37,7 @@ The index is the number of boundary enlargements before the voltage across $f$ b
 | Proposition 10.4 and Corollary 10.5 | [TerminalCap](TerminalCap.lean) proves the derivative test from direct and star probe inequalities. The two candidate parameter values are justified on paper. [CutCheck.py](CutCheck.py) checks the worked example with a negative derivative, including the exact margin 8848/37179. |
 | Proposition 10.6 | [Nine](Nine.lean) checks translation, the two square identities, bounds on their linear terms and the final sign implication. [Average](Average.lean) constructs the convex mixtures and proves the comparison from the estimates on the individual directions. The identification of the directions, permutations and partition compatibility are on paper. |
 | Lemma 10.7 and Theorem 10.8 | [BalancedArm](BalancedArm.lean) proves the two sign cases from scalar coefficient hypotheses. [BalancedArm.cpp](BalancedArm.cpp) verifies those polynomial signs using integer arithmetic with exponent and overflow checks. Its [calculation](checks/BalancedArmLog.txt) is separate from Lean. [NineCheck.py](NineCheck.py) compares the four summands with independent forest counts on [36 weighted instances](checks/NineLog.txt). The reduction from graphs to these statements and the proof of Theorem 1.2 are not formalized end to end. |
+| Proposition 10.9 | The comparison also handles a four-vertex interior for every scale $\lambda>0$ and every parameter $w\ge2$. [FourCap](FourCap.lean) checks the coefficient lists in the Lean kernel, proves the polynomial evaluation rules and verifies failure of the balancing step at scale one for $w=33$. [FourCapFamily](FourCapFamily.lean) checks the two-variable coefficients, the square identity and the leading term in the extension. [FourCapCheck.py](FourCapCheck.py) reconstructs both sets of Lean inputs from the graph and [checks](checks/FourCapLog.txt) a family of ten-vertex blocks with $k=2$ for all $w\ge2$. This family lies at $n=2k+6$. The full range $n\le 2k+6$ is unresolved here. |
 | Theorem 11.1 | [Outside](Outside.lean) proves the marked series identity, the counting bound and the scalar estimates given the block inequalities. Path switching and the injection are on paper. [OutsideCheck.py](OutsideCheck.py) tests [279,670 coefficients](checks/OutsideLog.txt) across 6,921 marked blocks and the grouped forest inequality for all spanning forests of each contracted example. |
 | Independent counts | [HighActivityCheck.py](HighActivityCheck.py) compares electrical propagation with exact forest counts in [8,777 labelled cases](checks/HighActivityLog.txt) through six vertices, four chains of complete graphs and two networks with rational weights. [LayerCheck.py](LayerCheck.py) checks all [25 transition polynomials](checks/LayerLog.txt) by enumerating the 512 subsets of a bipartite cut for each input state. It also checks the ten-vertex example, whose Rayleigh difference has degree 13 and leading coefficient 810000. |
 
@@ -216,7 +217,7 @@ The theorem [FourResponse.cycle_negative](FourResponse.lean) starts with the fou
 
 Theorem 20.1 uses the three-terminal bound and constrained optimization on paper. Lean checks the contradiction between the one-sided derivative and the fixed-total quadratic coefficient. The theorem [DirectPair.graph_iff](DirectPair.lean) takes the remaining two free edge weights in homogeneous coordinates. [EightVertices.all_six](EightVertices.lean) checks the six signs from the supplied integer tables. Python computes the tables from the graph. Passage to real activities uses continuity.
 
-The audit builds 113 Lean files and prints the axiom dependencies of 719 distinct declarations. They use at most `propext`, `Classical.choice` and `Quot.sound`. The exact graph examples include [12 forests](ForestPinCheck.py), [14 unicyclic interiors](CycleCheck.py), [four cacti with nonzero correction](CactusCheck.py) and [two-pole and vertex-sum checks](TerminalCheck.py).
+The audit builds 115 Lean files and prints the axiom dependencies of 735 distinct declarations. They use at most `propext`, `Classical.choice` and `Quot.sound`. The exact graph examples include [12 forests](ForestPinCheck.py), [14 unicyclic interiors](CycleCheck.py), [four cacti with nonzero correction](CactusCheck.py) and [two-pole and vertex-sum checks](TerminalCheck.py).
 
 ## Reproduction
 
@@ -274,6 +275,7 @@ python3 HighActivityCheck.py
 python3 LayerCheck.py
 python3 CutCheck.py
 python3 NineCheck.py
+python3 FourCapCheck.py
 c++ -std=c++17 -O3 BalancedArm.cpp -o /tmp/BalancedArm
 /tmp/BalancedArm
 python3 OutsideCheck.py
@@ -285,7 +287,7 @@ pdflatex -halt-on-error ForestCorrelations.tex
 pdflatex -halt-on-error ForestCorrelations.tex
 ```
 
-[Verification logs](checks/) include the Lean audit and outputs from the 50 Python programs and the C++ coefficient check. No numerical optimizer or graph sample is used in the interval covering proof.
+[Verification logs](checks/) include the Lean audit and outputs from the 51 Python programs and the C++ coefficient check. No numerical optimizer or graph sample is used in the interval covering proof.
 
 ## Related documents
 

@@ -1,3 +1,5 @@
+import FourCapFamily
+import FourCap
 import Average
 import BalancedArm
 import Nine
@@ -859,3 +861,21 @@ import OrientedStar
 #print axioms Average.shared_charge
 #print axioms Average.split_charge
 #print axioms Average.disjoint_charge
+
+#print axioms FourCap.signs
+#print axioms FourCap.quadratic
+#print axioms FourCap.comparison
+#print axioms FourCap.obstruction
+#print axioms FourCap.add_val
+#print axioms FourCap.neg_val
+#print axioms FourCap.scale_val
+#print axioms FourCap.mul_val
+#print axioms FourCap.val_nn
+#print axioms FourCap.margin
+
+#print axioms FourCapFamily.rates
+#print axioms FourCapFamily.remainder_c
+#print axioms FourCapFamily.quadratic
+#print axioms FourCapFamily.comparison
+#print axioms FourCapFamily.adjacent
+#print axioms FourCapFamily.degree

@@ -111,6 +111,8 @@ Checking ContractMatching.lean
 Checking Nine.lean
 Checking BalancedArm.lean
 Checking Average.lean
+Checking FourCap.lean
+Checking FourCapFamily.lean
 Checking Audit.lean
 'ForestReduction.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestReduction.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -831,3 +833,19 @@ Checking Audit.lean
 'Average.shared_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Average.split_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Average.disjoint_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCap.signs' does not depend on any axioms
+'FourCap.quadratic' does not depend on any axioms
+'FourCap.comparison' does not depend on any axioms
+'FourCap.obstruction' does not depend on any axioms
+'FourCap.add_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCap.neg_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCap.scale_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCap.mul_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCap.val_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCap.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCapFamily.rates' does not depend on any axioms
+'FourCapFamily.remainder_c' does not depend on any axioms
+'FourCapFamily.quadratic' does not depend on any axioms
+'FourCapFamily.comparison' does not depend on any axioms
+'FourCapFamily.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCapFamily.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
