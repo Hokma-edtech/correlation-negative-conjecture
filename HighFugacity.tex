@@ -38,7 +38,7 @@ We study the covariance of two edge indicators in a random unrooted
 spanning forest with edge activities $\lambda w_g$. For edges on a
 common cycle, let $k$ be the order of vanishing of their covariance
 at $\lambda=\infty$. We prove nonpositive covariance at every
-positive fugacity when their common block has at most $2k+4$ vertices.
+positive fugacity when their common block has at most $2k+5$ vertices.
 Our proof of Kortchemski's large-fugacity theorem by harmonic
 extension produces a sequence of interfaces and gives the sharp
 lower bound $4k+2$ on the number of edges in the block. We establish
@@ -90,17 +90,18 @@ conjecture simultaneously for all sufficiently large $\lambda$.
 We also obtain a criterion for the sign on the entire ray.
 
 \begin{theorem}\label{thm:slack}
-With $n,k$ as in Theorem~\ref{thm:main}, if $n\le 2k+4$, then
+With $n,k$ as in Theorem~\ref{thm:main}, if $n\le 2k+5$, then
 $\Cov_{\lambda w}(X_e,X_f)\le0$ for every $\lambda>0$.
 \end{theorem}
 
-For instance, in a block on ten vertices this applies as soon as
-the terms of orders $1,\lambda^{-1},\lambda^{-2}$ in the covariance
-all vanish. The proof uses
-Erickson's result for graphs on at most seven vertices \cite{Erickson}
-and an argument with five terminal partitions.
-Proposition~\ref{prop:three-three} reduces the next case
-$n\le 2k+5$ to one explicit family on nine vertices.
+For instance, in a block on nine vertices it suffices that
+the constant and linear terms in $1/\lambda$ vanish.
+The proof uses Erickson's result for graphs on at most seven
+vertices \cite{Erickson}. The remaining nine-vertex case has a
+three-vertex separator. We split each marked derivative into two
+directions and compare the two sides by a sum of squares. A finite
+calculation with integer coefficients verifies the inequalities
+for the directions on one side.
 
 There are two other ways in which local structure yields information
 at finite activities. First, Theorem~\ref{thm:decorated-chain} allows
@@ -656,8 +657,7 @@ Then an edge in the first layer and a distinct edge in the last
 layer have nonpositive covariance.
 \end{theorem}
 
-We give the proof in detail since it supplies the last case of
-Theorem~\ref{thm:slack}. Pad each layer to three vertices by adding
+We use this result in the proof of Theorem~\ref{thm:slack}. Pad each layer to three vertices by adding
 isolated vertices. The five partitions of a layer have basis
 vectors $u_0$ for the discrete partition, $u_1,u_2,u_3$ for the
 single pairs $12,13,23$ in that order, and $u_4$ for the connected
@@ -1130,7 +1130,10 @@ then reduces the vertex count.
 \end{proof}
 
 \section{A criterion for all positive fugacities}
-\begin{proof}[Proof of Theorem~\ref{thm:slack}]
+\begin{proposition}\label{prop:smaller}
+The conclusion of Theorem~\ref{thm:slack} holds for $n\le 2k+4$.
+\end{proposition}
+\begin{proof}
 It suffices to work in the common block. Parallel edges may be
 merged by summing their weights. If the marks belong to the same
 parallel class the sign is immediate. Otherwise merging preserves
@@ -1238,9 +1241,11 @@ coefficient in \eqref{eq:ray} is $810000$.
 
 \section{One additional vertex}\label{sec:additional}
 
-The next reduction controls a larger range of the index. The
-following two lemmas will allow us to remove an end pair completely
-and to stop the three-terminal recursion at a general graph.
+To pass from Proposition~\ref{prop:smaller} to Theorem~\ref{thm:slack}
+we first reduce a possible failure to a family on nine vertices.
+The first two lemmas remove an end pair or stop the recursion at
+a three-vertex boundary. We then compare the two sides of the
+remaining separator directly.
 
 \begin{lemma}\label{lem:twins}
 Suppose the two ends $a,b$ of a mark have proportional activities
@@ -1253,7 +1258,7 @@ for all $\theta>0$.
 \begin{proof}
 If all $x_i$ vanish the mark is independent of $f$.
 By the merging argument in
-Theorem~\ref{thm:slack}, it suffices to show
+Proposition~\ref{prop:smaller}, it suffices to show
 $\partial_c\partial_{w_f}\log W(c)\le0$
 for the graph with a
 single extra vertex of incident activities $cx_i$. Write
@@ -1347,7 +1352,7 @@ An absent edge has activity zero.
 \begin{proof}
 Take a smallest failure within the stated range, merging parallel
 classes as before. The argument using pair boundaries in
-Theorem~\ref{thm:slack} applies unchanged with three units of
+Proposition~\ref{prop:smaller} applies unchanged with three units of
 excess. In particular, no intermediate boundary is a pair,
 in either orientation of the construction. We have $n\ge8$ and
 $k\ge2$ by Erickson's theorem.
@@ -1356,7 +1361,8 @@ Write $D$ for the support of the voltage across $e$ grounded at
 an endpoint of $f$, and $F$ for its counterpart across $f$
 grounded at an endpoint of $e$. Thus $D$ is the first enlarged
 interior. The latter voltage vanishes on every $S_j$, $0\le j<k$,
-and throughout the corresponding interiors, by harmonicity.
+and throughout the corresponding interiors by harmonicity, since
+each contains the grounded endpoint of $e$.
 It follows that
 \[
  |D|+3(k-1)+|F|
@@ -1366,7 +1372,7 @@ It follows that
 Both supports contain at least two vertices, whence $k\le4$.
 
 A support of size two gives proportional activities to the
-exterior by harmonicity, as in Theorem~\ref{thm:slack}.
+exterior by harmonicity, as in Proposition~\ref{prop:smaller}.
 For $k=2$ a single such pair suffices, since
 Lemma~\ref{lem:twins} leaves tests on at most seven vertices.
 For $k=3$, if both supports are pairs, apply that lemma twice.
@@ -1380,7 +1386,7 @@ some order. Orient the construction from the pair. For $k=4$
 both sizes must be two. In either case equality holds throughout
 the count. Thus from the initial pair through $S_{k-1}$
 every intermediate layer is a triple and every crossing has rank
-one, by the dimension argument of Theorem~\ref{thm:slack}.
+one, by the dimension argument of Proposition~\ref{prop:smaller}.
 Indeed before reaching $S_{k-1}$ each enlargement adds precisely
 the old boundary to the interior. The graph still to be processed
 has vertex set $S_{k-1}\cup F$ of size at most six, so
@@ -1522,8 +1528,293 @@ $y(L)=z(L)=41/243$. The right side of \eqref{eq:arm-test}
 exceeds the left by $8848/37179$. Thus the sign holds for every
 $w>0$ and all activities on the other side.
 
-The tests in this section do not yet decide the whole family
-of Proposition~\ref{prop:three-three}.
+\subsection{A comparison of the two terminal tables}\label{sec:two-tables}
+
+We now give a sufficient condition that can be checked separately
+on the two sides. Write $Q(v)=\sum_{i<j}v_i v_j$ and
+$B(v,w)=Q(v+w)-Q(v)-Q(w)$. Let $U,V$ be the tables on one side
+with the mark absent and required, respectively, omitting the
+weight of the mark. Exclude direct terminal edges from both
+tables. With $n=U_0>0$ write
+\[
+ U/n=(1,p,Q(p)+\sigma),\qquad nV-V_0U=(0,v,d).
+\]
+These replacements preserve $U\wedge V$. In fact, writing
+$C_h$ for the bilinear form that sums compatible partitions with
+direct terminal activities $h$, the expression
+\[
+ C_h(V,U')C_h(U,V')-C_h(U,U')C_h(V,V')
+\]
+is alternating in $U,V$ and in $U',V'$. Assume $Q(v)\ge0$,
+all pair sums of $v$ are nonnegative and $v\ne0$. Put
+\[
+ u=\max(0,-\min_i v_i),\quad H=\sum_i v_i+u,\quad
+ \tau=\min_{v_i>0}p_i/v_i,\quad P=p-\tau v .
+\]
+Thus $H>0$, $P\ge0$ and $P_i=0$ for an index $i$ attaining the
+minimum. For the other two indices $j,l$ define
+\[
+ D=d-B(P,v)-u,\qquad
+ \sigma_* = Q(p)+\sigma-\tau d-Q(P),\qquad
+ R_i=\frac{P_jP_l}{P_j+P_l},
+\]
+with the quotient set to zero when its denominator vanishes.
+
+\begin{proposition}\label{prop:two-tables}
+The determinant of the four compatible sums, with the unmarked
+state first on both sides, is nonpositive for pairs of real tables
+of the form
+$(1,p,Q(p)+\sigma),(0,v,d)$, provided that on each side
+$p\ge0$, the preceding hypotheses hold and
+\begin{equation}\label{eq:two-tables}
+ D\ge0,\qquad
+ \sigma_*\le D/H+(v_i/H)^2 R_i.
+\end{equation}
+Any nonnegative activities on the three terminal pairs are allowed.
+In particular this implies nonpositive covariance for two networks
+meeting only at the terminals, with one mark in each. The assertion
+also applies to nonnegative linear combinations of such exterior
+products, by bilinearity.
+\end{proposition}
+
+\begin{proof}
+Subtract $\tau$ times the second vector from the first. The result is
+$(1,P,Q(P)+\sigma_*)$. This is a determinant operation, so there
+is no requirement that the resulting entries be forest masses.
+Use primes for the second network and write $w=v'$. For the vector
+$h$ of direct activities put
+\[
+ Z=P+P'+h,\qquad L=1+\sum_i Z_i+Q(Z),\qquad
+ F=H+B(Z,v),\qquad F'=H'+B(Z,w).
+\]
+Compatibility of the terminal partitions gives the Rayleigh
+difference in the form
+\begin{equation}\label{eq:bilateral}
+ (F+D)(F'+D')-(L+\sigma_*+\sigma_*')B(v,w).
+\end{equation}
+Indeed two distinct pair states are compatible and give the
+connected partition, which is compatible only with the discrete
+state. The direct edges alone give $(1,h,Q(h))$.
+
+We claim that $0\le B(v,w)\le HH'$ and
+\begin{equation}\label{eq:allocation}
+ FF'-LB(v,w)\ \ge\
+ B(v,w)\big((v_i/H)^2 R_i+(w_{i'}/H')^2 R_{i'}'\big).
+\end{equation}
+Normalize both directions by their respective $H,H'$. Each
+normalized direction is a convex combination of vectors
+\[
+ v(z)_i=-z_jz_l,\qquad \sum_i z_i=0,\qquad \max_i |z_i|=1.
+\]
+Indeed nonnegative directions are mixtures of the coordinate
+vectors, obtained by permuting $(0,1,-1)$ in the parameter $z$.
+If $v/H=(-s,b,c)$ with $s>0$, then $b+c=1$ and $s\le bc$.
+Interpolate between $(0,b,c)$ and $(-bc,b,c)=v(1,-c,-b)$.
+The latter vector agrees with $v/H$ at both positive coordinates.
+Here $F/H=1+B(Z,v/H)$ is affine in the normalized direction.
+
+Consider two such directions $v(z),v(y)$. Set
+$A=|z_1y_2-z_2y_1|$. Their pairing is $A^2$, and the normalized
+first factor is $1+\sum Z_i z_i^2$, since $v(z)_j+v(z)_l=z_i^2$.
+The analogous formula holds for the second. We write the difference
+of the product and $LA^2$ as a nonnegative constant, a square,
+and $\sum_i C_iZ_i$.
+
+If the absolute maxima share a position, simultaneous permutation
+and changes of overall signs give
+$z=(1,p-1,-p)$ and $y=(1,q-1,-q)$ with $p,q\in[0,1]$.
+Then $A=|p-q|$ and the constant, square and coefficient vector are
+\[
+ 1-A^2,\qquad \Big(\sum_i Z_i z_i y_i\Big)^2,\qquad
+ C=(2-A^2,2(1-p)(1-q),2pq).
+\]
+Otherwise take $z=(1,p-1,-p)$ and $y=(q-1,1,-q)$. Here
+$A=p+q-pq\le1$ and $b=1-A=(1-p)(1-q)$. The corresponding terms are
+\[
+ 2Ab,\qquad \Big(\sum_i Z_i z_i y_i-b\Big)^2,\qquad
+ C=\big(p^2(1-q)^2+2Ab,\ q^2(1-p)^2+2Ab,\ p^2q^2\big).
+\]
+Both identities follow by expansion.
+
+For the first side, $\sum C_jP_j$ bounds
+$A^2\max(v(z)_i,0)^2R_i$ from below. In the first case the
+coefficient at the common maximum is at least one, which suffices
+whenever $v(z)_i>0$. In the second case there are two possibilities.
+For $i=2$ use $v(z)_2=p$ and
+$P_1(1-q)^2+P_3q^2\ge R_2$. For $i=3$ use $v(z)_3=1-p$,
+$2Ab\ge A^2 b^2$ and $P_1(1-q)^2+P_2q^2\ge R_3$.
+The same argument applies to the second side with $P'$.
+These bounds use disjoint summands of $\sum C_j Z_j$.
+
+For clarity, fix $y$ while averaging the first bound. Put
+$\alpha=v_i/H$. For the coordinate vector in position $i$ the
+first contribution is at least $R_i$ even without the factor
+$A^2$. In the common-maximum case this follows from the coefficient
+at the maximum. Otherwise $y$ attains its absolute maximum at $i$,
+so $A=1$. Thus the mixture
+of coordinate vectors, before multiplication by its mixture weight,
+gives at least
+$\alpha R_i$, hence at least $\alpha^2 R_i$ times its mean
+pairing. The remaining vector has $v(z)_i=\alpha$, so its bound
+already contains the desired factor. Averaging over $y$ and
+using symmetry for the second bound proves \eqref{eq:allocation}.
+
+Finally $F\ge H$ and $F'\ge H'$ by nonnegativity of the pair sums.
+Hence $DF'\ge (D/H)B(v,w)$, and likewise for $D'F$.
+Together with $DD'\ge0$ this proves the sign in
+\eqref{eq:bilateral}.
+\end{proof}
+
+\subsection{Balancing two rates}
+On one side of Proposition~\ref{prop:three-three}, let $U=(n,x,y,z,r)$
+be $t$ times the five terminal masses at zero marked activity.
+Let $V$ be $t$ times their derivative with respect to this activity.
+Keep the direct terminal edges separate. Write
+\[
+ U\wedge V=(a,b,c,d,e,f,g,h,i,j)
+\]
+in lexicographic order on pairs of indices $0,1,2,3,4$. Relabel
+the terminals first so the pairs $12,13,23$ satisfy
+$a/x\ge b/y\ge c/z$. Each permutation of pairs is induced by a
+permutation of terminals. Here $n$ denotes a mass, and $a,b,c$
+are scalar coordinates. Set
+$p=(x,y,z)/n$, $v=(a,b,c)$ and
+\[
+ Q(v)=ab+ac+bc,\qquad
+ \sigma=r/n-Q(p),\qquad \eta=d-\nabla Q(p)\cdot v.
+\]
+We work first with strictly positive parameters. All pair sums
+of $v$ are positive, as checked below, so $b>0$.
+Decrease $a$ to $a_0=bx/y$ while keeping $p,\sigma,\eta$
+fixed. Put
+\[
+ v_0=(a_0,b,c),\quad Q_0=Q(v_0),\quad
+ \tau=\frac{y}{nb},\quad u=\max(0,-c).
+\]
+Then $p-\tau v_0=(0,0,(bz-cy)/(nb))$ is nonnegative.
+
+\begin{lemma}\label{lem:balanced-arm}
+Let $D_0=\eta+2\tau Q_0-u$ and
+$\sigma_0^*=\sigma-\tau\eta-\tau^2 Q_0$. Then
+$Q_0,D_0\ge0$ and
+\[
+ D_0\ge (a_0+b+\max(0,c))\sigma_0^*.
+\]
+\end{lemma}
+\begin{proof}
+Define
+\begin{align*}
+ L&=x(b+c)+yc,\\
+ J&=nd-(y+z)a-(x+z)b-(x+y)c+L=n\eta+L,\\
+ H_0&=J+L,\qquad H_{-}=H_0+nc,\\
+ W&=ni+(y+z)e .
+\end{align*}
+Direct substitution gives $Q_0=bL/y$ and $nD_0=H_0-nu$.
+Moreover $nb\sigma_0^*=-W$. Indeed the modified connected
+derivative is $d_0=d+B(p,v_0-v)$. Using
+$ne=xb-ya$ and $ni=yd-br$ gives
+$d_0=d+(y+z)(a_0-a)/n=d+(y+z)e/y$.
+Since $Q(p-\tau v_0)=0$, we get
+$\sigma_0^*=r/n-\tau d_0$.
+Thus for $c<0$ we have $nD_0=H_{-}$ and
+\[
+ ny\bigl(D_0-(a_0+b)\sigma_0^*\bigr)=yH_{-}+(x+y)W.
+\]
+
+For $c\ge0$, use $J\ge0$ from the coefficient calculation below.
+Since $\tau Q_0=L/n$, this gives
+$\sigma_0^*=\sigma-\tau J/n\le\sigma$ and $D_0\ge L/n$.
+The discriminant bound
+$p_1p_2p_3\ge\sigma Q(p)+\sigma^2$
+from Proposition~\ref{prop:tangent} implies
+$\sigma\le xy/(n(x+y))$. Thus
+\[
+ (a_0+b+c)\sigma_0^*
+ \le \frac{bx}{n}+\frac{cxy}{n(x+y)}
+ \le \frac{L}{n}.
+\]
+
+Here are the finite coefficient calculations. For a row $R$ put
+\[
+ S(R)=(1+\textstyle\sum_j R_j,R_1R_2,R_1R_3,R_2R_3,R_1R_2R_3).
+\]
+The discrete state acts as the identity, two distinct pair states
+multiply to the connected state, and all other products of
+nondiscrete basis states vanish. With $Z=(s+t)X+sY$ and
+$w=(1+s)q+s\sum_jY_j$, conditioning on internal edges gives
+\begin{align*}
+ U&=t S(X)S(Z)S(Y)+tq S(X)S(Z+Y)
+      +w S(X+Y)S(Z)+wq S(X+Y+Z),\\
+ V&=t S(X+Z)S(Y)+(w+tq) S(X+Y+Z).
+\end{align*}
+Order exponents as $(X_1,X_2,X_3,Y_1,Y_2,Y_3,s,t,q)$.
+For each multiplication use
+$[k](FG)=\sum_{i+j=k}[i]F[j]G$.
+The counts of coefficients of each sign are
+\[
+\begin{array}{c|rrrrrrr}
+ &a+b&L&J&H_0&H_{-}&W&yH_{-}+(x+y)W\\ \hline
+ + &2536&99063&101070&101261&113092&118516&2167256\\
+ - &0&1&0&0&0&276&0
+\end{array}
+\]
+The entries in the last column concern a single polynomial.
+In particular, one must combine the two products before applying
+the sign test. The unique negative coefficient of $L$ is $-1$ at exponent
+$(2,0,1,0,1,1,2,3,0)$. Decreasing or increasing its $s$ exponent
+by one gives coefficients $2$ and $21$. The arithmetic--geometric
+mean inequality absorbs the negative term. Permuting terminals
+gives all three pair sums, and the displayed identities now yield
+the bounds.
+\end{proof}
+
+
+\begin{theorem}\label{thm:nine}
+The two marks in every network of Proposition~\ref{prop:three-three}
+are nonpositively correlated at all admissible activities.
+\end{theorem}
+\begin{proof}
+First suppose that the attachment parameters are strictly positive.
+On each side, in the notation of Lemma~\ref{lem:balanced-arm}, put
+$A=(1,p,Q(p)+\sigma)$. We have
+\[
+ U\wedge V
+ =A\wedge (0,v_0,d_0)
+  +(a-a_0)\,A\wedge(0,1,0,0,p_2+p_3).
+\]
+The second summand accounts for the change in the first pair
+coordinate and the corresponding change in the connected coordinate.
+The multiplier $a-a_0$ is nonnegative. For the first term,
+$Q_0\ge0$ implies $c\ge-a_0b/(a_0+b)$, so all pair sums of
+$v_0$ are positive. The minimizing indices include the first
+two. Hence $R_1=0$ and Lemma~\ref{lem:balanced-arm} supplies
+both inequalities in \eqref{eq:two-tables}.
+
+For the second term $v=(1,0,0)$ and
+$P=(0,p_2,p_3)$. In this case $H=1$, $D=0$ and
+$\sigma_*=\sigma$. The same discriminant inequality gives
+$\sigma\le p_2p_3/(p_2+p_3)=R_1$. This proves
+\eqref{eq:two-tables} for the second term as well.
+
+The Rayleigh difference is bilinear in the two exterior products.
+Apply Proposition~\ref{prop:two-tables} to each of the four terms,
+returning the coordinates on each side to the common terminal order.
+The direct edges enter through $h$ in every term. Rescaling the two
+tables on each side by $t$ only multiplies the determinant by
+a positive factor. Continuity of the original forest polynomials
+extends the sign to zero activities without any division at the
+boundary.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:slack}]
+Any failure in the stated range would, by
+Proposition~\ref{prop:three-three}, give a failure in the family
+just treated. This contradicts Theorem~\ref{thm:nine}.
+\end{proof}
+
+In particular a counterexample in a common block must satisfy
+$n\ge 2k+6$. This restriction still allows arbitrarily large blocks
+with small $k$.
 
 \section{A bound in terms of edges outside a cycle}\label{sec:outside}
 We give an activity test independent of the order of cancellation.

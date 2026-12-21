@@ -6,6 +6,7 @@ For a finite multigraph, choose an unrooted spanning forest with probability pro
 
 **Status.** The general conjecture remains open here. The two English articles contain proofs, with code and verification logs kept separately. The [technical companion](ForestCorrelations.tex) includes the computer-assisted bound 81/80.
 
+* Theorem 1.2 of [the layered networks article](HighFugacity.pdf) proves the sign for all common scales when the block size satisfies $n\le 2k+5$. The parameter $k$ is the order of cancellation at infinite fugacity. Thus a violation in a common block requires $n\ge 2k+6$. The proof includes a finite polynomial calculation.
 * At every positive activity, a counterexample minimizing either the number of edges or the number of vertices cannot have a rank-one cut on at most three terminals per side separating the tested edges. Under local probe tests, a violation transfers to a three-edge matching. Another replacement identifies a pair and retains two crossing edges.
 * At common activity $x$, two edges on a common cycle have strictly negative covariance if $(m-n)x(2+x)\le 1/2$, with $m,n$ the numbers of edges and vertices of their block. The weighted test can ignore a spanning tree after contracting each common cycle.
 * [Kortchemski, Theorems 1.1 and 1.2](https://hexagonmath.org/2612.02155v1) gives the sign at sufficiently large fugacity and the order bound by distance. The paper below gives a boundary proof, an edge count, and criteria covering the entire ray. Kortchemski's [Lean formalization](https://github.com/igor-kortchemski/large-fugacity-spanning-forests/) is separate from the checks in this repository.
@@ -22,7 +23,7 @@ $$
 a>0,\quad 2k+2\le n,\quad 4k+2\le m .
 $$
 
-The index is the number of boundary enlargements before the voltage across $f$ becomes nonconstant on the current boundary. A differential identity with a mixed second derivative prevents lower-order remainders from contributing to the leading sign. The counts are sharp. Theorem 1.2 gives nonpositive covariance **for every $\lambda>0$ if $n\le 2k+4$**. Theorem 8.1 also covers chains of layers of size at most three with rank-one crossing weights, for the two end marks. Edges in different blocks are independent.
+The index is the number of boundary enlargements before the voltage across $f$ becomes nonconstant on the current boundary. A differential identity with a mixed second derivative prevents lower-order remainders from contributing to the leading sign. The counts are sharp. Theorem 1.2 gives nonpositive covariance **for every $\lambda>0$ if $n\le 2k+5$**. Theorem 8.1 also covers chains of layers of size at most three with rank-one crossing weights, for the two end marks. Edges in different blocks are independent.
 
 | Result | What is checked |
 | --- | --- |
@@ -32,8 +33,10 @@ The index is the number of boundary enlargements before the voltage across $f$ b
 | Theorem 8.4 | [DecoratedChain](DecoratedChain.lean) proves the sign for lists of three-terminal tables and rank-one transfers. The identification with arbitrary networks inside layers and the bounds on each table are on paper. |
 | Theorems 8.5 and 8.6, Corollary 8.7 | [RankOneCut](RankOneCut.lean) checks the kernel and the threshold. [CutMatching](CutMatching.lean) proves the cyclic selection and the strict comparison given the derivative bounds. The forest interpretation, probability bounds and minimality argument are in the paper. [CutCheck.py](CutCheck.py) verifies the [two crossing formulas](checks/CutLog.txt) on 25 pairs of partitions. |
 | Proposition 8.8 and Corollary 8.9 | [ContractMatching](ContractMatching.lean) verifies the inequality for the matching with a pair identified. The ordering argument and graph contraction are on paper. [CutCheck.py](CutCheck.py) also checks 225 forced matching cases. |
-| Proposition 10.3 | A failure with $n\le 2k+5$ would yield a nine-vertex failure with $k=2$ and two triples separated by a third. This is a reduction on paper. The remaining family is unresolved. |
+| Proposition 10.3 | A failure with $n\le 2k+5$ would yield a nine-vertex failure with $k=2$ and two triples separated by a third. The reduction is on paper. Theorem 10.8 excludes this family for all admissible weights. |
 | Proposition 10.4 and Corollary 10.5 | [TerminalCap](TerminalCap.lean) proves the derivative test from direct and star probe inequalities. The two candidate parameter values are justified on paper. [CutCheck.py](CutCheck.py) checks the worked example with a negative derivative, including the exact margin 8848/37179. |
+| Proposition 10.6 | [Nine](Nine.lean) checks translation, the two square identities, bounds on their linear terms and the final sign implication. [Average](Average.lean) constructs the convex mixtures and proves the comparison from the estimates on the individual directions. The identification of the directions, permutations and partition compatibility are on paper. |
+| Lemma 10.7 and Theorem 10.8 | [BalancedArm](BalancedArm.lean) proves the two sign cases from scalar coefficient hypotheses. [BalancedArm.cpp](BalancedArm.cpp) verifies those polynomial signs using integer arithmetic with exponent and overflow checks. Its [calculation](checks/BalancedArmLog.txt) is separate from Lean. [NineCheck.py](NineCheck.py) compares the four summands with independent forest counts on [36 weighted instances](checks/NineLog.txt). The reduction from graphs to these statements and the proof of Theorem 1.2 are not formalized end to end. |
 | Theorem 11.1 | [Outside](Outside.lean) proves the marked series identity, the counting bound and the scalar estimates given the block inequalities. Path switching and the injection are on paper. [OutsideCheck.py](OutsideCheck.py) tests [279,670 coefficients](checks/OutsideLog.txt) across 6,921 marked blocks and the grouped forest inequality for all spanning forests of each contracted example. |
 | Independent counts | [HighActivityCheck.py](HighActivityCheck.py) compares electrical propagation with exact forest counts in [8,777 labelled cases](checks/HighActivityLog.txt) through six vertices, four chains of complete graphs and two networks with rational weights. [LayerCheck.py](LayerCheck.py) checks all [25 transition polynomials](checks/LayerLog.txt) by enumerating the 512 subsets of a bipartite cut for each input state. It also checks the ten-vertex example, whose Rayleigh difference has degree 13 and leading coefficient 810000. |
 
@@ -213,11 +216,11 @@ The theorem [FourResponse.cycle_negative](FourResponse.lean) starts with the fou
 
 Theorem 20.1 uses the three-terminal bound and constrained optimization on paper. Lean checks the contradiction between the one-sided derivative and the fixed-total quadratic coefficient. The theorem [DirectPair.graph_iff](DirectPair.lean) takes the remaining two free edge weights in homogeneous coordinates. [EightVertices.all_six](EightVertices.lean) checks the six signs from the supplied integer tables. Python computes the tables from the graph. Passage to real activities uses continuity.
 
-The audit builds 110 Lean files and prints the axiom dependencies of 671 distinct declarations. They use at most `propext`, `Classical.choice` and `Quot.sound`. The exact graph examples include [12 forests](ForestPinCheck.py), [14 unicyclic interiors](CycleCheck.py), [four cacti with nonzero correction](CactusCheck.py) and [two-pole and vertex-sum checks](TerminalCheck.py).
+The audit builds 113 Lean files and prints the axiom dependencies of 719 distinct declarations. They use at most `propext`, `Classical.choice` and `Quot.sound`. The exact graph examples include [12 forests](ForestPinCheck.py), [14 unicyclic interiors](CycleCheck.py), [four cacti with nonzero correction](CactusCheck.py) and [two-pole and vertex-sum checks](TerminalCheck.py).
 
 ## Reproduction
 
-Lean 4.36.0 with its standard library suffices. The script builds in a fresh temporary directory with `--trust=0`. Python 3.12 and SymPy 1.14 were used for the polynomial calculations.
+The Lean audit uses Lean 4.36.0 with its standard library. The coefficient check for Lemma 10.7 uses a C++17 compiler. The script builds in a fresh temporary directory with `--trust=0`. Python 3.12 and SymPy 1.14 were used for the polynomial calculations.
 
 ```sh
 sh check-lean.sh
@@ -270,6 +273,9 @@ python3 RCcheck.py
 python3 HighActivityCheck.py
 python3 LayerCheck.py
 python3 CutCheck.py
+python3 NineCheck.py
+c++ -std=c++17 -O3 BalancedArm.cpp -o /tmp/BalancedArm
+/tmp/BalancedArm
 python3 OutsideCheck.py
 pdflatex -halt-on-error HighFugacity.tex
 pdflatex -halt-on-error HighFugacity.tex
@@ -279,7 +285,7 @@ pdflatex -halt-on-error ForestCorrelations.tex
 pdflatex -halt-on-error ForestCorrelations.tex
 ```
 
-[Verification logs](checks/) include the Lean audit and outputs from the 49 Python programs. No numerical optimizer or graph sample is used in the interval covering proof.
+[Verification logs](checks/) include the Lean audit and outputs from the 50 Python programs and the C++ coefficient check. No numerical optimizer or graph sample is used in the interval covering proof.
 
 ## Related documents
 

@@ -1,0 +1,4 @@
+L: 99064 nonzero, one negative, neighbours 2 21
+J, H0, H: 101070 101261 113092 positive
+W: 118792 nonzero, 276 negative
+certificate: 2167256 positive

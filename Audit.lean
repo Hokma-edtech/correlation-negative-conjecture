@@ -1,3 +1,6 @@
+import Average
+import BalancedArm
+import Nine
 import ContractMatching
 import TerminalCap
 import CutMatching
@@ -805,3 +808,54 @@ import OrientedStar
 #print axioms ContractMatching.negative_certificate
 #print axioms ContractMatching.match_negative
 #print axioms ContractMatching.cut_to_matching
+
+#print axioms Nine.shifted
+#print axioms Nine.pivot
+#print axioms Nine.determinants
+#print axioms Nine.same
+#print axioms Nine.different
+#print axioms Nine.join
+#print axioms Nine.charge
+#print axioms Nine.area_bounds
+#print axioms Nine.cost_bound
+#print axioms Nine.axis_mix
+#print axioms Nine.glue
+#print axioms Nine.split
+#print axioms Nine.translate
+#print axioms Nine.same_bound
+#print axioms Nine.different_bound
+#print axioms Nine.absorb
+#print axioms Nine.join_bound
+#print axioms Nine.four_terms
+
+#print axioms BalancedArm.scale
+#print axioms BalancedArm.balance
+#print axioms BalancedArm.connected
+#print axioms BalancedArm.certificate
+#print axioms BalancedArm.neighbours
+#print axioms BalancedArm.discriminant
+#print axioms BalancedArm.negative
+#print axioms BalancedArm.nonnegative
+
+#print axioms Average.axis_atoms
+#print axioms Average.curved_atom
+#print axioms Average.mean_formula
+#print axioms Average.mean_pair
+#print axioms Average.mean_gain
+#print axioms Average.mean_both
+#print axioms Average.both_swap
+#print axioms Average.both_linear
+#print axioms Average.positive_mix
+#print axioms Average.signed_mix
+#print axioms Average.avg_const
+#print axioms Average.avg_mono
+#print axioms Average.both_mono
+#print axioms Average.interpolate
+#print axioms Average.average_left
+#print axioms Average.allocation
+#print axioms Average.residual
+#print axioms Average.unit_gain
+#print axioms Average.comparison
+#print axioms Average.shared_charge
+#print axioms Average.split_charge
+#print axioms Average.disjoint_charge

@@ -1,0 +1,3 @@
+Nine-vertex determinants checked by direct forest counts: 36
+Nonnegative summands checked before recombination: 144
+Both pivot alignments checked with zero, one and two negative rates.
