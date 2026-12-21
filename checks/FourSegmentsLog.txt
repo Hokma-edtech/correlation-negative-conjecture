@@ -1,0 +1,9 @@
+Unoriented segments 5
+Distinct positive rays of polynomial exterior products 21
+Unoriented segments 5
+Distinct positive rays of polynomial exterior products 21
+Negative terms 1488 [((0, 1, 0), 36), ((0, 1, 1), 726), ((1, 1, 0), 726)]
+Maximum multiplicity 4 primitive triples 362
+Negative terms 1498 [((0, 0, 1), 8), ((0, 1, 0), 8), ((0, 1, 1), 726), ((1, 0, 1), 378), ((1, 1, 0), 378)]
+Maximum multiplicity 3 primitive triples 724
+1073 distinct primitive triples agree with Lean.

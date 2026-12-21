@@ -139,6 +139,8 @@ Checking NineContact.lean
 Checking NineBinary.lean
 Checking NineBinaryData.lean
 Checking NineCertificate.lean
+Checking FourSegments.lean
+Checking FourSegmentsData.lean
 Checking Audit.lean
 'ForestReduction.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestReduction.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1039,3 +1041,13 @@ Checking Audit.lean
 'NineCertificate.sum_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NineCertificate.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NineCertificate.next_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSegments.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSegments.component_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSegments.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSegments.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSegments.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSegments.integer_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSegments.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSegmentsData.checked' depends on axioms: [propext]
+'FourSegmentsData.count' does not depend on any axioms
+'FourSegmentsData.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,3 +1,4 @@
+import FourSegmentsData
 import NineCertificate
 import NineContact
 import NineBinaryData
@@ -1070,3 +1071,14 @@ import OrientedStar
 #print axioms NineCertificate.sum_nonnegative
 #print axioms NineCertificate.determinant
 #print axioms NineCertificate.next_range
+
+#print axioms FourSegments.normalized
+#print axioms FourSegments.component_identity
+#print axioms FourSegments.decomposition
+#print axioms FourSegments.interpolate
+#print axioms FourSegments.nonnegative
+#print axioms FourSegments.integer_form
+#print axioms FourSegments.absorb
+#print axioms FourSegmentsData.checked
+#print axioms FourSegmentsData.count
+#print axioms FourSegmentsData.nonnegative

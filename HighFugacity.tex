@@ -130,6 +130,9 @@ for disjoint marks and the incident-edge result of
 \cite[Theorem~1.2]{Purbhoo} leave only eleven vertices with $k=2$.
 Corollary~\ref{cor:seven} restricts the sizes of the two voltage
 supports and the vertices between them to two possibilities.
+For fixed activities after merging the marked pairs,
+Proposition~\ref{prop:four-lines} uses a planar polygon to
+reduce the remaining splits to line segments.
 
 When $k\ge1$, solve the electrical network equations with
 conductances $w$ and unit current across $e$. Ground one endpoint
@@ -3173,6 +3176,272 @@ give a violation on at most nine vertices. Thus if one support
 is a triple, the other has size at least four, and the only
 possible sizes are $(3,4,4)$. Otherwise the sizes are $(4,3,4)$.
 The neighbour assertions follow from the same counts.
+\end{proof}
+
+\subsection{A polygon for the four-vertex supports}
+
+There is a further reduction that leaves one scalar parameter
+per four-vertex support when the merged edge activities are fixed.
+The smaller graphs used along the way may have a lower order of
+cancellation.
+
+\begin{proposition}\label{prop:four-lines}
+If a violation exists with $n\le 2k+7$, then one of the following
+graphs violates the sign inequality.
+\begin{enumerate}
+\item A marked four-vertex support with an exterior of at most six
+vertices containing the other mark. At most four exterior vertices
+touch the support.
+\item Two marked four-vertex supports separated by three vertices.
+\end{enumerate}
+Each marked pair on a specified support may be required to have
+a private neighbour at each end, meaning a neighbour other than
+the partner that is not adjacent to that partner. Fix all activities
+after merging the specified pairs. In the first alternative at
+most six quadratic tests cover all splits with these private
+neighbours. In the second at most twenty-five tests suffice,
+each involving univariate polynomials of degree at most four.
+The splits here must satisfy the harmonic equations with the
+voltage zero outside the specified support.
+\end{proposition}
+
+\begin{proof}
+First consider any marked pair $a,b$. Write $x,m-x$ for their rows
+to the remaining vertices. Given two nonnegative rows $A,B$ summing
+to $m$, put $x=uA+vB$ with $u,v\in[0,1]$. Write $U_{uv}$ for the
+forest sum with the mark deleted and $M$ for the sum after merging
+$a,b$ to $h$. Let $M_A,M_B$ denote derivatives in the two row
+directions. Using the brackets of Theorem~\ref{thm:two-centres},
+\begin{equation}\label{eq:split-normal}
+ [U_{uv},M]=(u-v)^2[U_{10},M]
+   +u(1-u)[M,M_A]+v(1-v)[M,M_B].
+\end{equation}
+Indeed fix a forest off $a,b$ and sum the rows on each tree $I$.
+The merged factor is $\prod_I(1+m_I)$. After splitting, at most
+one tree receives both attachments. For this choice its factor is
+\[
+ (ua_I+vb_I)((1-u)a_I+(1-v)b_I)
+ =(u-v)^2a_Ib_I+u(1-u)a_Im_I+v(1-v)b_Im_I .
+\]
+Writing $m_I=(1+m_I)-1$ gives $U_{uv}=(u-v)^2U_{10}
+-u(1-u)M_A-v(1-v)M_B$ up to a multiple of $M$ independent
+of the opposite activity, proving \eqref{eq:split-normal}.
+
+Now let $a,b,c,d$ be a voltage support and take $u,v$ to be the
+maximum and minimum of $x_i/m_i$ over $m_i>0$. If $u=v$ the
+proportional rows leave only probes in \eqref{eq:split-normal}.
+Otherwise take $A=(x-vm)/(u-v)$ and $B=m-A$. The two extrema
+give private neighbours in the split $A,B$. In the graph after
+merging, let $L$ be the Laplacian grounded at $h$, and $L_c,L_d$
+its columns. Give $a,b$ voltages $1-\rho,-\rho$ and set all
+exterior voltages to zero. Harmonicity at all vertices other than
+$a,b$ is equivalent to
+\begin{equation}\label{eq:four-harmonic-row}
+ x=\rho m+sL_c+tL_d ,
+\end{equation}
+where $s,t$ are the voltages at $c,d$. This follows by writing
+the current balance at each vertex separately.
+Thus $A$ still satisfies \eqref{eq:four-harmonic-row} with parameters
+$((\rho-v)/(u-v),s/(u-v),t/(u-v))$.
+
+The equations need no separate nondegeneracy condition. A
+split is tested whenever it satisfies the equations and the
+activity bounds, even if a support shrinks at an endpoint.
+
+In the $(3,4,4)$ case of Corollary~\ref{cor:seven} apply
+Theorem~\ref{thm:two-centres} to the triple. The other support
+is unchanged, giving the first alternative. The new vertices
+have no edges into that support, and its voltage extends by zero
+at them. In the $(4,3,4)$
+case apply \eqref{eq:split-normal} on each side successively.
+Any failing probe gives the first alternative, since it uses only
+vertices exterior to the other support. Otherwise both normalized
+splits retain the violation. Throughout the first alternative
+all probes after a further merge use at most nine vertices.
+Thus \eqref{eq:split-normal} also gives the asserted private
+neighbours there.
+
+\smallskip\noindent\emph{Counting the segments.}
+For a fixed merged graph put $z=(s,t)$ and $g_i=((L_c)_i,(L_d)_i)$.
+When $m_i=0$ we must have $g_i\cdot z=0$. Restrict $z$ to the
+subspace given by all these homogeneous equations. For $m_i>0$
+let $P_i$ be the orthogonal projection of $g_i/m_i$ onto this
+subspace. By \eqref{eq:four-harmonic-row}, the fractions are
+$\rho+P_i\cdot z$. For splits with both private neighbours their
+minimum and maximum are zero and one. Consequently the whole
+split is determined by a direction $z$ of positive width on the
+convex hull of the $P_i$, via
+\[
+ \frac{x_i}{m_i}=
+ \frac{P_i\cdot z-\min_j P_j\cdot z}
+      {\max_j P_j\cdot z-\min_j P_j\cdot z}.
+\]
+Opposite directions exchange the two ends, leaving the Rayleigh
+difference unchanged.
+
+If the hull is a point there is no such split. If it is a segment
+there is just one up to exchange. Otherwise it is a polygon.
+As the direction varies modulo reversal, the maximizing or
+minimizing vertex can change only at a normal to a polygon edge.
+There are at most as many such unoriented normals as vertices.
+On each intervening arc the two extreme indices $i,j$ can be
+held fixed, including at its ends. The corresponding splits form
+a closed line segment. Indeed, on the cone of directions between
+two consecutive normals the numerator and denominator above are
+linear, with the denominator positive away from zero. Normalizing
+the two bounding rays to width one shows that their convex
+combinations give precisely the normalized directions in the cone.
+All normal directions are included by continuity.
+
+The number of points is at most two plus the number of exterior
+neighbours. Thus we have at most six segments in the first case
+and five on each side in the second. The two polygons in the
+second case are independent of one another. Changing the opposite
+split affects neither $m$ nor the columns $L_c,L_d$ because no
+edge joins the two supports.
+
+\smallskip\noindent\emph{Testing the segments.}
+The component count used in \eqref{eq:split-normal} shows that
+the deleted sum is quadratic in the split, while the contracted
+sum is fixed. Differentiation in the opposite activity preserves
+these degree bounds. Thus the Rayleigh difference has degree at
+most two in each segment parameter separately. This gives the
+claimed bounds of six segments and $5\cdot5$ segment pairs.
+
+In the two-segment case write the difference as
+$A(t)(1-r)^2+2B(t)r(1-r)+C(t)r^2$ for $r,t\in[0,1]$.
+At each $t$ the required condition is
+\[
+ A,C\ge0,\qquad B\ge0\ \text{or}\ AC-B^2\ge0 .
+\]
+Indeed, when $B<0$, the minimum test on nonnegative pairs is
+$B+\sqrt{AC}\ge0$ by the arithmetic--geometric mean inequality
+and its equality case, taking limits when $A C=0$. These are
+univariate sign conditions of degree at most four. Endpoints,
+real zeros of the nonzero polynomials in the interval and one
+point between each consecutive pair suffice. A single segment
+requires just the quadratic test.
+\end{proof}
+
+The number of tests is uniform over merged graphs. Their
+coefficients still depend on the merged activities. The reduction
+does not establish the sign of those coefficients for arbitrary
+activities.
+
+\subsection{An eleven-vertex family with two independent scales}
+
+We give an application in which both polygons have five vertices.
+The calculation allows all splits, including those without private
+neighbours, and does not use any sign test on a smaller graph.
+
+\begin{proposition}\label{prop:pentagons}
+Take terminals $1,2,3$ and a marked set $a,b,c,d$ on each side,
+with no edges between the two sets. On each side give $cd$
+activity one and give $c,d$ the terminal rows $(1,7,11)$ and
+$(11,7,1)$ respectively. In the order $1,2,3,c,d$ put
+\[
+ m=(1,1,1,8,8),\qquad
+ L_c=(-1,-7,-11,28,-1),\quad
+ L_d=(-11,-7,-1,-1,28).
+\]
+Give $a,b$ the rows $x,m-x$ for any $0\le x\le m$ satisfying
+\eqref{eq:four-harmonic-row}. Independently on each side one
+may permute the terminals and multiply all these activities
+by an arbitrary positive number. The two marks $ab$ have
+nonpositive covariance for all nonnegative activities of the
+marks and of the three direct terminal edges.
+\end{proposition}
+
+\begin{proof}
+Write $\lambda,\mu$ for the scales. Each side has five unoriented
+normal directions, obtained from the polygon with vertices
+\[
+ (-1,-11),\quad(-7,-7),\quad(-11,-1),\quad
+ (-1,28)/8,\quad(28,-1)/8 .
+\]
+For the endpoints $p,q$ of any segment in the preceding proof,
+take the convex hull of $0,m,p,q$. These five hulls cover all
+splits up to exchanging $a,b$. Indeed, if $u,v$ are the extremes
+of the fractions, with $u>v$, then $x=vm+(u-v)A$ for a normalized
+split $A$ on the corresponding segment. The remaining coefficient
+$1-u$ belongs to the zero row. Constant fractions lie on $[0,m]$.
+
+We describe the finite coefficient calculation. Order terminal
+partitions as the discrete state, the pairs $12,13,23$, then the
+connected state. Let $U,V$ be their five forest sums with the mark
+deleted and contracted, excluding direct terminal edges.
+Write $W(x)=U\wedge V$ with entries $U_iV_j-U_jV_i$ for $i<j$.
+The vector $V$ is independent of $x$. To bound the degree of
+$U$ in $x$, fix a forest off $a,b$. If a tree receives both
+attachments, its factor is quadratic. Every other tree sees
+only the sum of its two possible attachment weights because
+$a,b$ are now connected. If no tree receives both attachments,
+only trees containing terminals can affect the partition by
+their choice of attachment. There are at most three such trees,
+giving degree at most three. Exchanging $a,b$ preserves the
+partition and negates $x-m/2$, so the cubic part vanishes.
+Thus $W$ has degree at most two in $x$. In barycentric coordinates on
+each hull, collect the coefficients of the squares and the mixed
+products, respectively
+\[
+ W(p_i),\qquad
+ 4W((p_i+p_j)/2)-W(p_i)-W(p_j)\quad(i<j),
+\]
+where the $p_i$ are its four generating points.
+To compute each $U,V$, enumerate the forests on the seven
+vertices of that side. Record the terminal partition, the presence
+of the mark and the number of other edges. The latter is the
+exponent of the scale, with the marked activity omitted. This
+gives polynomial vectors of degree at most eleven for $W$.
+Clear denominators and divide each nonzero coefficient vector
+by the greatest common divisor of all its integer entries,
+including all scale degrees in this division. This leaves
+$21$ distinct vectors on each side.
+
+Let $T_{ij}$ be the sum of products of direct activities over the
+seven forests on the terminals compatible with states $i,j$.
+Compatibility means that the nontrivial states among $i,j$ and
+the partition of that forest consist of at most one state or two
+different pairs. By expanding the two-by-two determinant of the
+glued tables, the Rayleigh difference pairs the exterior products
+on the two sides with the matrix
+\[
+ K_{ij,kl}=T_{il}T_{jk}-T_{ik}T_{jl}\qquad(i<j,\ k<l).
+\]
+It suffices to check each of the $21^2$ pairings. Up to relabelling
+and interchanging $c,d$, the positions of the entry $7$ on the two
+sides can be taken to be $(2,2)$ or $(2,1)$.
+
+For each pairing, collect monomials in $\lambda,\mu$ and the
+three direct activities. A negative term has one of two forms,
+with $D_i$ denoting a direct activity and $c_0>0$.
+\begin{itemize}
+\item For $-c_0\lambda^a\mu^b D_iD_j$ with $i\ne j$, choose
+the two monomials with the same scale exponents and direct
+factors $D_i^2,D_j^2$.
+\item For $-c_0\lambda^a\mu^b D_i$, increase the larger of
+$a,b$ by one for the first monomial, with no direct factor.
+Decrease the same exponent by one for the second, with factor
+$D_i^2$. In a tie use $b$.
+\end{itemize}
+Both chosen coefficients are positive. Divide each by the number
+of times its monomial is chosen within that pairing. With $A,C$
+the resulting shares, the test is $4AC\ge c_0^2$.
+Indeed the product of the two chosen monomials is the square of
+the original monomial, so the test gives the bound by the
+arithmetic--geometric mean inequality. The counts are
+\[
+\begin{array}{c|rrrr}
+ &\text{one direct factor}&\text{two direct factors}&
+ \text{maximum uses}&\text{failed tests}\\\hline
+ (2,2)&36&1452&4&0\\
+ (2,1)&16&1482&3&0 .
+\end{array}
+\]
+Up to positive scaling and exchange of $A,C$ there are $1\,073$
+distinct triples $(A,c_0,C)$. This proves the sign for each
+pairing. Summing with the nonnegative barycentric products gives
+the result.
 \end{proof}
 
 \section{A bound in terms of edges outside a cycle}\label{sec:outside}
