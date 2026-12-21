@@ -1,0 +1,5 @@
+Negative part of c: 51 terms
+Positive factors: 82152 and 99063 terms
+Target: 578744 terms
+Deficits: 23, total 43
+All 46 neighbouring coefficients cover the assigned amounts.

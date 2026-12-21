@@ -113,6 +113,14 @@ Checking BalancedArm.lean
 Checking Average.lean
 Checking FourCap.lean
 Checking FourCapFamily.lean
+Checking ArmReduction.lean
+Checking HarmonicTriple.lean
+Checking TripleConnection.lean
+Checking FirstCrossing.lean
+Checking ScalarCut.lean
+Checking TwinBoundary.lean
+Checking TriplePair.lean
+Checking ShiftedCriterion.lean
 Checking Audit.lean
 'ForestReduction.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestReduction.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -849,3 +857,56 @@ Checking Audit.lean
 'FourCapFamily.comparison' does not depend on any axioms
 'FourCapFamily.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FourCapFamily.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArmReduction.reduction_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArmReduction.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArmReduction.connected_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArmReduction.neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArmReduction.concavity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArmReduction.activity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArmReduction.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArmReduction.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArmReduction.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicTriple.class1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicTriple.class2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicTriple.class3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicTriple.class4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicTriple.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicTriple.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleConnection.translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleConnection.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleConnection.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleConnection.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleConnection.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleConnection.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleConnection.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstCrossing.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstCrossing.minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstCrossing.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstCrossing.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstCrossing.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScalarCut.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScalarCut.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScalarCut.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScalarCut.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScalarCut.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScalarCut.density_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScalarCut.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScalarCut.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScalarCut.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScalarCut.centered_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinBoundary.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinBoundary.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinBoundary.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinBoundary.excess' depends on axioms: [propext, Quot.sound]
+'TwinBoundary.cases_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriplePair.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriplePair.diagonalAB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriplePair.diagonalC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriplePair.cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedCriterion.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedCriterion.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedCriterion.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedCriterion.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedCriterion.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinBoundary.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinBoundary.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]

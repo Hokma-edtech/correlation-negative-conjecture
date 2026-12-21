@@ -1,3 +1,11 @@
+import ArmReduction
+import HarmonicTriple
+import TripleConnection
+import FirstCrossing
+import ScalarCut
+import TwinBoundary
+import TriplePair
+import ShiftedCriterion
 import FourCapFamily
 import FourCap
 import Average
@@ -879,3 +887,57 @@ import OrientedStar
 #print axioms FourCapFamily.comparison
 #print axioms FourCapFamily.adjacent
 #print axioms FourCapFamily.degree
+
+#print axioms ArmReduction.reduction_identity
+#print axioms ArmReduction.interpolation
+#print axioms ArmReduction.connected_mass
+#print axioms ArmReduction.neighbours
+#print axioms ArmReduction.concavity
+#print axioms ArmReduction.activity_bound
+#print axioms ArmReduction.star
+#print axioms ArmReduction.realization
+#print axioms ArmReduction.residual
+#print axioms HarmonicTriple.class1
+#print axioms HarmonicTriple.class2
+#print axioms HarmonicTriple.class3
+#print axioms HarmonicTriple.class4
+#print axioms HarmonicTriple.identity
+#print axioms HarmonicTriple.nonneg
+#print axioms TripleConnection.translation
+#print axioms TripleConnection.split
+#print axioms TripleConnection.squares
+#print axioms TripleConnection.quadratic
+#print axioms TripleConnection.charge
+#print axioms TripleConnection.linear
+#print axioms TripleConnection.sign
+#print axioms FirstCrossing.kernel
+#print axioms FirstCrossing.minors
+#print axioms FirstCrossing.factors
+#print axioms FirstCrossing.bounds
+#print axioms FirstCrossing.count
+#print axioms ScalarCut.density
+#print axioms ScalarCut.variation
+#print axioms ScalarCut.cancellation
+#print axioms ScalarCut.center
+#print axioms ScalarCut.difference
+#print axioms ScalarCut.density_sign
+#print axioms ScalarCut.bound
+#print axioms ScalarCut.crossing
+#print axioms ScalarCut.leading
+#print axioms ScalarCut.centered_sign
+#print axioms TwinBoundary.localize
+#print axioms TwinBoundary.advance
+#print axioms TwinBoundary.order
+#print axioms TwinBoundary.excess
+#print axioms TwinBoundary.cases_left
+#print axioms TriplePair.coefficients
+#print axioms TriplePair.diagonalAB
+#print axioms TriplePair.diagonalC
+#print axioms TriplePair.cofactor
+#print axioms ShiftedCriterion.completion
+#print axioms ShiftedCriterion.transfer
+#print axioms ShiftedCriterion.quadratic
+#print axioms ShiftedCriterion.shifted
+#print axioms ShiftedCriterion.direct
+#print axioms TwinBoundary.range
+#print axioms TwinBoundary.frontier

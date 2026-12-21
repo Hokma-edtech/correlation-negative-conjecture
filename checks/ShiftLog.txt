@@ -1,0 +1,5 @@
+The rank-one expansion is a polynomial identity.
+Upper interval: 10 polynomials, 686 positive coefficients.
+Lower interval: 35 polynomials, 2432 positive coefficients.
+Both earlier sufficient conditions fail at scale 1 for 0 <= u <= 1.
+One ten-vertex block with degree 14 and positive leading term for all u >= 0.

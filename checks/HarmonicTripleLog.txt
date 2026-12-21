@@ -1,0 +1,9 @@
+Forests, accepting e, accepting f, accepting both: 338946 97710 97710 27582
+Squares: 5673
+Products counted: 19577880504
+Monomial orbits: 5184468
+Nonzero terms of the remainder: 3696
+Verified multidegree 2,2,2,2,3,3,3,3.
+All four polynomial shears verified.
+Three weighted squares verified. Nonzero normalized terms: 463
+The four Lean coefficient classes recover the full normalized polynomial.

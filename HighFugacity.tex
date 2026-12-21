@@ -39,6 +39,11 @@ spanning forest with edge activities $\lambda w_g$. For edges on a
 common cycle, let $k$ be the order of vanishing of their covariance
 at $\lambda=\infty$. We prove nonpositive covariance at every
 positive fugacity when their common block has at most $2k+5$ vertices.
+At the next size, we reduce the existence of a violation to two
+classes on eight and ten vertices. The reduction uses a replacement
+for a marked three-vertex network and a polynomial identity for
+eight vertices. More generally, for fixed $d\ge6$, any violation
+with $n\le2k+d$ already occurs with $n\le\max(d+4,3d-10)$.
 Our proof of Kortchemski's large-fugacity theorem by harmonic
 extension produces a sequence of interfaces and gives the sharp
 lower bound $4k+2$ on the number of edges in the block. We establish
@@ -104,6 +109,37 @@ calculation with integer coefficients verifies the inequalities
 for the directions on one side. Proposition~\ref{prop:four-cap}
 gives a further family that includes a ten-vertex block with $k=2$.
 
+We next ask what can happen with one more vertex. When $k\ge1$,
+solve the electrical network equations with conductances $w$
+and unit current from one endpoint of $e$ to the other.
+Set the potential to zero at one endpoint of $f$. It is then
+zero at both endpoints by the transfer-current formula. Let $D$
+be the set of vertices of nonzero potential, and define $F$
+by interchanging $e,f$.
+
+\begin{theorem}\label{thm:frontier}
+If positive covariance occurs for $n\le2k+6$, it occurs in at
+least one of the following two classes.
+\begin{enumerate}
+\item $n=8$, $k=1$, and both $D,F$ have size at least four.
+\item $n=10$, $k=2$, and $D,F$ are disjoint triples with no edges
+between them. Each has all four remaining vertices as exterior
+neighbours, and each of the two $3$ by $4$ attachment matrices
+has rank two.
+\end{enumerate}
+\end{theorem}
+
+For any fixed integer $d\ge6$, a failure with $n\le2k+d$ would
+already occur with $n\le\max(d+4,3d-10)$
+(Theorem~\ref{thm:finite}). The key step replaces a marked triple
+with three exterior neighbours by a single star and direct edges,
+carrying a violation to the smaller graph. For eight vertices we
+use a different argument. When one voltage support is a triple,
+the residual polynomial left by a partial cycle expansion is a
+sum of three weighted squares after a change of variables.
+The two classes in Theorem~\ref{thm:frontier} still involve
+arbitrary real activities.
+
 There are two other ways in which local structure yields information
 at finite activities. First, Theorem~\ref{thm:decorated-chain} allows
 arbitrary networks within a layer when only three terminals are
@@ -114,6 +150,9 @@ cuts carrying a tested edge on each side. For arbitrary positions
 of the marks, Theorem~\ref{thm:cut-replacement} replaces a violating
 rank-one cut between two triples by a matching under local tests
 that hold automatically in a minimum-edge counterexample. Proposition~\ref{prop:contract-matching} also reduces the vertex count.
+Theorem~\ref{thm:scalar-cut} removes the restriction to
+three contacts on the opposite side by integration over one
+clique activity.
 Second, a decomposition by the union of two forests gives an
 explicit test on $m-n$ activities for each common cycle
 (Theorem~\ref{thm:outside}).
@@ -1955,6 +1994,936 @@ and restoring the factor $(w-1)^{-2}$ gives
    (289u^3+13924u^2+318125u+586730)>0 .
 \end{align*}
 This proves the assertion by \eqref{eq:ray}.
+
+% Extensions of the comparison
+\subsection{A one-sided test on three terminals}\label{sec:shifted}
+
+The decomposition in Theorem~\ref{thm:nine} puts additional
+restrictions on the second table. We use them to relax the
+requirements on the first. In the notation preceding
+Proposition~\ref{prop:two-tables}, retain the original vectors
+$(1,p,Q(p)+\sigma),(0,v,d)$ on the first side. Put
+\[
+ q=Q(v),\quad F=\sum_i v_i+d,\quad
+ L=1+\sum_i p_i+Q(p)+\sigma,\quad
+ A_i=1+p_j+p_k,\quad B_i=v_j+v_k,
+\]
+where $j,k$ are the two other indices. Define
+\[
+ C_i=FA_i-LB_i,\qquad I_i=F(1+p_i)-Lv_i,
+\]
+and, with $\delta_{\ell i}$ the Kronecker delta,
+\[
+ M_{\ell i}=B_\ell A_i-B_i A_\ell+(1-\delta_{\ell i})F,
+ \qquad J_{\ell i}=B_\ell(1+p_i)-v_i A_\ell+\delta_{\ell i}F.
+\]
+
+\begin{proposition}\label{prop:shifted}
+Suppose $q>0$, $0<B_i\le F$, $C_i,I_i,M_{\ell i}\ge0$ and
+$M_{ji}+M_{ki}\ge B_i$ for every $i$. For each $i$ suppose
+one can order the other indices $j,k$ and choose $w$ such that
+\[
+ J_{ki}\ge0,\quad J_{ji}\ge w,\quad J_{ii}\ge w,\quad
+ M_{ij}\ge2w,\quad q C_j\ge B_k w^2.
+\]
+Then the first side has nonpositive edge covariance with any
+opposite side of Proposition~\ref{prop:three-three}, allowing all
+nonnegative direct terminal activities.
+\end{proposition}
+\begin{proof}
+Apply the decomposition of Theorem~\ref{thm:nine} on the opposite
+side and divide each direction by its $H'$. Write $h$ for the sum
+of the direct activities and $P'$ of that side. Set
+\[
+ F_h=F+B(h,v),\qquad L_h=L+\sum A_i h_i+Q(h).
+\]
+For a normalized direction $b$ the Rayleigh expression is
+\[
+ F_h(1+B(p+h,b)+D'/H')-(L_h+\sigma_*')B(v,b).
+\]
+For the balanced term, $D'/H'\ge\max(0,\sigma_*')$.
+As in Proposition~\ref{prop:two-tables}, decompose $b$ into
+directions given by $y_i=1,y_j=-t,y_k=-s$ with $t+s=1$ and
+$t,s\ge0$, so $b_\ell=-y_m y_n$ on the three complementary pairs.
+Here $B(v,b)=v_i+t^2v_j+s^2v_k=t B_k+s B_j-tsB_i\le F_h$.
+It is nonnegative since it also equals
+$B_k t^2+2v_i st+B_j s^2$ and $B_jB_k-v_i^2=q>0$.
+Thus it suffices to bound
+\[
+ G=F_h\Big(1+\sum_\ell(p_\ell+h_\ell)y_\ell^2\Big)
+       -L_h\sum_\ell v_\ell y_\ell^2
+\]
+from below by zero. Write $X=t h_j+h_i$, $Y=s h_k+h_i$.
+Expanding the constant, linear and quadratic terms gives
+\begin{align*}
+ G={}&s^2 C_j+t^2 C_k+2st I_i
+ +\sum_{\ell} h_\ell(s^2 M_{\ell j}+t^2 M_{\ell k}+2st J_{\ell i})\\
+ &+B_j X^2+B_k Y^2-2v_i XY.
+\end{align*}
+Use $2st w h_j=2swX-2(s^2+st)w h_i$. Since $M_{ii}=0$,
+the assumptions give
+\[
+ G\ge B_j X^2+B_k Y^2-2v_i XY+2swX+s^2 C_j.
+\]
+Multiplying the right side by $B_k q$ yields
+\[
+ q(B_k Y-v_iX)^2+(q X+B_k sw)^2+B_k s^2(q C_j-B_k w^2)\ge0 .
+\]
+
+For a coordinate direction at $i$, $D'=0$ and
+$\sigma_*'\le h_j h_k/(h_j+h_k)$ by the discriminant bound
+and monotonicity, with value zero at the origin. In this case
+$G$ has constant $C_i$, linear part $M_{ji}h_j+M_{ki}h_k$
+and a nonnegative quadratic part by the same expansion at an
+endpoint. The linear part alone dominates $B_i\sigma_*'$
+since $M_{ji}+M_{ki}\ge B_i$. This proves the assertion for
+both terms. Zero activities follow by continuity.
+\end{proof}
+
+\begin{corollary}\label{cor:shifted}
+Let $u\ge0$. On four interior vertices $A,B,C,D$ mark $AB$.
+Give the four rows of terminal activities and the two other
+interior edges the values
+\[
+ \lambda\begin{pmatrix}
+  0&1/2&0\\
+  0&(1+u)/2&1/32\\
+  1/16&0&1/32\\
+  1/2&8&0
+ \end{pmatrix},\qquad
+ AC=\frac{3\lambda}{32(2+u)},\qquad BD=\frac{17\lambda}{14}.
+\]
+For all $\lambda>0$ the conclusion of Proposition~\ref{prop:shifted}
+holds. For $\lambda=1$ and $0\le u\le1$, both the unmodified test
+\eqref{eq:two-tables} and the balancing step of
+Lemma~\ref{lem:balanced-arm} fail on this side.
+\end{corollary}
+\begin{proof}
+The voltage proportional to $(3+u,-1,1,-1/8)$ inside and zero
+at all terminals is harmonic off $A,B$. Use pair order $23,12,13$.
+Compute $U=(n,x,y,z,r),V$ as in Proposition~\ref{prop:four-cap},
+scaling each table by $2(2+u)$. Thus each monomial contains the
+factor $1+u$ or $2$ according as the edge from $B$ to terminal
+$2$ is present or absent, and $3/32$ or $2+u$ according as $AC$
+is present or absent, apart from the powers of $\lambda$.
+Use $a,\ldots,j,N,T$ from that proposition.
+
+Here are details of the coefficient tests. In every list below
+the nonzero coefficients are positive. For $\lambda=2+t$ the
+polynomials $a,b,-c,-e,-f,a+c,b+c,q,N,T$ have respectively
+\[
+ 32,\ 32,\ 32,\ 36,\ 36,\ 32,\ 32,\ 104,\ 111,\ 239
+\]
+nonzero coefficients in $t,u$. This gives \eqref{eq:two-tables}
+exactly as in Proposition~\ref{prop:four-cap}.
+
+For $0<\lambda<2$, take $p=(x,y,z)/n$, $v=(a,b,c)$ and
+$L=(n+x+y+z+r)/n$. Use $\lambda=2t/(1+t)$. For each polynomial
+of degree $m$ in $\lambda$, multiply by $(1+t)^m$ after
+substitution. Take the following list, clearing denominators
+before substitution.
+\[
+ q,\quad B_i,\quad F-B_i,\quad nI_i,\quad nC_i,\quad
+ n(M_{ji}+M_{ki}-B_i),\quad nM_{\ell i}\quad(\ell\ne i).
+\]
+Include $nJ_{\ell i}$ except at $(\ell,i)=(1,2),(2,1)$.
+For $(i,j,k)=(1,2,3),(2,1,3)$ include, with $w=J_{ji}$,
+\[
+ n^2(q C_j-B_k w^2),\qquad n(M_{ij}-2w),\qquad n(J_{ii}-w).
+\]
+These $35$ polynomials have $2432$ nonzero coefficients in
+total. Each has a term independent of $u$. This supplies
+Proposition~\ref{prop:shifted}, taking $w=0$ when $i=3$.
+
+At $\lambda=1$, the polynomials $a,b,-c,-e,-f,-N$ and
+$-x(b+c)-yc$ have positive coefficients after substituting
+$u=t/(1+t)$ and clearing powers of $1+t$, including the two
+endpoint coefficients. Thus $aD=N<0$ for the minimizing shift
+and $Q_0=b(x(b+c)+yc)/y<0$ after balancing.
+
+Finally, join this side to the example after
+Corollary~\ref{cor:arm-test}, scaling the latter by $\lambda$,
+with no direct terminal edges. This gives a single block on ten
+vertices. Reorder the opposite table above to $23,12,13$ and
+take the negative determinant of the compatible sums. The
+coefficients at degrees $16,15$ vanish, and
+\begin{align*}
+ 4(2+u)^2[\lambda^{14}]\Delta_{ef}
+ &=\frac{3}{25690112}\big(
+ 102925611456u^3+1092879480212u^2\\
+ &\hspace{35mm}+3817675232924u+4398338341277\big).
+\end{align*}
+In particular $k=2$ throughout the family.
+\end{proof}
+
+\section{Removing a marked triple}\label{sec:marked-reduction}
+
+A three-vertex support with three neighbours can be replaced by
+a single vertex, even when the opposite network is arbitrarily
+large. To replace the derivative as well as the unmarked table,
+we need enough activity on one terminal pair to realize the
+negative entry of the balanced direction.
+
+\begin{lemma}\label{lem:star-budget}
+Use the notation of Lemma~\ref{lem:balanced-arm} with positive
+parameters and $c<0$. Put $u=-c$ and $P=(bz-cy)/(nb)$.
+Then $P Q_0\ge u^2$.
+\end{lemma}
+\begin{proof}
+Write $M$ for the sum of the negative terms of $c$ with signs
+reversed, so $0<u\le M$. Use the same exponent order as in
+Lemma~\ref{lem:balanced-arm}. At the single negative term of $L$,
+let $m$ be its monomial divided by $s$.
+Set $L_*=L-m(1-s+s^2)$. The neighbouring coefficients in that
+lemma give $0\le L_*\le L$. We use the polynomial inequality
+\begin{equation}\label{eq:budget-endpoint}
+ \big(z(b+c)+(y+z)M\big)L_*\ge nyM^2 .
+\end{equation}
+Here are details of the finite verification. Form $U,V$ by the
+star products in Lemma~\ref{lem:balanced-arm} and put
+$b=nV_2-yV_0$, $c=nV_3-zV_0$. There are $51$ terms in $M$.
+The two factors on the left have $82\,152$ and $99\,063$
+nonzero coefficients, all positive. For each of the $578\,744$
+exponents $\alpha$ on the right subtract its coefficient from
+the convolution at $\alpha$ on the left. There are $23$ negative
+results, of total absolute value $43$. For each such result $-d$
+the coefficients of the difference at $\alpha\pm e_s$ are
+both at least $d$, where $e_s$ increments the exponent of $s$.
+The $46$ neighbours are distinct. They cover the deficits by
+$1-s+s^2\ge0$. No other exponent can have a negative coefficient.
+This proves \eqref{eq:budget-endpoint}.
+
+The difference in \eqref{eq:budget-endpoint} is a concave
+quadratic in the displayed occurrences of $M$, holding all other
+quantities fixed. It is nonnegative at zero because $b+c\ge0$.
+Replacing $M$ by $u$ and $L_*$ by $L$ therefore gives
+$(bz-cy)L\ge nyc^2$. Now use $Q_0=bL/y$.
+\end{proof}
+
+\begin{theorem}\label{thm:remove-triple}
+Let the marked triple of Proposition~\ref{prop:three-three}
+meet an arbitrary network $G'$ containing $f$ at three terminals.
+If the two marks are positively correlated, there is a positively
+correlated pair consisting of $f$ and an added edge after deleting
+the triple and adding only direct terminal edges and at most one
+star on the terminals.
+\end{theorem}
+\begin{proof}
+Assume all the stated tests on $G'$ are nonpositive in covariance.
+We allow parallel probes and zero weights by continuity.
+For positive parameters of the triple use the decomposition in
+the proof of Theorem~\ref{thm:nine}. Its coordinate term is the
+derivative of a direct terminal activity at the unmarked table.
+By the star and triangle representation in
+Proposition~\ref{prop:tangent}, that table can be realized with
+at most one extra vertex. The coordinate term therefore gives
+the required sign.
+
+For the balanced term write $v=(a_0,b,c)$,
+$u=\max(0,-c)$, $H=a_0+b+c+u$, $P=(bz-cy)/(nb)$ and
+$p_*=(0,0,P)$. After translation the two vectors are
+\[
+ (1,p_*,\sigma_0^*),\qquad
+ (0,v,B(p_*,v)+u+D_0).
+\]
+First set $D_0=\sigma_0^*=0$ in these vectors. If $c\ge0$,
+this gives a direct table and a nonnegative combination of its
+three direct derivatives. If $c<0$, test the arm opposite the
+third pair of a star, at arm activity zero. Give the other two arms
+activities $Y=bu/Q_0$ and $Z=a_0u/Q_0$, ordered so that the
+first two pair derivatives are proportional to $Z,Y$.
+By Lemma~\ref{lem:star-budget}, $Q_0>0$. With $h=1+Y+Z$,
+the only unmarked pair mass after normalization is
+$r=YZ/h=u^2/Q_0\le P$. Add direct activity $P-r$ on this pair.
+The derivative of the normalized pair vector is
+$(Z/h,Y/h,-YZ/h^2)$ and that of the connected entry is
+\[
+ YZ/h+(P-r)(Y+Z)/h=P(Y+Z)/h+YZ/h^2 .
+\]
+Multiplication by $a_0b/u$ gives exactly the required direction.
+Thus the two vectors with these corrections set to zero give a
+nonnegative Rayleigh difference.
+
+To restore the corrections, include the activity $P$ and all other
+direct edges in $G'$. Normalize its table by its discrete mass,
+and write the resulting table and its $f$ derivative as
+$(1,t,l)$ and $(0,w,d')$. Put $N=1+\sum t_i+l$,
+$J=\sum w_i+d'$ and $W_i=w_j+w_k$ for the two indices other
+than $i$. The discrete probability $1/N$ is nonincreasing in
+the activity of $f$, by two successive pair identifications.
+Each identification ratio is nonincreasing by a probe test, with
+the second test obtained by sending the first probe activity to
+infinity. After identifying pair $i$ the odds of connecting the
+remaining two vertices are $t_j+t_k$, so $W_i\ge0$.
+The connection probability of pair $i$ is nondecreasing by
+the direct probe test. Dividing it by $1/N$ gives $t_i+l$,
+whence $J-W_i\ge0$.
+
+In addition $Q(w)\ge0$. Indeed, for each $i$ add activities
+$R y,R z$ at pairs $j,k$ and test the pair $i$.
+The normalized Rayleigh difference is
+\[
+ (1+t_j+t_k+R(y+z))(J+R y W_j+R z W_k)
+ -\big(N+R y(1+t_i+t_k)+R z(1+t_i+t_j)+R^2yz\big)W_i .
+\]
+Its quadratic coefficient $W_jy^2+2w_i yz+W_kz^2$ is
+nonnegative for $y,z\ge0$. If $w_i<0$ this yields
+$Q(w)=W_jW_k-w_i^2\ge0$. If all $w_i\ge0$ the claim is immediate.
+Consequently $B(v,w)\ge0$, by the direction decomposition in
+Proposition~\ref{prop:two-tables} or by Cauchy--Schwarz, since
+both vectors have nonnegative sum and nonnegative $Q$.
+Also $B(v,w)=\sum_i v_iW_i\le HJ$.
+Restoring the corrections changes the Rayleigh difference by
+\[
+ D_0J-\sigma_0^* B(v,w)\ge0
+\]
+by Lemma~\ref{lem:balanced-arm}. This proves the assertion.
+Continuity in the parameters of the original triple covers zero
+activities, since the assumption on $G'$ was independent of them.
+\end{proof}
+
+\subsection{A harmonic triple with five exterior vertices}
+
+The following comparison uses the cycle squares proposed by Wagner
+and studied by Erickson \cite[Section~5.3]{Erickson}. On eight
+vertices we keep the squares for sets with at most three connected
+components after the two marks are included. In the presence of a
+harmonic triple, three different squares account for the remainder.
+
+\begin{theorem}\label{thm:harmonic-triple}
+On at most eight vertices, let $f$ be the mark inside a triple of
+Proposition~\ref{prop:three-three}, now allowing up to five exterior
+vertices as terminals. The activities among the exterior vertices
+are arbitrary. Then $f$ is nonpositively correlated with each edge
+among these vertices, at every common scale.
+\end{theorem}
+
+\begin{proof}
+Pad by isolated vertices and number the marks $e=01$, $f=23$.
+The triple is $2,3,4$. First work on the complete graph, with
+background activities $w_{ij}$ excluding $e,f$. Let $A$ run over
+background forests that admit $e$ and $f$ separately but not
+together. Each $A\cup\{e,f\}$ contains a unique cycle $C_A$,
+which passes through both marks. Put
+\[
+ B_S=\sum_{A:\,S\subset C_A} \epsilon(S,C_A) w^{A\setminus S},
+ \qquad
+ H=\Delta_{ef}-\sum_S w^S B_S^2 .
+\]
+The sum over $S$ uses background edge sets lying on such a cycle
+for which $S\cup\{e,f\}$ has at most three components, disregarding
+isolated vertices. Orient each edge from smaller to larger endpoint
+and traverse $C_A$ in the direction of $e$. Order the edges with
+$e$ first, $f$ second and any fixed order thereafter. Represent each
+component by its first edge in this order. The sign $\epsilon$ is the
+product of the orientation signs of the representatives, multiplied
+by the sign of their permutation in traversal order starting with
+the component containing $e$. If the entire cycle is selected take
+sign $+1$.
+
+We give details of the finite polynomial calculation used below.
+All nonzero monomials of $H$ have multidegree $(2,2,2,2,3,3,3,3)$, counting
+each edge at both ends. It is invariant under each of the four
+substitutions
+\[
+ w_{ij}\longmapsto w_{ij}+t w_{i'j}\qquad
+ (j\notin\{i,i'\}),
+\]
+where $i$ is a marked endpoint and $i'$ its partner. These are
+polynomial identities, so we may use signed entries in evaluating
+$H$. Only the original activities are used in the discarded
+nonnegative sum of squares.
+
+Here is the third identity in the calculation. Suppose
+\[
+ w_{03}=w_{04}=w_{24}=0,\qquad
+ w_{13}=w_{14}=1,\qquad w_{34}=-1,\qquad
+ w_{3i}=w_{4i}=1\quad (i=5,6,7).
+\]
+Put $X=w_{02}$ and $Y=w_{12}$. For cyclic permutations $(i,j,k)$
+of $(5,6,7)$ set
+\begin{align*}
+ x_i&=w_{0i}, & y_i&=1+w_{1i}, & a_i&=w_{jk},\\
+ T_i&=(1+a_i)(Xy_i-Yx_i), &&
+ P_i=w_{2i}(x_jy_k-x_ky_j).
+\end{align*}
+Then
+\begin{equation}\label{eq:triple-remainder}
+ H=\sum_{(i,j,k)}a_i(T_j-T_k-P_j-P_k)^2 .
+\end{equation}
+
+For precision, the coefficient verification of the three identities
+is as follows. Extend a forest recursively by each later edge whose
+ends are still separate, starting with the empty forest. Of the
+$338\,946$ forests, $97\,710$ accept each given mark and $27\,582$
+accept both. Multiply the two single acceptance sums and subtract
+the product of the full and double acceptance sums. For the forests
+contributing to $B_S$, find the path from $1$ to $0$ after inserting
+$f$, and enumerate the subsets of its background edges. Subtract
+the $5\,673$ weighted squares by adding exponent vectors with
+their indicated signs. One may collect coefficients by orbits under
+the $96$ permutations preserving the two labelled pairs. Indeed a
+change of the representative within a path component changes its
+orientation sign by a factor independent of the ambient cycle.
+Reversing the traversal changes all orientation signs and reverses
+the order after the first component. Thus any relabelling multiplies
+the signs for a given $S$ by a common factor, which cancels in the
+square. It suffices to use one first factor per orbit with its
+multiplicity, summing over all second factors, and to divide each
+orbit total by the orbit size. The $5\,184\,468$ resulting monomial
+orbits leave $3\,696$ individual monomials with nonzero coefficients.
+Counting endpoints gives the stated multidegree. In each substitution
+the coefficients of $t$ and $t^2$ vanish after collection. Under the
+displayed normalization the two sides of
+\eqref{eq:triple-remainder} have the same $463$ nonzero coefficients.
+
+It remains to see why the normalization applies. We can assume
+positive entries in the attachment rows by continuity. Write $U,V,R$
+for the activities to the five exterior vertices from $2,3,4$.
+By hypothesis $V=(s+t)U+sR$ and
+$w_{24}=((s+1)w_{34}+s\sum R_i)/t$ with $s,t>0$.
+Subtract $(s+t)$ times row $2$ from row $3$ outside the marked
+pair and divide the resulting row by $s$. Its exterior entries
+are now $R$, and the entry at $4$ is $-d$, where
+\[
+ d=\big((s+t)w_{24}-w_{34}\big)/s
+   =w_{24}+w_{34}+\sum R_i>0.
+\]
+Apply vertex scalings $w_{ij}\mapsto c_i c_j w_{ij}$ with
+$c_3=c_4=d^{-1/2}$, $c_2=1$ and $c_i=\sqrt d/R_i$ at each
+exterior vertex. By the multidegree, all these scalings change
+$H$ by positive factors. Finally subtract row $1$ from row $0$
+outside their pair, and add the current $w_{24}$ times row $3$
+to row $2$ outside their pair. This gives precisely the required
+normalization. Each $a_i$ is still nonnegative, so
+\eqref{eq:triple-remainder} gives $H\ge0$, as required.
+\end{proof}
+
+\begin{corollary}\label{cor:twin-triple}
+If $n=10$, $k=2$ and the two voltage supports have sizes two and
+three, the edge correlation is nonpositive throughout the ray.
+\end{corollary}
+\begin{proof}
+The pair has proportional attachments by harmonicity. Apply
+Lemma~\ref{lem:twins}. The neighbours of this pair are outside the
+other voltage support, so all added edges and probes are among the
+five exterior vertices of the remaining triple. The harmonic
+equations on that side are unchanged. Theorem~\ref{thm:harmonic-triple}
+applies to each probe.
+\end{proof}
+
+\subsection{An arbitrary number of shared terminals}
+\label{sec:triple-direction}
+
+There is a different scaling in which one can allow any number of
+terminals and arbitrary attachment rows on both sides. We first
+compute the rank of a derivative of the terminal energy. The rank
+matters because individual pair derivatives can have either sign.
+
+Take $m\ge3$ terminals and three interior vertices $A,B,C$, with
+mark $AB$, other interior activities $p$ on $AC$ and $q$ on $BC$,
+and attachment rows $X,Y,Z$ of sums $a,b,c$ respectively.
+All entries are nonnegative. Suppose
+\begin{equation}\label{eq:triple-active}
+ ab+acq+bcp>0,\qquad c=0\ \text{or}\ p+q>0 .
+\end{equation}
+These conditions include every side with at least one attachment in
+Proposition~\ref{prop:three-three}, with the rows taken in vertex
+order. Write $U,V$ for the partition tables obtained by deleting
+and contracting the mark, respectively. Let $u=U_0$, $v=V_0$
+denote their discrete masses. On the state with just $i,j$ joined put
+$r_{ij}=uV_{ij}-vU_{ij}$. Write $L(r)$ for the Laplacian of these
+possibly signed weights.
+
+\begin{lemma}\label{lem:triple-direction}
+The matrix $L(r)$ is positive semidefinite. Its kernel consists
+of the vectors constant on the active terminals
+$\{i:X_i+Y_i+Z_i>0\}$, with no restriction on the other terminals.
+\end{lemma}
+\begin{proof}
+For each forest of the interior vertices, contract its trees.
+The discrete mass contributed by a tree with total attachment $t$
+is $1+t$. To join just $i,j$, select one tree and replace its
+factor by the product of its attachments to $i$ and $j$.
+Thus for $x_i=(X_i,Y_i,Z_i)\T$ we have
+$r_{ij}=x_i\T E x_j$ for a symmetric matrix $E$. Explicitly,
+\begin{align*}
+ u&=(1+a)(1+b)(1+c)+p(1+a+c)(1+b)\\
+   &\qquad +q(1+b+c)(1+a)+pq(1+a+b+c),\\
+ v&=(1+a+b)(1+c)+(p+q)(1+a+b+c).
+\end{align*}
+Set $d=1+c+p+q$. The off-diagonal entries of $E$ are
+\begin{align*}
+ l=E_{12}&=ud-vpq,\\
+ j=E_{13}&=u(p+q)-vp(1+b+q),\\
+ k=E_{23}&=u(p+q)-vq(1+a+p).
+\end{align*}
+Writing $m_0=(a,b,c)\T$, we have $E m_0=-\diag E$, with the
+diagonal read as a column. Indeed in either table, summing over
+the second attachment and adding back the diagonal replaces
+the selected tree's factor by $1+t$, and the two discrete terms
+cancel. Direct substitution gives
+\begin{align*}
+ -E_{11}&=b(1+b)d^2+2bcqd+c(1+c)q(1+q),\\
+ -E_{33}&=(aq-bp)^2+aq(1+a+q)+bp(1+b+p).
+\end{align*}
+Interchanging $a,b$ and $p,q$ gives $-E_{22}$ from $-E_{11}$.
+
+For a terminal potential $z$, let $y_i$ be its mean under the
+$i$-th attachment row, with arbitrary value if the row vanishes.
+Write $R_{it}=(x_t)_i$. Expansion gives
+\[
+ z\T L(r)z=\sum_i(-E_{ii})\sum_t R_{it}(z_t-y_i)^2
+   +abl(y_1-y_2)^2+acj(y_1-y_3)^2+bck(y_2-y_3)^2 .
+\]
+Under \eqref{eq:triple-active} each nonzero row has $-E_{ii}>0$.
+If exactly two rows are nonzero, the coefficient on their
+difference is positive by $E m_0=-\diag E$.
+Otherwise the cofactor of the last three terms is
+$abc(alj+blk+cjk)$. For the sign, put
+\[
+ P=abd^2+(ap+bq)(1+p+q)+pq .
+\]
+Expanding $alj+blk+cjk-(aq-bp)^2P$ in $a,b,c,p,q$
+gives $286$ nonzero coefficients, all positive, including
+coefficients one at $aq$ and $bp$. This finite calculation
+uses the displayed expressions for $u,v,l,j,k$ and ordinary
+coefficient convolution. The cofactor is therefore positive,
+and the first diagonal entry $a(bl+cj)=-a(1+a)E_{11}$ is
+positive. The form in the three means is positive definite
+modulo constants. The variance terms give the stated kernel.
+\end{proof}
+
+\begin{proposition}\label{prop:terminal-scaling}
+Join two such triples with independent parameters along their
+$m$ terminals. Let $d_1,d_2$ count the active terminals on the
+two sides. If $d_1+d_2>m+1$, then for every connected network
+of direct terminal edges of activities $R h_{ij}$, the marks
+have strictly negative covariance for all sufficiently large $R$.
+All other activities are fixed. In particular the assertion
+applies for $m=4$ if each side has at least three active terminals.
+\end{proposition}
+\begin{proof}
+On each side replace $U,V$ by $U/u,uV-vU$, preserving their
+exterior product. Let $H,M,N$ be the grounded Laplacians of
+$h,r,r'$ using a common ground. The four compatible sums, in order
+$00,10,01,11$, have degrees in $R$ at most
+$m-1,m-2,m-2,m-3$. Their coefficients at these degrees are
+\[
+ \det H,\qquad D_M\det H,\qquad D_N\det H,\qquad
+ D_MD_N\det H,
+\]
+where $D$ denotes a directional derivative. Indeed the modified
+marked state has zero discrete mass. To reach the indicated
+degree one must take a single pair from each marked state
+and the discrete partition from each unmarked state. Together
+with the direct edges, the chosen pairs form a spanning tree.
+The matrix-tree theorem gives the four coefficients by expanding
+$\det(H+xM+yN)$.
+
+Consequently the coefficient of $R^{2m-4}$ in the Rayleigh
+difference is
+\[
+ (\det H)^2\operatorname{tr}(H^{-1}MH^{-1}N).
+\]
+The matrices $H^{-1/2}MH^{-1/2}$ and $H^{-1/2}NH^{-1/2}$
+are positive semidefinite of ranks $d_1-1,d_2-1$ by
+Lemma~\ref{lem:triple-direction}. Their ranges cannot be
+orthogonal since the sum of the ranks exceeds $m-1$.
+The trace of their product is therefore positive, as desired.
+\end{proof}
+
+\section{A rank-one cut with unrestricted opposite side}
+\begin{lemma}\label{lem:triple-connection}
+Suppose the exterior product of the two tables of a marked network
+is a nonnegative combination of those allowed on one side of
+Proposition~\ref{prop:two-tables}. The probability that the
+three terminals are connected has nonnegative derivative in the
+marked activity. This remains true after adding arbitrary
+nonnegative activities on the three terminal pairs.
+\end{lemma}
+\begin{proof}
+Write $N$ for total mass and $C$ for connected mass, including
+the direct edges. With $U,V$ as in Section~\ref{sec:two-tables},
+the numerator of the derivative is
+$N(U)C(V)-C(U)N(V)$. This is linear in $U\wedge V$, so we
+work with one summand. Translate the first vector by the second
+as in Proposition~\ref{prop:two-tables}, and include the direct
+activities $h$. The resulting vectors are
+\[
+ (1,Z,Q(Z)+\sigma_*),\qquad (0,v,B(Z,v)+D+u),
+ \qquad Z=P+h .
+\]
+Put $s=\sum_j Z_j$, $S=\sum_j v_j$ and $r=(v_i/H)^2R_i$.
+Here $0<v_i\le S\le H$ by the pair sums. We must show
+\[
+ (1+s)\big(B(Z,v)+D+u\big)-S\big(Q(Z)+\sigma_*\big)\ge0 .
+\]
+The quadratic terms have the identity
+\[
+ 2S\big(sB(Z,v)-SQ(Z)\big)
+    =\sum_j(SZ_j-sv_j)^2+2s^2 Q(v)\ge0 .
+\]
+For each $j\ne i$ we have $Z_j\ge R_i\ge r$. Since every
+coefficient $S-v_j$ is nonnegative,
+\[
+ B(Z,v)\ge r\sum_{j\ne i}(S-v_j)=r(S+v_i)\ge Sr .
+\]
+Finally \eqref{eq:two-tables} gives $S\sigma_*\le D+Sr$.
+The three estimates prove the assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:marked-ends}
+Let a network with a mark $e$ and three terminals satisfy
+the hypothesis of Lemma~\ref{lem:triple-connection}. Join it to
+a second marked network by a sequence of one or more rank-one
+crossings between triples. Arbitrary unmarked networks may be
+inserted on the intermediate triples as in
+Theorem~\ref{thm:decorated-chain}. If the second marked network
+satisfies the local probe tests of Theorem~\ref{thm:rank-one-cut},
+then the two marks are nonpositively correlated.
+\end{proposition}
+\begin{proof}
+The first side also satisfies the local tests. For a pair probe
+use Proposition~\ref{prop:two-tables} with opposite table
+$(1,0,0,0,0)$ and derivative a single pair state. A probe after
+identification is obtained by giving the identified pair
+activity $t$, dividing the Rayleigh difference by $t^2$ and
+letting $t$ tend to infinity.
+
+In the notation of Theorem~\ref{thm:rank-one-cut}, we therefore
+have $A\ge B\ge3C\ge0$ for the first side, where the first
+inequality follows from Lemma~\ref{lem:triple-connection}.
+Write $(a,b,d)=(A,B,C)K$ for the kernel of that theorem.
+After the first crossing the exterior product on the new triple,
+apart from the factor $Z_H^2X^2$, is
+\[
+ a\sum_i p_i^* A_i+q_*\left(bE+d\sum_i p_i^* F_i\right),
+ \qquad p_i^*=q_jq_l,\qquad q_*=q_1q_2q_3 ,
+\]
+where $i$ indexes the pair $jl$ and $q$ gives the contact
+probabilities on the new side. Indeed the three coefficients of
+the outgoing state in \eqref{eq:transfer} are obtained by
+multiplying $(1,U,V)$ by the matrix for $J$ in the proof of
+Theorem~\ref{thm:rank-one-cut}. Taking second minors sends
+$(-A,-B,-C)$ to $X^2(A,B,C)K$.
+Clearly $a\ge0$. Moreover
+\begin{align*}
+ b-(4+3X)X^2B
+ &=X(2X+3)(A-B)+X^3(B-3C)+2X^4 C,\\
+ d+2X^3 B
+ &=X^3\big(A-B+2XB+((X-2)^2+2)C\big).
+\end{align*}
+Thus $b\ge0$ and $b+d\ge0$. As $\sum_i p_i^*\le1$, the
+outgoing product is a nonnegative combination of $A_i,E,F_i,D_i$
+by the last step of Lemma~\ref{lem:crossing}. Every subsequent
+decoration and crossing returns it to this same cone by
+Theorem~\ref{thm:decorated-chain} and its proof. At the last
+triple the argument of Lemma~\ref{lem:cap} uses exactly the
+assumed probes on the second network.
+\end{proof}
+
+\begin{corollary}\label{cor:rigid-triples}
+Suppose $k\ge3$, both voltage supports have size at least three
+and the construction from $e$ has no intermediate boundary of
+size two. If $n=3k+3$, the covariance is nonpositive for every
+positive common scale.
+\end{corollary}
+\begin{proof}
+There is equality in the count
+\[
+ 3k+3\le |D|+\sum_{j=1}^{k-1}|S_j|+|F|\le n.
+\]
+Hence $D,S_1,\ldots,S_{k-1},F$ are disjoint triples exhausting
+the vertices. No edge skips a triple. For $1\le j<k-1$ the
+interior at the next step adds only $S_j$. Thus the grounded
+voltages for sources on $S_j$ vanish on $S_{j+1}$ and their
+restrictions to $S_j$ span a plane by the positive energy argument
+of Proposition~\ref{prop:smaller}. Every column of crossing
+weights is orthogonal to that plane by harmonicity, so the
+crossing has rank one.
+
+The harmonicity equations on $D\cup S_1$ give the parametrization
+of Proposition~\ref{prop:three-three}. The decomposition in the
+proof of Theorem~\ref{thm:nine} and the preceding proposition
+apply with second network $S_{k-1}\cup F$, whose local tests hold
+by Erickson's theorem. Zero attachment parameters follow by
+continuity of the original forest polynomials.
+\end{proof}
+
+\subsection{Removing a rank-one cut from one side}\label{sec:scalar-cut}
+
+We now allow arbitrarily many contacts on the opposite side.
+We replace the crossing by a random multiple of a clique and
+use the sign changes of a quadratic polynomial.
+
+\begin{theorem}\label{thm:scalar-cut}
+Let $H$ have three terminals and a mark $e$, and let $J$ have a
+mark $f$. Join these disjoint graphs with activities $Xp_iq_j$,
+where $X>0$ and $p,q$ are probability vectors on the terminals
+of $H$ and the vertices of $J$, respectively. Use the notation
+$U,V,A,B,C$ of Theorem~\ref{thm:rank-one-cut} on $H$.
+Suppose that
+\[
+ A\ge B\ge 3C\ge0.
+\]
+For $\theta>0$, add to $J$ the activities $\theta q_i q_j$ on
+all pairs of distinct vertices, writing $Z_J(\theta)$ for its
+forest sum. If $f$ is nonpositively correlated with each added
+edge in every such graph, then $e,f$ are nonpositively correlated
+in the joined graph.
+\end{theorem}
+
+The inequalities on $H$ follow, for example, from the local
+tests and the nonnegative derivative of the probability of
+connecting its three terminals. By Lemma~\ref{lem:triple-connection}
+and the probe argument of Proposition~\ref{prop:marked-ends},
+they hold for any side satisfying the terminal table comparison.
+
+\begin{proof}
+Use the random matrix law from Lemma~\ref{lem:twins} on $H$,
+writing $B_H$ for its matrix. Weight this law by
+$\det B_H/Z_H$, a density of mean one. Under the resulting
+probability measure let $\Theta=X^2p\T B_H^{-1}p$, extending
+$p$ by zero. Schur complementation gives
+\begin{equation}\label{eq:cut-expectation}
+ \frac{Z}{Z_H e^X}=\mathbb E[e^{-\Theta/2}Z_J(\Theta)].
+\end{equation}
+Indeed the off-diagonal block is $-Xp q\T$, so the Schur
+complement subtracts $\Theta q q\T$ on $J$. Translate its
+diagonal coordinates by $-\Theta q_i^2$ and absorb the added
+off-diagonal activities into the law on $J$. The residual
+exponential factor is
+\[
+ \exp\left(X-\tfrac12\Theta\sum_i q_i^2
+                  -\Theta\sum_{i<j}q_iq_j\right)=e^{X-\Theta/2}.
+\]
+The determinant of the Schur complement integrates to
+$Z_J(\Theta)$.
+
+Specialize $J$ to one vertex and replace $X$ by $tX$. Conditional
+on a forest of $H$, the added vertex accepts at most one edge
+into each component. Hence
+\[
+ \mathbb E e^{-t^2\Theta/2}
+   = e^{-Xt}(1+Xt+X^2Ut^2+X^3Vt^3).
+\]
+For $\theta>0$ put
+\[
+ \rho_X(\theta)=\frac X{\sqrt{2\pi}}\theta^{-3/2}
+       e^{-X^2/(2\theta)},\qquad x=X^2/\theta .
+\]
+The Gaussian integral in Lemma~\ref{lem:twins} gives
+$\int_0^\infty e^{-t^2\theta/2}\rho_X(\theta)\,d\theta=e^{-Xt}$.
+Apply $1-X\partial_X+X^2U\partial_X^2-X^3V\partial_X^3$
+to both sides. The resulting density on the left is
+$\rho_X(\theta)x P(x)$ with
+\[
+ P(x)=1-3U+3V+(U-6V)x+Vx^2.
+\]
+This polynomial is positive for $x>0$, since $3U\le1$ and
+$U\ge9V$ by $D_{ij}\ge D_0$ and
+$\sum_{i<j}p_i p_j\ge9p_1p_2p_3$.
+Differentiating the transform in $t^2/2$ at $t=1$ gives all
+the exponentially weighted moments in \eqref{eq:cut-expectation}.
+Consequently
+\[
+ \frac{Z}{Z_H e^X}=\int_0^\infty w(\theta)P(x)\,d\nu(\theta),
+ \qquad d\nu=\rho_X(\theta)x\,d\theta,\qquad
+ w(\theta)=e^{-\theta/2}Z_J(\theta).
+\]
+All these differentiations are justified by exponential decay
+at both ends for positive $t$.
+
+The derivative of $P$ in the mark $e$ is
+\[
+ D(x)=3(A-B)+(6B-A)x-Bx^2.
+\]
+We have $\int D\,d\nu=0$ by taking $t=0$ in the transform
+and differentiating the resulting polynomial identity. The
+integrals converge there as well, since $x\rho_X(\theta)$
+decays as $\theta^{-5/2}$ at infinity. As a function of
+$\theta$, $D(X^2/\theta)$ changes sign at most once, from
+negative to positive, because its constant coefficient is
+nonnegative and its quadratic coefficient is nonpositive.
+Also $w$ is nonincreasing. Indeed each added edge has logarithmic
+derivative of the forest sum at most one, by deleting that edge,
+so
+\[
+ \frac{d}{d\theta}\log Z_J(\theta)
+ \le\sum_{i<j} q_iq_j\le\tfrac12 .
+\]
+It follows that $\int wD\,d\nu\le0$, by subtracting the value
+of $w$ at a sign change. Put
+$m=\int wD\,d\nu/\int wP\,d\nu\le0$.
+
+The centered polynomial $D-mP$ has the same sign pattern.
+Its constant coefficient is nonnegative. For its quadratic
+coefficient use the identity
+\[
+ VD(x)+BP(x)=B-3C+Cx\ge0 .
+\]
+Integrating against $w\,d\nu$ gives $Vm+B\ge0$.
+Finally $g(\theta)=\partial_f\log Z_J(\theta)$ is nonincreasing
+by the assumed probe signs, including parallel probes. Thus
+\[
+ \partial_e\partial_f\log Z
+  =\frac{\int g w(D-mP)\,d\nu}{\int w P\,d\nu}\le0
+\]
+by subtracting the value of $g$ at the sign change, since
+$\int w(D-mP)\,d\nu=0$. If either centered integrand has
+constant sign, its zero integral already implies that it vanishes.
+\end{proof}
+
+\begin{corollary}\label{cor:scalar-cut}
+In a counterexample minimizing the number of vertices, there is
+no rank-one cut separating the marks with at most two contacts
+on one side, regardless of the number on the other side. For a rank-one cut separating the marks, any
+side with exactly three contacts must satisfy $A<B$.
+In particular the probability of connecting its three contacts
+has strictly negative derivative in its mark.
+\end{corollary}
+\begin{proof}
+All probes use fewer vertices, so the hypotheses on $J$ and
+the local tests on $H$ hold by minimality. With at most two
+contacts on $H$ we may pad by isolated vertices and obtain
+$B=C=0$, $A\ge0$. With three contacts we have $B\ge3C\ge0$,
+so a violation requires $A<B$ by Theorem~\ref{thm:scalar-cut}.
+The last assertion follows as in Theorem~\ref{thm:rank-one-cut}.
+\end{proof}
+
+\section{Reducing the order of a possible violation}\label{sec:next-boundary}
+
+We now minimize the number of vertices subject to a bound on
+$n-2k$. In this minimization one cannot simply replace a subgraph
+by a smaller graph. A loss in the order of cancellation might
+take the new graph outside the class.
+
+\begin{lemma}\label{lem:twin-index}
+Suppose $k\ge2$. Delete the first voltage support $D$, and
+complete its neighbourhood $S_1$ to a clique by adding positive
+activities. Optionally add a new vertex joined by positive
+activities to every member of $S_1$. For any new edge $g$,
+the order for $g,f$ in the new graph satisfies $k'\ge k-1$.
+\end{lemma}
+\begin{proof}
+The remaining graph is two-connected. After deletion of one
+vertex, excursions through $D$ on a path between two surviving
+old vertices can be shortened using the clique. A new vertex,
+if present, has at least two neighbours before deletion.
+Use one of the labels in $D$ for this vertex. Parallel edges
+may be merged as in Proposition~\ref{prop:smaller}.
+
+Let $K_j,S_j$ be the interior and boundary after $j$ enlargements,
+and write $R_j=K_j\cup S_j$ for the vertex set.
+Ground the voltage across $f$ at an endpoint of $e$. It vanishes
+on $R_j$ for $j<k$ by Proposition~\ref{prop:three-three} and its
+proof. Since it vanishes on $D\cup S_1$, it still solves the
+equations on the new graph, taking value zero at the new vertex.
+
+Use primes for the construction starting at $g$. We prove
+$R'_{j-1}\subseteq R_j$ for $1\le j<k$. This holds initially
+since the endpoints of $g$ belong to $R_1$. At any such inclusion
+the new voltage across $f$ is constant on $S'_{j-1}$, so
+the new construction does not stop there.
+
+To pass to the next inclusion, take a voltage in the new
+construction with a unit source and sink on $S'_{j-1}$, grounded
+at a fixed endpoint of $f$. Keep its values outside $K_j$ and
+use harmonic extension from $S_j$ on the original interior $K_j$.
+The resulting function on the original graph is harmonic off $S_j$.
+Indeed, outside $R_j$ neither the source nor the sink occurs,
+no edge leads into $K_j$, and all changes are confined to
+$R_j$. The ground is unchanged since the endpoints of $f$ lie
+outside $R_j$. Its Laplacian is a zero-sum vector supported on
+$S_j$, so the function is a linear combination of the original
+grounded voltages for pairs in $S_j$. It therefore vanishes off
+$K_{j+1}$. Thus $K'_j$ lies in $K_{j+1}$, and all its neighbours
+lie in $R_{j+1}$ since every added edge lies in $R_1$. This
+proves the induction and hence the order bound.
+\end{proof}
+
+\begin{theorem}\label{thm:finite}
+Fix an integer $d\ge6$. If a violation exists with $n\le2k+d$,
+there is one with
+\[
+ k\le\max(2,d-5),\qquad n\le\max(d+4,3d-10).
+\]
+\end{theorem}
+\begin{proof}
+Minimize $n$ among violations in this range and merge parallel
+classes. We have $n\ge8$ by Erickson's theorem. If $k\ge2$,
+neither orientation has an intermediate boundary of size two.
+Indeed the factorization of Proposition~\ref{prop:smaller} writes
+$n-2k-2$ as a sum of two nonnegative excesses on smaller blocks.
+A negative product forces a smaller violation in the same range.
+
+Continue to assume $k\ge2$ and write $D,F$ for the voltage supports of
+Proposition~\ref{prop:three-three}. Neither can be a pair.
+Otherwise the two endpoints have proportional exterior activities
+and Lemma~\ref{lem:twins} gives a violation on $n-2$ vertices.
+Moreover a support of size three cannot have just three exterior
+neighbours. Harmonicity gives precisely the parametrization in
+Proposition~\ref{prop:three-three}, so
+Theorem~\ref{thm:remove-triple} gives a violation using at most
+$n-2$ vertices. In both arguments we can complete the clique
+and any star with small positive activities by strictness of
+the violation. By Lemma~\ref{lem:twin-index} the resulting order
+satisfies $n-2\le 2(k-1)+d\le 2k'+d$, contrary to minimality.
+
+For $k\ge3$ the disjoint sets $D,S_1$ together have at least
+seven vertices. At the other end $V\setminus K_{k-1}$ contains
+$F$ and its exterior neighbours, since every neighbour outside
+$K_{k-1}$ of that interior is in $S_{k-1}$, where the voltage
+across $f$ vanishes. It also contains $S_{k-1}$, disjoint from
+$F$. Thus this end has at least seven vertices as well, using
+the same argument in reverse. The remaining boundaries
+$S_2,\ldots,S_{k-2}$ have at least three vertices each. Hence
+\[
+ 3k+5=7+3(k-3)+7\le n\le2k+d.
+\]
+This gives $k\le d-5$ and $n\le3d-10$. When $k\le2$ the result
+is immediate from $n\le d+4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:frontier}]
+Take $d=6$ and choose a minimum violation as in
+Theorem~\ref{thm:finite}. Theorem~\ref{thm:slack} forces
+$n=2k+6$. By Erickson's theorem and the order bound, the only
+possible pairs $(n,k)$ are $(8,1)$ and $(10,2)$.
+
+If $k=1$, the voltage across either mark vanishes at the endpoints
+of the other after grounding at one of them. A two-vertex support
+is excluded by Lemma~\ref{lem:twins} and Erickson's theorem
+on the six remaining vertices. For a support of size three the
+same harmonicity equations as in Proposition~\ref{prop:three-three}
+hold at the five exterior vertices.
+Theorem~\ref{thm:harmonic-triple} excludes this possibility.
+The two supports thus have at least four vertices each.
+
+If $k=2$, $F$ misses $D\cup S_1$, so there are no edges
+between $D$ and $F$. Both supports have at least three vertices.
+At least three further vertices are needed for $S_1$.
+Consequently at least one support has size three. By the proof of
+Theorem~\ref{thm:finite} it needs at least four neighbours outside
+it, all outside the other support. This forces two triples and
+exactly four remaining vertices, each adjacent to both triples.
+The two attachment matrices have rank at most two by harmonicity.
+If one has rank one, separate off its triple. Its internal
+network consists of a marked edge and up to two other edges.
+The local tests hold by Erickson's theorem and the derivative of
+its triple connection probability is nonnegative by
+Lemma~\ref{lem:triple-connection} applied to a direct pair
+direction. The other network has seven vertices even after
+arbitrary additions among its four contacts. Thus
+Theorem~\ref{thm:scalar-cut} rules out this possibility. Both
+matrices must have rank two.
+\end{proof}
+
+The reduction is for the existence of a violation. In particular
+a violation on ten vertices with support sizes four and three
+would imply an eight-vertex violation. The argument alone does
+not determine the sign on every graph of either size.
 
 \section{A bound in terms of edges outside a cycle}\label{sec:outside}
 We give an activity test independent of the order of cancellation.
