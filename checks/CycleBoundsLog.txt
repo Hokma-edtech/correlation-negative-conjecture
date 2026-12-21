@@ -1,0 +1,43 @@
+abr uwpq 4 2 0 1*14b
+abs vxqr 4 2 0 1*17a
+abwxps uv 36 20 4 2*12a 2*15b 1*16 1*25
+bvxpqr uw 32 34 0 1*34qr
+auwqrs vx 32 34 0 1*37qr
+abuvwxpqrs - 372 298 28 10*12a 1*13 1*14b 10*15b 1*16 1*17a 1*24p 4*25 1*47qr 1*57s
+Full singleton coefficient is 74. Cycle Gram lower bound is 78.
+All two-colour subtotals agree.
+Delta minus all natural signed squares = -4 abuvwxpqrs.
+The wheel term has coefficient 28 at that monomial.
+Its correction has only nonnegative coefficients.
+All 10240 weighted tests of the path inequality and equality criterion passed.
+lists orbits delta C0 C1 C2
+54 4 228 60 112 56
+2765 20 1958 636 992 330
+810 11 2252 920 1028 304
+460 18 2814 888 1392 534
+16443 147 1164 60 580 516
+Common coefficients on 147 representatives [(-4, 2), (-2, 18), (0, 106), (1, 2), (2, 13), (4, 6)]
+204 6 -34 12 -54 8
+90 4 112 18 32 62
+256 7 -96 0 -72 -24
+All 217 orbit comparisons passed.
+Cycle substitutions agree for all six orders.
+Term counts by degree [[8, 24, 0], [24, 96, 24], [24, 96, 24], [48, 192, 24], [48, 240, 192]]
+Sign comparisons: 103040 over 4810 anchor and set pairs
+All signed contact and forest extension identities agree.
+Contact vectors: 18 singleton monomials: 14144
+Four-path sets with coefficient two: 105
+Charged sets of sizes 2, 3, 4: [150, 900, 2100]
+Total charged sets: 3150 maximum charge: 16/8
+Rank-one expansion by degree: [1320, 9696, 19584, 0, 0, 0, 0, 0, 0]
+Fixed two pairs, coefficients retained: 97152
+923880 candidate coefficients read.
+Extra degree at 0: 449550 lists, 2246 orbits, 471 nonzero, sum 6.
+Extra degree at 4: 370594 lists, 2381 orbits, 634 nonzero, sum 24.
+Degree 12: 4627 orbits, 1105 nonzero, all exact.
+Row norms [16104, 13356, 13356, 13356, 4932, 4932, 4932, 9204, 9204, 9204, 2415, 2415, 2415, 6096]
+All pivots positive. Determinant at unit weights 151176876040250938361115842877849600000
+Nonzero coefficients 6343618 in 1068576 orbits
+Negative coefficients 630 in 128 orbits
+Both orders passed for 438 binary groups in 114 orbits.
+Lean input matches every coefficient of the 114 representatives.

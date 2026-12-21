@@ -1,10 +1,10 @@
 # Edge correlations in weighted random forests
 
-[Cycle expansions](Eight.pdf) · [Layered networks and cycle bounds](HighFugacity.pdf) · [Structural reductions](Submission.pdf) · [Technical companion](ForestCorrelations.pdf) · [Lean audit](checks/LeanLog.txt)
+[Cycle bounds and the failure of Wagner’s formula](CycleBounds.pdf) · [Earlier cycle manuscript](Eight.pdf) · [Layered networks and cycle bounds](HighFugacity.pdf) · [Structural reductions](Submission.pdf) · [Technical companion](ForestCorrelations.pdf) · [Lean audit](checks/LeanLog.txt)
 
 For a finite multigraph, choose an unrooted spanning forest with probability proportional to the product of its edge weights. The empty forest has weight one. The weighted Kahn–Grimmett–Winkler conjecture asks whether the indicators of any two distinct edges have nonpositive covariance.
 
-**Status.** The general conjecture remains open here. The three English articles contain proofs, with code and verification logs kept separately. The [technical companion](ForestCorrelations.tex) includes the computer-assisted bound 81/80.
+**Status.** The general conjecture remains open here. The mathematical arguments are in the articles. Programs and verification logs are kept separately. The [technical companion](ForestCorrelations.tex) includes the computer-assisted bound 81/80.
 
 * The weighted sign holds for **every pair in a common block on at most nine vertices**. Theorem 1.1 of [Cycle expansions](Eight.pdf) gives a quantitative bound for all pairs through eight vertices. Theorem 5.3 extends the bound to disjoint edges on nine vertices. For incident edges the sign follows from [Purbhoo, Theorem 1.2](https://arxiv.org/abs/2612.21051). Theorem 1.2 gives the same quantitative bound in **arbitrary size** when deleting the endpoints of the two marks leaves no two vertex-disjoint edges of positive activity. In particular all graphs with a vertex cover of size at most three satisfy the weighted sign, including every subgraph of $K_{3,N}$.
 * Theorem 5.5 and Corollary 5.6 of [Cycle expansions](Eight.pdf) give a path lower bound after splitting a vertex and prove monotonicity of the normalized energy for **any number of terminals with at most seven exterior vertices**. Theorem 5.7 treats two nonadjacent terminal sets when at most seven vertices remain after both identifications. Corollary 5.8 reduces a possible ten-vertex failure to at most 29 edges, with neither tested edge in a triangle.
@@ -19,6 +19,19 @@ For a finite multigraph, choose an unrooted spanning forest with probability pro
 * At every positive activity, a counterexample minimizing either the number of edges or the number of vertices cannot have a rank-one cut on at most three terminals per side separating the tested edges. Under local probe tests, a violation transfers to a three-edge matching. Another replacement identifies a pair and retains two crossing edges.
 * At common activity $x$, two edges on a common cycle have strictly negative covariance if $(m-n)x(2+x)\le 1/2$, with $m,n$ the numbers of edges and vertices of their block. The weighted test can ignore a spanning tree after contracting each common cycle.
 * [Kortchemski, Theorems 1.1 and 1.2](https://hexagonmath.org/2612.02155v1) gives the sign at sufficiently large fugacity and the order bound by distance. The paper below gives a boundary proof, an edge count, and criteria covering the entire ray. Kortchemski's [Lean formalization](https://github.com/igor-kortchemski/large-fugacity-spanning-forests/) is separate from the checks in this repository.
+
+## Cycle bounds and the failure of Wagner’s formula for random forests
+
+[Article](CycleBounds.pdf) · [LaTeX](CycleBounds.tex) · [Verification record](checks/CycleBoundsLog.txt)
+
+This paper supersedes the overlapping parts of the longer cycle manuscript below. That manuscript also treats terminal energies and marked triangles. The two texts share results and should not be counted as separate contributions on the same theorems.
+
+* Theorem 1.1 separates Wagner’s cycle formula from unrestricted monomial-weighted sums of squares on a single pair of edges of the eight-vertex Möbius ladder. The obstruction is minimal in both order and size. [Coefficient comparisons](WagnerGramCheck.py) and [independent polynomial expansion](LadderIdentity.py) check the counts and the unrestricted representation.
+* Theorems 1.2 and 3.1 bound the difference by the sum over all common cycles through nine vertices, and give a stronger path weight for incident marks in any order. The incident proof is combinatorial. [Finite examples](IncidentPaths.py) test the equality condition.
+* Theorem 1.3 proves the signed formula whenever deleting the marked endpoints leaves matching number at most one. [ReducedCycles.py](ReducedCycles.py) checks 200 orbits through eight vertices and 17 extra orbits for this arbitrary-order result.
+* The appendix uses [NineDegreeTwelve.cpp](NineDegreeTwelve.cpp) for 4,627 orbits after the two highest degrees have been removed analytically. The determinant and signed cycle checks are those listed below.
+
+Run `sh VerifyCycleBounds.sh` from this directory with Python 3.10 or later and a C++17 compiler. The script uses a temporary directory. Set `NINE_JOBS=1` to run the seven interpolation grids sequentially. The Lean modules below verify particular algebraic and counting steps. The paper as a whole is not formalized in Lean.
 
 ## Cycle expansions and negative edge correlation in weighted spanning forests
 
