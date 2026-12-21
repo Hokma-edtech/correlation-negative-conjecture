@@ -20,14 +20,25 @@ For a finite multigraph, choose an unrooted spanning forest with probability pro
 | Theorem 7.8 and Proposition 7.9 | A second test uses only the median block of three vertices after removing one marked endpoint. Arbitrary untested two-terminal pieces there can be compressed. | [Incident.lean](Incident.lean) and [TwoAttachment.lean](TwoAttachment.lean) check the three-terminal algebra. |
 | Proposition 8.3 | Failure would force a smaller pair of graph tables with four strict side inequalities. | [Minors.lean](Minors.lean) proves the obstruction using enumerated graphs. |
 | Theorem 8.4 and Corollary 8.5 | A simultaneous covariance bound constrains a smallest failing graph. With at least 98 background edges its limiting ratio would be below 26244/25921. | [Stationary.lean](Stationary.lean) verifies the numerical bound conditional on the local and aggregate estimates. This restriction only concerns minimal failures. |
+| Theorem 8.6 and Corollary 8.7 | In a smallest failing graph, the maximum excess $nu/(AB)-1$ is at most $1/(2m)+O(m^{-3/2})$ and is strictly below $1/80$ for $m\ge58$ background edges. Excess at least $1/80$ would force background degree at most 17. | [Corner.lean](Corner.lean) checks the scalar bounds given the moment, Hessian and real-rootedness estimates. |
 | Theorem 9.1 and Corollary 9.2 | The conjecture is equivalent to monotonicity of terminal energy and to a positive semidefinite signed Laplacian. | [TerminalEnergy.lean](TerminalEnergy.lean) checks the algebra, [PathExample.lean](PathExample.lean) checks why entrywise and coefficientwise tests fail. |
 | Theorem 9.4 | Only the block containing the retained edge needs to satisfy the cactus test after deleting that edge. | The argument in Section 9 combines the terminal equivalence with the derivative of a vertex sum. |
+| Theorem 9.5 and Corollary 9.6 | When both endpoints of the mark are on a single path, a common attachment ratio on the other paths suffices in the setting of Corollary 9.6. | [RatioCompression.lean](RatioCompression.lean) checks the energy identity and its sign under the stated hypotheses. |
+| Theorem 10.1 and Corollary 10.2 | The exact sign holds when the remaining block consists of the mark and internally disjoint paths between its endpoints. The paper characterizes strictness for a bundle with no other blocks. | [BundleSign.lean](BundleSign.lean) derives the graph inequality from projected data and a matching identity. The general construction of the data is on paper. |
+| Proposition 10.3 | Three two-edge paths of unit edge weight, six independent attachment weights and two variable marked weights. | [ThreePaths.lean](ThreePaths.lean) proves the sign directly from the edge list for all eight nonnegative integer parameters. |
+| Section 10.6 | The path identity fails as a lower bound on a five-edge piece. Its exact remainder in one direction is $-16/14415$. | [Obstacle.lean](Obstacle.lean) and [ObstacleCheck.py](ObstacleCheck.py) compute this obstruction independently. |
 
 ## Applying the local test
 
 Let the two marks be disjoint edges $e$ and $f=ab$. For Theorem 9.4, delete $a,b$ and all their incident edges, keeping $e$. Find the block $X$ containing $e$, with a bridge counted as a block. Remove $e$ from $X$, discard loops and merge parallel edges. If every remaining edge belongs to at most one simple cycle, the exact sign holds at all nonnegative weights. Every other block can be arbitrary. Either mark may be used first.
 
-For example, take a chain of cycles meeting at cut vertices, join its ends by $e$, and connect $a,b$ to the chain in any way. The test allows any number of cycles, of any lengths. If the test fails, the graph may still satisfy the inequality. The first obstruction to the phase prescription is a theta graph. It is an obstruction to this particular representation.
+For example, take a chain of cycles meeting at cut vertices, join its ends by $e$, and connect $a,b$ to the chain in any way. The test allows any number of cycles, of any lengths.
+
+**The parallel-path test** uses the same block. If $e=LR$ and $X-e$ is a union of internally vertex-disjoint paths joining $L$ to $R$, Theorem 10.1 applies with arbitrary nonnegative weights. It allows a theta graph with three such paths, or any larger number, without a common attachment ratio. For a graph consisting only of the paths, $e$, the two terminals and their incident edges, assume the path and marked activities are positive. The inequality is strict precisely when some positive edges $ai,bj$ have $i\ne j$.
+
+For instance, join $L,R,a,b$ to each of three vertices and add $LR,ab$. In either deletion order the remaining interior is a theta graph. When the six edges from $L,R$ have weight one, Proposition 10.3 gives a three-square decomposition with a 66-term nonnegative remainder.
+
+Theorem 10.1 does not settle a general theta interior where the endpoints of the retained edge lie strictly inside different paths. The negative remainder in Section 10.6 concerns only a proposed extension of the path identity. It gives no counterexample to the forest inequality.
 
 ## Equivalent open inequalities
 
@@ -65,7 +76,11 @@ The conclusion of `ExactTerminal.negative` holds for **any finite list** of admi
 
 [Direction.lean](Direction.lean) proves the exact integer identity and equivalence above on graph counts. Its theorem `ForestDirection.negative_of_expansion` derives the graph sign from a finite phase expansion with specified matching data. The construction of that expansion for cactus interiors, including the two-path minor formula and the spectral decomposition, is proved in the manuscript. No such construction for arbitrary graphs is claimed.
 
-The audit builds 30 Lean files and prints the axiom dependencies of 111 distinct declarations. They use at most `propext`, `Classical.choice` and `Quot.sound`. The exact graph examples include [12 forests](ForestPinCheck.py), [14 unicyclic interiors](CycleCheck.py), [four cacti with nonzero correction](CactusCheck.py) and [two-pole and vertex-sum checks](TerminalCheck.py).
+[ParallelForm.lean](ParallelForm.lean) verifies the elimination identities and assembly of the centered form. [Allocation.lean](Allocation.lean) checks allocation signs and totals. [Hilbert.lean](Hilbert.lean) and [ParallelBudget.lean](ParallelBudget.lean) prove the projected scalar estimate and determinant factorization. [Bridge.lean](Bridge.lean) checks a second factorization. The theorem `BundleSign.negative_of_expansion` takes the Schur and projection data, allocation conditions and a matching identity as hypotheses. Equation (65) explains the matching for a positive bundle. [ParallelCheck.py](ParallelCheck.py) compares the formula with eight graph enumerations and [BridgeCheck.py](BridgeCheck.py) checks sixteen path decompositions in six bundles.
+
+The theorem `ThreePaths.negative` has no such hypotheses. It verifies the graph enumeration, expands the polynomial and proves nonnegativity for all six attachment weights and both marked weights in the natural numbers. The six path edges are fixed at weight one.
+
+The audit builds 40 Lean files and prints the axiom dependencies of 163 distinct declarations. They use at most `propext`, `Classical.choice` and `Quot.sound`. The exact graph examples include [12 forests](ForestPinCheck.py), [14 unicyclic interiors](CycleCheck.py), [four cacti with nonzero correction](CactusCheck.py) and [two-pole and vertex-sum checks](TerminalCheck.py).
 
 ## Reproduction
 
@@ -84,12 +99,15 @@ python3 ForestPinCheck.py
 python3 CycleCheck.py
 python3 CactusCheck.py
 python3 TerminalCheck.py
+python3 ParallelCheck.py
+python3 BridgeCheck.py
+python3 ObstacleCheck.py
 python3 RCcheck.py
 pdflatex -halt-on-error ForestCorrelations.tex
 pdflatex -halt-on-error ForestCorrelations.tex
 ```
 
-[Verification logs](checks/) include the Lean audit and outputs from the eleven Python programs. No numerical optimizer or graph sample is used in the interval covering proof.
+[Verification logs](checks/) include the Lean audit and outputs from the fourteen Python programs. No numerical optimizer or graph sample is used in the interval covering proof.
 
 ## Related documents
 

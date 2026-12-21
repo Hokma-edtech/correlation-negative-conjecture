@@ -1,0 +1,2 @@
+Verified all 16 path decompositions in 6 bundles.
+Verified moments, Gram identities and bounds, determinant budgets and local matrices.

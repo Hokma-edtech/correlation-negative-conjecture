@@ -28,6 +28,16 @@ Checking Incident.lean
 Checking TwoAttachment.lean
 Checking CactusEnergy.lean
 Checking Direction.lean
+Checking Corner.lean
+Checking RatioCompression.lean
+Checking ParallelForm.lean
+Checking Allocation.lean
+Checking Hilbert.lean
+Checking ParallelBudget.lean
+Checking Bridge.lean
+Checking Obstacle.lean
+Checking BundleSign.lean
+Checking ThreePaths.lean
 Checking Audit.lean
 'ForestReduction.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestReduction.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -140,3 +150,55 @@ Checking Audit.lean
 'TerminalEnergy.path_masses' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TerminalEnergy.path_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TerminalEnergy.path_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestStationary.corner_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestStationary.corner_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestStationary.corner_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestStationary.corner_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestStationary.excess_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestStationary.corner_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestStationary.star_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RatioCompression.energy_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RatioCompression.energy_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelForm.extra_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelForm.weighted_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelForm.three_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelForm.mean_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelForm.quotient_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelForm.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelForm.path_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelForm.collect_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelForm.path_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelForm.dd_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelForm.dd_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelForm.centered_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelForm.path_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelForm.assembled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchAllocation.allocation_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchAllocation.budget_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchAllocation.allocation_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchAllocation.sum_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchAllocation.total_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathHilbert.cleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathHilbert.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathHilbert.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathHilbert.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathHilbert.path_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchBridge.kernel_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchBridge.rank_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchBridge.trace_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchBridge.budget_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchBridge.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchBridge.budget_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelBudget.budget_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelBudget.path_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelBudget.base_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelBudget.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelBudget.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathObstacle.counts' depends on axioms: [propext]
+'PathObstacle.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BundleSign.path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BundleSign.direction_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BundleSign.negative_of_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePaths.enumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePaths.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePaths.negative' depends on axioms: [propext, Classical.choice, Quot.sound]

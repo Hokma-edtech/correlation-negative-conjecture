@@ -1,0 +1,2 @@
+All 8 parallel-path examples passed.
+Verified partition, interior form, kernel, local and total costs.

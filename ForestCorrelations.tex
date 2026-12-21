@@ -43,12 +43,16 @@ For graphs assembled from specified four-terminal pieces, we bound the
 Rayleigh difference below by a squared determinant. We also prove
 the exact sign for disjoint edges $e$ and $ab$ under a local condition.
 In the graph obtained by deleting $a,b$, let $X$ be the block of $e$.
-It suffices that every edge of $X-e$ belong to at most one simple cycle.
-The proof combines an expansion over disjoint paths with an average
-over complex phases. We characterize the full conjecture by monotonicity
+The sign holds if $X-e$ is a cactus or a union of
+internally disjoint paths between the endpoints of $e$. The first
+case uses complex phases. In the second we eliminate each path
+separately and control the interaction by a sum of quadratic forms.
+The number of paths and all their lengths are arbitrary.
+We characterize the full conjecture by monotonicity
 of a quadratic form on terminal potentials and derive quantitative
-restrictions on a minimal counterexample.
-Selected algebraic and combinatorial arguments are verified in Lean.
+restrictions on a minimal counterexample. Lean verifies selected
+steps and a complete three-path case with six variable attachment
+weights and two variable marked weights over the natural numbers.
 \end{abstract}
 
 \section{Introduction}
@@ -91,7 +95,7 @@ attachment profiles on the two sides and reduces the sign to smaller
 graphs. Theorem~\ref{thm:pinblock} gives an independent result for graphs
 built by vertex sums after removing one marked endpoint.
 
-Our main exact result is Theorem~\ref{thm:edgeblock}. Remove the
+Theorem~\ref{thm:edgeblock} gives a local criterion. Remove the
 endpoints of one mark, retain the other mark $e$ and consider its
 block $X$. If $X-e$ is a cactus, all other blocks can be arbitrary.
 For example, $X-e$ may be a chain of cycles of any lengths, with $e$
@@ -105,6 +109,20 @@ the other blocks. Theorem~\ref{thm:attached-indices} gives a second local test u
 the block where the three relevant vertices meet in the block-cut
 tree after deleting one endpoint. Proposition~\ref{prop:theta}
 identifies the first obstruction to the phase prescription.
+
+Theorem~\ref{thm:parallel} goes beyond that obstruction. Suppose
+$e=LR$ and $X-e$ consists of paths joining $L$ to $R$ with disjoint
+interiors. Three such paths already give a theta graph. We eliminate
+the internal vertices using independent signs. After subtracting a
+constant from the terminal potentials, one scalar couples the path
+contributions. The key step is to assign a positive coefficient to
+each path so that the sum fits the available square exactly, including
+the two pole terms. The local estimate comes from a two-dimensional
+Schur complement. Corollary~\ref{cor:bundle-strict} characterizes
+strictness when the paths and $e$ form the entire remaining graph.
+Section~\ref{sec:limit-path} gives a five-edge example where the
+path identity fails in the direction needed for this proof.
+
 The unrestricted factor $1$ remains open here.
 Problem~\ref{prob:critical} and Corollary~\ref{cor:interior-energy}
 give two equivalent targets for that remaining step.
@@ -2409,6 +2427,136 @@ argument. Its deletion and contraction laws supply the signs used
 in~\eqref{eq:criticaledge}. The corollary gives no uniform improvement
 for arbitrary graphs of large size.
 
+\subsection{A sharper bound at zero marked activities}
+\label{sec:corner}
+The optimizing law in Theorem~\ref{thm:criticalenergy} determines the
+first moments in the four laws obtained by prescribing the two marked
+indicators. Testing log-concavity at a different point then improves
+the bound.
+
+\begin{theorem}\label{thm:corner}
+Use the hypotheses of Theorem~\ref{thm:criticalenergy}. Keep the
+background activities at a maximizer and write
+\[
+ \delta=\frac{nu}{AB}-1=\frac{4\theta}{(1-\theta)^2},
+ \qquad K=\frac{H}{1+\theta}.
+\]
+Let $\sigma_0^2$ be the variance of the number of edges in the forest
+after deleting both marks. Then
+\begin{equation}\label{eq:corner}
+ 2\left(m\sqrt{\frac{\delta}{1+\delta}}-1\right)_+^2
+ \le 2(2K-1)^2
+ \le (1-\delta)(m+2-4\sigma_0^2),\qquad \delta\le1 .
+\end{equation}
+In particular, the supremum of the excess $nu/(AB)-1$ for this pair
+is at most $1/(2m)+O(m^{-3/2})$. For $m\ge 58$ it is strictly less
+than $1/80$.
+\end{theorem}
+\begin{proof}
+At the maximizing law the two marked marginals are $1/2$, so the
+four cell probabilities are $(1+\theta)/4$ for the equal cells
+and $(1-\theta)/4$ for the unequal ones. Their odds ratio gives
+the formula for $\delta$. This maximizes the excess by the last
+assertion of Theorem~\ref{thm:criticalenergy}.
+
+Write $S=\sum_{g\ne e,f}X_g$ and
+$M_{ij}=\mathbb E[S\mid X_e=i,X_f=j]$. These conditional laws do
+not depend on the two marked activities. Since
+$\mathbb E[UVX_g]=\theta p_g$ at the maximum, expanding the indicators
+of the cells gives
+\[
+ M_{00}=P+K,\qquad M_{10}+M_{01}=2P .
+\]
+By~\eqref{eq:criticaledge}, $H\ge m\sqrt\theta$.
+Thus $2K\ge 2m\sqrt\theta/(1+\theta)
+=m\sqrt{\delta/(1+\delta)}$, proving the first inequality.
+
+Let $F$ be the homogenized polynomial of degree $N=m+2$ used in
+Theorem~\ref{thm:criticalenergy}. Set both marked activities to
+zero and the extra activity to one. The matrix $-\nabla^2\log F$
+is positive semidefinite at this point by continuity, since $F=n>0$.
+Consider the two directions
+\[
+ u_1=(n/A)e_e+(n/B)e_f,\qquad
+ u_2=\sum_{g\ne e,f}w_g e_g-e_* ,
+\]
+where $e_h$ denotes a coordinate vector. In these directions
+the matrix is
+\[
+ \begin{pmatrix}
+ 2(1-\delta)&4K-2\\
+ 4K-2&N-4\sigma_0^2
+ \end{pmatrix}.
+\]
+Indeed the first entry follows by differentiating
+$\log(n+Ax+By+uxy)$. Along $u_2$, a monomial of the coefficient
+of $x^i y^j$ with $S$ background edges acquires the factor
+$(1+t)^S(1-t)^{N-i-j-S}$. The logarithmic derivative of that
+coefficient is therefore $2M_{ij}+i+j-N$. In the two terms of
+$D_{u_1}\log F$ the derivative along $u_2$ subtracts the logarithmic
+derivative of the constant coefficient from those of the respective
+single-mark coefficients. Their sum is
+$2+2(M_{10}+M_{01}-2M_{00})=2-4K$.
+The second logarithmic derivative of the constant coefficient is
+$4\sigma_0^2-N$. The diagonal and determinant signs now give
+the remaining claims of~\eqref{eq:corner}.
+
+Consequently $m\sqrt{\delta/(1+\delta)}
+\le 1+\sqrt{(m+2)/2}$, giving the asymptotic estimate after
+squaring and rearranging. If $\delta\ge1/80$ and $m\ge58$ then
+$\sqrt{\delta/(1+\delta)}\ge1/9$, forcing
+$160(m-9)^2\le 6399(m+2)$. Yet the left side minus the right side
+is $160(m-58)^2+9281(m-58)+220>0$.
+\end{proof}
+
+\begin{corollary}\label{cor:star-bound}
+At the maximizing law of Theorem~\ref{thm:corner}, write $I_v$ for
+the background edges incident to a vertex $v$ and $d_v=|I_v|$. Then
+\[
+ \sqrt{\frac{\delta}{1+\delta}}
+   \sum_{g\in I_v}\max(p_g,1-p_g)<1.
+\]
+In particular, if $\delta\ge 1/80$, then $d_v\le17$ at every vertex.
+\end{corollary}
+\begin{proof}
+Delete $f$, assign $e$ activity $t$ and multiply each activity in
+$I_v$ by $z$. Write the resulting polynomial as $P_0(z)+tP_1(z)$.
+For each $t\ge0$ it is real-rooted in $z$. Indeed, deleting $v$
+gives the diagonal mark formula of Section~\ref{sec:pinned}, with
+marks affine in $z$ and nonnegative slopes. Apply matrix stability
+\cite[Proposition 2.3]{IK} at a diagonal argument, using positive
+approximations for zero slopes and continuity of real-rootedness.
+The same conclusion holds for $P_1$ by letting $t$ tend to infinity
+after division by $t$. Both polynomials have nonnegative coefficients
+and positive constant terms, since the empty forest and the singleton
+$\{e\}$ are allowed.
+
+We claim that the logarithmic derivatives at $1$ of $P_0,P_1$
+differ in absolute value by less than one. Factor
+$P_j(z)=P_j(0)\prod_\ell(1+z/a_{j\ell})$, where $a_{j\ell}>0$.
+For $z$ in the open upper half-plane, the continuous difference
+of the sums of the principal arguments of these factors lies in
+$(-\pi,\pi)$. Indeed it tends to zero as $z\to1$ and cannot equal
+$\pm\pi$, since a negative real ratio $P_0(z)/P_1(z)$ would yield
+a nonreal root of $P_0+tP_1$ for some $t>0$. Letting $z$ approach
+$-s$ from above shows that the counts $N_j(s)=\#\{\ell:a_{j\ell}<s\}$
+differ by at most one away from the finitely many roots. Consequently
+\[
+ \left|\frac{P_0'(1)}{P_0(1)}-\frac{P_1'(1)}{P_1(1)}\right|
+ =\left|\int_0^\infty\frac{N_0(s)-N_1(s)}{(1+s)^2}\,ds\right|<1 ,
+\]
+since both counts vanish near zero.
+
+These logarithmic derivatives are the conditional means of
+$\sum_{g\in I_v} X_g$ in cells $00$ and $10$. Exchanging the
+marks also compares cells $00$ and $01$. Adding the differences
+and using the cell identities in the proof of Theorem~\ref{thm:corner}
+restricted to $I_v$ gives $\sum_{g\in I_v}h_g/(1+\theta)<1$.
+Now apply~\eqref{eq:criticaledge} and the arithmetic-geometric mean
+inequality. For $\delta\ge1/80$ the square root is at least $1/9$,
+so $d_v/18<1$.
+\end{proof}
+
 \section{An equivalent monotonicity property on terminal sets}
 \label{sec:terminal-energy}
 
@@ -2667,6 +2815,974 @@ of independent cycles by one, and deleting a bridge of a bridge
 block leaves two isolated vertices.
 \end{proof}
 
+\subsection{A common attachment ratio inside a piece}
+\label{sec:common-ratio}
+Here is one way to use the terminal formulation beyond the cactus
+condition. In $G$ let the marks be $e=ij$ of activity $s$ and $f=ab$.
+Put $J=G-\{a,b\}$, retaining $e$.
+For $u\in V(J)$ let $p_u,r_u$ be the activities from $a,b$
+to $u$, respectively, and set $m_u=p_u+r_u$.
+
+\begin{theorem}\label{thm:ratio-compression}
+Suppose $J$ contains a piece $Y$ meeting the remainder precisely at
+two vertices $v,w$, with $e$ in the remainder. Let
+$U=V(Y)\setminus\{v,w\}$. Assume $p_u=t m_u$ on $U$ for a common
+$t\in[0,1]$. Replace $Y$ in $J$ by the edge $vw$, and suppose the
+result with $e$ removed is a cactus in the multigraph sense,
+counting parallel pairs as cycles of length two. If $0<t<1$, suppose also
+that for each $u\in U$ with $m_u>0$ at least one of the following
+conditions holds.
+\begin{enumerate}
+\item The block of $e$ in $J-u$ becomes a cactus after removal of $e$.
+\item In $J-e$ with mark vector $m$, the principal submatrix of
+$D_u$ on $\{i,j\}$ is positive semidefinite.
+\end{enumerate}
+Then $p_{ef}\le p_ep_f$.
+\end{theorem}
+\begin{proof}
+Start with $G\setminus f$, taking $a,b$ as terminals with potentials
+$1,0$. Introduce a third terminal $c$ at potential $t$ and replace
+all attachments to $U$ by edges $cu$ of activities $m_u$.
+The interior graph, total mark vector $m$ and first moment $z$
+in~\eqref{eq:terminal-M} remain unchanged. The second moments
+on $U$ decrease from $tm_u$ to $t^2m_u$. Thus if $E$ and $E_c$
+denote the respective energies and $T_e=\partial_s M_J(m)$, then
+\begin{equation}\label{eq:compression-cost}
+ \partial_s E=\partial_s E_c+
+ t(1-t)\sum_{u\in U}m_u\big(-(T_e)_{uu}\big).
+\end{equation}
+Each required diagonal sign follows independently. Add a vertex $h$
+to $J$ with edges $hk$ of activities $m_k$ to all vertices $k$. For a
+fixed $u$ under consideration add a separate probe parallel to $hu$. The probability that $h$ is
+connected to $u$ before adding the probe is $1-M_{uu}$, by the
+forest sum over optional marks. In the first case
+Theorem~\ref{thm:edgeblock} applies to $e$ and the probe since
+deleting $h,u$ leaves $J-u$. In the second case
+Proposition~\ref{prop:pinned} applies to the same pair with $h$
+as the removed endpoint and $u$ as the distinguished vertex.
+Either gives $\partial_s(1-M_{uu})\ge0$ by the connection
+derivative identity, with the roles of the two edges interchanged
+when passing to the derivative in $s$.
+
+The piece $Y$ with the new attachments at $c$ has only the contacts
+$c,v,w$. The replacement of Proposition~\ref{prop:two-attachment}
+preserves every exterior partition weight up to a common scalar
+independent of $s$, and hence preserves $E_c$ as a function of $s$.
+On deleting $a,b,c$, the replacement is an edge $vw$, possibly
+subdivided once or absent. The new interior with $e$ removed is
+therefore a cactus. As in the proof of Theorem~\ref{thm:edgeblock},
+the interior inequality~\eqref{eq:interior-energy} applies, giving
+$\partial_s E_c\ge0$. Equation~\eqref{eq:compression-cost} and the
+two-terminal identity of Theorem~\ref{thm:terminal-energy} finish
+the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:theta-ratio}
+Suppose $J-e$ is a union of at least two internally vertex-disjoint
+paths with common endpoints $v,w$, and $i,j$ lie on one path $P$.
+If the attachments to all internal vertices of the other paths have
+one common ratio $p_u/(p_u+r_u)$ wherever defined, then
+$p_{ef}\le p_ep_f$. The path activities, the number and lengths of
+the paths, and all attachments to $P$ are unrestricted.
+\end{corollary}
+\begin{proof}
+Take the union of the paths other than $P$ as $Y$. Replacing this
+piece by one edge and removing $e$ leaves a cycle or a parallel pair.
+
+For an internal vertex $u$ of $Y$, let $P_u$ be its path. In $J-e$
+retain $P,P_u$ and compress all remaining paths together as a single
+piece on $v,w$ by Proposition~\ref{prop:two-attachment}, if any
+remain. The retained vertices include $u,i,j$, so the tested
+submatrix of $D_u$ is unchanged. Removing $u$ from this reduced
+graph leaves $P$, at most one further path from $v$ to $w$,
+and two possibly empty pendant paths. After merging parallel
+edges this is a cactus. Theorem~\ref{thm:cactus} gives the
+second condition of Theorem~\ref{thm:ratio-compression}.
+\end{proof}
+
+One can also replace several pieces with disjoint interiors,
+each with its own ratio, by using a different terminal for each.
+The first cactus test is then applied after all replacements,
+and the individual diagonal tests concern the original $J$.
+
+\section{Parallel paths of arbitrary lengths}\label{sec:parallel}
+
+A theta graph has three internally disjoint paths with common
+endpoints, so the phase prescription fails by
+Proposition~\ref{prop:theta}. For the edge joining these endpoints
+we can instead eliminate the paths separately. The remaining interaction
+is controlled by one scalar from each path.
+
+\begin{theorem}\label{thm:parallel}
+Let $e=LR$ and $f=ab$ be disjoint edges of a finite weighted graph
+$G$. In $G-\{a,b\}$ let $X_e$ be the block containing $e$.
+Suppose that $X_e-e$ is a union of any number of internally
+vertex-disjoint paths from $L$ to $R$, possibly with parallel edges
+combined. Then
+\[
+ \mathbb P(e,f\in F)\le \mathbb P(e\in F)\mathbb P(f\in F)
+\]
+for all nonnegative activities. There is no restriction on the other
+blocks or on edges incident to $a$ or $b$.
+\end{theorem}
+
+For example the three paths may all have length three. Each of
+their six internal vertices may be joined to both $a$ and $b$
+with its own two activities. In particular no common attachment
+ratio is required. When the number of paths is at least three
+the graph tested by Theorem~\ref{thm:edgeblock} can have arbitrarily
+many cycles sharing edges.
+
+We prove a stronger matrix statement. For a graph $J$ consisting
+of the paths and $e$, the interior matrix in~\eqref{eq:interior-energy}
+is positive semidefinite at all positive marks. For strictly positive
+path weights its kernel consists precisely of the multiples of the
+mark vector. We first derive the form, then prove the local bound
+needed to sum its contributions.
+
+\subsection{Elimination along paths}\label{sec:parallel-form}
+
+Let the interior graph $J$ consist of internally vertex-disjoint
+paths between two poles $L,R$ and the marked edge $e=LR$ of
+activity $\omega$. We compute the matrix in~\eqref{eq:interior-energy}
+for this edge. Additional edges parallel to $e$ merely shift
+$\omega$, so we take all other paths to have at least two edges.
+For the calculation take positive path activities and marks $m$.
+Multiplying the matrix by a positive scalar allows us to work at
+$\omega=0$, since each entry of $M_J$ is a quotient of two affine
+functions of $\omega$ with a common denominator.
+
+\paragraph{One path.}
+Index its vertices from $0$ to $n+1$, with the poles at the two ends.
+For the edge from $i$ to $i+1$ write
+\[
+ q_i=\sqrt{w_i(1+w_i)},\quad \theta_i=w_i/q_i,\quad
+ l_i=\prod_{k<i}\theta_k,\quad r_i=\prod_{k\ge i}\theta_k,
+ \qquad t=l_i r_i,\quad T=t^{-2}-1.
+\]
+These products use only edges of the given path.
+On the internal vertices let $G^{-1}$ have diagonal
+$1+w_{i-1}+w_i+m_i$, adjacent entries $-q_i$ and zeros elsewhere.
+It is positive definite by the forest representation of
+Section~\ref{sec:forestpin}, on taking a principal submatrix.
+Put
+\[
+ s_i=q_0G_{1i},\qquad v_i=q_nG_{ni},\qquad
+ c=q_0q_nG_{1n},\qquad h=ct,
+\]
+\[
+ x=w_0-q_0s_1-h,\qquad y=w_n-q_nv_n-h,\qquad
+ d=h-c^2(1-t^2)=h-h^2T.
+\]
+Here $c>0$ by the path cofactor formula. We use the vectors
+\begin{equation}\label{eq:path-vectors}
+ U_i=l_i s_i,\qquad V_i=r_i v_i,\qquad
+ a_i=c s_i(r_i-tl_i),\qquad b_i=c v_i(l_i-tr_i).
+\end{equation}
+Then
+\[
+ U^{\mathsf T}m=x,\quad V^{\mathsf T}m=y,\quad
+ a^{\mathsf T}m=b^{\mathsf T}m=d .
+\]
+Indeed $G^{-1}l=\operatorname{diag}(m)l+q_0 e_1+tq_ne_n$
+and $G^{-1}r=\operatorname{diag}(m)r+tq_0e_1+q_ne_n$,
+by the tridiagonal recurrence. Multiplication by $s^{\mathsf T}$
+and $v^{\mathsf T}$ gives the four identities.
+
+Each path also has a three-terminal interpretation. Attach a vertex
+to the internal vertices with activities $m_i$, treating this vertex
+and the two poles as terminals. The discrete mass is $\det(G^{-1})$,
+by the matching formula on the internal vertices with the attachment
+activities and the two boundary edges as marks. The normalized
+single-pair masses are $x,y,h$ and the triple defect in~\eqref{three}
+is $d$. To see this, the mass joining the two poles alone comes
+from the complete path, of weight $h\det(G^{-1})$ by the cofactor
+formula. Identifying the right pole with the attachment
+vertex counts the discrete, left-attachment and pole-pair states.
+The normalized count is $1+w_0-q_0s_1=1+x+h$ by eliminating
+the internal vertices. The opposite identification gives $1+y+h$.
+Finally the unrestricted normalized count is
+$(1+x+h)(1+y+h)-c^2$, by the same elimination with both poles
+retained, as detailed below. Subtracting the lower states gives
+the claimed defect.
+
+\paragraph{Eliminating the internal vertices.}
+Concatenate the four vectors in~\eqref{eq:path-vectors} over paths,
+and include the pole coordinates by putting $U_L=V_R=1$,
+$U_R=V_L=0$ and $a_L=a_R=b_L=b_R=0$. Set
+\[
+ X=m_L+\sum x,\quad Y=m_R+\sum y,\quad D=\sum d,\quad
+ H=\sum h,\quad M=X+Y,\quad S=1+M,
+\]
+\[
+ \gamma=(XY+D)/S,\quad \ell=\gamma-D,\quad
+ \lambda=1+\gamma,\quad A=Y-\gamma,\quad B=X-\gamma .
+\]
+All path sums here use the local parameters. In particular
+$(U+V)^{\mathsf T}m=M$.
+
+Use the independent real edge signs of means $\theta_i$ from
+Section~\ref{sec:forestpin}. Although the paths together can contain
+cycles, the determinant expectation still gives the full matrix
+polynomial by the centered matching expansion. Each path interior
+separately is a tree, so its signed determinant is constant. Write $\sigma_i,\tau_i$ for the sign
+products from the left and right poles to $i$ on its path and
+$\epsilon=\sigma_i\tau_i$ for the complete path sign. Define
+\[
+ C=\sum c\epsilon,\qquad
+ P_0=1+X+H,\quad P_1=1+Y+H,\qquad
+ u_i=s_i\sigma_i,\quad v'_i=v_i\tau_i.
+\]
+Give $u,v'$ the same pole coordinates as $U,V$, respectively.
+In particular $\mathbb E u=U$, $\mathbb E v'=V$ and $\mathbb E C=H$.
+The signed internal inverse $G_\sigma$ has blocks
+$(\sigma_iG_{ij}\sigma_j)$ and zero entries in the pole rows and
+columns. Eliminating all internal vertices leaves the two by two
+matrix with diagonal $P_0,P_1$ and off-diagonal $-C$.
+For the extra edge of activity $\omega$, each diagonal increases
+by $\omega$ and $C$ increases by an independent variable of mean
+$\omega$ and second moment $\omega(1+\omega)$. Averaging over this
+last variable gives determinant $d_0+\omega d_1$, where
+\[
+ d_0=P_0P_1-C^2,\qquad d_1=P_0+P_1-1-2C.
+\]
+Since $\operatorname{Var} C=H-D$, their means are
+$S(\lambda+H)$ and $S$, respectively.
+
+For a vector $z$ write $W=zz^{\mathsf T}+\operatorname{diag}(z_i^2/m_i)$.
+The logarithmic derivative in direction $W$ of the matrix polynomial
+is $\operatorname{tr}(WM_J)$. Before expectation, its numerator
+after division by the product of internal determinants is
+$n_0+\omega n_1$, with
+\begin{align*}
+ n_0&=d_0\operatorname{tr}(WG_\sigma)+
+ P_1 u^{\mathsf T}Wu+P_0(v')^{\mathsf T}Wv'+2C u^{\mathsf T}Wv',\\
+ n_1&=d_1\operatorname{tr}(WG_\sigma)+(u+v')^{\mathsf T}W(u+v').
+\end{align*}
+Indeed these are the block adjugate formulas for the same Schur
+complement. They are polynomial identities in the two boundary
+diagonal entries and therefore hold even for a singular signed
+matrix. Set $\mathcal Q=S(\lambda+H)^2$ times the matrix
+in~\eqref{eq:interior-energy} at $\omega=0$. Differentiating the
+quotient gives
+\begin{equation}\label{eq:parallel-numerator}
+ \mathcal Q[z]=\mathbb E\left[n_0-(\lambda+H)n_1\right].
+\end{equation}
+
+\paragraph{The path contributions.}
+On a path put $Z_{ij}=\min(l_i,l_j)/\max(l_i,l_j)$ and
+$R_{ij}=hG_{ij}(Z_{ij}^{-1}-Z_{ij})$. Use the following local
+matrices, where $\delta_{ij}$ denotes the Kronecker symbol.
+\begin{align*}
+ XX_{ij}&=s_i s_j Z_{ij}-U_i U_j+\delta_{ij}s_i^2/m_i,\\
+ YY_{ij}&=v_i v_j Z_{ij}-V_i V_j+\delta_{ij}v_i^2/m_i,\\
+ XY_{ij}&=s_i v_j t/Z_{ij}-U_i V_j+\delta_{ij}s_i v_i t/m_i,\\
+ C'_{ij}&=c s_i v_j(Z_{ij}-t^2/Z_{ij})-a_i V_j-U_i b_j
+             +\delta_{ij}c s_i v_i(1-t^2)/m_i,\\
+ CC&=XY+XY^{\mathsf T}-2R,\qquad
+ DD=C'+(C')^{\mathsf T}+2hR .
+\end{align*}
+We also use $L$ for the block diagonal matrix with blocks
+\begin{equation}\label{eq:parallel-local}
+ L_k=A\,XX+B\,YY-\lambda\,CC+DD
+\end{equation}
+on the paths and scalar blocks $A/m_L$, $B/m_R$ on the poles.
+We claim
+\begin{align}
+ \mathcal Q={}&L+A UU^{\mathsf T}+B VV^{\mathsf T}
+       -\lambda(UV^{\mathsf T}+VU^{\mathsf T})\notag\\
+   &\quad +aV^{\mathsf T}+Va^{\mathsf T}
+         +bU^{\mathsf T}+Ub^{\mathsf T}.\label{eq:parallel-matrix}
+\end{align}
+Indeed the $u,u$ and $v',v'$ terms in~\eqref{eq:parallel-numerator}
+have coefficients $A,B$. Their centered products give $XX,YY$
+including the diagonal costs, since $\mathbb E\sigma_i\sigma_j=
+\mathbb E\tau_i\tau_j=Z_{ij}$ on one path. The mixed coefficient
+is $2(C-H)-2\lambda$. The constant part uses
+$\mathbb E\sigma_i\tau_j=t/Z_{ij}$ on a path, giving $XY$ after
+centering. For the other part,
+$\mathbb E[(C-H)u]=a$ and $\mathbb E[(C-H)v']=b$.
+Products on distinct paths thus contribute $a_iV_j+U_i b_j$,
+and on the same path the additional term is $C'_{ij}$, since
+$\mathbb E[\epsilon\sigma_i\tau_j]=Z_{ij}$.
+Finally the coefficient of $\operatorname{tr}(WG_\sigma)$ is
+\[
+ 2\lambda(C-H)-\big((C-H)^2-\operatorname{Var} C\big).
+\]
+On conditioning on one path this reduces to $2(\lambda+h)c(\epsilon-t)$
+because $\epsilon^2=1$. Its expected product with the corresponding
+signed inverse block equals $2(\lambda+h)R$, with zero diagonal.
+Collecting terms proves~\eqref{eq:parallel-matrix}.
+
+One useful simplification is
+\begin{equation}\label{eq:parallel-dd}
+ DD=\frac{ab^{\mathsf T}+ba^{\mathsf T}}{h}+hT\,CC
+\end{equation}
+on each path, with the vectors restricted to that path.
+For $i<j$ put $\phi_i=l_i^{-2}-1$, $\psi_i=r_i^{-2}-1$
+and $\eta=l_i^2/l_j^2$. The path cofactor identity
+$cG_{ij}=v_i s_j$ follows by factoring at $i$ and $j$ in the
+tridiagonal inverse. Thus $a_i=hU_i\phi_i$, $b_i=hV_i\psi_i$ and
+\[
+ CC_{ij}=-U_jV_i(\eta-1),\qquad
+ DD_{ij}=h\phi_i\psi_j(U_iV_j+\eta U_jV_i).
+\]
+Use $\eta\phi_i\psi_j=\phi_j\psi_i-T(\eta-1)$ to obtain
+\eqref{eq:parallel-dd}. On the diagonal the two sides are both
+$2hU_iV_i(\phi_i\psi_i+T/m_i)$.
+Consequently $L_k=A\,XX+B\,YY-(\gamma+d/h)CC+
+(ab^{\mathsf T}+ba^{\mathsf T})/h$.
+
+The row identity of Corollary~\ref{cor:interior-energy} gives
+$\mathcal Q m=0$. Subtracting a multiple of $m$ from $z$, we may
+therefore assume $(U+V)^{\mathsf T}z=0$. Write
+$\alpha=U^{\mathsf T}z=-V^{\mathsf T}z$.
+Since $A+B+2\lambda=M+2$, equation~\eqref{eq:parallel-matrix}
+becomes
+\begin{equation}\label{eq:parallel-square}
+ \mathcal Q[z]=L[z]+(M+2)\alpha^2+
+                2\alpha(b-a)^{\mathsf T}z .
+\end{equation}
+
+\subsection{Allocating the common square}\label{sec:allocation}
+
+For each path we shall exhibit $c_*>0$ such that
+\[
+  ((a-b)^{\mathsf T}z)^2\le c_* L_{\rm path}[z].
+\]
+Here $a,b,z$ are restricted to this path. The crucial requirement
+is that the sum of these $c_*$ be at most $M+2$, the coefficient
+in~\eqref{eq:parallel-square}.
+
+\paragraph{Local and total parameters.}
+In the scalar calculations write $m=x+y$, distinct from the
+individual marks $m_i$, and set
+\[
+ g=\frac{xy+d}{1+m},\qquad l=g-d,\qquad
+ K=Ax+By-Md,\qquad c_*=\frac{K}{\ell}.
+\]
+The three-terminal interpretation and~\eqref{three} give
+\[
+ (1+m)(hl-dg)=xyh-d^2-d(xy+mh)\ge0 .
+\]
+All of $x,y,d$ are positive by~\eqref{eq:path-vectors} and the
+identities following it. Thus $l>0$ and $md<xy$. In particular
+$0<d<h$ and $l(h-d)\ge d^2$.
+
+For any collection of paths and pole marks whose totals are $u,v,d'$,
+we have $(u+v)d'\le uv$. Indeed, for nonnegative $s,t$ the minimum
+of $s r^2+t(1-r)^2$ over $r\in\mathbb R$ is $st/(s+t)$ when
+$s+t>0$. Sum the local bounds before taking this minimum, treating
+each pole mark as a triple $(s,0,0)$ or $(0,t,0)$. The total bound is
+strict for the full graph, since there is a path with a strict local
+bound or both poles carry positive marks. It follows that
+$\ell=(XY-MD)/(1+M)>0$ and $\gamma<XY/M$, so $A,B>0$.
+Also $AB=\gamma^2+\ell$ and $A+B+2\gamma=M$.
+
+For the complementary collection take
+$u=X-x$, $v=Y-y$, $d'=D-d$ and $w=u+v>0$.
+Introduce
+\[
+ R=A(x+x^2-d)+B(y+y^2-d)-2\gamma(xy+d)-2(xy-md).
+\]
+Put $r=(1+w)(\ell-l)-(uv-wd')$. Using $(1+m)g=xy+d$ and $(1+M)\gamma=XY+D$ gives
+\begin{align}
+ K&=(M+2)l+r,\qquad R=(1+m)r,\notag\\
+ wm(1+M)r&=(1+w)\big(w^2l+(xv-yu)^2\big)+m^2(uv-wd').
+ \label{eq:branchsign}
+\end{align}
+For example, put $\rho=(x-g)v+(y-g)u$.
+Then $(1+M)(\gamma-g)=\rho+uv+d'$ and
+$wm\rho=w^2l+(xv-yu)^2+m^2uv$, which give the last line.
+Hence $r>0$, $K,R>0$ and $\ell>l$. The allocations satisfy
+\begin{equation}\label{eq:allocated}
+ \sum_{\rm paths}K=(M+2)\ell-A m_L-B m_R ,
+\end{equation}
+because $AX+BY-MD=(M+2)\ell$.
+
+Before passing to the local quadratic form, note that with
+$q=1+T$ and $k=\gamma+d/h$ one has $m_0=ABq-k^2>0$. Indeed,
+\[
+ (h-d)h^2 m_0
+ =\big(\gamma(h-d)-hd\big)^2+
+   \big(\ell(h-d)-d^2\big)(h^2+h-d)>0
+\]
+by $\ell>l$ and $l(h-d)\ge d^2$.
+
+\paragraph{A Hilbert space for one path.}
+Fix a path with $n\ge1$ interior vertices numbered in order from
+$1$ to $n$, and number its endpoints $0,n+1$. Retain its local
+parameters $x,y,d,h$ and put
+\[
+ \phi_i=l_i^{-2}-1,\qquad T=t^{-2}-1,\qquad
+ \lambda_i=(1+\phi_i)/m_i,\qquad \rho_i=V_i/(1+\phi_i).
+\]
+Thus $0=\phi_0<\phi_1<\cdots<\phi_{n+1}=T$. Take the orthogonal sum of
+$\mathbb R^n$ with the space of step functions constant on each
+interval $(\phi_{i-1},\phi_i)$, using the integral inner product on
+the second summand. Define the vectors
+\[
+ e=(0,1),\qquad
+ \mathfrak{p}_i=(\sqrt{\lambda_i}\,e_i,\mathbf 1_{(0,\phi_i)}),\qquad
+ \mathfrak{q}_i=\mathfrak{p}_i-e .
+\]
+For a test vector $z$ restricted to this path let
+$\xi=\sum_i U_i z_i \mathfrak{p}_i$ and $\eta=\sum_i\rho_i z_i \mathfrak{q}_i$.
+The local matrices satisfy
+\begin{align}
+ XX[z]&=\|\xi\|^2,&
+ YY[z]&=(1+T)\|\eta\|^2-\langle\eta,e\rangle^2,&
+ CC[z]&=2\langle\xi,\eta\rangle,\label{eq:pathhilbert}\\
+ a^{\mathsf T}z&=h\langle\xi,e\rangle,&
+ b^{\mathsf T}z&=-h\langle\eta,e\rangle.\notag
+\end{align}
+Indeed, off the diagonal the three inner products of
+$\mathfrak{p}_i,\mathfrak{p}_j$, of $\mathfrak{q}_i,\mathfrak{q}_j$ and of $\mathfrak{p}_i,\mathfrak{q}_j$ are
+$\min(\phi_i,\phi_j)$, $T-\max(\phi_i,\phi_j)$ and
+$\min(\phi_i,\phi_j)-\phi_i$, respectively. On the diagonal add
+$\lambda_i$ to each formula. Substitution gives~\eqref{eq:pathhilbert},
+using $G_{ij}=v_i s_j/c$ for $i\le j$ in the formula for $CC$.
+In particular for $i<j$ its off-diagonal entry is
+$-U_j\rho_i(\phi_j-\phi_i)$.
+
+Two orthogonality relations are essential. Interpolate the data
+$S_i=s_i/l_i$ and $V_i=t v_i/l_i$ linearly at the knots $\phi_i$,
+using $(S_0,S_{n+1})=(1,0)$ and $(V_0,V_{n+1})=(0,1)$.
+Denote the interpolants by $S$ and $V$, using $S$ locally. For either function $f$
+the jump of the derivative at an interior knot is
+\[
+ f'(\phi_i+)-f'(\phi_i-)=f(\phi_i)/\lambda_i.
+\]
+To see this, divide the three-term equation for $l_i f(\phi_i)$ by
+$l_i$. The resulting equation reads
+\[
+ w_i(f(\phi_{i+1})-f(\phi_i))-
+ (1+w_{i-1})(f(\phi_i)-f(\phi_{i-1}))=m_i f(\phi_i).
+\]
+Now $\phi_{i+1}-\phi_i=(1+\phi_i)/w_i$ and
+$\phi_i-\phi_{i-1}=(1+\phi_i)/(1+w_{i-1})$. The definitions of the endpoint
+parameters give
+\[
+ S'(0+)=-x-h,\quad S'(T-)=-h,\qquad
+ V'(0+)=h,\quad V'(T-)=(1+y+h)/(1+T).
+\]
+Write locally $u'=((S_i/\sqrt{\lambda_i})_i,-S')$ and
+$v'=((V_i/\sqrt{\lambda_i})_i,-V')$. Taking inner products with
+$\mathfrak{q}_i$ and $\mathfrak{p}_i$, respectively, gives
+$\langle\eta,u'\rangle=\langle\xi,v'\rangle=0$.
+Summation by parts with the displayed jump condition gives
+\begin{equation}\label{eq:pathgram}
+ \begin{gathered}
+ \|u'\|^2=x+h,\qquad \|v'\|^2=\frac{1+y+h}{1+T},\qquad
+ \langle u',v'\rangle=-h,\\
+ \langle u',e\rangle=1,\qquad \langle v',e\rangle=-1 .
+ \end{gathered}
+\end{equation}
+For instance the sum of $\int S'V'$ and
+$\sum_i S_i V_i/\lambda_i$ equals $[S' V]_0^T=-h$.
+
+\paragraph{Reduction to a two-dimensional calculation.}
+Set $q=1+T$, $k=\gamma+d/h$, $m_0=ABq-k^2$.
+By~\eqref{eq:pathhilbert} and~\eqref{eq:parallel-dd} the block of $L$ on this path is
+\begin{equation}\label{eq:pathbase}
+ \begin{gathered}
+ L_{\rm path}[z]= A\|\xi\|^2 + Bq\|\eta\|^2-2k\langle\xi,\eta\rangle
+       -2h\alpha_*\beta_*-B\beta_*^2,\\
+ \alpha_*=\langle\xi,e\rangle,\quad \beta_*=\langle\eta,e\rangle .
+ \end{gathered}
+\end{equation}
+We enlarge the admissible set to all $\xi\perp v'$ and
+$\eta\perp u'$. The first three terms give a positive definite
+inner product on pairs, since $A,B,m_0>0$. Before imposing
+orthogonality, the inverse matrix of this form is $J/m_0$ tensored
+with the identity, where
+\[
+ J=\begin{pmatrix} Bq&k\\ k&A\end{pmatrix},\qquad
+ C=\begin{pmatrix} B(1+y+h)&-kh\\ -kh&A(x+h)\end{pmatrix},\qquad
+ W=\begin{pmatrix}-Bq&k\\ -k&A\end{pmatrix}.
+\]
+The Gram matrix of the four linear functionals
+$\alpha_*,\beta_*,\langle\xi,v'\rangle,\langle\eta,u'\rangle$
+in the dual inner product is, by~\eqref{eq:pathgram},
+\[
+ \frac{1}{m_0}\begin{pmatrix}T J&W\\ W^{\mathsf T}&C\end{pmatrix}.
+\]
+The last two functionals are independent, so $C$ is positive definite.
+Moreover, all four are independent. Indeed $u'$ and $v'$ each
+have nonzero first summand, whereas $e$ has first summand zero.
+Projection away from the last two functionals shows that the
+Gram matrix for $\alpha_*,\beta_*$ on the constrained space is
+\[
+ E=\frac{T J-W C^{-1}W^{\mathsf T}}{m_0}\succ0 .
+\]
+Consequently the least value of the first three terms of
+\eqref{eq:pathbase} for given $\alpha_*,\beta_*$ is the quadratic
+form $E^{-1}$ at $(\alpha_*,\beta_*)$. This follows by projecting onto
+the span of their two representing vectors.
+
+Define
+\begin{align}
+ Z&=m_0\det C\big(1-2h E_{12}-B E_{22}-h^2\det E\big),\notag\\
+ N&=m_0\det C\, h^2
+ \big(E_{11}+2 E_{12}+E_{22}+(2h-B)\det E\big).
+ \label{eq:pathNZ}
+\end{align}
+For expanding these expressions one may use
+\begin{align*}
+ m_0\det C\, E&=T J\det C-W\operatorname{adj}(C)W^{\mathsf T},\\
+ m_0\det C\,\det E
+ &= AB\big((1+y+h)T-q\big)\big((x+h)T-1\big)-k^2(hT-1)^2.
+\end{align*}
+The second equality follows by taking the Schur complement of
+$T J$ instead of $C$ in the same four-by-four matrix.
+
+Put $R_0=E^{-1}-\left(\begin{smallmatrix}0&h\\h&B\end{smallmatrix}\right)$.
+Since $E\preceq T J/m_0$, we have
+\[
+ R_0[(1,-1)^{\mathsf T}]
+ \ge (A+2k+Bq)/T+2h-B>0.
+\]
+By the two-by-two determinant formula
+\[
+ N=m_0\det C\,h^2\det E\,R_0[(1,-1)^{\mathsf T}]>0,
+ \qquad
+ Z=m_0\det C\,\det E\,\det R_0 .
+\]
+Hence any positive number $c_*$ satisfying $c_* Z\ge N$
+forces $Z>0$, and $R_0$ is then positive definite. Its inverse
+has quadratic form $N/(h^2 Z)$ at $(1,1)^{\mathsf T}$.
+Cauchy--Schwarz now gives
+\begin{equation}\label{eq:pathcost}
+ ((a-b)^{\mathsf T}z)^2=h^2(\alpha_*+\beta_*)^2
+ \le (N/Z)R_0[(\alpha_*,\beta_*)^{\mathsf T}]
+ \le c_* L_{\rm path}[z] .
+\end{equation}
+
+\paragraph{The determinant identity.}
+The reason for choosing $K/\ell$ is the factorization
+\begin{equation}\label{eq:pathbudget}
+\begin{aligned}
+ l(KZ-\ell N)=AB\big\{&
+ (1+m)K\big[l(\gamma-g)^2+(\ell-l)(g^2+l)\big]\\
+ &+(hl-dg)\ell R\big\}.
+\end{aligned}
+\end{equation}
+Here $N,Z$ are the two scalars from~\eqref{eq:pathNZ}.
+For a direct check put $H_1=h^2+h-d$, $k_1=\gamma h+d$,
+$J_1=h^2J$, $W_1=h^2W$, and set
+\begin{align*}
+ P&=(h-d)J_1\det C-W_1\operatorname{adj}(C)W_1^{\mathsf T},\\
+ r_1&=AB\big((1+y+h)(h-d)-H_1\big)
+            \big((x+h)(h-d)-h^2\big)-k_1^2d^2.
+\end{align*}
+The preceding Schur complements give
+\begin{align*}
+ h^4N&=h^2\big(P_{11}+2P_{12}+P_{22}+(2h-B)r_1\big),\\
+ h^4Z&=h^2(ABH_1-k_1^2)\det C-2hP_{12}-BP_{22}-h^2r_1 .
+\end{align*}
+Substitution, with $d=(1+m)g-xy$, $M=A+B+2\gamma$ and
+$\ell=AB-\gamma^2$, gives~\eqref{eq:pathbudget} after expansion.
+The polynomial calculation after multiplication by $h^4$ is verified
+in \texttt{ParallelBudget.budget\_identity}.
+
+Since $K,R>0$, $hl-dg\ge0$ and $\ell>l>0$, the right side of
+\eqref{eq:pathbudget} is strictly positive. We conclude that
+$0<N/Z<K/\ell$. This proves~\eqref{eq:pathcost} with the claimed
+allocation. Moreover $L_{\rm path}$ is positive definite. The
+projected form is positive on every nonzero pair of projected
+coordinates. If both vanish, the positive base form remains, and
+$\xi=0$ forces $z=0$ on the path by its first $n$ coordinates.
+
+\subsection{Summing the path estimates}
+\begin{proof}[Proof of Theorem~\ref{thm:parallel}]
+Use the centering preceding~\eqref{eq:parallel-square} and write
+$w_j=(b_j-a_j)^{\mathsf T}z_j$ for the contribution of path $j$,
+where subscripts now designate restrictions to paths. For its
+allocation $c_j=K_j/\ell$, the local estimate gives
+\[
+ L_j[z_j]+2\alpha w_j+c_j\alpha^2
+ = L_j[z_j]-w_j^2/c_j+
+        (\sqrt{c_j}\alpha+w_j/\sqrt{c_j})^2\ge0 .
+\]
+The first difference is strictly positive for $z_j\ne0$, since
+$N_j/Z_j<c_j$. By~\eqref{eq:allocated} the remaining part of
+\eqref{eq:parallel-square} is
+\[
+ \frac{A}{m_L}z_L^2+\frac{B}{m_R}z_R^2+
+          \frac{A m_L+B m_R}{\ell}\alpha^2\ge0 .
+\]
+Thus a centered vector can give equality only if it vanishes.
+The row identity proves the assertion about the kernel, also when
+there are no nontrivial paths. Additional parallel edges shift the
+activity of $e$ and preserve the sign and kernel. Zero path weights
+follow by continuity for the weak inequality.
+
+This proves~\eqref{eq:interior-energy} on the block of $e$.
+Proposition~\ref{prop:pendant} allows all other blocks. Taking
+the terminals $a,b$ in $G\setminus f$ gives the desired sign by
+\eqref{eq:terminal-M} and Theorem~\ref{thm:terminal-energy}.
+\end{proof}
+
+\begin{corollary}\label{cor:bundle-strict}
+Suppose that $G-\{a,b\}$ consists of the edge $e=LR$ and a
+bundle of internally disjoint $L$--$R$ paths. Give the paths and
+the marked edges $e,f=ab$ positive activities. Attachments from
+$a,b$ may have zero activity. Then $p_{ef}<p_ep_f$ exactly when
+there are distinct vertices $i,j$ of the bundle with positive
+attachments $ai,bj$, respectively.
+\end{corollary}
+\begin{proof}
+If one endpoint has no attachment, or all attachments meet the
+same vertex, the positive-weight graph splits into parts meeting in at most
+one vertex, each containing one mark. Forests on the parts can be
+chosen independently, giving equality.
+
+Write $p_i,r_i$ for the total attachment activities from $a,b$ to
+$i$, and $m_i=p_i+r_i$. Suppose the stated distinct attachments
+exist. Suppress each internal vertex with $m_i=0$.
+Two successive activities $s,t$ at a degree-two vertex are replaced
+by $st/(1+s+t)$ with partition function factor $1+s+t$, by
+separating the choice of both edges from the other three choices.
+Combine parallel edges by adding their activities. If just one
+path with internal vertices remains and $m_L=m_R=0$, suppress
+both poles in series with $e$. The first and last internal vertices
+are distinct by hypothesis, and become the new poles. These
+operations preserve the strict sign. Indeed the effective marked
+activity is strictly increasing in the old one, and the extracted
+factors are independent of the activity of $f$. Thus the mixed
+logarithmic derivative changes by a positive factor only.
+
+Now restrict the form in~\eqref{eq:interior-energy} to the support
+$I$ of $m$, using $z_i=0$ off $I$ and omitting the zero-mark costs.
+This is the limit of the restricted forms at positive marks.
+It has kernel exactly $\mathbb R m|_I$. To see this, each remaining
+path with interior vertices has positive marks there, and the
+complement contributes positive total mass $u+v$ in the allocation
+calculation, either from another such path or from a pole.
+Thus $\ell>l$ for every path, and the term containing
+$(\ell-l)(g^2+l)$ makes the bound $N/Z<c_*$ strict.
+The block $L_{\rm path}$ is positive definite by~\eqref{eq:pathbase}
+and the positive definiteness of $R_0$. Indeed if both constrained
+coordinates vanish, the positive base form remains and $\xi=0$
+forces $z=0$ on the path. Hence every nonzero local vector gives
+strict inequality in~\eqref{eq:pathcost}. The retained pole blocks
+are positive as well. After centering in~\eqref{eq:parallel-square},
+every nonzero vector therefore gives a strictly positive value,
+also when only the two pole blocks remain. This proves the kernel
+claim.
+
+Let $Q_I$ denote this restricted matrix and $T_e=\partial_\omega M_J$.
+Since $|I|\ge2$, every diagonal entry of $Q_I$ is positive,
+so $-(T_e)_{ii}>0$ for $i\in I$. The derivative of the two-terminal
+energy with potentials $1,0$ is
+\[
+ Q_I[p|_I]+
+ \sum_{i\in I}\frac{p_i r_i}{m_i}\big(-(T_e)_{ii}\big).
+\]
+The first term is positive unless $p$ is proportional to $m$.
+In that case the proportionality factor lies strictly between
+zero and one, so the second term is positive. The two-terminal
+identity proves strictness.
+\end{proof}
+
+For clarity, the matching identity with the four graph masses can
+be written explicitly. For a positive mark vector, with no other
+blocks or parallel copies of $e$, write the full forest polynomial
+as $n+A_0\omega+B_0 y+u\omega y$ in the activities of $e,f$.
+The two-terminal odds are
+$(n+A_0\omega)/(B_0+u\omega)-1$. With $p_i,r_i$ as above and
+$\mathbf e_i$ the coordinate vectors, differentiation at zero gives
+\begin{equation}\label{eq:parallel-match}
+ \frac{S(\lambda+H)^2}{B_0^2}(A_0B_0-nu)
+  =\mathcal Q[p]+\sum_i\frac{p_i r_i}{1+m_i}\mathcal Q[\mathbf e_i].
+\end{equation}
+Indeed the diagonal correction follows from
+$\mathcal Q[\mathbf e_i]=-S(\lambda+H)^2(1+1/m_i)(T_e)_{ii}$.
+Each term on the right admits the centered expansion
+in~\eqref{eq:parallel-square}.
+
+For example, take three paths of length three, add $e=LR$ and
+$f=ab$, and attach both $a$ and $b$ to all eight vertices of the
+bundle with positive activities. Theorem~\ref{thm:edgeblock}
+does not apply in either order. One deletion leaves a theta
+graph after removing the retained edge, and the other leaves a
+graph containing $K_{2,6}$. The corollary gives strictness
+with arbitrary attachment ratios.
+
+\subsection{A three-path certificate from the graph}\label{sec:three-paths}
+
+There is a small case in which one can follow the entire argument
+from the edge list to the probability inequality by polynomial
+arithmetic. It also illustrates why negative coefficients occur.
+
+\begin{proposition}\label{prop:three-paths}
+Take the three paths $L\,i\,R$ for $1\le i\le3$, all six path edges
+of weight one, and the marks $e=LR$, $f=ab$. Join $a$ and $b$ to
+$i$ with respective activities $p_i,r_i\ge0$. Write the forest
+polynomial as $n+A_0 x+B_0 y+u x y$ in the two marked activities.
+Put $m_i=p_i+r_i$ and $\Delta_{ij}=p_i r_j-p_j r_i$. Then
+\begin{equation}\label{eq:three-cert}
+ A_0 B_0-nu
+  =\sum_{\rm cyc}(54+54m_k+8m_k^2)\Delta_{ij}^2+P(p,r),
+\end{equation}
+where the sum runs over the three cyclic orders of $(i,j,k)$
+and all coefficients of $P$ are nonnegative.
+\end{proposition}
+
+\begin{proof}
+For subsets $I,J$ of $\{1,2,3\}$ prescribe the chosen attachments
+from $a,b$ respectively. We compute the coefficient of
+$\prod_{i\in I}p_i\prod_{j\in J}r_j$ in each of the four masses.
+If $|I\cap J|\ge2$ all four coefficients vanish. Otherwise contract
+the chosen attachments. A group of $s$ identified internal vertices
+has $s$ parallel edges to each pole. For group sizes $s_1,\ldots,s_t$,
+the pair of counts without and with the edge $e$ prescribed is
+\[
+ \left(\prod_{\nu}(1+2s_\nu)
+       \left(1+\sum_{\nu}\frac{s_\nu^2}{1+2s_\nu}\right),
+       \prod_{\nu}(1+2s_\nu)\right).
+\]
+Indeed at most one group can take an edge to both poles and none
+can do so if $e$ is prescribed. For the largest group of size
+$1,2,3$ the respective pairs are
+$C_1=(54,27)$, $C_2=(32,15)$ and $C_3=(16,7)$.
+
+When $I,J$ are disjoint the coefficients of $(n,A_0)$ are
+$C_{\max(1,|I|,|J|)}$ and those of $(B_0,u)$ are
+$C_{\max(1,|I\cup J|)}$, since $f$ joins the two groups.
+For a single common vertex the first pair is $C_{|I\cup J|}$
+and the second pair vanishes. Multiplication and subtraction of
+the three squares in~\eqref{eq:three-cert} give the following
+coefficients for $P$. Each row represents all distinct images
+under index permutations and interchange of $p,r$.
+\[
+\begin{array}{lrr@{\qquad}lrr}
+ \toprule
+ \text{Monomial}&\text{Coeff.}&\text{Size}&
+ \text{Monomial}&\text{Coeff.}&\text{Size}\\
+ \midrule
+ p_3 r_2&54&6 & p_3 r_1^2 r_2^2&16&6\\
+ p_3 r_2^2&54&12 & p_3^2 r_1 r_2&108&6\\
+ p_3 r_1 r_2&108&6 & p_2 p_3 r_1 r_2 r_3&16&6\\
+ p_3 r_1 r_2^2&54&12 & p_2 p_3 r_1^2 r_3&16&12\\
+ \bottomrule
+\end{array}
+\]
+This accounts for all 66 monomials. For example, the coefficient
+of $p_1p_2r_1r_2$ before removing the squares is $-108$.
+\end{proof}
+
+In this example, deleting either marked pair of endpoints leaves
+a theta graph after the remaining mark is erased, provided that
+all attachments are positive. The proof in
+\texttt{ThreePaths.negative} starts with the actual graph and takes
+all six attachment weights as variables. For nonnegative integer attachment and marked weights it
+requires no matching or projection hypothesis.
+
+\subsection{A second proof of the local branch estimate}
+\label{sec:brown}
+
+We give a factorization using the kernel $\min(s,t)$. It shows that
+a nonnegative diagonal term may even be dropped from the local matrix.
+We treat positive weights and marks and a branch with at least one
+interior vertex. The positive pole marks make the complementary
+contribution nonzero.
+
+Keep the local and total parameters defined above. In this
+subsection write $q=K/(M+2)$.
+In particular $A+B+2\gamma=M$ and $AB=\ell+\gamma^2$.
+We use $A,B,\ell>0$, $0<q<\ell$ and the positive determinant established above.
+
+Return to the interpolants in the proof above. Write
+$u_i=\phi_i$, $E_i=s_i/l_i$, $F_i=t v_i/l_i$ for the values of
+the two interpolants at $u_i$, and set
+\[
+ \mu_i=m_i l_i^2,\qquad e_i=\mu_i E_i,\qquad f_i=\mu_i F_i,\qquad
+ \omega=1-hT=d/h.
+\]
+Here $\omega$ is a path parameter. We use $L$ for the local block.
+The slope jumps of the two interpolants $E,F$ are $e_i,f_i$.
+By~\eqref{eq:path-vectors} and the four mark identities,
+\begin{equation}\label{eq:bridge-marks}
+ \sum_i e_i u_i=\sum_i f_i(T-u_i)=\omega,\quad
+ x=\sum_i e_i,\quad y=\sum_i(1+u_i)f_i .
+\end{equation}
+The strict upper bound $q<\ell$ follows from~\eqref{eq:allocated}
+for positive pole marks.
+
+\paragraph{Factoring the local matrix.}
+Write $L$ for the local matrix before subtracting the allocation.
+For $i\le j$ it has the following entries, with $p_i=F_i/E_i$,
+\begin{align}
+ \frac{L_{ij}}{U_i U_j}={}&
+ A u_i+B(1+u_i)(T-u_j)p_i p_j
+ + h u_i(T-u_j)(p_i+p_j)\notag\\
+ &+(1+\gamma)(u_j-u_i)p_i
+ +\mathbf 1_{i=j}\frac{D_i}{U_i^2},\label{eq:bridge-raw}\\
+ D_i={}&\frac{A s_i^2+Bv_i^2-2(\gamma+\omega)t s_i v_i}{m_i}.
+ \notag
+\end{align}
+For verification, use $G_{ij}=t v_i s_j/h$ for $i\le j$.
+This follows by solving the Green equation on each side of its source
+with the two boundary responses, whose Wronskian is $h$.
+With $l_j/l_i$ as the unmarked path product, the two pure terms
+of the local matrix divided by $U_iU_j$ have nondiagonal factors
+$u_i$ and $(1+u_i)(T-u_j)p_i p_j$. The symmetric mixed term with
+coefficient $-(1+\gamma)$ has factor $-(u_j-u_i)p_i$.
+The remaining symmetric term has factor
+$h u_i(T-u_j)(p_i+p_j)$, obtained from
+$(1-l_i^2)(l_j^2-t^2)/(l_i l_j)$ times
+$(h/t)(s_i v_j+s_j v_i)/(U_iU_j)$.
+The marking terms yield the displayed $D_i$.
+The two local correction vectors are
+$a_i=hU_i u_i$, $b_i=hU_i(T-u_i)p_i$.
+
+Put $\sigma_i=(T-u_i)/u_i$, $r_i=\sigma_i p_i$,
+$\lambda=1+\gamma$ and define
+\[
+ W=\begin{pmatrix}A&\gamma+\omega\\ \gamma+\omega&(1+T)B\end{pmatrix},
+ \qquad
+ \eta=\frac{\lambda+D}{M+2}+(h-d)\frac{\ell}{K}.
+\]
+Here $r_i$ denotes a ratio of responses. The $\sigma_i$ decrease.
+Substitute $u_i=T/(1+\sigma_i)$ in
+\eqref{eq:bridge-raw} and use $h^2T=h-d$.
+Completing one square gives
+\begin{align}
+ &\frac{T}{U_i u_i U_j u_j}
+ \left(L-\operatorname{diag}(D_i)-\frac{\ell}{K}
+         (a-b)(a-b)^{\mathsf T}\right)_{ij}\notag\\
+ &\quad=\frac{(1+Y+(1+X)r_i)(1+Y+(1+X)r_j)}{M+2}
+ \notag\\
+ &\qquad{}+\min(\sigma_i,\sigma_j)(1,-p_i)W(1,-p_j)^{\mathsf T}
+ -\eta(1-r_i)(1-r_j).
+ \label{eq:bridge-factor}
+\end{align}
+For example, before the completion the constant part is
+$A+B r_i r_j+\lambda(r_i+r_j)$, and the subtracted square there
+has coefficient $(\lambda^2-AB)/(M+2)=(\lambda+D)/(M+2)$.
+
+\paragraph{A two-dimensional Gram bound.}
+For $z\ge0$ set
+\[
+ b(z)=\sum_{\sigma_j\ge z}u_j\binom{f_j}{e_j},\qquad
+ H=\int_0^\infty b(z)b(z)^{\mathsf T}\,dz,\qquad
+ H_0=\begin{pmatrix}
+ t^2(Ty-\omega)&\omega\\ \omega&Tx-\omega
+ \end{pmatrix}.
+\]
+We claim
+\begin{equation}\label{eq:bridge-certificate}
+ 1-r_i=\int_0^{\sigma_i}(1,-p_i)b(z)\,dz,
+ \qquad H_0=H+T\sum_i \mu_i\binom{F_i}{E_i}(F_i,E_i).
+\end{equation}
+Indeed let $B_{ij}=\min(u_i,u_j)(T-\max(u_i,u_j))/T$.
+The piecewise affine function $B(\cdot,u_j)$ vanishes at the
+two endpoints and has slope jump $-1$ at $u_j$. Consequently
+\[
+ \sum_j B_{ij} f_j=u_i/T-F_i,\qquad
+ \sum_j B_{ij} e_j=1-u_i/T-E_i .
+\]
+Use $u_i u_j\min(\sigma_i,\sigma_j)=T B_{ij}$.
+Integration up to $\sigma_i$ gives the column
+$(1-TF_i/u_i,\sigma_i-TE_i/u_i)^{\mathsf T}$, proving
+the first identity. For the second, expand the integral as a double
+sum with kernel $T B_{ij}$ and use the two displayed equations.
+The remaining entries are $\sum_i f_i u_i=t^2(Ty-\omega)$,
+$\sum_i e_i u_i=\omega$ and $\sum_i e_i(T-u_i)=Tx-\omega$
+by~\eqref{eq:bridge-marks}. In particular $0\preceq H\preceq H_0$.
+
+\paragraph{The determinant budget.}
+The following two scalar identities result from expansion,
+using $hT=1-\omega$, $d=h\omega$ and $AB=\ell+\gamma^2$.
+\begin{align}
+ \operatorname{tr}(\operatorname{adj}(W)H_0)
+    &=TK-(M+2)\omega^2,\notag\\
+ q\big(\det W-\eta\operatorname{tr}(\operatorname{adj}(W)H_0)\big)
+ &=T\big((1+\gamma+D)q(\ell-q)+q(D-d)^2+(\ell-q)d^2\big)>0 .
+ \label{eq:bridge-budget}
+\end{align}
+The earlier calculation of $m_0$ gives $\det W=m_0>0$, hence
+$W\succ0$. Now $D_i=(s_i,-t v_i)W(s_i,-t v_i)^{\mathsf T}/m_i>0$.
+By~\eqref{eq:bridge-certificate} and~\eqref{eq:bridge-budget},
+\[
+ \eta\int b(z)^{\mathsf T}W^{-1}b(z)\,dz
+ =\eta\operatorname{tr}(W^{-1}H)
+ \le\eta\operatorname{tr}(W^{-1}H_0)<1 .
+\]
+For arbitrary real $c_i$ apply Cauchy--Schwarz in the $W$ inner
+product to $\sum_i c_i\mathbf 1_{z\le\sigma_i}(1,-p_i)^{\mathsf T}$
+and $W^{-1}b(z)$ and integrate. This bounds
+$\eta(\sum_i c_i(1-r_i))^2$ by the quadratic form of the middle
+kernel in~\eqref{eq:bridge-factor}. The remaining square is
+nonnegative, proving the desired local estimate
+$L\succeq (\ell/K)(a-b)(a-b)^{\mathsf T}$.
+
+\subsection{A limitation of the path identity}\label{sec:limit-path}
+Since $hT=1-d/h$, a natural extension of~\eqref{eq:parallel-dd}
+would ask for $DD\ge 2ab/h+(1-d/h)CC$ in each scalar direction
+on a general two-pole piece. We define the relevant entries by
+the boundary masses and show why this extension fails.
+Consider the unit-weight edges
+$L2,23,34,4R,2R$ and put marks $1,1,s$ on $2,3,4$.
+Take the test vector $z=e_4$ at $s=1$, so that its matrix
+direction is $2e_4e_4^{\mathsf T}$. Write $D_0$ for the discrete
+three-terminal mass and use
+\[
+ P=1+x+h,\qquad Q=1+y+h,\qquad
+ F=PQ-h^2-h+d.
+\]
+Here $F$ is the normalized total mass.
+The five-edge enumeration gives
+\[
+ \begin{gathered}
+ D_0=44+18s,\qquad D_0 x=13+6s,\qquad D_0 y=19+24s,\\
+ D_0 h=11+4s,\qquad D_0 F=104+68s.
+ \end{gathered}
+\]
+For clarity, enumerate the subsets of the five edges other than
+those containing the cycle $234R2$. For each forest multiply the
+factors $1+m(C)$ over components containing neither pole to obtain
+a weight $w$. When the poles are separate add $w$ to $D_0$ and
+$w m(C_L),w m(C_R)$ to $D_0x,D_0y$ respectively. Otherwise
+add $w$ to $D_0 h$. Restoring the factors for all pole components
+gives $D_0F$.
+
+The corresponding transfer entries $U,V$ for vertex $4$ are the
+normalized weights on separate forests with $4$ in the left or
+right pole component. The same enumeration gives $D_0 U=1$,
+$D_0 V=19$ at $s=1$. Allow the poles to be together and restore
+the factor for the other pole if it lies in a different component
+from $4$. The normalized weights for $4$ in the left and right
+pole components now equal $QU+hV+b$ and $PV+hU+a$, respectively,
+defining $a,b$ as in the boundary adjugate calculation. Their
+numerators are $7$ and $30$, so $a=21/3844$, $b=29/3844$.
+For a prime denoting $2\partial_s$ at $s=1$, the coefficients in
+the differentiated boundary formula are
+\[
+ CC=-2(h'+UV)=\frac{25}{1922},\qquad
+ DD=d'-h'-2(aV+bU)=\frac{240}{29791}.
+\]
+Indeed differentiating $F$ and the normalized contracted mass
+$P+Q-2h-1$ gives the terms $AP'+BQ'+(2\gamma+1)h'+d'$.
+Here we take $X=x,Y=y,D=d$ and use the definitions of
+$A,B,\gamma$ from Section~\ref{sec:parallel-form}.
+Subtracting the scalar contribution of the four vectors
+in~\eqref{eq:parallel-matrix} leaves
+\[
+ A(P'-U^2)+B(Q'-V^2)-(1+\gamma)CC+DD.
+\]
+Consequently
+\[
+ DD-\frac{2ab}{h}-(1-d/h)CC=-\frac{16}{14415}.
+\]
+This negative remainder concerns the auxiliary estimate alone.
+It gives no violation of the forest inequality. For instance,
+the argument above leaves open the general case of a theta graph
+with the endpoints of $e$ in the interiors of two different paths
+and unrestricted attachments. In that configuration the two
+endpoints used in the elimination differ from the two poles.
+
 \section*{Verification and availability}
 The source, programs and verification logs are available in the
 \href{https://github.com/Hokma-edtech/correlation-negative-conjecture}{companion repository}.
@@ -2736,6 +3852,33 @@ The modules \texttt{Incident.lean}, \texttt{TwoAttachment.lean} and
 \texttt{PathExample.lean} check the three-terminal minor, the star
 parameters and the example on a path. The determinant obstruction in
 Proposition~\ref{prop:theta} is checked in \texttt{Phase.lean}.
+
+For Theorem~\ref{thm:parallel}, \texttt{ParallelForm.lean} verifies
+the scalar Schur and centering identities. The signs and the sum
+of the allocations are checked by \texttt{Allocation.lean}.
+The modules \texttt{Hilbert.lean} and \texttt{ParallelBudget.lean}
+verify the two-dimensional calculation given its Gram data, the
+cleared polynomial identity~\eqref{eq:pathbudget}, and the sum
+of the scalar bounds for finite lists. The alternate factorization
+and its determinant identities are checked in \texttt{Bridge.lean}.
+The theorem \texttt{BundleSign.negative\_of\_expansion} derives
+the graph inequality from the projected data, the Schur identities,
+the allocation hypotheses and an equality of the form
+\eqref{eq:parallel-match}. Constructing these data from an arbitrary
+bundle, including the graph elimination and the Hilbert space
+projection, is done on paper. Proposition~\ref{prop:three-paths}
+has a separate proof from graph enumeration in \texttt{ThreePaths.lean}
+for nonnegative integer activities. The script \texttt{ParallelCheck.py} compares the form
+with independent weighted forest counts on eight examples.
+The script \texttt{BridgeCheck.py} verifies sixteen exact path
+decompositions in six bundles. The thirty forests in
+Section~\ref{sec:limit-path} are enumerated in \texttt{ObstacleCheck.py}.
+The theorem \texttt{PathObstacle.failure} checks the negative remainder
+in Lean from counts with an explicit attachment vertex.
+The module \texttt{RatioCompression.lean} checks the change of
+energy under a common attachment ratio. For Theorem~\ref{thm:corner}
+and Corollary~\ref{cor:star-bound}, \texttt{Corner.lean} checks
+the algebra from the conditional moment, Hessian and root bounds.
 
 \paragraph{Use of AI tools.}
 OpenAI Codex assisted with the literature search, mathematical exploration,
