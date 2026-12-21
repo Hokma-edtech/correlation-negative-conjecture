@@ -17,6 +17,17 @@ Checking Profile.lean
 Checking TreePinning.lean
 Checking VertexSum.lean
 Checking CrossSquare.lean
+Checking Minors.lean
+Checking Energy.lean
+Checking SchurLift.lean
+Checking Phase.lean
+Checking TerminalEnergy.lean
+Checking PathExample.lean
+Checking Stationary.lean
+Checking Incident.lean
+Checking TwoAttachment.lean
+Checking CactusEnergy.lean
+Checking Direction.lean
 Checking Audit.lean
 'ForestReduction.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestReduction.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -75,3 +86,57 @@ Checking Audit.lean
 'CrossSquare.tables' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CrossSquare.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CrossSquare.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestMixture.Faces.cut_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestMixture.Faces.evaluated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestMixture.Faces.strict_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestMixture.Faces.strict_middles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestMixture.six_face_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestMixture.negative_of_strict_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestEnergy.pair_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestEnergy.frobenius_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestEnergy.frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestEnergy.dot_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestEnergy.total_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestEnergy.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestEnergy.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestEnergy.path_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestEnergy.dual_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestEnergy.kinetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestEnergy.direct_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestEnergy.shift_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestEnergy.lift_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestEnergy.root_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestEnergy.directional_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestEnergy.directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPhase.path_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPhase.trace_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPhase.trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CactusEnergy.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CactusEnergy.correction_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CactusEnergy.correction_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPhase.three_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPhase.theta_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidentPin.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidentPin.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAttachment.choose_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAttachment.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestDirection.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestDirection.negative_iff_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestDirection.sample_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestDirection.negative_of_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestStationary.entry_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestStationary.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestStationary.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestStationary.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestStationary.ratio_numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalEnergy.two_spokes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalEnergy.one_spoke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalEnergy.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalEnergy.laplacian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalEnergy.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalEnergy.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalEnergy.pendant_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalEnergy.pendant_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalEnergy.path_masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalEnergy.path_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalEnergy.path_signs' depends on axioms: [propext, Classical.choice, Quot.sound]

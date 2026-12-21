@@ -15,8 +15,21 @@ For a finite multigraph, choose an unrooted spanning forest with probability pro
 | Theorem 5.1 | The normalized Rayleigh difference is at least the square of the determinant of the cross-pair matrix for the specified assemblies. | [Assembly.lean](Assembly.lean) and [ExactTerminal.lean](ExactTerminal.lean) prove the rational assembly result. Graph reductions use the cited references. |
 | Theorem 6.2 | Proportional attachments on each side reduce to a sum of differences on smaller merged graphs. This excludes such pieces in a minimal counterexample if all other pieces have at most three contacts. | [Profile.lean](Profile.lean) checks the algebra under the stated local identities. [ProfileCheck.py](ProfileCheck.py) checks 24 examples. |
 | Theorems 7.2 and 7.3 | Delete the two marks, then remove an endpoint of one mark. The exact sign holds if every remaining block is a bridge, triangle or isolated vertex. | The derivative identities are proved on paper. [TreePinning.lean](TreePinning.lean) checks the scalar tree recursion, [VertexSum.lean](VertexSum.lean) the scalar gluing inequalities, and [TriangleCheck.py](TriangleCheck.py) the polynomial signs. |
+| Theorems 7.4 and 7.5 | Delete the endpoints of one marked edge and the other marked edge. The exact sign holds if the resulting simple graph is a cactus. The forest case gives a stronger inequality for all directions. | [Energy](Energy.lean), [Schur lift](SchurLift.lean), [phases](Phase.lean) and [orthogonal correction](CactusEnergy.lean). The graph-to-matrix argument is on paper. |
+| Proposition 7.6 | A single choice of unit complex phases can meet the cycle prescription exactly on cactus graphs. Three internally disjoint paths give a rank obstruction. | [Phase.lean](Phase.lean) verifies the Gram determinant argument. |
+| Theorem 7.8 and Proposition 7.9 | A second test uses only the median block of three vertices after removing one marked endpoint. Arbitrary untested two-terminal pieces there can be compressed. | [Incident.lean](Incident.lean) and [TwoAttachment.lean](TwoAttachment.lean) check the three-terminal algebra. |
+| Proposition 8.3 | Failure would force a smaller pair of graph tables with four strict side inequalities. | [Minors.lean](Minors.lean) proves the obstruction using enumerated graphs. |
+| Theorem 8.4 and Corollary 8.5 | A simultaneous covariance bound constrains a smallest failing graph. With at least 98 background edges its limiting ratio would be below 26244/25921. | [Stationary.lean](Stationary.lean) verifies the numerical bound conditional on the local and aggregate estimates. This restriction only concerns minimal failures. |
+| Theorem 9.1 and Corollary 9.2 | The conjecture is equivalent to monotonicity of terminal energy and to a positive semidefinite signed Laplacian. | [TerminalEnergy.lean](TerminalEnergy.lean) checks the algebra, [PathExample.lean](PathExample.lean) checks why entrywise and coefficientwise tests fail. |
+| Theorem 9.4 | Only the block containing the retained edge needs to satisfy the cactus test after deleting that edge. | The argument in Section 9 combines the terminal equivalence with the derivative of a vertex sum. |
 
-## The open inequality
+## Applying the local test
+
+Let the two marks be disjoint edges $e$ and $f=ab$. For Theorem 9.4, delete $a,b$ and all their incident edges, keeping $e$. Find the block $X$ containing $e$, with a bridge counted as a block. Remove $e$ from $X$, discard loops and merge parallel edges. If every remaining edge belongs to at most one simple cycle, the exact sign holds at all nonnegative weights. Every other block can be arbitrary. Either mark may be used first.
+
+For example, take a chain of cycles meeting at cut vertices, join its ends by $e$, and connect $a,b$ to the chain in any way. The test allows any number of cycles, of any lengths. If the test fails, the graph may still satisfy the inequality. The first obstruction to the phase prescription is a theta graph. It is an obstruction to this particular representation.
+
+## Equivalent open inequalities
 
 Take a background graph and two marked edges. Write the forest polynomial after their insertion as
 
@@ -42,11 +55,17 @@ $$
 - The abstract vectors $(28,12,12,5)$ and $(15,4,4,1)$ pass the six endpoint inequalities and give a negative value at $t=1$. The proof must use more information about the common graph. These vectors carry no claim of graph realizability.
 - [Pinned.lean](Pinned.lean) supplies a second route via a two-by-two derivative matrix. Its general sufficient condition remains unproved.
 
+There is also a single-direction formulation. For $f=ab$ and $e=ij$, at zero marked activities let $v_i,v_j$ denote the probabilities of connection to $a$. Put $q=v_j e_i-v_i e_j$. Equation (16) identifies $q^{\mathsf T}D_b q$ with $2v_i v_j$ times the derivative of the connection probability between $i$ and $j$ in the activity of $f$. For positive connection masses, this is an **equivalence**. Positive approximations handle vanishing masses in the universal question.
+
 ## What Lean verifies
 
 The conclusion of `ExactTerminal.negative` holds for **any finite list** of admissible rational pieces and any two nonnegative rational marked weights. The constructors in [Stars.lean](Stars.lean) encode single stars, aligned double stars, and three-contact tables satisfying the two inequalities in equation (11) of the manuscript. The latter inequalities are hypotheses on the local data. The star tables come from direct enumeration in [StarsEnumeration.lean](StarsEnumeration.lean). The product in [RankConvolution.lean](RankConvolution.lean) merges blocks and rejects cycles for all 225 ordered partition pairs.
 
 [ForestReduction.lean](ForestReduction.lean) proves correctness of the forest enumeration and its four-mass reduction for arbitrary lists of naturally weighted edges. An unrestricted proof would still need the implication in Problem 8.1 or another proof of the graph sign. The audit checks the stated theorems and their axiom dependencies. It does not certify the entire manuscript.
+
+[Direction.lean](Direction.lean) proves the exact integer identity and equivalence above on graph counts. Its theorem `ForestDirection.negative_of_expansion` derives the graph sign from a finite phase expansion with specified matching data. The construction of that expansion for cactus interiors, including the two-path minor formula and the spectral decomposition, is proved in the manuscript. No such construction for arbitrary graphs is claimed.
+
+The audit builds 30 Lean files and prints the axiom dependencies of 111 distinct declarations. They use at most `propext`, `Classical.choice` and `Quot.sound`. The exact graph examples include [12 forests](ForestPinCheck.py), [14 unicyclic interiors](CycleCheck.py), [four cacti with nonzero correction](CactusCheck.py) and [two-pole and vertex-sum checks](TerminalCheck.py).
 
 ## Reproduction
 
@@ -61,12 +80,16 @@ python3 MatrixCheck.py
 python3 DoubleStar.py
 python3 ProfileCheck.py
 python3 TriangleCheck.py
+python3 ForestPinCheck.py
+python3 CycleCheck.py
+python3 CactusCheck.py
+python3 TerminalCheck.py
 python3 RCcheck.py
 pdflatex -halt-on-error ForestCorrelations.tex
 pdflatex -halt-on-error ForestCorrelations.tex
 ```
 
-[Verification logs](checks/) include the Lean audit and outputs from the seven Python programs. No numerical optimizer or graph sample is used in the interval covering proof.
+[Verification logs](checks/) include the Lean audit and outputs from the eleven Python programs. No numerical optimizer or graph sample is used in the interval covering proof.
 
 ## Related documents
 

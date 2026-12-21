@@ -40,11 +40,14 @@ arithmetic. We exhibit a positive law on the partitions of four terminals
 whose full matrix polynomial is stable although its limiting inclusion
 ratio exceeds $90/89$. No weighted graph realizes this law.
 For graphs assembled from specified four-terminal pieces, we bound the
-Rayleigh difference below by a squared determinant. A separate derivative
-argument proves the exact sign when removal of one marked endpoint from
-the background leaves only bridges, triangles and isolated vertices as blocks.
-Finally, we reduce a possible failure of the general inequality to a
-strict discriminant inequality on a deletion and a contraction.
+Rayleigh difference below by a squared determinant. We also prove
+the exact sign for disjoint edges $e$ and $ab$ under a local condition.
+In the graph obtained by deleting $a,b$, let $X$ be the block of $e$.
+It suffices that every edge of $X-e$ belong to at most one simple cycle.
+The proof combines an expansion over disjoint paths with an average
+over complex phases. We characterize the full conjecture by monotonicity
+of a quadratic form on terminal potentials and derive quantitative
+restrictions on a minimal counterexample.
 Selected algebraic and combinatorial arguments are verified in Lean.
 \end{abstract}
 
@@ -86,8 +89,25 @@ vertex-cover case \cite{Chen}, three-terminal and rank-one reductions
 in Theorem~\ref{exact}. Theorem~\ref{thm:profileglue} allows different
 attachment profiles on the two sides and reduces the sign to smaller
 graphs. Theorem~\ref{thm:pinblock} gives an independent result for graphs
-built by vertex sums after removing one marked endpoint. The unrestricted
-factor $1$ remains open here.
+built by vertex sums after removing one marked endpoint.
+
+Our main exact result is Theorem~\ref{thm:edgeblock}. Remove the
+endpoints of one mark, retain the other mark $e$ and consider its
+block $X$. If $X-e$ is a cactus, all other blocks can be arbitrary.
+For example, $X-e$ may be a chain of cycles of any lengths, with $e$
+linking its ends. No restriction is imposed on the neighbourhoods of
+the two removed vertices. We first handle a forest interior by real
+symmetric matrices. Each cycle introduces a complex phase. Two
+vertex-disjoint paths control the second derivative, and averaging
+over the orientations of the phases gives a positive semidefinite
+correction. A reduction using terminal potentials then removes
+the other blocks. Theorem~\ref{thm:attached-indices} gives a second local test using
+the block where the three relevant vertices meet in the block-cut
+tree after deleting one endpoint. Proposition~\ref{prop:theta}
+identifies the first obstruction to the phase prescription.
+The unrestricted factor $1$ remains open here.
+Problem~\ref{prob:critical} and Corollary~\ref{cor:interior-energy}
+give two equivalent targets for that remaining step.
 
 \section{Four terminals}
 Loops and zero-weight edges have zero inclusion probability.
@@ -998,6 +1018,29 @@ the required sign. The exact condition for this pair is
 $D_{b,ij}\le v_ic_j+v_jc_i$. A violation would force a strictly
 negative principal minor of order two since
 $(v_ic_j+v_jc_i)^2-4v_iv_jc_ic_j=(v_ic_j-v_jc_i)^2$.
+
+\paragraph{An exact test in one direction.}
+For $q=v_j e_i-v_i e_j$, using coordinate vectors, the diagonal and off-diagonal formulas give
+\begin{equation}\label{eq:direction}
+ q^{\mathsf T}D_b q
+   = 2v_i v_j\,\partial_t\mathbb P_{G_t}(i\leftrightarrow j).
+\end{equation}
+Thus, when $v_i v_j>0$, the sign on this single direction is both
+necessary and sufficient. To prove the universal assertion it suffices
+to work with positive marks, since one may add edges of arbitrarily
+small weight from $a$ and then take a limit. For a fixed pair of
+positive marked weights it suffices to test the derivative at $t=0$, as the Rayleigh
+difference is independent of the two marked activities. In the integer
+version at zero, put $Z=Z_G$, $\nu_i=Zv_i$,
+$E=Z^3D_b$, and $\gamma=Z^2p'(0)$. All these scaled quantities are
+integers by the displayed formulas. In particular
+\[
+ E_{ii}\nu_j^2-2E_{ij}\nu_i\nu_j+E_{jj}\nu_i^2
+     =2Z\nu_i\nu_j\gamma .
+\]
+This formulation connects the quadratic forms below to the counts
+in the enumerated graph.
+
 \subsection{An exact result when deleting an endpoint leaves a forest}
 \label{sec:tree-pinning}
 The matrix of Proposition~\ref{prop:pinned} can be controlled on a
@@ -1279,6 +1322,829 @@ would have to act. A smallest connected graph violating
 Inequality~\eqref{eq:strongpin} is only a sufficient condition for the
 edge sign. The next section gives an equivalent condition.
 
+\subsection{Deleting the distinguished vertex}\label{sec:forestpin}
+The next result allows arbitrarily many cycles through one specified
+vertex. It uses the full matrix polynomial~\eqref{polynomial}, now with
+every vertex as a terminal and the discrete mass equal to one. We combine parallel background edges and omit loops throughout.
+
+\begin{theorem}\label{thm:forestpin}
+Let $b$ be a vertex of $H$. If $H-b$ is a forest, then
+\eqref{eq:strongpin} holds at $b$ for every nonnegative mark vector.
+Consequently, for two disjoint marked edges $ab$ and $ij$ the exact
+edge inequality holds whenever removing the two marked edges and
+the vertices $a,b$ leaves a forest.
+\end{theorem}
+
+\begin{proof}
+Throughout the proof $U[z]=z^{\mathsf T}Uz$ and $\circ$ denotes entrywise
+multiplication. It suffices by continuity to use positive marks. We may
+also take all weights $p_i$ of edges from $b$ to vertices $i$ of
+$J=H-b$ positive, by adding missing edges and taking limits. An empty
+$J$ gives the one-vertex case. Write $r'$ for the marks on $J$, let
+$P=\operatorname{diag}(p)$, and put $m=p+r'$ and $B=P+pp^{\mathsf T}$.
+
+\paragraph{Eliminating the root.}
+Denote the full forest polynomial of $J$ by $R(A)$. For a symmetric
+direction $U$ write $D_U$ for its directional derivative. Define $N$
+and $K_B$ by
+\[
+ \operatorname{tr}(NU)=D_U\log R,\qquad
+ \operatorname{tr}(K_BU)=-D_BD_U\log R,
+\]
+evaluated at $A=\operatorname{diag}(m)$. Thus $N$ is the marked
+connection matrix of $J$. Write $L_B=\tfrac12\nabla_m^2\operatorname{tr}(BN)$,
+where the Hessian is taken in diagonal marks only. Set
+\[
+ g=1+r_b+\sum_i p_i-\operatorname{tr}(BN),\qquad
+ v=Np,\qquad h=\operatorname{diag} K_B .
+\]
+Here and below the diagonal of a matrix is a vector.
+
+The matching formula of \cite[Lemma 2.1]{IK} gives the matrix
+polynomial of $H$ at the block argument
+$\left(\begin{smallmatrix}r_b&z^{\mathsf T}\\z&A-\!P\end{smallmatrix}\right)$
+as
+\begin{equation}\label{eq:forestelim}
+ (1+r_b+\textstyle\sum_i p_i)R(A)
+  -D_{P+(p-z)(p-z)^{\mathsf T}}R(A).
+\end{equation}
+Indeed, when no matching edge meets $b$, expanding each determinant
+along the row and column of $b$ contributes the first term and the
+rank-one derivative. Matching $b$ to $i$ contributes
+$-p_i\partial_{A_{ii}}R(A)$. In particular $g$ is a ratio of positive
+partition functions. Differentiating the logarithm at $z=0$ gives
+\[
+ M_{bb}=1/g,\qquad M_{J,b}=v/g,\qquad M_{J,J}=N+K_B/g .
+\]
+Since $\nabla_{r'}g=h$, the matrices $K,L$ in~\eqref{eq:strongpin}
+satisfy
+\[
+ g^2K=\begin{pmatrix}1&v^{\mathsf T}\\v&K_B\end{pmatrix},\qquad
+ g^2L=g^{-1}\binom{1}{h}\binom{1}{h}^{\mathsf T}
+          +\begin{pmatrix}0&0\\0&L_B\end{pmatrix}.
+\]
+Let $R_*=K_B-vv^{\mathsf T}$ and $C_*=L_B$.
+We shall prove the reduced estimate, for all vectors $x,y$ on $J$,
+\begin{equation}\label{eq:reduced}
+ \Psi(x,y)=R_*[y]+\sum_i h_i(x_i-y_i)^2/r'_i-C_*[x]\ge0.
+\end{equation}
+Here is a direct lift from this estimate to~\eqref{eq:strongpin}.
+The relation $Kr+k=M_{\cdot b}$ gives $c:=v^{\mathsf T}r'=g-1-r_b$
+and $R_*r'=v-h$. Hence
+\[
+ \Psi(x,y+tr')=\Psi(x,y)+2t(v^{\mathsf T}y-h^{\mathsf T}x)+ct^2.
+\]
+Write the full test vectors as $(x_b,x)$ and $(y_b,y)$, and set
+$t=(x_b+h^{\mathsf T}x)/g$. Expanding the displayed blocks of
+$g^2K$ and $g^2L$, the right side of~\eqref{eq:strongpin} minus
+its left side, multiplied by $g^2$, is exactly
+\[
+ \Psi(x,y+tr')+(y_b+v^{\mathsf T}y-t)^2+
+             (x_b-y_b-r_b t)^2/r_b .
+\]
+Thus it suffices to establish~\eqref{eq:reduced}.
+
+\paragraph{A signed determinant on a forest.}
+For $ij$ an edge of $J$ of weight $w_{ij}>0$, set
+$\theta_{ij}=\sqrt{w_{ij}/(1+w_{ij})}$. Let $\alpha_{ij}$ be the product
+of the $\theta$'s along the path from $i$ to $j$, with diagonal one
+and entry zero between distinct components. Then $\alpha$ is positive
+definite and $D=\alpha^{-1}$ has diagonal $1+\sum_jw_{ij}$ and
+off-diagonal entries $-\sqrt{w_{ij}(1+w_{ij})}$, with absent edges
+given weight zero. To see this, root each component and generate a
+centered Gaussian vector from independent standard normals. Start
+with one normal at each root, and take each child equal to $\theta$
+times its parent plus $\sqrt{1-\theta^2}$ times a fresh normal.
+The covariance is $\alpha$ and expanding the Gaussian density gives $D$.
+
+Independently assign to each edge a random sign of mean $\theta_{ij}$.
+Start each root with an independent fair sign, and multiply the parent
+sign by the edge sign to get the child sign $\sigma_i$. Let
+$\Sigma=\operatorname{diag}(\sigma)$. Then
+$\mathbb E[\sigma_i\sigma_j]=\alpha_{ij}$ and
+\[
+ R(A)=\mathbb E\det(\Sigma D\Sigma+A).
+\]
+In fact the off-diagonal entries on edges are independent up to
+symmetry, with means $-w_{ij}$ and variances $w_{ij}$. In the determinant
+expansion, a centered variable can survive only as a transposition.
+Those transpositions form a matching, each contributing $-w_{ij}$
+times the corresponding minor. This recovers the matching formula.
+
+Put
+\[
+ G_0=(D+P)^{-1},\qquad G=(D+\operatorname{diag}m)^{-1},\qquad
+ F=G(P+P\alpha P)G.
+\]
+At diagonal arguments every signed determinant has the same value,
+and its inverse matrix is $Y=\Sigma G\Sigma$. Therefore
+$N=\alpha\circ G$ and $\operatorname{tr}(BN)=\operatorname{tr}((P+P\alpha P)G)$.
+Differentiating the latter identity in the marks gives
+\begin{equation}\label{eq:forestC}
+ h_i=F_{ii},\qquad C_*=G\circ F .
+\end{equation}
+
+\paragraph{The skew-symmetric square.}
+For any real vector $x$ on $J$ let $X=\operatorname{diag}(x)$.
+We claim
+\begin{equation}\label{eq:forestskew}
+ R_*[x]=(\alpha\circ (GPG))[x]
+ +\tfrac12\left\|\alpha^{1/2}(XGP-PGX)\alpha^{1/2}\right\|_F^2 ,
+\end{equation}
+where $\|\cdot\|_F$ is the Frobenius norm. The $P$ contribution to
+$K_B$ is $\alpha\circ (GPG)$ by differentiation. The rank-one
+contribution to $K_B[x]$ minus $(v^{\mathsf T}x)^2$ is
+\[
+ N[x]N[p]-(x^{\mathsf T}Np)^2
+ -\mathbb E\big[Y[x]Y[p]-(x^{\mathsf T}Yp)^2\big],
+\]
+by the second derivative of a determinant. For all indices $i,j,k,l$
+we have
+\begin{align}
+ &N_{ik}N_{jl}-N_{il}N_{jk}
+ -\mathbb E(Y_{ik}Y_{jl}-Y_{il}Y_{jk})\notag\\
+ &\hspace{30mm}=(\alpha_{ik}\alpha_{jl}-\alpha_{il}\alpha_{jk})G_{ij}G_{kl}.
+ \label{eq:pathminor}
+\end{align}
+For a proof, consider the three pairings of the four labels, allowing
+coincident vertices. In a single tree at most one pairing has disjoint
+paths. Each other pairing has intersecting paths, and for any matrix
+$U$ equal to $\alpha$ or $G$ its product of two entries then equals
+$U_{iu}U_{ju}U_{ku}U_{lu}/U_{uu}^2$ at a vertex $u$ lying on both
+paths. This follows from $U_{ab}=U_{au}U_{ub}/U_{uu}$ when $u$ lies
+on the path from $a$ to $b$, by taking the Schur complement of
+$U_{uu}$ in $U$ and using the sparsity of $U^{-1}$. The two other
+pairings have the same product if one pairing is disjoint, by choosing
+$u$ on the connecting path between its disjoint paths. If none is
+disjoint the four paths towards the labels have a common central vertex
+through which all six pairwise paths pass. Equivalently, these facts
+follow by suppressing degree-two vertices of the minimal subtree
+spanning the four labels, attaching zero-length pendant edges to
+repeated or internal labels. For the disjoint pairing the product of
+the two $\alpha$ entries is
+$\mathbb E(\sigma_i\sigma_j\sigma_k\sigma_l)$, by independence of the
+edge signs on its two paths. These observations give~\eqref{eq:pathminor}
+by substitution. Across distinct components all products vanish except
+possibly for a pairing internal to two components, which is disjoint
+and obeys the same expectation identity. Summing~\eqref{eq:pathminor}
+against $x_i p_j x_k p_l$ yields~\eqref{eq:forestskew}.
+
+\paragraph{Comparison of the quadratic forms.}
+We first show $R_*\succeq G_0\circ F$. Define
+$U=\alpha^{1/2}XGP^{1/2}$ and $V=\alpha^{1/2}P^{1/2}$.
+Equation~\eqref{eq:forestskew} gives
+\[
+ R_*[x]=\|U\|_F^2+\tfrac12\|UV^{\mathsf T}-VU^{\mathsf T}\|_F^2,
+ \qquad
+ (G_0\circ F)[x]=
+ \operatorname{tr}\!\big(U^{\mathsf T}(I+VV^{\mathsf T})^{-1}
+                          U(I+V^{\mathsf T}V)\big).
+\]
+Use a singular value decomposition of $V$, transforming $U$ by the
+same two orthogonal changes of basis. For diagonal $V$ with entries
+$d_i$, subtracting the second expression from the first gives
+\[
+ \sum_{i<j}\left(
+ d_i\sqrt{\frac{1+d_j^2}{1+d_i^2}}U_{ij}
+ -d_j\sqrt{\frac{1+d_i^2}{1+d_j^2}}U_{ji}\right)^2\ge0 .
+\]
+All matrices $G_0,G,F$ are positive definite, so both $R_*$ and
+$C_*$ are positive definite by the Schur product theorem.
+
+Finally, write $F_{ij}=\langle f_i,f_j\rangle$ and let
+$U(\xi)_i=\langle f_i,\xi_i\rangle$ on arrays of vectors.
+Set $B_0=G_0^{-1}\otimes I$, $D'=\operatorname{diag}(r')\otimes I$,
+$\xi=(B_0+D')^{-1}U^{\mathsf T}x$ and $\eta=B_0^{-1}U^{\mathsf T}y$.
+Then $U\xi=C_*x$ and $U\eta=(G_0\circ F)y$.
+Using $h_i=\|f_i\|^2$, completion of squares gives
+\begin{align*}
+ \Psi(x,y)={}&(R_*-G_0\circ F)[y]
+       + B_0[\xi-\eta]
+       +\sum_i r'_i\left\|\xi_i-\frac{x_i-y_i}{r'_i}f_i\right\|^2.
+\end{align*}
+Each term is nonnegative. This proves~\eqref{eq:reduced} and completes
+the proof of~\eqref{eq:strongpin}. The conclusion for the marked edges
+follows from Proposition~\ref{prop:pinned}.
+\end{proof}
+
+\subsection{Phases on cycles}\label{sec:cycle}
+Call a simple graph a \emph{cactus} if every edge belongs to at
+most one simple cycle. Equivalently, its blocks are isolated vertices,
+bridges and cycles. In applying this definition to an unmarked
+background we delete loops and combine parallel edges by summing their
+activities. This leaves all relevant forest sums unchanged.
+
+\begin{theorem}\label{thm:cactus}
+If $J=H-b$ is a cactus, then~\eqref{eq:strongpin} holds for
+arbitrary $x$ whenever $y$ has support of size at most two.
+In particular, every principal submatrix of order at most
+two of $D_b=2(K-L)$ is positive semidefinite. The
+edge inequality holds for disjoint marked edges $ab,ij$ if removing
+$a,b$ and the edge $ij$ leaves a cactus.
+\end{theorem}
+
+\begin{proof}
+We first treat a connected $J$ with a single cycle. The argument
+for an arbitrary cactus will use independent signs on the cycles.
+
+\paragraph{Which directions are needed?}
+Return to the root elimination in~\eqref{eq:forestelim}.
+The reduction to $\Psi$ used no acyclicity. For full vectors
+$(x_b,x),(y_b,y)$ the reduced form is evaluated only at
+\[
+ (x,y+tr'),\qquad t=(x_b+h^{\mathsf T}x)/g.
+\]
+If the second full vector has support of size at most two then so
+does $y$. Thus it suffices to prove $\Psi(x,y+tr')\ge0$ for all
+$x$, all such $y$ and all real $t$. We work first with positive marks
+and positive $p_i$.
+
+We shall use the completion of squares above with complex Hermitian
+matrices $G_0,G,F$ in place of the real ones. When
+$G^{-1}=G_0^{-1}+\operatorname{diag}(r')$ and these matrices are
+positive definite, it gives, for real $x,y$,
+\begin{equation}\label{eq:complexenergy}
+ \operatorname{Re}(\overline G\circ F)[x]\le
+ \operatorname{Re}(\overline{G_0}\circ F)[y]
+     +\sum_i F_{ii}(x_i-y_i)^2/r'_i .
+\end{equation}
+Indeed take $f_i^*f_j=\overline{F_{ij}}$ and use the real inner
+product $\operatorname{Re}(\xi^*\eta)$ on the complex vector spaces.
+The map on arrays is then $\xi\mapsto
+(\operatorname{Re}(f_i^*\xi_i))_i$ with adjoint $x\mapsto(x_if_i)_i$.
+The same two squared norms give the difference in~\eqref{eq:complexenergy}.
+
+\paragraph{A Hermitian representation on a unicyclic component.}
+Keep the notation of the root elimination above. Assume $J=H-b$ is connected with one cycle and positive weights.
+Set $s_e=\sqrt{w_e(1+w_e)}$ and $\theta_e=w_e/s_e$.
+Choose unit complex numbers $\omega_{ij}=\overline{\omega_{ji}}$ on
+oriented edges. The product around the cycle in one direction is
+$e^{\mathrm i\phi}$, where
+\[
+ \cos\phi=\prod_{e\text{ on the cycle}}\theta_e .
+\]
+All but one phase may be taken equal to one. Let $D$ have diagonal
+$1+\sum_j w_{ij}$ and entries $-s_{ij}\omega_{ij}$ on edges, with
+zero entries elsewhere. Define
+\[
+ U=D^{-1},\qquad G_0=(D+P)^{-1},\quad
+ G=(D+\operatorname{diag}m)^{-1},\quad F=G(P+PUP)G .
+\]
+A superscript $*$ denotes conjugate transpose, and $\operatorname{Re}$
+acts entrywise. Then
+\begin{equation}\label{eq:cyclefirst}
+ R(\operatorname{diag}m)=\det(D+\operatorname{diag}m),\qquad
+ N=\operatorname{Re}(\overline U\circ G),\qquad
+ h_i=F_{ii},\qquad C_*=\operatorname{Re}(\overline G\circ F).
+\end{equation}
+
+Indeed, in the independent-sign determinant formula replace the edge
+phases by independent real signs of means $\theta_e$. The formula
+follows from the matching expansion without any acyclicity assumption.
+At a diagonal argument any principal determinant has the same expected
+value as the one with the prescribed phases. A transposition uses
+the squared modulus of the corresponding entry. The only possible
+permutation cycle of length at least three uses the entire graph cycle,
+and its two orientations give twice the real part of its phase product.
+This proves the determinant identity. In particular $D$ is positive
+definite, since the coefficients of the diagonal-mark polynomial are
+its principal minors and each is positive by the empty forest.
+
+For a path $\gamma$ directed from $i$ to $j$ denote by $\omega_\gamma$,
+$\theta_\gamma$ and $s_\gamma$ the corresponding products. We use the identity
+\begin{equation}\label{eq:cyclepath}
+ \operatorname{Re}(\overline{U_{ij}}\omega_\gamma)=\theta_\gamma
+ \qquad\text{for every simple path }\gamma:i\longrightarrow j .
+\end{equation}
+First remove pendant vertices by Schur complements in $D$ at zero marks.
+For a leaf on an edge of weight $w$, the pivot is $1+w$ and its removal
+subtracts $w$ from its neighbour's diagonal. Restoring the leaf
+multiplies the inverse entry from its neighbour to any old vertex
+by $\theta_e$ and the phase from the leaf to the neighbour.
+The inverse diagonal stays one, since $(1+w)^{-1}+\theta_e^2=1$.
+Thus it suffices to prove the formula on the bare cycle.
+There $\det D=\prod_e(1+w_e)(1-\cos^2\phi)$ by counting all edge
+subsets except the full cycle, and $U_{ii}=1$ by differentiating in a
+single mark at zero. If the two directed arcs from $i$ to $j$ have
+products $\theta_\gamma=a$, $\theta_{\gamma'}=b$, then
+\[
+ U_{ij}=\frac{a(1-b^2)\omega_\gamma+
+                  b(1-a^2)\omega_{\gamma'}}{1-a^2 b^2}.
+\]
+Indeed the cofactor expansion sums $s_\gamma\omega_\gamma$ times
+the principal determinant on the complementary vertices over the two
+arcs. On the interior of $\gamma'$ that determinant is
+$\prod_{e\in\gamma'}(1+w_e)-\prod_{e\in\gamma'}w_e$, by the tridiagonal
+determinant recurrence, including the empty interior. Taking real
+parts uses $\operatorname{Re}(\overline{\omega_\gamma}\omega_{\gamma'})
+=ab$, proving~\eqref{eq:cyclepath}.
+
+For general marks the same path expansion gives
+\[
+ (\det G^{-1})G_{ij}
+   =\sum_{\gamma:i\to j} s_\gamma\omega_\gamma
+             \det\!\big((G^{-1})_{V(J)\setminus V(\gamma)}\big) .
+\]
+Here the subscript denotes the principal submatrix before taking its
+determinant. This is the cofactor formula obtained by following the
+open path of a permutation and summing the remaining cycles.
+The corresponding expected cofactor in the independent-sign formula
+replaces $\omega_\gamma$ by $\theta_\gamma$, since the remaining
+vertices use disjoint edge signs. Thus \eqref{eq:cyclepath} gives
+the asserted expression for $N$, including its diagonal.
+Consequently $\operatorname{tr}(BN)=\operatorname{tr}((P+PUP)G)$.
+Differentiating twice with $\partial_i G=-G e_i e_i^{\mathsf T}G$
+proves the last two identities of~\eqref{eq:cyclefirst}.
+
+\paragraph{Two disjoint paths.}
+The second derivative in a nondiagonal direction requires an additional
+identity. For real $y$ put $Y=\operatorname{diag}(y)$,
+$Z=YGPU$ and $W=\operatorname{tr}Z$. We claim
+\begin{equation}\label{eq:cycleminor}
+ R_*[y]=\operatorname{tr}(UYFY)
+       -\operatorname{Re}\operatorname{tr}(Z^2)-(\operatorname{Im}W)^2 .
+\end{equation}
+For clarity, set $\mathcal D=D_{yy^{\mathsf T}}D_{pp^{\mathsf T}}R/R$.
+The diagonal direction $P$ contributes $\operatorname{tr}(UYGP GY)$
+to $K_B[y]$ by~\eqref{eq:cyclefirst}. The other contribution is
+$N[y]N[p]-\mathcal D$, and $v^{\mathsf T}y=\operatorname{Re} W$.
+Thus it suffices to prove
+\begin{align}
+ \mathcal D
+ &=N[y]N[p]-\operatorname{tr}(UYGPUPGY)
+       -\operatorname{Re}(W^2)+\operatorname{Re}\operatorname{tr}(Z^2)
+       \notag\\
+ &=\operatorname{Re}\sum_{i,j,k,l} y_i p_j y_k p_l
+ \big\{U_{ki}U_{lj}(G_{ik}G_{jl}-G_{il}G_{jk})\notag\\
+ &\hspace{50mm}-(U_{ji}U_{lk}-U_{li}U_{jk})G_{ij}G_{kl}\big\}.
+ \label{eq:doublepaths}
+\end{align}
+The second equality follows by expanding traces. In the last term
+antisymmetry under $j\leftrightarrow l$ allows us to replace
+$G_{ij}G_{kl}$ by $(G_{ij}G_{kl}-G_{il}G_{kj})/2$.
+
+For the minor $G_{ik}G_{jl}-G_{il}G_{jk}$ use the expansion over
+vertex-disjoint paths from $i,j$ to $k,l$ with a plus sign for the
+direct pairing and a minus sign for the exchanged pairing. A pair
+$\gamma,\eta$ contributes its sign times
+\[
+ d_{\gamma,\eta}\,\omega_\gamma\omega_\eta,\qquad
+ d_{\gamma,\eta}=
+ s_\gamma s_\eta\,
+ \frac{\det((G^{-1})_{V(J)\setminus(V(\gamma)\cup V(\eta))})}
+      {\det(G^{-1})}.
+\]
+Indeed, Jacobi's complementary minor formula leaves two open paths
+in the permutation expansion. On each path the permutation sign
+cancels the minus signs of its edges, and interchanging the ends
+changes the sign. The unused vertices give the principal determinant.
+A repeated start or end cancels the minor. A vertex appearing as
+both start and end requires a path of length zero there.
+For $\mathcal D$ the same signed expansion, summed against
+$y_i p_j y_k p_l$, has $\theta_\gamma\theta_\eta$ in place of the
+phases. To see this, expand the two rank-one derivatives of the
+independent-sign determinant into complementary minors before
+taking expectations. Every edge on the two paths occurs once, and
+the complementary principal determinant has independent edge signs
+and the prescribed expectation. This argument requires no inverse
+of a random signed matrix.
+
+The direct pairing of the first minor in~\eqref{eq:doublepaths}
+gives the correct weight by independently reversing its two paths,
+using~\eqref{eq:cyclepath}. For the exchanged pairing, relabel the
+paths as $\gamma:i\to j$ and $\eta:k\to l$, reversing the second.
+Write $\sigma=\omega_\gamma$, $\tau=\omega_\eta$. The last minor
+has two equal contributions after exchanging $j,l$. Combining them
+with the exchanged pairing reduces the claim to
+\begin{equation}\label{eq:phasepair}
+ \operatorname{Re}\big(
+ U_{ki}U_{jl}\sigma\overline\tau+
+ (U_{ji}U_{lk}-U_{li}U_{jk})\sigma\tau\big)
+ =\theta_\gamma\theta_\eta .
+\end{equation}
+Conjugate by a diagonal unitary matrix to make all edges of both
+paths have phase one. The terms are invariant and the paths are
+disjoint, so this is possible. By~\eqref{eq:cyclepath} we need
+\begin{equation}\label{eq:imaginary}
+ \operatorname{Re}\big(\overline{U_{ik}}U_{jl}
+                  -\overline{U_{il}}U_{jk}\big)
+     =\operatorname{Im}U_{ji}\operatorname{Im}U_{lk}.
+\end{equation}
+
+If one path uses no cycle edge, take all tree phases equal to one.
+The other path lies in a component outside the first path which
+attaches to it at a single vertex $u$. The two rows from the ends
+of the first path to the other are real multiples of the row from
+$u$, by separation at $u$ and $U_{uu}=1$. Both sides vanish.
+This also covers a path of length zero. Otherwise each path has a
+nonempty arc on the cycle. The four tree segments from the endpoints
+to the cycle contribute the same product of $\theta$'s on both sides.
+Removing these factors, take the projected endpoints in cyclic order
+$i,j,k,l$. Reversing either path changes the signs on both sides.
+Place the only nontrivial phase on the gap from $l$ to $i$.
+Let $a,b,c,d$ be the successive arc products of $\theta$, so
+$abcd=\cos\phi$. For an increasing arc with product $z$ avoiding
+this gap, the inverse entry has real part $z$ and imaginary part
+\[
+ \pm\frac{(\cos\phi/z)(1-z^2)}{\sin\phi},
+\]
+with a common sign, by the two-arc formula. In~\eqref{eq:imaginary}
+the products of real parts cancel. Multiplication by $\sin^2\phi$
+leaves the polynomial identity
+\begin{align*}
+ cd(1-a^2b^2)\,da(1-b^2c^2)
+ &-d(1-a^2b^2c^2)\,dac(1-b^2)\\
+ &= bcd(1-a^2)\,abd(1-c^2).
+\end{align*}
+This proves~\eqref{eq:phasepair} and hence~\eqref{eq:cycleminor}.
+
+\paragraph{From the second derivative to a Hermitian square.}
+Put $J_*=U-G_0$, $R'=\operatorname{diag}(r')$ and define
+\[
+ \mathcal H(y)=J_*^{1/2}\frac{R'GY-YGR'}{2\mathrm i}J_*^{1/2}.
+\]
+We shall use the identity
+\begin{equation}\label{eq:cyclegap}
+ (R_*-\operatorname{Re}(\overline{G_0}\circ F))[y]
+ =2\operatorname{tr}(\mathcal H(y)^2)
+    -(\operatorname{tr}\mathcal H(y))^2 .
+\end{equation}
+To verify it, let $E=I+P^{1/2}UP^{1/2}$,
+$C=E^{-1/2}P^{1/2}UYG P^{1/2}E^{1/2}$ and
+$S=(C-C^*)/(2\mathrm i)$. The inverse identity gives
+$J_*=UP^{1/2}E^{-1}P^{1/2}U\succeq0$. Thus
+\[
+ \|C\|_F^2=\operatorname{tr}(J_*YFY),\quad
+ \operatorname{tr} C=W,\quad
+ \operatorname{tr}(C^2)=\operatorname{tr}(Z^2).
+\]
+Now $2\operatorname{tr}(S^2)=\|C\|_F^2-
+\operatorname{Re}\operatorname{tr}(C^2)$. Using
+$G(I+PU)=(I-GR')U$ gives
+\[
+ S=E^{-1/2}P^{1/2}U
+       \frac{R'GY-YGR'}{2\mathrm i}UP^{1/2}E^{-1/2}.
+\]
+Cyclicity gives $\operatorname{tr}(S^j)=
+\operatorname{tr}(\mathcal H(y)^j)$ for $j=1,2$.
+Equation~\eqref{eq:cycleminor} now yields~\eqref{eq:cyclegap}.
+
+\paragraph{A trace estimate on the required directions.}
+For every vector $x$ supported on at most two vertices, and every
+real $t$, we have
+\begin{equation}\label{eq:cycletrace}
+ \big(\operatorname{tr}\mathcal H(x+t r')\big)^2
+ \le 2\operatorname{tr}\big(\mathcal H(x+t r')^2\big).
+\end{equation}
+Indeed $\mathcal H(x+t r')=\mathcal H(x)$ by cancellation. With $X=\operatorname{diag}(x)$,
+the Hermitian form of $\mathcal H(x)$ vanishes on the kernel of $XJ_*^{1/2}$, of
+codimension at most two. Neither the strictly positive nor the
+strictly negative eigenspace can have dimension greater than two,
+since otherwise it would intersect this kernel nontrivially.
+If the trace is nonnegative, bound it by the sum of the positive
+eigenvalues and use Cauchy--Schwarz on those at most two terms.
+If the trace is negative, apply the same argument to $-\mathcal H(x)$.
+This proves~\eqref{eq:cycletrace}.
+
+Combining~\eqref{eq:cyclegap} and~\eqref{eq:cycletrace} gives
+$R_*[y]\ge\operatorname{Re}(\overline{G_0}\circ F)[y]$ whenever
+$y$ is a vector of support size at most two plus a multiple of $r'$.
+The desired bound on $\Psi$ follows
+from~\eqref{eq:complexenergy} and~\eqref{eq:cyclefirst}.
+
+\paragraph{Averaging over cycles.}
+The phases on the different cycles must now be averaged, and this
+averaging produces an additional nonnegative term.
+
+Independently for each cycle $C$ choose a fair sign $\epsilon_C$ and
+assign the phase product $\exp(\mathrm i\epsilon_C\phi_C)$, with
+$\cos\phi_C=\prod_{e\in C}\theta_e$. Use the gauge with one phased
+edge per cycle and all remaining phases one. Write $\mathbb E$ for the
+average over these signs. For a fixed choice use the preceding notation
+$U,G_0,G,F,J_*,\mathcal H$ and put
+\[
+ N_\epsilon=\operatorname{Re}(\overline U\circ G),\quad
+ V=GPU,\quad d=\operatorname{Im}\operatorname{diag}V,\quad
+ R_\epsilon=\operatorname{Re}(\overline U\circ F-V\circ V^{\mathsf T})
+              -dd^{\mathsf T}.
+\]
+The determinant argument still applies. The cycles of length at least
+three in a permutation are vertex-disjoint, so summing their orientations
+multiplies the real phase factors. Every principal determinant is
+independent of $\epsilon$, including after addition of diagonal marks.
+
+For a cut vertex $s$ and two vertices $i,j$ separated by $s$,
+\[
+ U_{ij}=U_{is}U_{sj},\qquad
+ G_{ij}=G_{is}G_{sj}/G_{ss}.
+\]
+These follow by a Schur complement, using $U_{ss}=1$ as before.
+At zero marks the restriction of $U$ to one block is exactly its
+inverse computed in isolation. Indeed, eliminate a leaf block at its
+cut vertex. Its contribution to the diagonal before elimination is the
+sum of its incident weights there. The Schur complement cancels exactly
+that contribution because the isolated block has inverse diagonal one.
+Successively removing leaf blocks proves the assertion. Thus for a simple
+path $\gamma$ from $i$ to $j$, the product
+$\overline{U_{ij}}\omega_\gamma$ factors along the blocks it traverses.
+Each factor has expectation equal to the corresponding $\theta$ product
+by~\eqref{eq:cyclepath} and conjugation symmetry. The cofactor formula
+and differentiation now give
+\begin{equation}\label{eq:cactusfirst}
+ N=\mathbb E N_\epsilon,\qquad
+ C_*=\mathbb E\operatorname{Re}(\overline G\circ F),\qquad
+ h_i=\mathbb E F_{ii}.
+\end{equation}
+
+For two vertex-disjoint paths $\gamma:i\to j$ and $\eta:k\to l$ put
+$\sigma=\omega_\gamma$ and $\tau=\omega_\eta$. The four-entry identity
+needed in the second derivative becomes
+\begin{equation}\label{eq:cactuspaths}
+ \mathbb E\operatorname{Re}\!\left(
+ U_{ki}U_{jl}\sigma\overline\tau+
+ (U_{ji}U_{lk}-U_{li}U_{jk})\sigma\tau\right)
+ =\theta_\gamma\theta_\eta .
+\end{equation}
+If one path has length zero, the first and third terms inside the
+real part cancel there by conjugacy and the remaining term is the
+one-path identity. If a cut vertex $s$ separates the two paths, allowing $s$ on one path,
+the first and third terms cancel after averaging. Indeed they have a
+common factor $U_{si}U_{js}\sigma$ on the first side, and the factors
+$U_{ks}U_{sl}\overline\tau$ and $U_{ls}U_{sk}\tau$ on the second side
+are conjugate. The factors on opposite sides are independent, each with
+real mean. The middle term factors by independence. For paths in different
+components the cross terms are zero. In the remaining case the paths
+visit a common cycle block. There can be only one, since visiting two
+would force both paths through a common cut vertex. These cases exhaust
+the possibilities by the tree of blocks and cut vertices, as two disjoint
+paths cannot both traverse a bridge. The four points of entry and exit
+on the common cycle are distinct, except that the two points for a path
+may coincide if it traverses no edge of that cycle. The four portions
+outside the cycle lie in separate branches, with portions at a coincident
+point treated together as one path through that point. Factoring the
+entries of $U$ at the attachment vertices shows that each portion
+contributes its path factor, or its conjugate, in every term. For
+coincident points on one side the whole path lies on that side of a cut
+vertex, already covered above. Averaging the independent outer factors
+therefore leaves the single-cycle identity times the product of the
+outer $\theta$'s. This proves~\eqref{eq:cactuspaths}.
+
+The direct pairing also gives the required average. After separately
+reversing the paths we must average the product of two real parts.
+Condition on the sign of the common cycle if one exists. The remaining
+factors on the paths are independent, and each conditional real mean
+is its path product of $\theta$'s, since the real part on the common
+cycle is independent of the sign. This proves the direct pairing claim.
+
+Write $\Delta=N_\epsilon-N$. Substitution of~\eqref{eq:cactuspaths}
+in the same two-path expansion gives
+\begin{equation}\label{eq:cactuscorrection}
+ R_*=\mathbb E R_\epsilon+
+ \mathbb E\big[(\Delta p)(\Delta p)^{\mathsf T}
+                     -(p^{\mathsf T}\Delta p)\Delta\big].
+\end{equation}
+Indeed the diagonal direction $P$ is handled by differentiating
+$N=\mathbb E N_\epsilon$. For the direction $pp^{\mathsf T}$,
+the determinant derivative is averaged linearly. The other terms
+in $R_*$ are $N[p]N-(Np)(Np)^{\mathsf T}$. Subtracting their
+counterparts with $N_\epsilon$ inside the expectation gives precisely
+the displayed correction.
+
+To see its sign, expand $\Delta$ in the orthonormal functions
+$\chi_S=\prod_{C\in S}\epsilon_C$ of the independent signs. The constant
+term is zero. Odd terms vanish since changing every sign conjugates the
+matrices and leaves $N_\epsilon$ unchanged. If $S$ meets distinct components its coefficient is zero.
+For every remaining nonempty set $S$, choose a cut vertex $s$ separating two cycles in $S$ and split
+the graph at $s$ into two sides, each containing a cycle of $S$.
+The diagonal blocks of the coefficient vanish. In fact $G_{ij}$ and
+$U_{ij}$ depend only on cycle signs in blocks on the route from $i$
+to $j$, by the single-path cofactor formula and independence of the
+principal determinants from the signs. In particular the row and
+column at $s$ vanish in the coefficient. On opposite sides,
+\[
+ (\overline U\circ G)_{ij}=
+ (\overline U\circ G)_{is}(\overline U\circ G)_{sj}/G_{ss}.
+\]
+Thus the complex coefficient of this rectangular block is an outer
+product, since $\chi_S$ also factors over the sides. Each vector factor
+is real or purely imaginary according to the parity on that side,
+by reversing the signs there. The parities agree. Taking real parts
+therefore gives a real matrix of rank at most one. The full symmetric
+coefficient has the form $uv^{\mathsf T}+vu^{\mathsf T}$ with real
+vectors supported on the opposite sides. Orthogonality of the $\chi_S$
+removes all mixed terms in~\eqref{eq:cactuscorrection}. The contribution
+of each coefficient is
+\[
+ \big((v^{\mathsf T}p)u-(u^{\mathsf T}p)v\big)
+ \big((v^{\mathsf T}p)u-(u^{\mathsf T}p)v\big)^{\mathsf T}\succeq0.
+\]
+Consequently $R_*\succeq\mathbb E R_\epsilon$.
+
+For each phase choice the matrix square and~\eqref{eq:cycletrace}
+give $R_\epsilon[y]\ge\operatorname{Re}(\overline{G_0}\circ F)[y]$
+whenever $y$ is supported on at most two vertices up to addition of
+a multiple of $r'$. The variational bound for the Hadamard product
+holds before averaging. Thus for any such $y$ and arbitrary $x$,
+\[
+ C_*[x]\le R_*[y]+\sum_i h_i(x_i-y_i)^2/r'_i .
+\]
+Here we have used~\eqref{eq:complexenergy} for each phase choice
+and then~\eqref{eq:cactusfirst}. The root identity gives
+\eqref{eq:strongpin} with the stated support restriction. Taking
+equal full vectors gives the claimed principal submatrices.
+Continuity removes the positivity restrictions, using the zero-mark
+convention in~\eqref{eq:strongpin}. Proposition~\ref{prop:pinned}
+finishes the proof.
+\end{proof}
+
+
+\begin{proposition}\label{prop:theta}
+Let $J$ be a finite simple graph with positive finite edge weights.
+There is a single choice of unit complex edge phases satisfying
+\[
+ \operatorname{Re}\prod_{ij\in C}\omega_{ij}=\prod_{e\in C}\theta_e
+\]
+around every oriented simple cycle $C$ if and only if $J$ is a cactus.
+\end{proposition}
+\begin{proof}
+On a cactus the cycles have no common edge, so their phases can be
+chosen independently. Otherwise some edge belongs to two different
+cycles. Take a maximal excursion of the second cycle outside the first,
+with endpoints on the first cycle and interior disjoint from it. The
+excursion and the two arcs of the first cycle give three internally
+disjoint paths with the same endpoints. Orient all three from one
+endpoint to the other. Let $t_i$ be their respective products of
+$\theta_e$ and $u_i$ the products of the phases. Each pair forms a
+simple cycle, so $\operatorname{Re}(u_i\overline{u_j})=t_it_j$
+for $i\ne j$. The real Gram matrix of the three unit vectors
+$u_i\in\mathbb C\simeq\mathbb R^2$ would be
+\[
+ \operatorname{diag}(1-t_1^2,1-t_2^2,1-t_3^2)+tt^{\mathsf T}.
+\]
+It has rank three because $0<t_i<1$, whereas three planar vectors have
+Gram rank at most two.
+\end{proof}
+Thus the cycle prescription itself fails already on a theta graph.
+This obstruction concerns the prescribed phases. It gives no violation
+of the forest inequality.
+
+\subsection{Attaching arbitrary graphs that contain a tested vertex}
+\label{sec:incident-extension}
+
+\begin{lemma}\label{lem:incident-pin}
+For every graph $H$ and every vertex $b$, the principal submatrix of
+$D_b$ on $\{b,i\}$ is positive semidefinite for each $i\ne b$.
+\end{lemma}
+\begin{proof}
+Adjoin the mark vertex $a$ to $H$, with edge weights $r$. On the
+three terminals $a,b,i$ use normalized single-pair masses $x,y,h$
+for $ab,ai,bi$, respectively. Let $T=xy+h(x+y)+d$ be the one-block
+mass and $Z=1+x+y+h+T$. Then
+\[
+ M_{bi}=h/Z,\qquad v_b=(x+T)/Z,\qquad v_i=(y+T)/Z,
+\]
+\[
+ k_i=\frac{(1+y+h)(1+x+h)-Z}{Z^2}=\frac{h+h^2-d}{Z^2}.
+\]
+Indeed $M_{bi}$ is the probability that $b,i$ lie in the same
+unmarked tree. The formula for $k_i=-\partial_b\partial_i\log\rho$
+uses $\partial_b\partial_i\rho/\rho=1/Z$, since adding the two
+edges $ab,ai$ requires all three terminals to be separated.
+The identities $Ke_b=M_{bb} M_{\cdot b}$ and $Le_b=M_{bb}k$ give
+$D_{b,bi}=2M_{bb}(M_{bi}-k_i)$. Hence the determinant in question is
+\[
+ 4M_{bb}^2\big(v_bv_i k_i-(M_{bi}-k_i)^2\big)
+ =4M_{bb}^2\frac{xyh-dT}{Z^3}\ge0
+\]
+by~\eqref{three}. Both diagonal entries are nonnegative.
+\end{proof}
+
+\begin{theorem}\label{thm:attached-indices}
+In the notation of Proposition~\ref{prop:pinned}, let $b,i,j$ lie
+in a common component of $H$. Suppose this component is a graph $X$
+with arbitrary graphs attached at single vertices of $X$, disjoint
+from one another outside $X$. Each attached graph may contain at most
+one of $b,i,j$ outside $X$. Let $b_0=b$ if $b\in X$ and otherwise
+let $b_0$ be the attachment vertex of the graph containing $b$.
+If $X-b_0$ is a cactus, the principal submatrix of $D_b$ on
+$\{i,j\}$ is positive semidefinite. In particular the two marked
+edges satisfy the negative correlation inequality.
+\end{theorem}
+\begin{proof}
+Take positive marks and connected attached graphs with positive edge
+weights. If $b$ lies outside $X$, first remove its attached graph
+$Y$, writing $v=b_0$ and $A=H-(Y-\{v\})$. Give the common mark to
+$A$. As in Theorem~\ref{thm:pinblock}, put $t=N_{vv}$ and $c=1/t-1$
+on $Y$ at zero mark on $v$. Summing over the forests of $Y$ gives
+\[
+ M_H|_{A\times A}=M_A(r_A+ce_v),\qquad
+ \log\rho_H=\log(t\rho_Y)+\log\rho_A(r_A+ce_v).
+\]
+Here $t,\rho_Y,c$ are independent of all marks on $A$, including
+$r_v$. The derivative $\lambda=\partial_b c=(k_Y)_b/t^2$ is
+nonnegative, where $k_Y$ is taken at $v$. Differentiation gives
+\[
+ (\partial_b M_H)|_{A\times A}=\lambda\partial_v M_A,\qquad
+ (M_H)_{bb}=\partial_b\log(t\rho_Y)+\lambda (M_A)_{vv}.
+\]
+Taking the Hessian in the marks on $A$ in the second identity and
+using the first yields
+\[
+ (D_{H,b})|_{A\times A}=\lambda D_{A,v}.
+\]
+Both tested indices lie in $A$. We may therefore take $b=b_0\in X$
+for the rest of the proof.
+
+Theorem~\ref{thm:cactus} gives~\eqref{eq:strongpin} on
+$X$ for arbitrary $x$ whenever $y$ has support of size at most two.
+Start on $H$ with $x=y$ supported on $\{i,j\}$. Remove one remaining
+attached graph $Y$ at a time, using the vertex-sum calculation of
+Theorem~\ref{thm:pinblock}. On $Y'=Y-\{v\}$ the current test
+vectors still satisfy $x'=y'$ and are supported on at most one
+vertex. For every scalar $z$ the two local test vectors $(z,x')$ and
+$(z,y')$ are equal. Lemma~\ref{lem:incident-pin} therefore supplies
+the local inequality at $v$, since $D_v=2(K_Y-L_Y)$. The same
+quadratic calculation gives the cost $(D-W)^2/c$ and reduces
+the test to the compressed vectors $x_d,y_w$ with the mark at $v$
+increased by $c$. A nonzero coordinate of $y'$ can only move to
+$v$, so the support of the second vector never increases. The
+first vector may differ from the second at vertices of $X$, which
+the directional estimate on $X$ permits. This proves the required
+inequality. Components disjoint from $X$ factor out, and zero
+weights follow by continuity of $D_b$.
+\end{proof}
+
+One can choose $X$ using the block-cut tree of the
+component. Represent each of $b,i,j$ by its cut-vertex node if it
+is a cut vertex, and otherwise by its unique block node. The three
+pairwise paths in the tree meet at a unique median node, also when
+two of the representing nodes coincide. If the median is a cut
+vertex, take $X$ to be this single vertex. If it is a block, take
+$X$ to be that block. Each branch at the median contains at most
+one of the three representing nodes, counted with multiplicity.
+The attached graphs therefore satisfy the hypothesis. In the
+cut-vertex case, the test is automatic. In the block case, only
+the median block with the projected vertex $b_0$ removed needs to
+be a cactus. If $b,i,j$ are in different components of $H$, the
+matrix $D_b$ vanishes outside the component of $b$ by factorization,
+so nonnegative diagonal entries already suffice.
+
+\subsection{Replacing pieces with two attachment vertices}
+\label{sec:two-attachment}
+We use the star and triangle representation of three-terminal
+data from~\cite{three}. We give the parameters explicitly to track
+the derivatives at the retained vertices.
+
+\begin{proposition}\label{prop:two-attachment}
+In the graph $H$ of Proposition~\ref{prop:pinned}, let a piece meet
+the remainder at exactly two distinct vertices $v,w$, with
+$b,i,j$ all in the remainder. The internal vertices of the piece
+may have arbitrary marks. The piece can be replaced by a single
+edge, possibly subdivided once, and additional marks, preserving the
+principal submatrix of $D_b$ on $\{i,j\}$.
+\end{proposition}
+\begin{proof}
+Keep the marks of $v,w$ in the remainder. Restore the mark vertex
+$a$ and treat the piece together with its internal marks as a
+three-terminal graph on $a,v,w$. Write $x,y,h$ for its normalized
+single-pair masses on $av,aw,vw$ and $d$ for its defect as
+in~\eqref{three}. When $d=0$, the three direct edges of weights
+$x,y,h$ realize its normalized partition vector.
+
+Suppose $d>0$. Inequality~\eqref{three} gives
+\[
+ x\big(yh-d(y+h)\big)\ge d(yh+d)>0.
+\]
+Thus $x_0=d(yh+d)/(yh-d(y+h))$ is positive and at most $x$.
+Use a star with arms $A=x_0y/d$, $B=x_0h/d$, $C=yh/d$ to
+$a,v,w$, respectively. Its discrete mass is
+\[
+ S=1+A+B+C=x_0yh/d^2,
+\]
+since $d^2+d(x_0y+x_0h+yh)=x_0yh$.
+The single-pair masses after normalization are $AB/S=x_0$,
+$AC/S=y$, $BC/S=h$ and the defect is $ABC/S^2=d$.
+Adding the edge $av$ of weight $x-x_0$ restores $x$ and leaves
+the defect unchanged. In $H$ this edge and the arm to $a$ are
+marks, leaving the path from $v$ to $w$ through the star centre.
+
+By the partition multiplication rule of Section~\ref{sec:exact},
+the substitution preserves the exterior partition law, even after
+adding independent probe edges from $a$ to $b,i,j$. In particular
+it preserves $M_{ij}$, the probability that $i,j$ lie together
+away from $a$, and the diagonal entries on these vertices, as
+functions of the probe activities. Their derivatives at zero
+therefore agree, giving the asserted identity for $D_b$.
+\end{proof}
+
+Consequently, before applying Theorem~\ref{thm:attached-indices},
+one may simplify any such pieces. In particular its core edges
+may each be expanded into an arbitrary graph attached at the two
+ends, with disjoint interiors avoiding the tested vertices and
+arbitrary marks there. After replacement, subdivisions preserve
+the cactus condition. Subdividing an edge incident to $b_0$ leaves
+only an extra leaf on removing $b_0$.
+
 \section{The remaining discriminant inequality}\label{sec:critical}
 Here is one precise condition equivalent to the full conjecture.
 All masses in this section are \emph{unnormalized}. In particular
@@ -1341,6 +2207,48 @@ positive marked weights is independent of their values. Polynomial
 continuity now gives the claim for all nonnegative real weights.
 \end{proof}
 
+\begin{proposition}\label{prop:sixfaces}
+If a graph with integral weights violates the conjecture, then a smaller
+background $H$ and probes $e,f,g$ can be chosen with $g$ a nonloop,
+$a,c\ge0$, $b<0$, $b^2>4ac$ and
+\begin{equation}\label{eq:strictsides}
+ n_0 A_1<A_0n_1,\qquad n_0 B_1<B_0n_1,\qquad
+ A_0u_1<u_0 A_1,\qquad B_0u_1<u_0B_1 .
+\end{equation}
+In fact $a+bt+ct^2<0$ for some positive integer $t$. The Rayleigh
+differences for $(e,g)$ and $(f,g)$ viewed as quadratics in the
+remaining marked weight have strictly positive coefficients. Both
+middle coefficients exceed $-b$.
+\end{proposition}
+
+\begin{proof}
+Minimize the number of background edges among failing integral instances,
+allowing the graph and both marks to vary. Select a background edge $g$
+of the resulting graph and let $H$ be the background with $g$ deleted.
+The proof of Proposition~\ref{prop:critical} gives the claims about
+$a,b,c,t$. Minimality also gives the four weak versions of
+\eqref{eq:strictsides}. They are the Rayleigh signs of $(e,g)$ with
+$f$ deleted or contracted and of $(f,g)$ with $e$ deleted or contracted.
+The entries agree across the faces because forcing an acyclic set of
+probes identifies exactly their connected components, irrespective of
+the order of the identifications. Forcing a cycle gives zero.
+
+The product of the first two differences in \eqref{eq:strictsides}
+is $a n_1^2+c n_0^2-bn_0n_1>0$. Hence both signs are strict.
+In particular $A_0,B_0>0$. If $A_1=0$, the empty background forest
+shows that $e$ becomes a loop upon contracting $g$. Then $e,g$
+are parallel, giving $A_0=n_1$, $u_0=B_1$ and $u_1=0$, contrary
+to $b<0$. Similarly $B_1>0$. If $u_1=0$, the inequality $b<0$
+forces $u_0>0$. Otherwise the weak third sign forces $u_0>0$ and
+the product of the last two differences is
+$a u_1^2+c u_0^2-bu_0u_1>0$.
+
+Finally the middle coefficient for $(e,g)$ plus $b$ equals
+$2(A_0 B_1-n_0u_1)>0$ by the first strict sign and $c\ge0$.
+Exchanging $e,f$ gives the other assertion. The constant and leading
+coefficients are exactly the positive differences already proved.
+\end{proof}
+
 \paragraph{A negative middle coefficient on a graph.}
 Take $e=01$, $f=23$, $g=02$ and background edges $03,12,13$ of weights
 $k,k,1$. For integer $k\ge2$ the two tables, in the order $(n,A,B,u)$, are
@@ -1379,6 +2287,386 @@ from identifying two vertices in the \emph{same} weighted graph.
 Theorem~\ref{thm:matrix-barrier} concerns an abstract table and gives
 no graph violating Problem~\ref{prob:critical}.
 
+\subsection{A simultaneous restriction at an extremal graph}
+\label{sec:criticalenergy}
+The separate quadratic tests can be coupled across all background
+edges. The next estimate concerns a graph minimal for the failure of
+the exact sign. It does not require integral weights.
+
+\begin{theorem}\label{thm:criticalenergy}
+Suppose some graph fails the weighted conjecture and let $G$ be such
+a graph with the fewest edges, with a failing pair $e,f$. Write
+$m=|E(G)|-2$. With $X_i$ the indicator of inclusion of edge $i$, put
+\[
+ \theta=\sup_{w>0}4\operatorname{Cov}_w(X_e,X_f).
+\]
+The supremum is attained at positive finite activities and $0<\theta<1$.
+With $z_+=\max(z,0)$ one has
+\begin{equation}\label{eq:criticalenergy}
+ 2m\theta+
+ \frac{2(m\sqrt{\theta}-1-\theta)_+^2}{m+2}\le 1-\theta^2 .
+\end{equation}
+In particular $\theta\le \sqrt{m^2+1}-m$. At any weights on this graph,
+the four masses for this pair satisfy
+\[
+ \frac{nu}{AB}\le \left(\frac{1+\theta}{1-\theta}\right)^2.
+\]
+\end{theorem}
+
+\begin{proof}
+Take a maximizing sequence and pass to limits in $[0,\infty]$ for all
+weights. If they are bounded and some limit is zero, the limiting law is
+a deletion, so its covariance is nonpositive. Otherwise let $J$ be the
+nonempty set of edges whose weights diverge, if there are any.
+With probability tending to one, $F\cap J$ is a maximal forest in $J$.
+Indeed, if it is not maximal, one can add an augmenting edge of $J$,
+removing at most one edge outside $J$ to break a cycle. The ratio of
+the new weight to the old tends to infinity, and there are only finitely
+many forests. Conditional on maximality, the law factors into the
+weighted spanning trees on the components of $J$ and the forest law
+after contracting these components. Each spanning-tree factor has nonpositive pair covariances.
+Indeed, the reduced weighted Laplacian $L$ of a component has
+tree partition function $\det L$. Its mixed log derivative in
+distinct activities $i,j$ is $-(b_i^{\mathsf T}L^{-1}b_j)^2$ for
+the reduced incidence columns $b_i,b_j$. The remaining factor has
+fewer edges. Thus this limit also has nonpositive covariance. This proves
+attainment. Loops are absent by minimality. The full support on forests
+at finite positive weights gives $\theta<1$.
+
+A graph with no background edge cannot fail, so $m>0$. At the maximum, write $p_i=\mathbb E X_i$. Differentiating the
+covariance in $\log w_e$ multiplies it by $1-2p_e$, and likewise
+for $f$. Hence $p_e=p_f=1/2$. Set
+\[
+ U=2X_e-1,\quad V=2X_f-1,\quad
+ A_g=-\operatorname{Cov}(U,X_g),\quad B_g=-\operatorname{Cov}(V,X_g)
+ \quad(g\ne e,f).
+\]
+Then $\mathbb E U=\mathbb E V=0$ and $\mathbb E UV=\theta$.
+The derivative in $\log w_g$ of $\operatorname{Cov}(U,V)$
+is $\operatorname{Cov}(UV,X_g)$ at this point. Thus
+$\mathbb E[UV\mid X_g]=\theta$. Conditional on $X_g=1$, the means
+of $U,V$ are $-A_g/p_g,-B_g/p_g$, and conditional on $X_g=0$ they
+are $A_g/(1-p_g),B_g/(1-p_g)$. Both conditional covariances are
+nonpositive by minimality. We obtain
+\begin{equation}\label{eq:criticaledge}
+ A_g B_g\ge\theta\max(p_g,1-p_g)^2 .
+\end{equation}
+Further, conditioning on $X_e=0$ gives
+$\operatorname{Cov}(V,X_g\mid X_e=0)=-B_g+\theta A_g\le0$.
+The symmetric inequality yields $A_g\ge\theta B_g$.
+Since $\theta<1$, both numbers are positive by~\eqref{eq:criticaledge}.
+
+To sum these inequalities, set $N=m+2$ and introduce the extra
+coordinate $X_* = N-\sum_{i\in E(G)}X_i$. Write $C$ for the covariance
+matrix of the augmented vector and $D$ for the diagonal matrix of its
+means. All entries of the diagonal are positive. The homogenized
+forest polynomial of degree $N$,
+\[
+ \sum_{F\ \mathrm{acyclic}} w_*^{N-|F|}\prod_{i\in F}w_i ,
+\]
+is log-concave by Br\"and\'en and Huh~\cite[Theorem 2.30 and proof
+of Theorem 4.14]{BH}. At $w_*=1$, the Hessian of its logarithm
+conjugated by the diagonal matrix of the activities equals $C-D$.
+Thus $0\preceq C\preceq D$. Squaring $D^{-1/2}CD^{-1/2}$ gives
+$CD^{-1}C\preceq C$.
+
+Test this last inequality on the vector with entries $1$ at $e,f$
+and zero elsewhere. Put $h_g=A_g+B_g$, $H=\sum_g h_g$,
+$P=\sum_g p_g$ over the $m$ background edges. The two marked
+covariances with $X_e+X_f$ are each $(1+\theta)/4$, the background
+covariances are $-h_g/2$, and the extra covariance is
+$(H-1-\theta)/2$. Since $D_{**}=m+1-P$, this gives
+\[
+ \sum_g\frac{h_g^2}{p_g}
+   +\frac{(H-1-\theta)^2}{m+1-P}\le1-\theta^2 .
+\]
+Let $s=\sqrt{\theta}$ and $Q=\max(P,m-P)$. By~\eqref{eq:criticaledge},
+$H\ge2sQ$. Cauchy--Schwarz bounds the first term below by
+$H^2/P\ge4s^2Q$. The second is at least
+$(2sQ-1-\theta)_+^2/(1+Q)$. Both lower bounds are increasing
+in $Q$, so using $Q\ge m/2$ proves~\eqref{eq:criticalenergy}.
+
+Finally, for fixed positive background weights, the marked activities
+can be chosen as $x=\sqrt{nB/(uA)}$ and $y=\sqrt{nA/(uB)}$.
+Then both marginals are $1/2$ and the scaled covariance is
+$(\sqrt{nu}-\sqrt{AB})/(\sqrt{nu}+\sqrt{AB})$.
+This proves the last assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:threshold}
+Under the hypotheses of Theorem~\ref{thm:criticalenergy}, if $m\ge98$,
+then $\theta<1/323$ and $nu/(AB)<26244/25921<81/80$.
+\end{corollary}
+\begin{proof}
+Write $s=\sqrt{\theta}$. If $323s^2\ge1$, then $2500s\ge139$
+and~\eqref{eq:criticalenergy} gives $196s^2\le1$. Hence
+$2500(ms-1-s^2)\ge111(m+2)$ for $m\ge98$.
+The left side of~\eqref{eq:criticalenergy} would be at least
+$196/323+200(111/2500)^2>1$. The ratio bound follows by substitution.
+\end{proof}
+The restriction to a smallest failing graph is essential to this
+argument. Its deletion and contraction laws supply the signs used
+in~\eqref{eq:criticaledge}. The corollary gives no uniform improvement
+for arbitrary graphs of large size.
+
+\section{An equivalent monotonicity property on terminal sets}
+\label{sec:terminal-energy}
+
+Let $H$ be a finite weighted graph, with a terminal set $T$ of size
+$k\ge2$. Designate one edge $e$ with variable activity $s$.
+For the partition induced on $T$, divide every mass by the discrete
+mass $D$. Write $x_{ij}$ for the normalized mass whose only
+nonsingleton block is $\{i,j\}$. For real potentials $q$ on $T$ set
+\[
+ \mathcal E_H(q)=\sum_{\{i,j\}\subseteq T}x_{ij}(q_i-q_j)^2.
+\]
+Derivatives are ordinary activity derivatives, including the right
+derivative at zero. The following equivalence uses only finite
+polynomial expansions.
+
+\begin{theorem}\label{thm:terminal-energy}
+The weighted negative correlation conjecture is equivalent to
+\[
+ \partial_s\mathcal E_H(q)\ge0
+\]
+for every $H,T,e,q$ and all nonnegative activities.
+More precisely, a negative derivative gives a violation of the
+two-edge inequality on the same vertex set, using additional edges
+only between terminals.
+\end{theorem}
+
+\begin{proof}
+For $T=\{a,b\}$ the odds of $a\leftrightarrow b$ are $x_{ab}$.
+The polynomial after inserting $f=ab$ with weight $y$ equals
+$D(1+x_{ab}+y)$. Thus the Rayleigh difference for $e,f$ equals
+$D^2\partial_s x_{ab}$, proving sufficiency.
+
+Conversely suppose the two-edge inequality holds. We can take
+$q$ nonconstant and normalize $\max q=q_a=1$ and $\min q=q_b=0$
+by shifting and scaling. On $T$ add a network with edge $f=ab$
+of activity $\lambda y$ and a pair of edges $ai,bi$ of activities
+$\lambda q_i,\lambda(1-q_i)$ at every $i\in T\setminus\{a,b\}$.
+Use $\lambda>0$ and $y>0$. Parallel edges are allowed.
+With $\lambda$ stripped off, the total spanning tree weight is
+\[
+ \tau=y+\sum_{i\ne a,b}q_i(1-q_i).
+\]
+Indeed, either $f$ is used, or exactly one intermediate vertex takes
+both its spokes. All remaining intermediate vertices choose one spoke,
+with total weight one.
+
+If $i,j$ are identified in this network, the new tree weight is
+\[
+ \tau_{ij}=\gamma_{ij}\tau+(q_i-q_j)^2,\qquad
+ \gamma_{ij}=\#(\{i,j\}\setminus\{a,b\}).
+\]
+For the two poles the weight is one. Identifying a pole and an
+intermediate vertex replaces that vertex's contribution $q_i(1-q_i)$
+by its activity to the opposite pole. For two intermediate vertices
+the merged spokes have total weight two and add
+$(q_i+q_j)(2-q_i-q_j)$ to the tree count in place of
+$2q_i(1-q_i)+2q_j(1-q_j)$. This gives the formula in every case.
+
+Divide the augmented forest polynomial by $D$. As a polynomial in
+$\lambda$ it has degree $k-1$. Its leading coefficient is $\tau$.
+Its next coefficient is
+\[
+ R=\sigma+\sum_{i<j}x_{ij}\tau_{ij},
+\]
+where $\sigma$ is the weight of the two-component forests of the
+added network. Indeed, a terminal partition with $h$ blocks permits
+at most $h-1$ added edges. At degree $k-2$ only the discrete
+partition and the single-pair partitions can occur. On a single-pair
+partition the added edges must form a tree of the identified network.
+
+Let the quotient polynomial be $P$. The coefficient at degree
+$2k-4$ in $P_sP_y-PP_{sy}$ is
+\[
+ R_s\tau_y-\tau R_{sy}
+ =\sum_{i<j}(\partial_s x_{ij})(\tau_{ij}-\tau\gamma_{ij})
+ =\partial_s\mathcal E_H(q).
+\]
+Higher coefficients vanish since $\tau_s=0$. Division by $D$
+scales the original Rayleigh difference by $D^{-2}$, and using $y$
+in place of the activity of $f$ contributes a positive factor
+$\lambda$. Hence the difference is nonnegative for every $\lambda>0$,
+and the indicated coefficient is nonnegative. A negative coefficient
+would give a strict violation for all sufficiently large $\lambda$.
+\end{proof}
+
+\subsection{An interior matrix test}
+
+Let $J=H-T$, and let $r_i$ be the vector of activities from terminal
+$i$ to vertices of $J$, with parallel activities summed. Put
+$m=\sum_i r_i$. Let $M=M_J(m)$ be the optional-mark matrix defined
+by the forest sum in Section~\ref{sec:pinned}, with $m$ as mark vector.
+Direct conditioning on the forest of $J$ gives
+\[
+ x_{ij}=w_{ij}+r_i^{\mathsf T}Mr_j,
+\]
+where $w_{ij}$ is the total direct activity. Indeed, for the discrete
+partition each tree receives at most one attachment. To join just
+$i,j$, use one direct edge or distinguish a single tree that takes
+one attachment from each of them, omitting that tree's factor
+$1+m(C)$. Put $z=\sum_i q_i r_i$ and $h=\sum_i q_i^2 r_i$.
+Since $Mm=\mathbf 1-\operatorname{diag}M$, the energy is
+\begin{equation}\label{eq:terminal-M}
+ \mathcal E_H(q)=\sum_{i<j}w_{ij}(q_i-q_j)^2+
+ h^{\mathsf T}(\mathbf 1-\operatorname{diag}M)-z^{\mathsf T}Mz.
+\end{equation}
+
+For a direct edge the derivative is a square. For an attachment
+from terminal $i$ to vertex $b$, shift $q$ so that $q_i=0$.
+Both $z$ and $h$ are then independent of its activity. The derivative
+is $h^{\mathsf T}\operatorname{diag}K_b+z^{\mathsf T}K_bz\ge0$
+by \cite[Proposition 2.6]{IK}, where $K_b=-\partial_{m_b}M$.
+The remaining case concerns an edge of $J$.
+
+\begin{corollary}\label{cor:interior-energy}
+For an edge $e$ of $J$ write $T_e=\partial_s M_J(m)$.
+The full conjecture is equivalent to the following matrix inequality
+for every $J,e$ and every strictly positive mark vector $m$,
+\begin{equation}\label{eq:interior-energy}
+ -T_e-\operatorname{diag}\big((T_e)_{vv}/m_v\big)_{v\in J}
+ \succeq0 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Nonnegative diagonal entries of \eqref{eq:interior-energy} imply
+$(T_e)_{vv}\le0$. Since $h_v\ge z_v^2/m_v$ by Cauchy--Schwarz,
+the derivative in \eqref{eq:terminal-M} is bounded below by the
+quadratic form in \eqref{eq:interior-energy} at $z$. Zero marks
+follow by continuity of \eqref{eq:terminal-M}. Conversely add
+one private terminal to each vertex $v$ by an edge of activity
+$m_v$ and prescribe potential $z_v/m_v$ there. This realizes equality
+in the bound on $h$ simultaneously for all $v$. Theorem~\ref{thm:terminal-energy}
+now gives \eqref{eq:interior-energy} for every $z$. An isolated
+terminal can be added if necessary.
+\end{proof}
+
+In particular, $\operatorname{diag}(m)$ times the matrix in
+\eqref{eq:interior-energy} times $\operatorname{diag}(m)$ is the
+Laplacian with signed edge weights $m_vm_w(T_e)_{vw}$.
+Its row sums vanish since $T_e m=-\operatorname{diag}T_e$.
+The equivalence requires only the positive semidefiniteness of
+this Laplacian. It imposes no entrywise sign on the off-diagonal
+derivatives.
+
+Both negative off-diagonal derivatives and indefinite coefficient
+matrices occur on a two-edge path. Give the edges $01,12$ of this
+path activities $s,1$ and put $m_i=t>0$ at each vertex. Set
+$A=1+t$, $B=1+2t$ and $C=1+3t$. The four forests give
+\[
+ \rho=A(A^2+B)+s(AB+C),\qquad
+ \rho(M_{01},M_{02},M_{12})=(s(A+1),s,A+s).
+\]
+Consequently $\rho^2(T_e)_{12}=-t(1+t)(2+t)<0$ for $e=01$.
+Let $Q$ be the matrix on the left of~\eqref{eq:interior-energy}.
+For $z=(0,-1,4)^{\mathsf T}$ the Laplacian formula gives
+\[
+ \rho^2 z^{\mathsf T} Qz
+ =\rho^2\big((T_e)_{01}+16(T_e)_{02}+25(T_e)_{12}\big)
+ =36+60t+21t^2-2t^3+t^4.
+\]
+The expression equals $36+60t+20t^2+t^2(t-1)^2>0$, yet the
+coefficient of $t^3$ in $\rho^2 Q$ has a negative direction. On $(0,1,0)^{\mathsf T}$
+that same coefficient gives $6$, so it is indefinite.
+
+\subsection{Only the block of the varying edge is needed}
+\label{sec:pendant}
+We say that $(J,e)$ satisfies the interior inequality if
+\eqref{eq:interior-energy} holds at every positive mark vector and
+every choice of nonnegative edge activities. This property is
+unchanged by attaching an arbitrary graph at a single vertex.
+
+\begin{proposition}\label{prop:pendant}
+Suppose $J=X\cup Y$ with $X\cap Y=\{v\}$ and $e$ in $X$.
+If $(X,e)$ satisfies the interior inequality, then $(J,e)$ does as
+well. No hypothesis on edge correlations in $Y$ is needed.
+\end{proposition}
+\begin{proof}
+We may use positive edge weights and marks and take $Y$ connected
+with $Y'=Y-\{v\}$ nonempty. Components disjoint from $X$ contribute
+zero derivative blocks and zero weights follow by continuity.
+Use the vertex-sum notation of Theorem~\ref{thm:pinblock} with mark
+vector $m$. Thus $N$ is the marked matrix on $Y$ with zero mark at
+$v$, $t=N_{vv}$, $c=1/t-1>0$, $w=N_{Y',v}/t$, and $K=-\partial_{m_v}N$
+at that zero mark. Write $d_i=K_{ii}/t^2$ for $i\in Y'$ and
+\[
+ V=K_{Y',Y'}/t^2-ww^{\mathsf T}.
+\]
+By \cite[Proposition 2.6]{IK}, $K$ is positive semidefinite.
+Since $Ke_v=tN_{\cdot v}$, its Schur complement gives $V\succeq0$.
+Let $m'$ be the restriction of $m$ to $Y'$. The identity
+$Nm_Y+\operatorname{diag} N=\mathbf 1$ for $m_Y=(0,m')$, and its
+derivative in the mark at $v$, give
+\[
+ w^{\mathsf T}m'=c,\qquad Vm'=w-d .
+\]
+Indeed $Km_Y+\operatorname{diag} K=N_{\cdot v}$.
+Consequently $B=V+\operatorname{diag}(d_i/m_i)_{i\in Y'}$ is
+positive semidefinite with $Bm'=w$ and $B[m']=c$.
+Here $B[z]=z^{\mathsf T}Bz$. In particular,
+\begin{equation}\label{eq:pendant-cost}
+ B[z']\ \ge\ (w^{\mathsf T}z')^2/c
+\end{equation}
+by Cauchy--Schwarz.
+
+Let $T=\partial_s M_J(m)$ and $T_X=\partial_s M_X$ with the mark at
+$v$ increased to $m_v+c$. The vertex-sum identities used in
+\eqref{eq:sumK} remain valid on differentiating in $s$ instead of
+a mark on $X$. Indeed, the $X$ block is $M_X$, the cross block is
+$(M_X)_{\cdot v}w^{\mathsf T}$, and the $Y'$ block depends on $s$
+through the scalar $(M_X)_{vv}$ with coefficient $K_{Y',Y'}/t^2$.
+For a vector $z$ on $J$ put $z'=z|_{Y'}$, $W=w^{\mathsf T}z'$ and
+$\widehat z=z|_X+W e_v$. Then
+\[
+ T[z]=T_X[\widehat z]+(T_X)_{vv}V[z'],\qquad
+ T_{ii}=(T_X)_{vv}d_i\quad(i\in Y').
+\]
+Write $\mathcal Q_J$ for the quadratic form in
+\eqref{eq:interior-energy}, and likewise $\mathcal Q_X$ with the
+increased mark. Substitution gives the exact identity
+\[
+ \mathcal Q_J[z]=\mathcal Q_X[\widehat z]-
+ (T_X)_{vv}\left(B[z']+\frac{z_v^2}{m_v}-
+                   \frac{(z_v+W)^2}{m_v+c}\right).
+\]
+The expression in parentheses is nonnegative by \eqref{eq:pendant-cost}
+and the scalar Cauchy--Schwarz inequality. The hypothesis gives both
+$\mathcal Q_X\succeq0$ and $(T_X)_{vv}\le0$. This proves the claim.
+\end{proof}
+
+\begin{theorem}\label{thm:edgeblock}
+Let $e$ and $f=ab$ be disjoint marked edges. Retain $e$ when forming
+$J=G-\{a,b\}$. Let $X$ be
+the block of $J$ containing $e$. If $X-e$ is a cactus, then
+$p_{ef}\le p_ep_f$. All other blocks of $J$ are unrestricted.
+Here we form the block with $e$ retained as a separate edge.
+We count a parallel pair as a cycle of length two for this block
+decomposition, then combine parallel edges when testing $X-e$.
+
+In particular, the conclusion holds if the connected block $X$
+has at most two independent cycles, that is, $|E(X)|-|V(X)|+1\le2$.
+\end{theorem}
+\begin{proof}
+We claim that $(X,e)$ satisfies \eqref{eq:interior-energy}.
+Use the private terminals from the proof of
+Corollary~\ref{cor:interior-energy} and apply the two-pole construction
+of Theorem~\ref{thm:terminal-energy} to them. In the augmented graph,
+removing the two marked edges and the two poles leaves $X-e$ with
+some pendant leaves. This is a cactus, so
+Theorem~\ref{thm:cactus} gives the sign for all $\lambda>0$.
+The leading coefficient argument and the private-terminal identity
+prove the claim. Attach the remaining blocks successively by
+Proposition~\ref{prop:pendant}. Finally take just the two terminals
+$a,b$ in $G\setminus f$ and use \eqref{eq:terminal-M} and the
+two-terminal case of Theorem~\ref{thm:terminal-energy}.
+For the last assertion, deleting a nonbridge lowers the number
+of independent cycles by one, and deleting a bridge of a bridge
+block leaves two isolated vertices.
+\end{proof}
+
 \section*{Verification and availability}
 The source, programs and verification logs are available in the
 \href{https://github.com/Hokma-edtech/correlation-negative-conjecture}{companion repository}.
@@ -1415,16 +2703,52 @@ in \texttt{Mixture.lean}. Neither theorem assumes a proof of the
 conjecture. The implication in Problem~\ref{prob:critical} remains
 to be proved for arbitrary graphs.
 
+The module \texttt{Minors.lean} checks the strict face tests in
+Proposition~\ref{prop:sixfaces}. The modules \texttt{Energy.lean},
+\texttt{SchurLift.lean} and \texttt{Phase.lean} check the scalar
+and finite-sum calculations for the squares, the shift at the root,
+the four-arc identity and the trace bound given the eigenvalue counts.
+The determinant expansions, separation arguments and spectral reductions
+in Theorems~\ref{thm:forestpin} and~\ref{thm:cactus} are proved on paper.
+The module \texttt{Stationary.lean} verifies the bound and numerical
+threshold from the local and aggregate inequalities in
+Theorem~\ref{thm:criticalenergy}. The probabilistic maximization and
+the log-concavity input are external to that proof.
+The module \texttt{TerminalEnergy.lean} verifies the algebra behind the
+two-pole construction, the Laplacian, the variance bound and the
+cost of attaching a graph at a cut vertex. The terminal partition
+counts and the interpretation of the derivatives are proved in
+Section~\ref{sec:terminal-energy}. The accompanying small graph
+enumerations provide independent checks of formulas.
+
+
+In particular, \texttt{ForestDirection.negative\_iff\_test} verifies
+the one-direction equivalence in~\eqref{eq:direction} for positive
+marked weights and positive connection masses in the enumerated graph.
+The theorem \texttt{ForestDirection.negative\_of\_expansion} combines
+the resolvent inequalities, the trace bound and the orthogonal
+sum of squares from \texttt{CactusEnergy.lean} to conclude the graph
+inequality given a matching expansion of this integer form. For the
+direction $\nu_j e_i-\nu_i e_j$, the scale in that expansion is
+$g^2/(2Z^3)$. Constructing the phase data and establishing the
+matching identity for graphs remain paper arguments.
+The modules \texttt{Incident.lean}, \texttt{TwoAttachment.lean} and
+\texttt{PathExample.lean} check the three-terminal minor, the star
+parameters and the example on a path. The determinant obstruction in
+Proposition~\ref{prop:theta} is checked in \texttt{Phase.lean}.
+
 \paragraph{Use of AI tools.}
 OpenAI Codex assisted with the literature search, mathematical exploration,
 preparation of the text and implementation of the verification programs.
 
-\clearpage
 \begingroup
 \begin{thebibliography}{99}
 \bibitem{Bado} I. O. Bado, Negative edge correlation for uniform random
 forests on wheel graphs, \emph{Statist. Probab. Lett.} \textbf{241}
 (2027), 110960. \href{https://doi.org/10.1016/j.spl.2026.110960}{doi:10.1016/j.spl.2026.110960}.
+\bibitem{BH} P. Br\"and\'en and J. Huh, Lorentzian polynomials,
+\emph{Ann. of Math.} \textbf{192} (2020), 821--891.
+\href{https://arxiv.org/abs/1902.03719}{arXiv:1902.03719}.
 \bibitem{Branden} P. Br\"and\'en, Polynomials with the half-plane property
 and matroid theory, \emph{Adv. Math.} \textbf{216} (2007), 302--320.
 \href{https://arxiv.org/abs/math/0605678}{arXiv:math/0605678}.

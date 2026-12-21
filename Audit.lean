@@ -1,3 +1,14 @@
+import Minors
+import Energy
+import SchurLift
+import Phase
+import TerminalEnergy
+import PathExample
+import Stationary
+import Incident
+import TwoAttachment
+import CactusEnergy
+import Direction
 import CrossSquare
 import VertexSum
 import TreePinning
@@ -66,3 +77,58 @@ import OrientedStar
 #print axioms CrossSquare.tables
 #print axioms CrossSquare.coefficients
 #print axioms CrossSquare.critical
+
+#print axioms ForestMixture.Faces.cut_comm
+#print axioms ForestMixture.Faces.evaluated
+#print axioms ForestMixture.Faces.strict_faces
+#print axioms ForestMixture.Faces.strict_middles
+#print axioms ForestMixture.six_face_obstruction
+#print axioms ForestMixture.negative_of_strict_tests
+#print axioms ForestEnergy.pair_identity
+#print axioms ForestEnergy.frobenius_identity
+#print axioms ForestEnergy.frobenius
+#print axioms ForestEnergy.dot_cauchy
+#print axioms ForestEnergy.total_cost
+#print axioms ForestEnergy.minimum
+#print axioms ForestEnergy.comparison
+#print axioms ForestEnergy.path_minor
+#print axioms ForestEnergy.dual_cost
+#print axioms ForestEnergy.kinetic
+#print axioms ForestEnergy.direct_comparison
+#print axioms ForestEnergy.shift_identity
+#print axioms ForestEnergy.lift_identity
+#print axioms ForestEnergy.root_lift
+#print axioms ForestEnergy.directional_lift
+#print axioms ForestEnergy.directional
+#print axioms ForestPhase.path_minor
+#print axioms ForestPhase.trace_gap
+#print axioms ForestPhase.trace_bound
+#print axioms CactusEnergy.parseval
+#print axioms CactusEnergy.correction_eq
+#print axioms CactusEnergy.correction_nonneg
+#print axioms ForestPhase.three_vectors
+#print axioms ForestPhase.theta_obstruction
+#print axioms IncidentPin.identity
+#print axioms IncidentPin.nonneg
+#print axioms TwoAttachment.choose_weight
+#print axioms TwoAttachment.realization
+#print axioms ForestDirection.identity
+#print axioms ForestDirection.negative_iff_test
+#print axioms ForestDirection.sample_nonneg
+#print axioms ForestDirection.negative_of_expansion
+#print axioms ForestStationary.entry_bounds
+#print axioms ForestStationary.aggregate
+#print axioms ForestStationary.estimate
+#print axioms ForestStationary.threshold
+#print axioms ForestStationary.ratio_numerical
+#print axioms TerminalEnergy.two_spokes
+#print axioms TerminalEnergy.one_spoke
+#print axioms TerminalEnergy.leading
+#print axioms TerminalEnergy.laplacian
+#print axioms TerminalEnergy.variance
+#print axioms TerminalEnergy.interior
+#print axioms TerminalEnergy.pendant_cost
+#print axioms TerminalEnergy.pendant_sign
+#print axioms TerminalEnergy.path_masses
+#print axioms TerminalEnergy.path_identity
+#print axioms TerminalEnergy.path_signs
