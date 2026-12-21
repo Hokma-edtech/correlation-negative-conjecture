@@ -13,11 +13,18 @@ The [article](Submission.pdf) uses two disjoint test edges 01 and 23. The backgr
 | Article | Result | Scope of the checks |
 | --- | --- | --- |
 | Theorems 1.1 and 1.2 | If a violation exists, a graph with the fewest edges can be chosen with triangle-free background and the direct cross edges forming a matching. The matching reduction preserves strict violations of any uniform bound with factor at least one. | [IncidentDirect](IncidentDirect.lean) checks the descent and ratio comparison. [TriangleMove](TriangleMove.lean) checks the second variation, the star equation and cancellation. The graph replacement, the attachment derivative and attainment are proved in the article. |
-| Proposition 4.2 | A triangle containing a tested edge in a smallest failure forces a negative energy derivative after deleting the triangle. | [MarkedTriangle](MarkedTriangle.lean) verifies the scaling and the sign implications. |
+| Proposition 4.2 | At a maximizing minimum-edge failure the contrasts of all pairs of background edges are weighted squared Euclidean distances, with a strictly positive lower bound depending on the excess. | [PairGeometry](PairGeometry.lean) checks the Hessian entries, constructs the deletion or contraction comparison, and derives the separation bound given the boundary inequalities. |
+| Proposition 4.3 | A triangle containing a tested edge in a smallest failure forces a negative energy derivative after deleting the triangle. | [MarkedTriangle](MarkedTriangle.lean) verifies the scaling and the sign implications. |
 | Theorem 5.1 | For fixed interior data, the stronger bound by a squared determinant reduces to four half-line quadratics. A six-vertex graph has a negative initial slope but a strictly positive minimum. | [DirectRemainder](DirectRemainder.lean) checks the two interpolation formulas and the sufficient quadratic test. [DirectSlope](DirectSlope.lean) enumerates the example in the kernel. |
 | Propositions 6.1 and 6.2 | If both axes are nonnegative but the interior of a matching fails, then the centered coefficient is less than $-24DE$, the sums of contraction defects are strictly ordered, and the complementary pair masses obey a strict imbalance bound. | [CenteredQuartic](CenteredQuartic.lean) and [Imbalance](Imbalance.lean) take the secant signs or the stationary point data as hypotheses. The existence arguments are in the article. |
 | Theorem 6.3 and Corollary 6.4 | The difference between the two sums of defects is twice a covariance difference on the interior. For nested planar attachment profiles four univariate tests decide the original sign. | [InteriorCovariance](InteriorCovariance.lean) verifies cancellation, polarization, the scalar variance inequality at the chosen shift and the orientation signs. The forest conditioning and the matrix stability input are in the article. |
 | Propositions 6.5 and 7.1 | A nine-vertex graph excludes monotone removal of an opposite edge for the normalized difference. Increasing only the all-connected mass gives an abstract table separating the sixth test from the other five, even under matrix stability after adding two same-side activities. | [Opposite](Opposite.lean) checks the suppressed graph and the sign tests. [OppositeCheck](OppositeCheck.py) counts the original graph. [MatrixOppositeCheck](MatrixOppositeCheck.py) checks the rational Gram identity and positivity. The perturbed table supplies no graph counterexample. |
+| Theorem 7.2 | The example still satisfies the triple and pairing inequalities after adjoining any external graph, including tests requiring additional singleton blocks. | [PortTests](PortTests.lean) checks the mixture, quotient and product identities and their scalar signs. The stability argument and induction on added vertices are in the article. |
+| Theorem 8.1 | Every realization of the modified table needs a connected interior component with at least four vertices meeting all four terminals. | [CenteredSignCheck.py](CenteredSignCheck.py) expands the three cases with integer coefficients. The largest has [229,294 nonzero coefficients](checks/CenteredSignLog.txt). [CenteredMoment](CenteredMoment.lean) checks the polynomial identity and obstruction given the component signs. |
+| Proposition 8.2 and Theorem 8.3 | A centered derivative is a sum of four interior moment terms. The last two can each be negative on paths. A bound controls their combined contribution and gives the sign for componentwise proportional profiles on three of the terminals. | [CenteredMoment](CenteredMoment.lean) and [MomentBounds](MomentBounds.lean) check the product rule, determinant expansion and discriminant step. [CenteredExamplesCheck.py](CenteredExamplesCheck.py) verifies the path values. The Schur complement, analytic bounds and cycle expansion are on paper. |
+| Proposition 8.4 | Any realization needs a four-contact component with independent profiles on 2 and 3, and one with independent profiles on 0 and 1. These components may differ. | [PinDerivative](PinDerivative.lean) checks the scalar identities. [PinDerivativeCheck.py](PinDerivativeCheck.py) recovers the increasing function by marginalizing the table directly. |
+
+**What remains open.** The four-terminal table in Proposition 7.1 has $\kappa_0=1787330/29791>0$. Realizing it by a weighted graph would disprove the conjecture after two edge additions. Proving $\kappa_0\le 0$ for all graphs would exclude this particular construction. The universal correlation inequality would still require a separate argument.
 
 [CenteredQuarticCheck.py](CenteredQuarticCheck.py) checks both axes and the centered coefficient for 354,875 choices of the other activities. The two test activities 01, 23 and the two opposite activities 02, 13 remain arbitrary nonnegative reals. All 46,656 assignments on five vertices with other weights in 0–5, 177,147 on six vertices in 0–2 and 131,072 on seven vertices in 0–1 have $C\ge 1/2$. These [exact finite checks](checks/CenteredQuarticLog.txt) do not bound $C$ for general graphs.
 
@@ -170,7 +177,7 @@ The theorem [FourResponse.cycle_negative](FourResponse.lean) starts with the fou
 
 Theorem 20.1 uses the three-terminal bound and constrained optimization on paper. Lean checks the contradiction between the one-sided derivative and the fixed-total quadratic coefficient. The theorem [DirectPair.graph_iff](DirectPair.lean) takes the remaining two free edge weights in homogeneous coordinates. [EightVertices.all_six](EightVertices.lean) checks the six signs from the supplied integer tables. Python computes the tables from the graph. Passage to real activities uses continuity.
 
-The audit builds 82 Lean files and prints the axiom dependencies of 410 distinct declarations. They use at most `propext`, `Classical.choice` and `Quot.sound`. The exact graph examples include [12 forests](ForestPinCheck.py), [14 unicyclic interiors](CycleCheck.py), [four cacti with nonzero correction](CactusCheck.py) and [two-pole and vertex-sum checks](TerminalCheck.py).
+The audit builds 87 Lean files and prints the axiom dependencies of 451 distinct declarations. They use at most `propext`, `Classical.choice` and `Quot.sound`. The exact graph examples include [12 forests](ForestPinCheck.py), [14 unicyclic interiors](CycleCheck.py), [four cacti with nonzero correction](CactusCheck.py) and [two-pole and vertex-sum checks](TerminalCheck.py).
 
 ## Reproduction
 
@@ -216,6 +223,9 @@ python3 DirectPairCheck.py
 python3 OppositeCheck.py
 python3 MatrixOppositeCheck.py
 python3 CenteredQuarticCheck.py
+python3 CenteredSignCheck.py
+python3 CenteredExamplesCheck.py
+python3 PinDerivativeCheck.py
 python3 CompositionCheck.py
 python3 ZeroPhaseCheck.py
 python3 SplitLaplacianCheck.py
@@ -227,7 +237,7 @@ pdflatex -halt-on-error ForestCorrelations.tex
 pdflatex -halt-on-error ForestCorrelations.tex
 ```
 
-[Verification logs](checks/) include the Lean audit and outputs from the 42 Python programs. No numerical optimizer or graph sample is used in the interval covering proof.
+[Verification logs](checks/) include the Lean audit and outputs from the 45 Python programs. No numerical optimizer or graph sample is used in the interval covering proof.
 
 ## Related documents
 

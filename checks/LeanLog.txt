@@ -80,6 +80,11 @@ Checking Imbalance.lean
 Checking TriangleMove.lean
 Checking MarkedTriangle.lean
 Checking InteriorCovariance.lean
+Checking PairGeometry.lean
+Checking PortTests.lean
+Checking CenteredMoment.lean
+Checking PinDerivative.lean
+Checking MomentBounds.lean
 Checking Audit.lean
 'ForestReduction.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestReduction.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -491,3 +496,44 @@ Checking Audit.lean
 'InteriorCovariance.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InteriorCovariance.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InteriorCovariance.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairGeometry.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairGeometry.hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairGeometry.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairGeometry.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairGeometry.equalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairGeometry.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairGeometry.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortTests.mix_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortTests.mix_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortTests.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortTests.two_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortTests.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortTests.sigma_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortTests.triple_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortTests.pairing_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortTests.mixture_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortTests.cone_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortTests.two_ports_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortTests.sigma_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortTests.quotient_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortTests.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortTests.sigma_of_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredMoment.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredMoment.additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredMoment.product_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredMoment.two_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredMoment.moment_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredMoment.variance_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredMoment.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredMoment.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPinDerivative.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPinDerivative.pin_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPinDerivative.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPinDerivative.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentBounds.coefficient_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentBounds.determinant_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentBounds.dilution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentBounds.derivative_example' does not depend on any axioms
+'MomentBounds.determinant_example' does not depend on any axioms
+'MomentBounds.discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentBounds.component_sign' depends on axioms: [propext, Classical.choice, Quot.sound]

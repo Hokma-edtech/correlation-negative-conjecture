@@ -1,0 +1,2 @@
+Three vertices: D = 2224 and -D^3 sum(d_i V_jk) = -4889/64
+Four vertices: D = 114952 and D^3 E det(A - E A) = -2688704

@@ -1,0 +1,3 @@
+Interior size 1 nonzero coefficients, minimum, maximum: 4 2 2
+Interior size 2 nonzero coefficients, minimum, maximum: 832 2 36
+Interior size 3 nonzero coefficients, minimum, maximum: 229294 2 348

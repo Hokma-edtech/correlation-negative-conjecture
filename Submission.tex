@@ -46,7 +46,11 @@ quadratics suffice. A covariance identity reduces the original inequality to fou
 quadratic tests when the attachment profiles lie in a plane and
 satisfy a nesting condition. We also exhibit a matrix-stable partition
 table for which one matching passes the correlation test and the
-other fails.
+other fails. The table still satisfies the three-terminal and
+two-pair inequalities after any external graph is attached.
+We obtain a necessary condition for its realization by expressing a
+coefficient of the matrix polynomial in terms of moments of an interior
+random forest.
 \end{abstract}
 \noindent\textit{Keywords.} Random spanning forests, negative correlation,
 Rayleigh difference, star--triangle transformation, matrix stability.
@@ -116,8 +120,13 @@ lower bound. This additional term gives the determinant reduction
 of Section~\ref{sec:remainder}. Section~\ref{sec:quartic} considers
 the two remaining matchings and relates their coefficients to
 the covariance of connection weights in the interior graph.
-The final example separates these two tests even under matrix
-stability.
+Section~\ref{sec:stable} separates these two tests even under
+matrix stability. The example passes the connectivity inequalities
+of \cite[Theorem~3.1]{IK} on every external graph, as shown in
+Theorem~\ref{thm:port-tests}. A graph realizing the example would
+disprove \eqref{eq:question}. Section~\ref{sec:centered-sign}
+restricts the possible realizations using a coefficient which is
+additive under gluing along four terminals.
 
 \section{Terminal partitions and forest sums}\label{sec:tables}
 A forest partitions the terminals by connectivity. Normalize the
@@ -414,6 +423,70 @@ the two remaining activities is
 Indeed, equality in the two arithmetic-geometric mean bounds
 occurs at $Ar=Bs$ and $urs=n$. The last expression is strictly
 increasing in $R$, which proves the assertion.
+\end{proof}
+
+\subsection{A distance formula for pairs of background edges}\label{sec:pair-geometry}
+
+The Hessian at a maximum constrains all pairs of background edges
+simultaneously. Minimality gives a quantitative separation of the
+resulting points.
+
+\begin{proposition}\label{prop:pair-geometry}
+Consider the maximizing background activities in Lemma~\ref{lem:attain} and put
+$\delta=nu/(AB)-1>0$. Write $\PP_n,\PP_A,\PP_B,\PP_u$ for the
+background laws conditional on the tested inclusion indicators
+being $00,10,01,11$, respectively. Set
+$a_i^C=\PP_C(i\in I)$, $a_{ij}^C=\PP_C(i,j\in I)$ for distinct
+background edges, with $a_{ii}^C=0$. Define
+\[
+ p_i=a_i^n-a_i^A,\qquad q_i=a_i^n-a_i^B,\qquad
+ \Gamma_{ij}=a_{ij}^n+a_{ij}^u-a_{ij}^A-a_{ij}^B .
+\]
+Then $p_i,q_i>0$ and there are Euclidean vectors $z_i$ with
+$\|z_i\|^2=q_i/p_i$ such that for all $i\ne j$,
+\begin{equation}\label{eq:pair-geometry}
+ \Gamma_{ij}=p_ip_j\|z_i-z_j\|^2
+ \ \ge\ \delta\max_{C\in\{n,u\}}
+ \max\{a_j^C-a_{ij}^C,a_i^C-a_{ij}^C\}>0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Multiply each background activity by $1+s_i$ and let $c_C$ be the
+new unnormalized count divided by its original value. Each cell counts the background forests admitting all its
+required marks together, with the tested activities factored out.
+The first and second derivatives of $c_C$ at zero are $a_i^C,a_{ij}^C$. The function
+$P=c_Ac_B-c_nc_u$ has a minimum of zero there. Hence
+$a_i^A+a_i^B=a_i^n+a_i^u$. Deleting $f$ and testing $e,i$
+gives $p_i\ge0$ by minimality. Deleting $e$ gives $q_i\ge0$.
+Deleting $i$ gives $P=p_iq_i>0$ since the new ratio is at most
+one. The Hessian is
+\[
+ H=pq\T+qp\T-\Gamma\succeq0 .
+\]
+Choose vectors with $\langle z_i,z_j\rangle=H_{ij}/(2p_i p_j)$.
+The norm and distance identities follow.
+
+Fix the order $i,j$. For $0<h\le1$, $U\ge0$ and $V>0$, multiply
+the activity of $i$ by $1-h$, and the weights of absence and
+presence of $j$ by $U$ and $U+V$, respectively. Then
+\[
+ c_C=U(1-h a_i^C)+V(a_j^C-h a_{ij}^C)
+ \ge hV(a_j^C-a_{ij}^C)>0 .
+\]
+Indeed the single background edge $j$ is feasible in every cell
+by simplicity and disjointness of the marks. Stationarity gives
+$c_A+c_B-c_n-c_u=hV\Gamma_{ij}$.
+
+Take $(L,M)=(n,A)$ or $(B,u)$. In either case $a_i^L-a_i^M=p_i$.
+Set $r=a_{ij}^L-a_{ij}^M$. Increase $h$ from zero to one or to
+the first zero of $U=p_j-hr$, whichever comes first, and take
+$V=hp_i$. Then $c_L-c_M=-hUp_i+V(p_j-hr)=0$.
+At this point either $i$ is deleted or $j$ is forced, so minimality
+gives $c_Ac_B\ge(1+\delta)c_nc_u$.
+For $c_n=c_A$ this implies $hV\Gamma_{ij}=c_B-c_u\ge\delta c_u$.
+For $c_B=c_u$ it gives $hV\Gamma_{ij}=c_A-c_n\ge\delta c_n$.
+Apply the bound on $c_C$ and reverse the order to finish.
 \end{proof}
 
 \subsection{Replacing a triangle by a star}
@@ -1126,6 +1199,674 @@ $W=\diag(x,y,z)-d\mathbf1\mathbf1\T$. Diagonalizing $W$ as in Lemma~\ref{lem:thr
 gives $d^2\le\det W=xyz-d(xy+xz+yz)$, as required.
 \end{proof}
 
+\subsection{Adding an arbitrary external graph}\label{sec:ports}
+
+Call the four original vertices of Proposition~\ref{prop:stable-opposite}
+the \emph{ports}. Adjoin any finite set of fresh vertices as singleton
+blocks and insert arbitrary edges of nonnegative activity on the
+enlarged set. We use the edge operation of Section~\ref{sec:stable}
+and call the result an extension. Testing selected vertices means
+restricting each partition to those vertices, summing equal states
+and normalizing by the new discrete mass.
+
+\begin{theorem}\label{thm:port-tests}
+Every extension is matrix stable. Let $S$ be any set of test
+vertices, and normalize its partition masses by its discrete mass.
+For distinct $a,b,c$ in $S$, and a fourth distinct $d$ for the
+second inequality, we have
+\[
+ T_{abc}\ge x_{ab}x_{ac}+x_{ab}x_{bc}+x_{ac}x_{bc},
+ \qquad P_{ab|cd}\le x_{ab}x_{cd}.
+\]
+The subscripts specify all nonsingleton blocks. In particular all
+other vertices of $S$ must be singletons. If $|S|=3$, both
+bounds in~\eqref{eq:three} hold.
+\end{theorem}
+
+\begin{proof}
+Write the initial table as a graph table plus $\delta>0$ times the
+one-block state, without changing the common units. After extension
+we therefore have a sum of two positive measures. The first is the
+corresponding graph $H$ with the external vertices and edges. The
+second, up to a fixed factor, is the law of a graph with all four ports
+identified, with the four labels retained on the merged vertex.
+Equivalently one can take $H$ with the ports identified, since the
+original interior then meets the outside in only one vertex and
+contributes a scalar. Here and below identification of vertices in
+a graph is implemented by forcing an edge between them, discarding
+states in which they were already together, and merging their blocks.
+
+Matrix stability survives adjoining isolated vertices. Indeed, if
+the new principal block of the argument is $Z$ and the old one is
+$X$, with rectangular block $B$ between them, the new polynomial is
+\[
+ \det(I+Z)\Ray\big(X-B(I+Z)^{-1}B\T\big).
+\]
+The Schur complement has positive definite imaginary part, as is
+seen by testing the full matrix with lower block shifted by $I$
+on vectors $(v,-(I+Z)^{-1}B\T v)$. Now use the edge operation of
+Proposition~\ref{prop:stable-opposite}. Restriction to fewer vertices
+preserves stability by a limit. Thus the upper three-terminal bound
+follows by the proof of Lemma~\ref{lem:three}. It holds also for
+three-terminal tables obtained by an identification, by taking the
+leading coefficient in the added activity and restricting to one
+representative of each class.
+
+\paragraph{Changing the single-pair masses.}
+We recall the attachment calculation of \cite[Lemma~3.4]{IK}.
+In a graph with test set $S$, contract one vertex outside $S$ to
+$a\in S$. For the changes $h_{ij}$ in normalized single-pair masses
+there is a positive semidefinite, entrywise nonnegative matrix $Q$
+on $S\setminus\{a\}$ such that
+\begin{equation}\label{eq:port-cone}
+ h_{ij}=-Q_{ij}\quad(i,j\ne a,\ i\ne j),\qquad
+ h_{ai}=\sum_{j\ne a}Q_{ij}.
+\end{equation}
+Indeed, integrate the derivative formula as the activity tends to
+infinity. The matrix is determined linearly by the changes, so the
+conclusion passes to the limit and also holds for successive
+contractions to $a$. In particular
+$\sum_{j\ne i}h_{ij}=Q_{ii}\ge0$ for $i\ne a$.
+For $e_2(x,y,z)=xy+xz+yz$ we have
+\begin{equation}\label{eq:passive}
+ e_2(h_{ab},h_{ac},h_{bc})=
+ \left(Q_{bb}+\sum_{j\in J}Q_{bj}\right)
+ \left(Q_{cc}+\sum_{j\in J}Q_{cj}\right)-Q_{bc}^2\ge0 ,
+ \quad J=S\setminus\{a,b,c\}.
+\end{equation}
+Also $h_{ab}h_{cd}\le0$.
+
+\paragraph{One port among the test vertices.}
+Suppose $a$ is a port and the only port in $S$. The new normalized
+table is a convex mixture of the graph table and the one after
+contracting all other ports to $a$. Both inequalities hold on
+these graphs by \cite[Theorem~3.1]{IK}. With mixture parameter
+$\lambda$, the triple mass minus its lower bound equals the
+mixture of these differences plus
+$\lambda(1-\lambda)e_2(h_{ab},h_{ac},h_{bc})$. Similarly the
+pairing mass minus its upper bound is the mixture of those
+differences plus $\lambda(1-\lambda)h_{ab}h_{cd}$.
+Thus both inequalities hold when $a$ participates in the indicated
+triple or pairing. This is the only case involving a port needed
+in the induction below.
+
+\paragraph{Entrywise monotonicity for the extension.}
+We give the additional detail needed for the four-terminal test.
+Use $N$ and $K=-\partial_{m_b}N$ as in Lemma~\ref{lem:energy},
+now computed from an extension with arbitrary nonnegative marks.
+The determinant argument gives $K\succeq0$. Also $N$ is entrywise
+nonnegative by the partition formula. We claim that $K$ is
+entrywise nonnegative. Only the pairing test will require this stronger conclusion.
+
+The diagonal entries are already nonnegative, as is the column $b$
+by $Ke_b=N_{bb}Ne_b$. For distinct $b,c,d$ it suffices to prove
+$\partial_{m_b}(N_{cd}/N_{cc})\le0$. If $c$ is fresh then
+\[
+ \frac{N_{cd}}{N_{cc}}=\sum_{v\ne c} w_{cv}N^{(-c)}_{vd},
+\]
+where $c$ is deleted and the marks on the remaining vertices are
+increased by $w_{cv}$. This is the recursion of \cite[Lemma~2.5]{IK}.
+For the extension one can use the additional vertex carrying
+the marks, as in the next paragraph. In the numerator, $c$ must
+join the block of $d$ while avoiding that vertex. Each other block
+may take at most one attachment from $c$ or one mark. The same
+calculation with $c$ unconnected to the marked vertex gives the
+denominator.
+Induct on the number of fresh vertices, interchanging $c,d$ as
+needed. It remains to treat two ports $c,d$.
+
+Introduce a fresh vertex $a$ joined to every $v$ by activity $m_v$.
+Use the normalized four-terminal counts on $a,b,c,d$, writing $T_{bcd}$
+for the mass of the triple avoiding $a$, $P_{ab|cd}$ for the pairing
+mass and $n_{ac}$ for the mass separating $a,c$. Put
+\[
+ \sigma=T_{bcd}+P_{ab|cd}-x_{cd}(x_{ab}+x_{bc}+x_{bd}),
+ \qquad R=1+x_{ad}+x_{bd}+x_{cd}.
+\]
+The partition formula of Lemma~\ref{lem:energy} gives
+$N_{cd}/N_{cc}=(x_{cd}+T_{bcd}+P_{ab|cd})/n_{ac}$.
+Differentiating in the direct activity $ab$ gives
+\begin{equation}\label{eq:port-sigma}
+ -n_{ac}^2\partial_{m_b}(N_{cd}/N_{cc})
+ =x_{cd}\big(x_{bd}(1+x_{bd})-d_{ac}\big)+R\sigma .
+\end{equation}
+Indeed, the numerator and denominator have slopes $x_{cd}$ and $R$,
+and the formula for $n_{ac}$ is~\eqref{eq:ab} after relabelling.
+The term in parentheses is nonnegative by the upper three-terminal
+bound after identifying $a,c$.
+
+For the graph part alone, the left side of~\eqref{eq:port-sigma}
+is nonnegative by the same recursion and
+\cite[Proposition~2.6]{IK}. Increasing $m_d$ increases $R$ without
+changing $\sigma$, $x_{cd}$, $x_{bd}$ or $d_{ac}$. Hence
+$\sigma\ge0$ for the graph part. If $b$ is also a port, the extra
+measure contributes only to the triple $bcd$ and the connected
+state. Otherwise, in the graph part first contract the other two
+ports to $c$, writing $x'$ for the resulting pair masses. The
+extra measure is obtained, up to a constant, by then identifying
+$c,d$. It adds no discrete mass. If its contribution to $x_{cd}$
+is $\lambda$, its contributions to $T_{bcd}$ and $P_{ab|cd}$ are
+$\lambda(x'_{bc}+x'_{bd})$ and $\lambda x'_{ba}$, since the
+last identification requires $c,d$ to be separate beforehand.
+The increase in $\sigma$ is exactly
+\[
+ \lambda\big((x'_{ba}+x'_{bc}+x'_{bd})-(x_{ba}+x_{bc}+x_{bd})\big)
+ \ge0,
+\]
+by \eqref{eq:port-cone} at $b$ with centre $c$. This proves the claim.
+
+\paragraph{When every test vertex is fresh.}
+Induct on the total number of fresh vertices of the extension.
+Ignore direct edges between the test vertices, since they preserve
+both differences. Isolate a test vertex $a$ and restore its edges
+one at a time. Choose $a$ in the triple or pairing being tested.
+Write $D$ for the discrete mass and $F$ for either
+$T_{abc}-e_2(x_{ab},x_{ac},x_{bc})$ or $x_{ab}x_{cd}-P_{ab|cd}$. Initially
+$F=0$. For an edge $g$ from $a$ to a vertex $j$ outside the test
+set, use a dot for differentiation in its activity. Then
+\[
+ \frac{d}{dw_g}(DF)
+ =\dot D F_{\!/g}+\frac{D^2}{\dot D}
+ \begin{cases}
+  e_2(\dot x)&\text{for the triple},\\
+  -\dot x_{ab}\dot x_{cd}&\text{for the pairing}.
+ \end{cases}
+\]
+This follows by the product rule as in \cite[Lemma~3.4]{IK},
+since differentiating each unnormalized mass gives its contracted
+count. Here $\dot D>0$ by the discrete state. The contraction
+removes a fresh vertex. If $j$ is a port, the test vertex $a$
+has now become that port and the first case of the proof applies.
+Otherwise the contracted system is again an extension with entirely
+fresh test vertices. Thus $F_{\!/g}\ge0$.
+
+Finally, deleting all test vertices leaves an extension. Use its
+columns of attachments $p_i$ and marks $m=\sum_i p_i$ as in
+Lemma~\ref{lem:energy}. The same calculation gives
+$\dot x$ in the form~\eqref{eq:port-cone}, with
+\[
+ Q_{ik}=p_i\T Kp_k+\mathbf1_{\{i=k\}}p_i\T\diag K,\qquad
+ K=-\partial_{m_j}N.
+\]
+The matrix is positive semidefinite and entrywise nonnegative.
+Equation~\eqref{eq:passive} applied to the derivatives, and the
+opposite signs of $\dot x_{ab},\dot x_{cd}$, make the second term
+nonnegative. Integration completes the induction.
+
+For a general set $S$, replace each tested port by a distinct fresh
+leaf joined only to that port by an edge of activity $t$.
+The resulting test has only fresh vertices. After division by
+$t$ for each new leaf, the limit as $t\to\infty$ retains exactly
+the states selecting all the new edges. Such a selection is
+always admissible and gives precisely the original test table.
+The limiting discrete mass is positive, so both inequalities pass
+to the limit.
+\end{proof}
+
+\section{Restrictions on a graph realization}\label{sec:centered-sign}
+
+For a table normalized by the discrete mass define
+\[
+ Q(X)=\Ray(X-I-L),\qquad \kappa_i=\partial_{e_i}Q(0),
+\]
+where $e_i$ is a coordinate vector and $L$ is the single-pair Laplacian as in
+Proposition~\ref{prop:stable-opposite}. In that example
+$\kappa_0=1787330/29791>0$. The next result restricts the interior
+of any graph realizing the example.
+
+\begin{theorem}\label{thm:centered-sign}
+Discard zero-weight edges. If every component left after deleting the four terminals either
+meets at most three of them by its attachments or has at most
+three vertices, then $\kappa_i\le0$ for each $i$.
+\end{theorem}
+
+\begin{proof}
+It suffices to treat $i=0$. Write $D,X_e,T_j,P_\sigma,B$
+for the \emph{unnormalized} masses of the discrete state,
+single pair $e$, triple omitting $j$, pairing $\sigma$ and
+one-block state. Formally add all six terminal edges with
+activities $-X_e/D$ and divide by $D$. The single-pair masses
+now vanish. Write $t_j,\ell_\sigma,k$ for the resulting triple,
+pairing and one-block masses.
+
+These eight coordinates and the original six normalized
+single-pair masses are additive under gluing along the four
+terminals. Indeed, the discrete masses multiply, the single-pair
+masses add after normalization, and the formal additions can
+be distributed between the pieces. In the resulting tables no
+two nondiscrete states from different pieces can occur together
+in a forest. Each would reduce the number of terminal classes
+by at least two, whereas the total reduction is at most three.
+This argument uses only the partition product, in which one
+merges blocks and discards combinations creating a cycle.
+
+We have
+\begin{equation}\label{eq:kappa-additive}
+ \kappa_0=k-2t_0-\sum_\sigma\ell_\sigma .
+\end{equation}
+In fact, the cubic homogeneous part of $Q$ vanishes. The degree
+three contribution of a single pair $ij$ is the derivative
+of $\det X$ along $(e_i-e_j)(e_i-e_j)\T$, multiplied by $X_{ij}/D$.
+The translation of the discrete term by $-L$ cancels this sum.
+By the edge addition formula in Proposition~\ref{prop:stable-opposite},
+the polynomial of the formally modified table at $X-I$ equals
+\[
+ \prod_{ij}\left(1+(X_{ij}/D)\partial_{e_i}\partial_{e_j}\right)Q(X).
+\]
+Here $X_{ij}$ in the product denotes a pair mass, independent
+of the matrix variable. The linear terms are unchanged because
+the cubic part vanishes. Differentiating the remaining partition
+determinants at $-I$ gives~\eqref{eq:kappa-additive}.
+
+Direct edges contribute zero, and in a piece with at most three
+contacts only a single $t_j$ can survive. It is nonnegative by
+Lemma~\ref{lem:three}. For a triple containing $0$, the contribution
+to $\kappa_0$ vanishes. For the remaining pieces, it suffices to
+treat the complete graph on seven vertices without the six
+terminal edges, setting unused activities to zero.
+
+Here are details of the finite polynomial calculation. Let $R_e$
+be the sum of the original triple and pairing masses whose
+partitions separate the ends of $e$. Let $\mathcal T$ denote the
+sixteen trees on the terminals. Expanding the formal additions gives
+\begin{align*}
+ -D^3\kappa_0={}&D^2\Big(2T_0+\sum_\sigma P_\sigma-B\Big)\\
+ &+D\left(\sum_e X_e R_e
+ -2\!\!\sum_{\substack{\{e,f\}\\0\notin e\cup f}} X_eX_f
+ -\!\!\sum_{\substack{\{e,f\}\\e\cap f=\varnothing}}X_eX_f\right)
+ -2\sum_{A\in\mathcal T}\prod_{e\in A}X_e .
+\end{align*}
+The last coefficient comes from choosing two of three tree
+edges as formal additions in three ways, then subtracting the
+choice of all three. All sums over pairs of edges use distinct
+unordered edges.
+
+Start with seven singleton classes and the monomial $1$. Process
+the fifteen edges in lexicographic order, retaining each state and,
+when its endpoints are in different classes, adding the merged state
+with monomial multiplied by the edge activity. At the end, restrict
+each partition to the terminals and sum its monomials. Multiply the
+resulting polynomials in the displayed formula, collecting like
+terms by adding exponent vectors. Each exponent is at most three.
+The counts, including the smaller interiors for comparison, are
+\[
+\begin{array}{c|rrr}
+ \text{Interior size}&\text{Nonzero coefficients}&\text{Minimum}&\text{Maximum}\\\hline
+ 1&4&2&2\\
+ 2&832&2&36\\
+ 3&229294&2&348
+\end{array}
+\]
+In particular all coefficients are nonnegative, proving the result.
+\end{proof}
+
+\subsection{An identity on an arbitrary interior}\label{sec:centered-moment}
+
+Keep the interior graph $J$, the four columns $p_i$ and the
+random bilinear form $B_I$ of Section~\ref{sec:cov}. We also
+write $B_I$ for its matrix. Define
+\[
+ D=\Ray_J(\diag m),\quad N=\mathbb E B_I,\quad
+ V_{ij}=\operatorname{Var} B_I(p_i,p_j)
+      -\Cov(B_I(p_i,p_i),B_I(p_j,p_j)).
+\]
+Let $\partial_i$ denote differentiation in $m$ along $p_i$,
+holding all columns fixed. Evaluate at $m=\sum_{i=0}^3p_i$
+only after differentiating. Put $U=(p_1,p_2,p_3)$.
+
+\begin{proposition}\label{prop:centered-moment}
+With cyclic sums over $(i,j,k)=(1,2,3),(2,3,1),(3,1,2)$,
+\begin{equation}\label{eq:centered-moment}
+ -\kappa_0=\partial_1\partial_2\partial_3\log D+
+ \sum_{\mathrm{cyc}}p_k\T(\partial_i\partial_j N)p_k
+ -\sum_{\mathrm{cyc}}\partial_i V_{jk}
+ +\mathbb E\det\big(U\T(B_I-N)U\big).
+\end{equation}
+The first two terms are nonnegative.
+\end{proposition}
+
+\begin{proof}
+Write $D$ for the discrete mass of the full graph, which
+equals the indicated interior partition function.
+Direct edges can be discarded by \eqref{eq:kappa-additive}.
+In the determinant formula of \cite[Lemma~2.1]{IK},
+differentiate in the terminal diagonal $0$. This deletes that row
+and column and kills the mixed derivative corrections on edges
+incident to $0$, leaving precisely the marks $p_0$ in the interior. Translate the remaining attachment edges
+using the edge addition identity of
+Proposition~\ref{prop:stable-opposite}. The translations sum to
+the attachment Laplacian, and their correction factors differentiate
+one terminal diagonal and one interior diagonal. No terminal diagonal
+may be differentiated twice. For any principal subset
+$S\subseteq\{1,2,3\}$, let
+\[
+ F_S(Y)=D\,\mathbb E\det(Y-U\T B_I U)_{S,S}.
+\]
+This formula follows by taking the Schur complement on the
+interior trees, whose diagonal entries are $1+m(C)$. The
+terminal block after translation is the fixed matrix $Y$ with
+\[
+ Y=U\T N U+\diag(d_1,d_2,d_3),\qquad
+ d_i=\partial_i\log D=p_i\T\diag N .
+\]
+Indeed the off-diagonal entries are the single-pair masses and the
+diagonal entries follow from $Nm=\mathbf1-\diag N$. The equality
+for $Y$ here holds at the evaluation point. Thus, abbreviating
+sets by their indices,
+\[
+ D\kappa_0=F_{123}-\sum_{\mathrm{cyc}}\partial_i F_{jk}
+ +\sum_{\mathrm{cyc}}\partial_i\partial_j F_k
+ -\partial_1\partial_2\partial_3 D .
+\]
+Write $Z=Y-U\T N U$. Then $F_k/D=Z_{kk}$ and
+$F_{jk}/D=Z_{jj}Z_{kk}-Z_{jk}^2-V_{jk}$. At the evaluation
+point $F_{123}/D=d_1d_2d_3-\sum_{\mathrm{cyc}}d_i V_{jk}
+-\mathbb E\det(U\T(B_I-N)U)$. In the product rule the first
+derivatives of $Z$ cancel, leaving \eqref{eq:centered-moment}.
+
+For the signs, use the determinant and matching expansion
+of \cite[Lemma 2.1]{IK}. Set $a_i=1+m_i+\sum_j w_{ij}$,
+where the indices in this paragraph belong to $J$. Allow the
+off-diagonal entries in the determinant to be $-b_{ij}=-b_{ji}$,
+independently of the matching weights $w_{ij}$, and evaluate
+at $b_{ij}=w_{ij}$. For a subset $S$ of the interior, divide
+the corresponding matching sum of principal determinants by
+$\prod_{i\in S}a_i$, calling the result $Z_S$.
+Expansion by permutation cycles gives a sum over disjoint
+collections of directed cycles of length at least two and
+matching edges, each object $c$ contributing $-q_c$. Its
+$q_c$ is the product of the directed weights $b_{ij}$ around
+the cycle, or the matching weight $w_{ij}$ for an edge, divided
+by $\prod_{i\in c} a_i$. Every $Z_S$ is positive at evaluation,
+since omitted neighbours give additional nonnegative marks.
+
+Decreasing the $a_i$ and increasing the $b_{ij}$ by independent
+formal increments, each $q_c$ has nonnegative Taylor coefficients.
+For $v\in S$,
+\[
+ \frac{Z_S}{Z_{S-v}}=1-\sum_{c\ni v,\ c\subset S}
+ q_c\,\frac{Z_{S\setminus c}}{Z_{S-v}}.
+\]
+By induction each ratio on the right is a product of smaller
+inverse ratios with nonnegative Taylor coefficients. The sum
+has constant term less than one by positivity. Thus the inverse
+ratio and the negative logarithm of the ratio also have nonnegative
+Taylor coefficients. Telescoping and including the factors $a_i$
+shows that all positive-order Taylor coefficients of $-\log D$
+in these increments are nonnegative. The derivatives
+in the decreases of $a_i$ give $N_{ii}$ and those in the increases
+of $b_{ij}=b_{ji}$ give $2N_{ij}$ at evaluation. This last assertion
+also follows by differentiating the matrix forest polynomial.
+It gives the two claimed signs since the columns are nonnegative.
+\end{proof}
+
+For example, with two interior vertices joined by weight $w$,
+put $B=I+\diag m+L_J$. Then $D=\det B-w$,
+$N=\operatorname{adj}(B)/D$ and
+\[
+ V_{jk}=w\,\det(p_j,p_k)^2/D^2.
+\]
+Indeed, the mean of $\det B_I$ is $1/D$, since only the
+empty forest contributes. The formula follows by subtracting
+this mean from $\det N$. Thus $\partial_i V_{jk}\le0$ and
+the last determinant in \eqref{eq:centered-moment} vanishes
+by rank. This recovers the two-vertex sign directly.
+
+\paragraph{Two obstructions to a termwise proof.}
+Neither of the last two terms in~\eqref{eq:centered-moment}
+has a fixed nonnegative sign, even on unit-weight paths.
+In both examples set $p_0=m-p_1-p_2-p_3\ge0$.
+
+On the path of order three let
+\[
+ m=(30,6,6)\T,\qquad
+ U=\begin{pmatrix}1&0&t\\0&1&0\\3&3&0\end{pmatrix}.
+\]
+For variable marks $(a,b,c)$ put $r=a+2$, $s=b+3$, $u=c+2$.
+Summing over the four forests gives $D=rsu-2r-2u$ and, with
+$h=p_j\times p_k$,
+\[
+ D^2 V_{jk}=h\T
+ \begin{pmatrix}r^2&-r&0\\-r&3&-u\\0&-u&u^2\end{pmatrix}h .
+\]
+Differentiating and evaluating at $m$ gives $D=2224$ and
+\[
+ -D^3\sum_{\mathrm{cyc}}\partial_iV_{jk}
+ =111200t^2+60156t^2-11932t
+ =-4889/64\qquad(t=1/16).
+\]
+
+On the path of order four let
+\[
+ m=16\mathbf1,\qquad
+ U=\begin{pmatrix}8&0&8\\1&0&0\\0&0&1\\0&1&0\end{pmatrix}.
+\]
+Write $A=U\T B_I U$, $M=D\mathbb E A$,
+$R=D\mathbb E\operatorname{adj}(A)$ and $c=D\mathbb E\det A$.
+Each of the eight interval partitions contributes weight
+$\prod_C(1+16|C|)$ with $A=\sum_C p(C)p(C)\T/(1+16|C|)$,
+where $p(C)=\sum_{v\in C} U_{v,\cdot}\T$. This yields
+\[
+ (D,c,\operatorname{tr}(MR),\det M)
+ =(114952,2338,807811856,30982670957728).
+\]
+By expansion of the determinant,
+\[
+ D^3\mathbb E\det(A-\mathbb E A)
+ =D^2c-D\operatorname{tr}(MR)+2\det M=-2688704.
+\]
+These examples concern separate terms and leave the sign of
+their sum with the first two terms open in general.
+
+\subsection{Bounds for the two signed terms}\label{sec:envelope}
+
+For a vertex $v$ of $J$ let $K_v=-\partial_{m_v}N$ and write
+$U_{jk}=(p_j,p_k)$. Put
+\[
+ L_i=\sum_{v\in J}(p_i)_v
+ \sqrt{\det(U_{jk}\T K_v U_{jk})},\qquad
+ H=\partial_1\partial_2\partial_3\log D,\qquad
+ S=\sum_{\mathrm{cyc}}p_k\T(\partial_i\partial_jN)p_k ,
+\]
+where $j,k$ in $L_i$ are the two indices other than $i$ in
+$\{1,2,3\}$. The square roots are real by
+Lemma~\ref{lem:energy} and \eqref{eq:variance}.
+
+\begin{theorem}\label{thm:envelope}
+For arbitrary interior graphs,
+\begin{equation}\label{eq:envelope}
+ \big|\kappa_0+H+S\big|\le
+ 2\sum_{\mathrm{cyc}}L_i\sqrt{V_{jk}}
+ +2\sqrt{V_{12}V_{23}V_{31}} .
+\end{equation}
+In particular $\kappa_0\le0$ if, on each component, the three columns
+$p_1,p_2,p_3$ span at most a line. There is no restriction on $p_0$.
+\end{theorem}
+\begin{proof}
+First vary just $m_v$ by $t$, keeping the columns fixed. Write
+$M=U_{jk}\T N U_{jk}$, $K=U_{jk}\T K_v U_{jk}$,
+$h=\mathbb E\det(U_{jk}\T B_I U_{jk})$. Then $V_{jk}=\det M-h$.
+Let $M(t),h(t)$ denote the corresponding normalized coefficients
+at the new shift, extended rationally in $t$. Since all the
+unnormalized coefficients are affine in $t$ and
+$D(t)/D=1+tN_{vv}$, setting $z=t/(1+tN_{vv})$ gives
+\[
+ M(t)=M-zK,\quad h(t)=h+zh'(0),\quad
+ \det M(t)-h(t)=V_{jk}+z\partial_{m_v}V_{jk}+z^2\det K.
+\]
+The last polynomial is nonnegative for all real $z$. Dependent
+columns give zero identically. For independent columns
+$h(0)>0$ by the empty forest. At every real shift with nonzero
+denominator and $h(t)\ne0$, use \eqref{eq:matrix} with the
+off-diagonal shift $M(t)_{12}/h(t)$ as in the proof of
+\eqref{eq:variance}. No positivity of $h(t)$ is needed for this
+substitution. Only finitely many $z$ are excluded and continuity
+fills them in. Its discriminant therefore gives
+\[
+ |\partial_{m_v}V_{jk}|\le 2\sqrt{V_{jk}\det K}.
+\]
+Taking the weighted sum gives $|\partial_i V_{jk}|\le2 L_i\sqrt{V_{jk}}$.
+
+For the remaining term let $A=U\T(B_I-N)U$, $g=\mathbb E\det A$
+and $W=-\mathbb E\operatorname{adj} A$. The polynomial
+\[
+ \mathbb E\det(Y-A)=\det Y-\tr(WY)-g
+\]
+is matrix stable. Indeed, put $Z=Y+U\T NU$. Multiplication by $D$
+gives $\det Z\,\Ray_J(\diag m-U Z^{-1}U\T)$ by the determinant
+lemma. If $\operatorname{Im}Y\succ0$, the imaginary part of the
+argument on the right is positive semidefinite. Adding
+$\mathrm i\epsilon I$ there and taking the limit proves stability
+by Hurwitz's theorem, since the leading term is nonzero.
+As in Lemma~\ref{lem:three}, diagonalization gives $W\succeq0$
+and $g^2\le4\det W$. Its diagonal entries are
+$V_{23},V_{31},V_{12}$, so Hadamard's inequality gives the
+last term of \eqref{eq:envelope}. Apply \eqref{eq:centered-moment}.
+For the final assertion use additivity and the vanishing of
+all three variance differences on a component of rank at most one.
+\end{proof}
+
+Transfer a fraction $1-\lambda$ of each of $p_1,p_2,p_3$ to
+$p_0$, with $0<\lambda\le1$. This preserves $m$. With all
+quantities on the right evaluated before the transfer,
+\[
+ -\frac{\kappa_0(\lambda)}{\lambda^3}\ge
+ H+\lambda S-2\lambda^2\sum_{\mathrm{cyc}}L_i\sqrt{V_{jk}}
+ -2\lambda^3\sqrt{V_{12}V_{23}V_{31}} .
+\]
+Indeed $H,S,L_i,V_{jk}$ scale with degrees $3,4,3,4$,
+respectively. If a component meets all three terminals $1,2,3$,
+then $H>0$. To see this, choose a spanning tree of positive
+edges in that component. Root the tree at $v$ and use the negative
+logarithm of $Z_S/Z_{S-v}$ in the recursion above, where $S$ is
+now the vertex set. Select the matching objects joining $v$ to
+its children in a power of the sum. For each child $u$ the factor
+$Z_{S\setminus\{u,v\}}/Z_{S-v}$ is the inverse ratio at $u$
+on $S-v$. Its geometric series allows the same construction
+for the subtree at $u$. The resulting term contains all tree edges
+and inverse diagonal factors at all vertices. For a singleton
+use $-\log a_v$. Differentiating in the three directions proves
+strict positivity. Thus every such graph has $\kappa_0(\lambda)<0$
+for all sufficiently small positive $\lambda$.
+
+\subsection{A test after forgetting a terminal}
+
+\begin{proposition}\label{prop:independence}
+Any realization of the table in Proposition~\ref{prop:stable-opposite}
+has an interior component meeting all four terminals on which
+$p_2,p_3$ are linearly independent. The same holds for $p_0,p_1$,
+possibly on a different component.
+\end{proposition}
+\begin{proof}
+
+Retain the notation of Proposition~\ref{prop:stable-opposite}.
+Add activity $h$ to edge $01$, then forget terminal $0$.
+Let $\xi$ be the resulting single-pair mass for $23$ and $d$
+the three-terminal defect, both normalized with the new discrete
+mass. Put $\mathcal D(h)=\xi-d$. This function has an exact
+two-term expansion about the contraction at infinity.
+Write
+\[
+ W_1=\begin{pmatrix}a&c^\top\\c&S\end{pmatrix},\qquad
+ w=(x_{02},x_{03})^\top,\quad
+ g=1+x_{01}+x_{02}+x_{03}+h .
+\]
+Then
+\begin{equation}\label{eq:pin-derivative}
+ \mathcal D(h)=a-\frac{\kappa_1+2c^\top w}{g}
+                  +\frac{\det S+w^\top S w}{g^2}.
+\end{equation}
+Indeed, differentiate the centered polynomial along $e_1e_1^\top$.
+Forgetting $0$ sets the argument of the resulting cubic to
+$\left(\begin{smallmatrix}g&-w^\top\\-w&Y\end{smallmatrix}\right)$.
+The edge correction disappears on differentiating in coordinate $1$.
+Divide by $g$, the new discrete mass in units of the old one.
+The result is
+\[
+ \det\big(Y-(ww^\top+\operatorname{adj}S)/g\big)-\mathcal D(h)
+\]
+by completing the determinant. The constant is identified by
+the three-terminal centered formula of Lemma~\ref{lem:three}.
+
+In the example $w=(11+9/62,9/62)^\top$, and substitution gives
+\[
+ \kappa_1+2c^\top w=\frac{1749530}{29791},\qquad
+ \det S+w^\top S w=\frac{27344655}{3694084}.
+\]
+Twice the second number is less than the first. Consequently
+$\mathcal D'(h)>0$ for every $h\ge0$.
+
+Here is one restriction imposed by this increase. Let $K$ be
+the interior after deleting terminals $1,2,3$ only, so $0$
+belongs to $K$. Write $b,q,r$ for the columns of attachments
+of terminals $1,2,3$ to $K$ before the addition, and set
+$m=b+q+r+h e_0$. Suppose that on the component of $K$
+containing $0$, either $q,r$ are linearly dependent or
+$e_0\in\operatorname{span}(q,r)$. Then
+$\mathcal D'(h)\le0$ for every $h\ge0$.
+
+To see this, let $N$ and $V(q,r)$ be as in
+Proposition~\ref{prop:centered-moment} on $K$ with marks $m$.
+Let $\partial_q,\partial_r$ denote mark derivatives with $q,r$
+held fixed. One has
+\[
+ \mathcal D(h)=w_{23}
+ -\partial_q\partial_r\log\Ray_K(\diag m)
+ -q^\top(\partial_rN)q-r^\top(\partial_qN)r+V(q,r).
+\]
+Here $w_{23}$ is the direct activity. Indeed, after pinning
+terminal $1$ the calculation of Proposition~\ref{prop:centered-moment}
+uses just two columns. The normalized constant is
+$(F_{23}-\partial_q F_3-\partial_r F_2+
+\partial_q\partial_r D)/D$ in that notation, apart from the
+direct-edge correction $-w_{23}$. Expanding gives the formula.
+The terms besides $V(q,r)$ are nonincreasing by the derivative
+signs proved there. The three derivatives and $V(q,r)$ are
+additive over components by independence. On the indicated
+component $V(q,r)=0$ for dependent columns. Otherwise, if the
+span contains $e_0$, a change of basis makes its first column
+$e_0$, scaling $V$ by a fixed positive squared determinant.
+For this pair put
+\[
+ f(x,y)=\Ray_K(\diag m+x e_0e_0^\top+y vv^\top)
+       =A+B x+C y+E xy .
+\]
+The variance identity gives
+$V(e_0,v)=(BC-AE-A^2(e_0^\top N v)^2)/A^2$.
+Increasing $h$ by $t$ replaces $A,C$ by $A+tB,C+tE$.
+Also $A e_0^\top N v$ is unchanged, since the mark factor for
+the tree of $0$ cancels. The numerator thus stays fixed and
+nonnegative, whereas the denominator increases. This proves the
+claimed monotonicity.
+
+To finish, decompose the graph into its direct edges
+and the individual components left after deleting all four terminals,
+each with its attachments. Both $\kappa_1$ and $c$ are additive.
+For $c$ this follows by restricting to the degree two terms of the
+polynomial at the formally modified table in
+Section~\ref{sec:centered-sign}. The edge corrections from the
+degree four term are principal two-by-two minors, whose derivatives
+in coordinate $1$ have no off-diagonal coefficients.
+A component not touching $0$ contributes zero to $\kappa_1,c$.
+One missing terminal $1$ contributes $-2t_1$ and
+$-t_1(1,1)^\top$, respectively, by expansion of the triple term.
+All these contributions are nonpositive.
+
+On each other component suppose $p_2,p_3$ are linearly dependent.
+Restoring vertex $0$ gives a pair of columns which either remain
+dependent or span $e_0$, even if arbitrary direct activities on
+$02,03$ are added. Thus $\mathcal D'(h)\le0$ for every $h\ge0$.
+Taking $h\to\infty$ in $g^2\mathcal D'(h)$ yields
+$\kappa_1+2c^\top w\le0$. Since either coordinate of $w$ may
+increase arbitrarily without changing $\kappa_1,c$, both entries of
+$c$ are nonpositive. Summing over the pieces, the cross terms
+$2c_i^\top w_j$ are all nonpositive. This contradicts the strict
+positive value above. The symmetry $0\leftrightarrow3$,
+$1\leftrightarrow2$ gives the analogous restriction for $p_0,p_1$,
+possibly on a different component.
+
+\end{proof}
+
 \section{Conclusion}
 Suppose a counterexample with the fewest edges has two direct
 cross edges, labelled $02,13$. Removing either one gives a
@@ -1136,15 +1877,28 @@ four terminals and violates the profile condition in
 Theorem~\ref{thm:profiles}. Proposition~\ref{prop:direct-imbalance}
 also requires a strict imbalance between $y$ and $z$. Proposition~\ref{prop:stable-opposite}
 shows why the four-terminal matrix inequalities alone do not
-justify eliminating that case. Whether the table of
-Proposition~\ref{prop:stable-opposite} itself has a graph
-realization is a separate question. A realization would give a
-counterexample by adding $02$ and $13$ at unit activities. A sufficient alternative would be
-to establish \eqref{eq:four-tests} for every graph with all direct
+justify eliminating that case. By Theorem~\ref{thm:port-tests}, attaching an external graph
+and applying the three-terminal or two-pair inequalities still
+cannot rule out this table.
+
+A graph realizing the table would give a counterexample by adding
+$02$ and $13$ at unit activities. By Theorem~\ref{thm:centered-sign},
+one interior component would have to meet all four terminals
+and have at least four vertices. By \eqref{eq:envelope}, a component
+with positive $\kappa_0$ would have to satisfy
+\[
+ H+S<2\sum_{\mathrm{cyc}}L_i\sqrt{V_{jk}}
+       +2\sqrt{V_{12}V_{23}V_{31}} .
+\]
+The separate signs in \eqref{eq:centered-moment} fail even on
+paths. Whether the sum is always nonnegative, and whether the table
+admits any graph realization, remain open here.
+
+For the original conjecture it would suffice to establish \eqref{eq:four-tests} for every graph with all direct
 edges removed. The example in Section~\ref{sec:remainder} shows
 why that approach must control the minimum of each quadratic,
 including a possible minimum at a positive activity.
-The general sign in \eqref{eq:question} remains open here.
+We do not resolve \eqref{eq:question} for arbitrary graphs.
 
 \paragraph{Use of artificial intelligence.}
 OpenAI tools assisted with the mathematical arguments, the examination
