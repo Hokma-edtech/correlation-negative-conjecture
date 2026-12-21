@@ -1,0 +1,2 @@
+14 separated and 10 connected forests.
+Both masses, three scaled response entries and the determinant factor verified.

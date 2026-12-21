@@ -1,0 +1,1 @@
+5 graphs, 23 two-coordinate squares, 30 directional signs and row identities checked exactly.

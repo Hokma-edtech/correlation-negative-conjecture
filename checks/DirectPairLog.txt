@@ -1,0 +1,23 @@
+star background mass 144 discrete mass 12
+  ((0, 2), (0, 3)), cells=3, negative b cells=1, first sample=13/10
+  ((0, 2), (1, 2)), cells=3, negative b cells=1, first sample=4/3
+  ((0, 2), (1, 3)), cells=1, negative b cells=0
+  ((0, 3), (1, 2)), cells=1, negative b cells=0
+  ((0, 3), (1, 3)), cells=3, negative b cells=1, first sample=4/3
+  ((1, 2), (1, 3)), cells=3, negative b cells=1, first sample=13/10
+two centres background mass 17868 discrete mass 246
+  ((0, 2), (0, 3)), cells=3, negative b cells=1, first sample=20/3
+  ((0, 2), (1, 2)), cells=3, negative b cells=1, first sample=13/2
+  ((0, 2), (1, 3)), cells=3, negative b cells=1, first sample=2/3
+  ((0, 3), (1, 2)), cells=1, negative b cells=0
+  ((0, 3), (1, 3)), cells=1, negative b cells=1, first sample=1
+  ((1, 2), (1, 3)), cells=1, negative b cells=1, first sample=1
+uneven K4 background mass 132908384 discrete mass 271134
+  ((0, 2), (0, 3)), cells=3, negative b cells=1, first sample=24/7
+  ((0, 2), (1, 2)), cells=3, negative b cells=1, first sample=11/3
+  ((0, 2), (1, 3)), cells=3, negative b cells=1, first sample=1/3
+  ((0, 3), (1, 2)), cells=1, negative b cells=0
+  ((0, 3), (1, 3)), cells=1, negative b cells=1, first sample=1
+  ((1, 2), (1, 3)), cells=1, negative b cells=1, first sample=1
+All 44 input integers in EightVertices.lean agree with the graph counts.
+At s=0 for 02,13 the linear coefficient is -1023210444344

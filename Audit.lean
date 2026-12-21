@@ -1,3 +1,10 @@
+import EightVertices
+import DirectPair
+import DirectEdges
+import CrossDirection
+import SplitLaplacian
+import ZeroPhase
+import Composition
 import FourResponse
 import LeafTransfer
 import Clique
@@ -359,3 +366,57 @@ import OrientedStar
 #print axioms FourResponse.negative
 #print axioms FourResponse.cycle_identity
 #print axioms FourResponse.cycle_negative
+
+#print axioms Composition.pole
+#print axioms Composition.parallel_cross
+#print axioms Composition.parallel_variance
+#print axioms Composition.series_side
+#print axioms Composition.series_cross
+#print axioms Composition.sphere
+
+#print axioms ForestZeroPhase.gram
+#print axioms ForestZeroPhase.attachment
+#print axioms ForestZeroPhase.projection
+#print axioms ForestZeroPhase.determinant
+#print axioms ForestZeroPhase.wedge
+
+#print axioms SplitLaplacian.response
+#print axioms SplitLaplacian.centered
+#print axioms SplitLaplacian.shifted_row
+#print axioms SplitLaplacian.split_sum
+#print axioms SplitLaplacian.reconstruction
+#print axioms SplitLaplacian.split_nonneg
+#print axioms SplitLaplacian.pin_nonneg
+#print axioms SplitLaplacian.response_lower
+
+#print axioms CrossDirection.row
+#print axioms CrossDirection.discriminant
+#print axioms CrossDirection.complete_square
+#print axioms CrossDirection.direction
+#print axioms CrossDirection.singleton
+#print axioms CrossDirection.radial
+#print axioms CrossDirection.lower_endpoint
+#print axioms CrossDirection.residue_sign
+
+#print axioms DirectEdges.corner
+#print axioms DirectEdges.margin
+#print axioms DirectEdges.contraction
+#print axioms DirectEdges.line
+#print axioms DirectEdges.mass_line
+#print axioms DirectEdges.product_bound
+#print axioms DirectEdges.no_three
+
+#print axioms DirectPair.Table.mixed
+#print axioms DirectPair.Table.expand
+#print axioms DirectPair.Table.iff_test
+#print axioms DirectPair.count
+#print axioms DirectPair.graph_iff
+#print axioms DirectPair.negative
+
+#print axioms EightVertices.test_xy
+#print axioms EightVertices.test_xz
+#print axioms EightVertices.test_xw
+#print axioms EightVertices.test_yz
+#print axioms EightVertices.test_yw
+#print axioms EightVertices.test_zw
+#print axioms EightVertices.all_six

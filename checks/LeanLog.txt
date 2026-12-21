@@ -64,6 +64,13 @@ Checking Axis.lean
 Checking Clique.lean
 Checking LeafTransfer.lean
 Checking FourResponse.lean
+Checking Composition.lean
+Checking ZeroPhase.lean
+Checking SplitLaplacian.lean
+Checking CrossDirection.lean
+Checking DirectEdges.lean
+Checking DirectPair.lean
+Checking EightVertices.lean
 Checking Audit.lean
 'ForestReduction.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestReduction.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -365,3 +372,50 @@ Checking Audit.lean
 'FourResponse.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FourResponse.cycle_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FourResponse.cycle_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.parallel_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.parallel_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.series_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.series_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestZeroPhase.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestZeroPhase.attachment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestZeroPhase.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestZeroPhase.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestZeroPhase.wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitLaplacian.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitLaplacian.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitLaplacian.shifted_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitLaplacian.split_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitLaplacian.reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitLaplacian.split_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitLaplacian.pin_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitLaplacian.response_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDirection.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDirection.discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDirection.complete_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDirection.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDirection.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDirection.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDirection.lower_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDirection.residue_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectEdges.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectEdges.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectEdges.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectEdges.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectEdges.mass_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectEdges.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectEdges.no_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectPair.Table.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectPair.Table.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectPair.Table.iff_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectPair.count' depends on axioms: [propext]
+'DirectPair.graph_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectPair.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVertices.test_xy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVertices.test_xz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVertices.test_xw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVertices.test_yz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVertices.test_yw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVertices.test_zw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVertices.all_six' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -57,6 +57,9 @@ We characterize the full conjecture by monotonicity
 of a quadratic form on terminal potentials and derive quantitative
 restrictions on a minimal counterexample. An inverse connection
 matrix isolates the contribution of cycles under vertex identification.
+We show that testing at most two of the four direct cross edges
+suffices for every uniform factor bound. For a stronger matrix
+inequality we obtain composition laws and a spectral test on vertex splits.
 Lean verifies selected steps and proves the sign from graph counts
 on four vertices with six variable weights and on a three-path graph
 with eight variable weights, all over the natural numbers.
@@ -172,6 +175,17 @@ Proposition~\ref{prop:zero-inertia} gives a sufficient test on four
 vertices of the original graph. The determinant in that test factors
 exactly on a four-edge background.
 
+Theorem~\ref{thm:two-direct} reduces all uniform bounds, including
+the exact sign, to at most two direct edges across the two marked
+pairs. For fixed interior weights and attachments, Theorem~\ref{thm:pair-tests}
+gives six one-variable tests of degree at most four.
+Theorem~\ref{thm:response-composition} gives series and parallel
+formulas for a stronger matrix test. Theorem~\ref{thm:cross-direction}
+uses a positive partial fraction expansion to restrict possible
+failures after splitting a vertex. In the multiplicative clique
+case, \eqref{eq:response-clique-bound} gives a quantitative lower
+bound for the whole matrix.
+
 The unrestricted factor $1$ remains open here.
 Problem~\ref{prob:critical}, Corollary~\ref{cor:interior-energy}
 and Proposition~\ref{prop:defect} give equivalent targets for that
@@ -184,7 +198,7 @@ The three equivalent tests developed later are the bivariate density
 test on page~\pageref{thm:star-marginal-criterion}, the matrix
 comparison on page~\pageref{prop:defect}, and the parallel-edge
 test on page~\pageref{thm:parallel-rule}. The reductions for the
-stronger matrix order end on page~\pageref{cor:precision-core}.
+stronger matrix order are collected in Theorem~\ref{thm:response-cycle}.
 
 \section{Four terminals}
 Loops and zero-weight edges have zero inclusion probability.
@@ -8504,6 +8518,1384 @@ All determinants are nonpositive. Relabelling allows any ordered
 choice of four distinct vertices. These checks concern the
 stronger determinant inequality only on the stated grids.
 
+\section{At most two direct edges suffice}\label{sec:two-direct}
+
+Consider the four distinct ends $01,23$ of the marked edges, in
+the notation of~\eqref{z}. Call the four possible edges
+$02,03,12,13$ direct cross edges. Combine parallel copies by summing activities. We hold all other background
+weights fixed. In particular, every vertex outside the four
+terminals can have arbitrary connections to them.
+
+\begin{theorem}\label{thm:two-direct}
+Fix a finite nonnegative upper bound on the total activity of the four
+direct cross edges. If the maximum of $nu/(AB)$ under this constraint
+is at least one, every maximizer uses at most two positive direct
+cross edges. One may also forbid any subset of the four edges.
+\end{theorem}
+
+Thus any violation of the weighted conjecture can be replaced by
+one with at most two direct cross edges, preserving the interior,
+using no new edges and without increasing the total direct activity.
+The limiting ratio in~\eqref{ratio} does not decrease. In particular,
+in a counterexample with the fewest edges the marked endpoints
+induce at most four edges, including the marks. This restriction
+concerns the edge inequality itself.
+
+\begin{proof}
+Write $x,y,z,w$ for the normalized single-pair masses at
+$02,03,12,13$ in that order, and $a,b$ for those at $01,23$.
+The discrete mass is independent of the direct activities. Adding
+an amount to a direct activity increases its single-pair mass by
+exactly that amount and leaves the other five unchanged.
+In particular, the variables $x,y,z,w$ include contributions
+through the interior and can be positive even at zero direct activity.
+Put $u=1+x+y+z+w$. By~\eqref{excess} we have
+\[
+ A=(1+x+z)(1+y+w)+bu+F,\qquad
+ B=(1+x+y)(1+z+w)+au+G,
+\]
+with $F,G\ge0$. These excesses are constant under the four
+variations. For instance, after identifying $0,1$ the two edges
+from this vertex to $2,3$ increase two pair masses in a
+three-terminal table. Adding an edge of activity $h$ to one
+pair increases the triple mass by $h$ times the sum of the other
+two pair masses, preserving the defect in~\eqref{three}.
+The other identification gives the same argument for $G$.
+
+\paragraph{Derivatives from contractions.}
+Subscripts denote differentiation in the indicated direct activities.
+The coefficient $n_x$ is the normalized mass after contracting $02$.
+The three pair masses of this contraction are $L=a+z$, $M=b+y$
+and $w$. Indeed on the discrete event after identification all four
+original ends are separate. To form a pair incident to the merged
+vertex exactly one of its two preimages joins the other terminal.
+Consequently
+\[
+ n_x=1+L+M+w+LM+w(L+M)+d,\qquad
+ A_x B_x-n_x=w(1+w)-d\ge w^2,
+\]
+where $A_x=1+M+w$, $B_x=1+L+w$. Here $d\le w$ follows from
+$d^2+d(LM+w(L+M))\le LMw$ in~\eqref{three}, including $LM=0$.
+Contracting two edges leaves two terminal classes. Their mass is one
+plus the sum of single-pair masses across the cut, since the two
+contracted edges already have rank two. Thus
+\[
+ n_{xy}=1+a+z+w,\quad n_{xz}=1+b+y+w,\quad
+ n_{yz}=1+a+b+x+w.
+\]
+
+\paragraph{The corner derivative.}
+The feasible set is compact and $A,B,u$ are positive. Suppose a
+maximizer with value at least one uses three or more direct edges.
+After permuting the terminals within the marked pairs, the direct
+activities at $x,y,z$ are all positive. Set $r=AB/(nu)$ at this
+point and hold it fixed. Then $0<r\le1$ and
+\[
+ P=AB-rnu
+\]
+has minimum zero there. Decreasing the direct activity at $x$
+is feasible, so $P_x\le0$. Define
+\[
+ U=uA_x-A=(y+w)(1+y+w)-F,\qquad
+ V=uB_x-B=(z+w)(1+z+w)-G .
+\]
+Both are nonnegative. In the three-terminal graph giving $F$,
+the pair mass $y+w$ is one of the three, so the argument for
+$d\le w$ gives $F\le y+w$. Similarly $G\le z+w$.
+Since $P=0$ at the point, we obtain
+\[
+ 0\ge u P_x=u^2(A_xB_x-rn_x)-UV\ge u^2w^2-UV.
+\]
+With $Y=1+2(y+w)$ and $Z=1+2(z+w)$, this implies
+\begin{equation}\label{eq:direct-bound}
+ 4wu\le YZ,\qquad 4U=Y^2-1-4F,\quad 4V=Z^2-1-4G.
+\end{equation}
+
+\paragraph{A line preserving the total.}
+Consider increments $t(-s-h,s,h,0)$ in the four activities and
+write $[t^2]$ for the quadratic coefficient on this line.
+The total activity and $u$ are constant. Multiaffinity gives
+\[
+ n_2=[t^2]n=-(1+a+z+w)s^2-(1+b+y+w)h^2+(2x-u)sh .
+\]
+The linear coefficients of $A,B$ are $(x+z-y-w)s$ and
+$(x+y-z-w)h$, and the quadratic coefficients are $-s^2,-h^2$.
+Multiplying gives
+\[
+ 4[t^2](AB-nu)=4Vs^2+4Uh^2+2(2YZ-4wu)sh .
+\]
+Take $s=Y$, $h=-Z$. Then
+\begin{align*}
+ 2n_2&=-(1+2a)Y^2-(1+2b)Z^2-2(x+w)YZ<0,\\
+ 4[t^2](AB-nu)
+ &=-(1+4G)Y^2-(1+4F)Z^2-2YZ(YZ-4wu)<0
+\end{align*}
+by~\eqref{eq:direct-bound}. Hence
+$[t^2]P=[t^2](AB-nu)+(1-r)u n_2<0$.
+Both signs of sufficiently small $t$ are feasible. This contradicts
+the minimum.
+\end{proof}
+
+\begin{corollary}\label{cor:two-direct}
+For any fixed $c\ge1$, the uniform bound $p_{ef}\le c\,p_ep_f$
+on all weighted graphs is equivalent to the same bound restricted
+to disjoint marks with at most two direct cross edges.
+\end{corollary}
+\begin{proof}
+The incident case is known. A violation on disjoint marks implies
+$nu/(AB)>c$ by~\eqref{ratio}. Apply Theorem~\ref{thm:two-direct}
+with the original total cross activity as budget. At the resulting
+maximum the ratio still exceeds $c$, so sufficiently small positive
+marked activities give a violation. The reverse implication is immediate.
+\end{proof}
+\subsection{Six one-variable tests for a fixed interior}\label{sec:pair-tests}
+
+Begin with the table with all four direct cross edges absent.
+For each of the six unordered pairs of these edges choose an
+order and insert activities $s,t$. Keep the normalization
+of~\eqref{z}. Write
+\[
+ AB-nu=\alpha(s)t^2+\beta(s)t+\gamma(s),\qquad
+ P(s)=4\alpha(s)\gamma(s)-\beta(s)^2 .
+\]
+
+\begin{theorem}\label{thm:pair-tests}
+For this fixed background the sign holds for all four direct cross
+activities and both marked activities if and only if, for each of
+the six pairs,
+\begin{equation}\label{eq:pair-tests}
+ \gamma(s)\ge0\quad(s\ge0),\qquad
+ P(s)\ge0\quad(s\ge0,\ \beta(s)<0).
+\end{equation}
+Here $\gamma$ has degree at most two. For two incident edges $P$
+has degree at most two. For two disjoint edges $P$ is a quartic
+with strictly negative leading coefficient, and the interval where
+$\beta<0$ is bounded if nonempty. In either case at most one
+isolated interior local minimum of $P$ needs to be tested.
+\end{theorem}
+\begin{proof}
+The contraction formula in Theorem~\ref{thm:two-direct} gives
+$\alpha(s)\ge0$. For fixed $s$, minimizing the quadratic in $t$
+on the nonnegative half-line gives~\eqref{eq:pair-tests}. If
+$\alpha=0$ the second test simply excludes $\beta<0$.
+Theorem~\ref{thm:two-direct} now proves sufficiency, since
+every choice of four direct activities has a finite total.
+Necessity follows by setting the other two activities to zero.
+
+For either pair the coefficient of $t^2$ is $w(1+w)-d$
+with $w$ the single-pair mass opposite $t$ and $d$ the
+three-terminal defect after contracting its edge. This defect
+is unchanged by the other direct activity. For incident edges
+$w$ is independent of $s$, so $\alpha$ is constant. By the
+same argument with $s,t$ interchanged, $\beta$ is affine.
+For disjoint edges, write $w_0,x_0$ for the single-pair masses
+of the $s,t$ edges before insertion. Then
+\[
+ \alpha(s)=(w_0+s)(1+w_0+s)-d,\quad
+ [s^2]\beta=1+2x_0,\quad
+ [s^2]\gamma=x_0(1+x_0)-d',
+\]
+where $d'$ is the nonnegative defect at the other contraction.
+Consequently $[s^4]P=-1-4d'<0$. A quartic with negative leading
+coefficient has at most one interior local minimum, by the signs
+of its cubic derivative at infinity. At endpoints with $\beta=0$
+the sign follows from $\gamma\ge0$. One must also test $s=0$
+if $\beta(0)<0$ and the limit at infinity for an unbounded
+incident-edge interval. A constant $P$ requires only one value.
+\end{proof}
+
+The calculation is homogeneous in the four masses, so unnormalized
+counts may be used. The tests on the axes are ordinary
+quadratic tests.
+\paragraph{An eight-vertex example.}
+Take terminals $0,1,2,3$ and a complete interior on $4,5,6,7$
+with edge activities $1,2,3,4,5,6$ in lexicographic order.
+The attachment matrix, with terminals indexing rows, is
+\[
+ \begin{pmatrix}
+ 7&1&2&3\\
+ 1&6&3&1\\
+ 1&2&8&2\\
+ 3&1&2&9
+ \end{pmatrix},
+ \qquad \det=2102.
+\]
+Before adding direct edges the total and discrete forest masses
+are $132908384$ and $271134$. The script \texttt{DirectPairCheck.py}
+sums forests by connectivity partition and checks all six direct
+pairs. It isolates the positive roots of the nonzero polynomials
+$\alpha,\beta,\gamma,P$ using rational intervals. One rational sample
+per complementary open interval suffices, since any strict
+violation persists on such an interval. All twelve intervals
+over the six pairs pass, five with $\beta<0$. For $02,13$ the
+unnormalized linear coefficient at $s=0$ is $-1023210444344$.
+Thus the edge sign for $01,23$ holds for arbitrary nonnegative
+weights on all four direct edges and both marks.
+
+There is also a certificate using only integer arithmetic.
+Homogenize $s=q/p$ and $t=j/i$, multiplying the difference
+by $p^2 i^2$. For each pair, keep the four tables obtained by
+skipping or forcing the two direct edges. These have four counts
+each, in the order $(n,A,B,u)$. In the example there are eleven
+distinct input records indexed by the empty set, the four single
+edges and the six pairs. The certificate splits the $(p,q)$ quadrant
+into $p\ge q$ and $q\ge p$. On each part substitute the smaller
+coordinate and the nonnegative difference. Either the homogenized
+$\beta$ or the homogenized $P$ has nonnegative coefficients in
+these variables. The two boundary quadratics are checked separately.
+The program \texttt{DirectPairCheck.py} compares all 44 integers
+with the inputs of \texttt{EightVertices.lean}, which proves the
+six assertions for all nonnegative integer $p,q,i,j$. Density and
+continuity then suffice for nonnegative real activities.
+
+\section{The geometry of the zero-mark response}\label{sec:geometry}
+\subsection{Composition and a spherical representation}
+\label{sec:response-composition}
+
+We use the setting of Section~\ref{sec:zero-inertia}, assuming
+$0<q<1$. Call $v,i$ the poles and set $x=(1-q)/q$.
+Condition on the poles being separate, and let $a_j,b_j$ be the
+probabilities that $j$ belongs to the tree of $v,i$, respectively.
+Let $u_j$ be the probability of attachment to the common pole tree
+conditional on the poles being together. Put
+\[
+ h=x(a+b-u),\qquad K=C/q^2,\qquad
+ c=K_{\cdot v},\qquad d=K_{\cdot i}.
+\]
+Thus $c,d$ in this subsection are rescaled by $q^{-2}$ relative to
+Section~\ref{sec:zero-inertia}. Write $P_0,P_1$ for the connection
+matrices conditional on separation and connection. Let $P_+$ be the
+matrix for a separated sample after identifying the poles. Then
+\begin{equation}\label{eq:composition-K}
+ K=(1+x)P_+-P_0-xP_1,\qquad c=b+h,\qquad d=a+h .
+\end{equation}
+Indeed the response is $q(P_+-qP_0-(1-q)P_1)$, and the columns
+of $P_+$ at both poles are $a+b$.
+
+Define the matrices on all vertices
+\[
+ J=cd^{\mathsf T}+dc^{\mathsf T}-K,\qquad
+ R=J-2(1+1/x)hh^{\mathsf T}.
+\]
+Both have zero rows and columns at the poles. On the remaining
+vertices $J=H/q^4$ with $H$ from~\eqref{eq:zero-schur}.
+We have the identity
+\begin{equation}\label{eq:composition-R}
+ R=S_{vi}(G)/q .
+\end{equation}
+For a test vector $z$ use the notation of~\eqref{eq:poleform}
+with $L=a^{\mathsf T}z$, $R_0=b^{\mathsf T}z$, $g=u^{\mathsf T}z$,
+$\delta=g-L-R_0$ and $J_0$ twice the covariance in the separated
+law. Then $h^{\mathsf T}z=-x\delta$ and
+\[
+ K[z]=(1+x)(V_0+(L+R_0)^2+J_0)
+            -(V_0+L^2+R_0^2)-x(V_1+g^2).
+\]
+Consequently $R[z]=x(V_1-V_0-\delta^2)-(1+x)J_0$, as asserted.
+
+\begin{theorem}\label{thm:response-composition}
+Let $A,B$ be two networks with pole odds $x,y>0$, respectively.
+In parallel composition they share just their two poles, identified
+in order. In series composition they have just one vertex $o$ in
+common, and their poles are ordered as $(v,o)$ and $(i,o)$.
+The resulting network has poles $(v,i)$ in either case.
+In the following formulas omit the original pole coordinates
+in the matrices of the two pieces and the outer pole coordinates
+in the result.
+\begin{enumerate}
+\item In parallel the new odds are $x+y$ and
+\begin{equation}\label{eq:composition-parallel}
+ R_{A\parallel B}=
+ \begin{pmatrix}R_A&0\\0&R_B\end{pmatrix}
+ +\frac{2xy}{x+y}
+ \binom{h_A/x}{-h_B/y}
+ \binom{h_A/x}{-h_B/y}^{\mathsf T}.
+\end{equation}
+\item In series put $s=1+x+y$. The new odds are $xy/s$ and
+\begin{equation}\label{eq:composition-series}
+ R_{A\,{\rm series}\,B}
+   =\operatorname{diag}\left(\frac{y(1+y)}{s^2}R_A,\,
+                    \frac{x(1+x)}{s^2}R_B,\,0_o\right).
+\end{equation}
+\end{enumerate}
+In particular both operations preserve positive semidefiniteness
+of $R$. They also preserve the weaker property that every principal
+submatrix of $R$ of order at most two is positive semidefinite.
+\end{theorem}
+\begin{proof}
+In parallel both pieces are separated in the separated law.
+In the together law exactly one is connected, with probabilities
+$x/(x+y),y/(x+y)$, independently of the conditional samples.
+Equation~\eqref{eq:composition-K} shows that $a,b,h,c,d$ and the
+diagonal blocks of $K$ restrict to the data of each piece.
+For $j$ in $A$ and $k$ in $B$, the cross entry is
+\[
+ K_{jk}=a_j b_k+b_j a_k+h_j(a_k+b_k)+(a_j+b_j)h_k .
+\]
+Indeed $P_+-P_0$ gives the first two terms and $(x+y)(P_+-P_1)$
+gives the other two. Thus $J_{jk}=2h_jh_k$, proving
+\eqref{eq:composition-parallel}.
+
+In series put $\alpha=x/s$, $\beta=y/s$, $\gamma=1/s$ and
+$\kappa=\beta(1-\alpha)$, $\lambda=\alpha(1-\beta)$.
+The separated law is a mixture of the states $00,10,01$ with
+probabilities $\gamma,\alpha,\beta$, where a one indicates a
+connected piece. The together law is state $11$. On the $A$ side,
+including $o$, the new vectors are
+\begin{align*}
+ a'&=(1-\alpha)a+\alpha u,& b'&=\beta b,& u'&=u,\\
+ h'&=\beta(h-\alpha c),&
+ c'&=\kappa c,& d'&=d+\lambda c-2(1-\beta)h .
+\end{align*}
+Unprimed letters denote data in $A$. The formulas on the $B$ side
+exchange $\alpha,\beta$, $\kappa,\lambda$ and the two outer poles.
+The $A$ block of $K'$ is $\kappa K_A$. Indeed the restriction of
+$P'_0$ is $(1-\alpha)P_0+\alpha P_1$, and that of $P'_+$ is
+$\gamma P_0+\alpha P_1+\beta P_+$. Apply~\eqref{eq:composition-K}.
+Substituting the three primed vectors in $R'$ gives
+$\kappa R_A$, and similarly the other block is $\lambda R_B$.
+This includes a zero row and column at $o$.
+
+For the mixed entry write $a,b,u$ for the data of a vertex in $A$
+and $\bar a,\bar b,\bar u$ for one in $B$, both in the indicated
+local pole orders. Conditional independence gives
+\begin{align*}
+ (P'_0)_{jk}&=\gamma b\bar b+\alpha u\bar b+\beta b\bar u,\\
+ (P'_+)_{jk}&=\gamma(a\bar a+b\bar b)
+                  +\alpha u(\bar a+\bar b)+\beta(a+b)\bar u,\\
+ (P'_1)_{jk}&=u\bar u.
+\end{align*}
+For example, in state $00$ identification joins the two outer
+trees but leaves the tree of $o$ separate. Using
+$h=x(a+b-u)$ and $\bar h=y(\bar a+\bar b-\bar u)$, expansion gives
+\[
+ K'_{jk}=c'_j d'_k+d'_j c'_k-2\left(1+\frac{s}{xy}\right)h'_j h'_k.
+\]
+This proves~\eqref{eq:composition-series}. The positivity
+statements now follow by restriction to the relevant coordinates.
+\end{proof}
+
+The formulas also give a converse to the strengthening from $J$
+to $R$ when the assertion ranges over all networks. Put a single
+edge of positive weight in series with $A$. At the new junction
+$h'_o=-\alpha\beta\ne0$. By~\eqref{eq:composition-series}, the
+Schur complement of the $o$ entry of $J'$ is exactly $\kappa R_A$.
+Thus universal positivity of $J$ implies universal positivity of $R$.
+The converse holds pointwise.
+
+\paragraph{Attachment at one vertex.}
+Attach any graph at a single vertex $w$ of a network, keeping
+the old poles. For a new vertex $j$ let $p_j$ be its probability
+of connection to $w$ inside the attached graph. The two forest
+samples are independent, also after conditioning on either pole
+state. Hence for each of $K,J,R$ the extended matrix is obtained
+by representing $j$ by $p_j\mathbf e_w$ in the old form.
+For the new-new entries of $K$ this uses $K_{ww}=0$, since the
+connection probability of two new vertices does not change.
+The formulas for $J,R$ follow from the same substitution for
+$a,b,u$. This preserves both positivity statements of the theorem.
+
+\paragraph{A sphere of responses.}
+Suppose $R\succeq0$, write $R_{jk}=\langle z_j,z_k\rangle$ and put
+$m_j=c_j+d_j$. The incident signs give $c_j,d_j\ge0$.
+When $m_j>0$ set
+\[
+ \xi_j=\frac{(c_j-d_j,\ 2\sqrt{1+1/x}\,h_j,\ \sqrt2\,z_j)}{m_j}.
+\]
+These are real unit vectors, with the two poles antipodal, and
+\begin{equation}\label{eq:composition-sphere}
+ K_{jk}=\frac{m_jm_k}{4}\|\xi_j-\xi_k\|^2.
+\end{equation}
+Both assertions follow by expanding $R$ and using $K_{jj}=0$.
+When $m_j=0$, the diagonal identity forces $h_j=0$ and $z_j=0$,
+so that $K$ has a zero row and any unit vector will do.
+Conversely, when all $m_j>0$, a realization with these first two coordinates
+gives a Gram matrix for $R$ by taking the remaining coordinates
+times $m_j/\sqrt2$.
+
+Thus the responses satisfy Ptolemy's inequality on \emph{every}
+four vertices, for example
+\[
+ \sqrt{K_{jk}K_{lm}}\le
+ \sqrt{K_{jl}K_{km}}+\sqrt{K_{jm}K_{kl}} .
+\]
+Indeed the vertex factors in~\eqref{eq:composition-sphere} cancel.
+The Euclidean inequality follows by translating one point to zero
+and applying the triangle inequality after inversion
+$x\mapsto x/\|x\|^2$, with coincident points handled by continuity.
+Starting from edges, which have $R=0$, this gives a construction
+for two-terminal series-parallel networks, also allowing arbitrary
+graphs attached at single vertices.
+
+\paragraph{A four-vertex piece.}
+The construction also admits a Wheatstone bridge with its
+two nonadjacent vertices as poles. In the notation of the
+order-four example in Section~\ref{sec:zero-inertia}, add the
+edge $23$ with activity $z$. Put $X=1+p+r$, $Y=1+q'+s$.
+The masses for separation and connection of $0,1$ are
+\[
+ A=XY+z(X+Y-1),\qquad
+ B=prY+q'sX+z(p+q')(r+s).
+\]
+Assume $B>0$. On vertices $2,3$ the strengthened form is
+\[
+ R=\frac{2}{A^2B}
+ \begin{pmatrix}
+ q's E&-pq'rs A\\
+ -pq'rs A&pr F
+ \end{pmatrix},
+\]
+where
+\[
+ \begin{aligned}
+ E&=prY(Y+z)+z\big(ps(1+s)+q'r(1+q')\big),\\
+ F&=q'sX(X+z)+z\big(q'r(1+r)+ps(1+p)\big).
+ \end{aligned}
+\]
+To compute the entries let $U,V,W$ be the unnormalized
+connection matrices in the separated law, the connected law,
+and the separated law after identifying the poles, respectively.
+Their masses are $A,B,A$. Thus
+\[
+ A^2K=(A+B)W-A(U+V),\qquad
+ A^2h=B W_{\cdot 0}-A V_{\cdot 0}.
+\]
+The script \texttt{CompositionCheck.py} enumerates the fourteen
+separated and ten connected forests and verifies the displayed
+entries, as well as the polynomial identity
+\[
+ EF-pq'rs A^2=zB\big((ps-q'r)^2+ps(1+p+s)+q'r(1+q'+r)\big).
+\]
+Consequently
+\[
+ \det R=\frac{4pq'rs z}{A^4 B}
+       \big((ps-q'r)^2+ps(1+p+s)+q'r(1+q'+r)\big)\ge0 .
+\]
+This yields $R\succeq0$, with positive definiteness on the two
+interior coordinates when all five weights are positive. A
+positive edge directly joining the poles can also be added by
+parallel composition.
+
+\begin{corollary}\label{cor:composition-strict}
+Build a network from edges and Wheatstone bridges by series and
+parallel compositions with all weights positive. Then $K_{jk}>0$
+for every pair of distinct vertices. In particular, the edge
+inequality is strict for positive probes $vi,jk$.
+\end{corollary}
+\begin{proof}
+At every vertex $h_j\le0$. Indeed for the three-terminal masses
+$1,X,Y,H,T$ of Section~\ref{sec:substitution} we have
+$h_j=-(XY+\epsilon)/(1+X+Y)^2\le0$ by~\eqref{three}.
+The pole entries of $h$ vanish.
+
+The assertion holds for one edge. On the Wheatstone bridge, the
+positive diagonal of $R$ forces $c_j,d_j>0$ on the interior.
+The two interior points of the sphere are distinct since their
+$R$-vectors are linearly independent. Induct on the compositions.
+For vertices in one piece the response is unchanged or multiplied
+by a positive factor. In parallel the mixed entry for two interior
+vertices is
+\[
+ K_{jk}=c_jd_k+d_jc_k-2h_jh_k>0,
+\]
+since $c_jd_j,c_kd_k$ are positive by induction and the diagonal
+of $R$ gives $h_j^2<c_jd_j$ and $h_k^2<c_kd_k$.
+In series the formulas in the proof of
+Theorem~\ref{thm:response-composition} give positive coordinates
+$c',d'$ at interior vertices. For $j$ inside $A$ and $k$ inside $B$,
+\[
+ \frac{c'_j}{d'_j}
+ =\frac{\kappa c_j}{d_j+\lambda c_j-2(1-\beta)h_j}
+ <\frac{\kappa}{\lambda}<\frac{c'_k}{d'_k}.
+\]
+The middle ratio is the one at the junction. Thus the first
+spherical coordinates separate these vertices. The pole entries
+follow from the same formulas and $K_{vi}=1$.
+\end{proof}
+
+The rank can also be read from the construction. Write
+$\epsilon_G=\operatorname{rank}J_G-\operatorname{rank}R_G$.
+It is one if $h_G$ lies outside the range of $R_G$ and zero
+otherwise. In series the ranks of $R$ add and $\epsilon_G=1$
+by the junction entry. In parallel the ranks of $J$ add and
+$\epsilon_G=\epsilon_A\epsilon_B$. Indeed the two added vectors
+in $J_G$ span the separate copies of $h_A,h_B$ by
+\eqref{eq:composition-parallel}. The first added vector increases
+the rank of the direct sum of the two $R$ matrices precisely when
+at least one of $\epsilon_A,\epsilon_B$ is one. This gives the
+formula. Starting with edges and positive Wheatstone bridges,
+all these ranks are independent of the positive weights.
+
+\paragraph{Deleting one pole.}
+The identity~\eqref{eq:composition-R} gives another representation,
+allowing a larger class for the positivity assertion.
+Delete $v$ in the graph before insertion of $vi$ and put
+$r_j=w_{vj}$ on the remaining graph, including any background
+parallel copy of the tested edge in $r_i$.
+Suppose its blocks exclude $K_4$ and $S_3$ as minors.
+Then $R\succeq0$. Indeed $F_{vi}$ restricted to the remaining
+vertices is $D_i/q$ by Section~\ref{sec:substitution}.
+Theorems~\ref{thm:phaseclass} and~\ref{thm:ladder} give
+$D_i\succeq0$. Taking the Schur complement at $i$ and using
+\eqref{eq:composition-R} proves the claim.
+
+When the remaining graph has a block resolvent
+\eqref{eq:cliff-resolvent}, let $E_j$ insert block $j$ and write
+$U,G$ for the unmarked and marked inverses. Define
+\[
+ Y_j=(U-G)^{1/2} E_jG_{ji}.
+\]
+Under the normalized trace inner product, $D_i/2$ is the Gram
+matrix of the $Y_j$ by the differentiation in
+Section~\ref{sec:clifford}. Thus $R$ is $2/q^2$ times their
+Gram matrix after projection perpendicular to $Y_i$,
+whose squared norm is $q^2(1-q)>0$.
+
+For example, suppose the component of $i$ after deleting $v$ is
+a tree and $k$ of its vertices are joined to $v$ by positive edges.
+Assume $0<q<1$, keeping only positive background edges. Then
+\[
+ \operatorname{rank} R=k-1 .
+\]
+Indeed the other components contribute only zero vectors. On the
+tree take scalar inverses from Section~\ref{sec:forestpin}.
+Each $G_{ji}$ is positive by the path formula. Consequently the
+rank before projection equals that of
+$U-G=U\operatorname{diag}(r)G$, namely $k$. For a unicyclic
+component the same argument using the complex matrices of
+Section~\ref{sec:cycle} gives $\operatorname{rank} R\le2k-1$
+by taking real parts of the complex inner products.
+
+There is also a conclusion for principal minors if deleting
+\emph{both} poles leaves a cactus. In the proof of
+Theorem~\ref{thm:cactus} the second vector may be supported on the
+root $i$ together with any two other vertices $j,k$. Indeed after
+deleting the root this leaves support at most two before the
+addition of a multiple of the mark vector.
+Hence $D_i$ is positive semidefinite on $\{i,j,k\}$.
+Taking the Schur complement at $i$ gives positive semidefiniteness
+of $R$ on $\{j,k\}$.
+
+\subsection{An orthogonal projection at zero marks}\label{sec:zero-phase}
+
+We give Gram representations for the stronger test.
+Here $C$ is the unscaled connection derivative, $K=C/q^2$,
+$J=H/q^4$ for the matrix in~\eqref{eq:zero-schur}, and
+$x=(1-q)/q$. With $a_j,b_j$ the conditional probabilities of
+attachment to $v,i$ on separation and $u_j$ the attachment
+probability on connection, put
+\[
+ h_j=x(a_j+b_j-u_j),\qquad R=J-2(1+1/x)hh^{\mathsf T}.
+\]
+When $x=0$ the two components are disjoint and $H=0$ by
+independence. We take $R=0$ in that case.
+
+\begin{theorem}\label{thm:zero-phase}
+The stronger test $R\succeq0$ holds if the block of the tested
+edge $vi$, with that edge retained, excludes $K_4$ and $S_3$
+as minors. It also holds if deleting the tested edge leaves a
+cactus. In the cactus case $R$ is a sum of rank-one matrices
+with disjoint supports, at most one for each cycle block on the
+route between $v$ and $i$.
+\end{theorem}
+
+\begin{proof}
+Assume $x>0$ and put $\eta=\sqrt{1-q}$. We use the normalized
+real matrix inner product $\langle L,M\rangle=
+\tau(L^{\mathsf T}M)$ with $\tau=d^{-1}\operatorname{tr}$.
+A block is called a scaled isometry if its transpose times itself
+is scalar. This includes zero blocks.
+
+\paragraph{The two-layer construction.}
+First consider the two situations before taking minors in
+Sections~\ref{sec:rung} and~\ref{sec:rail}. The unmarked inverse $U$
+has $U_{jj}=I_d$ and
+$\|U_{jk}\|^2=\PP_0(j\leftrightarrow k)$ by
+\eqref{eq:cliff-resolvent}. At zero marks the two choices of
+reference vector in the cut construction both use unmarked entries.
+We can therefore take
+\[
+ U_{vi}=\eta I_d,\qquad A_{vi}=Q,\qquad A_{iv}=-Q,
+ \qquad Q^{\mathsf T}=-Q,\quad Q^2=-I_d,
+\]
+with the remaining blocks of $A$ zero. For a single rung use the
+same change of basis, along the unmarked endpoint vector, as on
+one side of the cut. Set $B=UAU$. Equation~\eqref{eq:rail-derivative}
+at $G=U$ gives
+\[
+ C_{jk}=\|B_{jk}\|^2,\qquad B_{jj}=0,\qquad B_{vi}=qQ .
+\]
+The formula at zero marks follows by continuity or directly from
+the derivative identities, which have positive denominators there.
+In particular the diagonal assertion follows from $C_{jj}=0$.
+
+We check that $B_{jv},B_{ji}$ are scaled isometries.
+On a single product this holds even for every pair of indices.
+Indeed all marked inverse diagonal blocks are scalar by
+\eqref{eq:ladder-path}, so differentiation in one mark makes
+$U_{jk}U_{kj}$ scalar. This remains true throughout the rung
+variation $U(t)=U-tB+O(t^3)$, including a parallel variation
+at a present rung as in Section~\ref{sec:rail}. The coefficient
+of $t^2$ in $U(t)_{jk}U(t)_{kj}$ is $B_{jk}B_{kj}$.
+
+In the cut construction write $U_{vw}=aI_d$, $U_{wi}=bI_d$
+at the shared vertex $w$, so $ab=\eta$. For $j$ on the first
+side put $L=U_{jv}$, $M=U_{jw}$. Then
+\[
+ B_{jv}=b(aL-M)Q,\qquad B_{ji}=(L-ab^2 M)Q .
+\]
+Both $L,M$ and $L-aM$ are scaled isometries by the preceding
+argument applied locally to the rung $vw$. Since $a>0$, expanding
+the square of $L-aM$ shows that $L^{\mathsf T}M+M^{\mathsf T}L$
+is scalar. Thus every real linear combination is a scaled isometry.
+Exchanging the sides gives the assertion on the second side.
+
+\paragraph{The Gram matrix and the projection.}
+Define
+\[
+ P_j=B_{jv}/\sqrt q,\qquad D_j=B_{ji}Q^{\mathsf T}/\sqrt q,
+ \qquad W_j=P_j^{\mathsf T}D_j .
+\]
+Since $B$ has rank $2d$ and its endpoint block is invertible,
+its Schur complement is zero. Hence
+$B_{jk}=P_jD_k^{\mathsf T}+D_jP_k^{\mathsf T}$.
+Taking $j=k$ shows that $W_j$ is skew-symmetric, by multiplying
+on the left by $P_j^{\mathsf T}$ and on the right by $P_j$
+and using $P_j^{\mathsf T}P_j=\|P_j\|^2 I_d$.
+The assertion is immediate for $P_j=0$. Squaring the formula gives
+\[
+ C_{jk}=\|P_j\|^2\|D_k\|^2+\|P_k\|^2\|D_j\|^2
+                    -2\langle W_j,W_k\rangle ,
+ \qquad J_{jk}=2\langle W_j,W_k\rangle/q^2 .
+\]
+Here $C_{vj}=q\|P_j\|^2$ and $C_{ij}=q\|D_j\|^2$.
+
+For $L=U_{jv}$, $M=U_{ji}$ put $r=\|L\|^2$, $s=\|M\|^2$
+and $z=\langle L,M\rangle$. Then
+\[
+ B_{jv}=(\eta L-M)Q,\qquad B_{ji}=(L-\eta M)Q,\qquad
+ -q\langle Q,W_j\rangle=\eta(r+s)-(1+\eta^2)z .
+\]
+To relate this scalar to the forest law, forcing the edge makes
+the attachment probability $a_j+b_j$. Thus
+$C_{vj}=q(a_j+b_j-r)=\eta^2r+s-2\eta z$.
+Also $r+s=q(a_j+b_j)+2\eta^2 u_j$.
+Consequently $\eta^2 u_j=\eta z$ and
+$q h_j=-\eta\langle Q,W_j\rangle$.
+Since $1+1/x=1/\eta^2$, we have proved
+\begin{equation}\label{eq:zero-project}
+ R_{jk}=\frac{2}{q^2}
+ \left\langle W_j-\langle Q,W_j\rangle Q,
+              W_k-\langle Q,W_k\rangle Q\right\rangle.
+\end{equation}
+
+Deletion and contraction retaining the tested edge preserve the
+inequality. For contraction one restricts to representatives
+and takes the limit as the contracted weight tends to infinity,
+using the forest coefficients divided by that weight. Both
+conditional masses have positive denominators when $0<q<1$ in
+the limit. The remaining case $q=1$ was handled separately.
+This proves the first assertion on the tested block by the
+models of Sections~\ref{sec:rung} and~\ref{sec:rail}. Any
+additional parallel copies can be restored. Indeed increasing
+the background activity of $vi$ leaves $J,h$ unchanged and
+increases $x$, so it adds a positive semidefinite matrix to $R$.
+If initially $x=0$, the copies only join two components and
+$R$ remains zero. Attaching
+an arbitrary graph at a single vertex $w$ multiplies the response
+row from $w$ to the old vertices by $\PP(j\leftrightarrow w)$
+to give the row of each new vertex $j$ there. The derivatives
+between new vertices vanish, and the new $h_j$ is $h_w$ times
+the same factor, taking $h_v=h_i=0$. Thus $R$ is enlarged by
+congruence, with these multiples of the old coordinate at $w$
+or zero if $w$ is a tested endpoint.
+
+\paragraph{A cactus after deletion.}
+Let $U$ now denote the complex unmarked inverse of
+Section~\ref{sec:cycle}, with independent signs on the cycles.
+We claim
+\begin{equation}\label{eq:zero-wedge}
+ C_{jk}=\mathbb E\left|U_{jv}U_{ki}-U_{ji}U_{kv}\right|^2 .
+\end{equation}
+At zero marks $|U_{jk}|^2$ is independent of the signs by
+factorization along blocks. Hence $\Delta=0$ in
+\eqref{eq:cactuscorrection}. With $P=\operatorname{diag}(p)$,
+the degree-two part in $p$ of that identity, restoring
+$(Np)(Np)^{\mathsf T}$ as in the root elimination, gives
+\begin{align*}
+ (K_{pp^{\mathsf T}})_{jk}=\mathbb E\big[
+   &\operatorname{Re}(\overline U_{jk}(UPUPU)_{jk})
+   -|(UPU)_{jk}|^2\\
+   &+(UPU)_{jj}(UPU)_{kk}\big].
+\end{align*}
+Indeed here $G=U$, $\operatorname{Im}\operatorname{diag}(UPU)=0$,
+and $(UPU)_{jj}=(Np)_j$. The identity at fixed marks and
+independent $p$ follows by polynomial continuation in $p$
+and continuity in the marks. In the coefficient of $p_v p_i$
+the first term is $\partial_v\partial_i M_{jk}$ by
+\eqref{eq:cactusfirst}. It cancels that derivative in the
+edge formula following~\eqref{eq:rail-derivative}, since both
+unmarked endpoint diagonal entries equal one. The last two
+terms give exactly~\eqref{eq:zero-wedge}.
+
+Choose phases at the vertices so that $U_{vi}=\eta$ and set
+$L_j=U_{jv}$, $M_j=U_{ji}$. Every
+$\overline L_j M_j$ has constant real part over the sign choices,
+and its imaginary part is either zero or a constant times the
+sign of a single cycle on the route from $v$ to $i$. Indeed
+$\eta\overline L_j M_j=U_{vj}U_{ji}U_{iv}$ is a closed product.
+Factoring its three paths in the block tree, all blocks except
+possibly the median block give squared moduli. In the median block
+the two sign choices are conjugate. This also covers a cut vertex
+as median and vertices in other components.
+
+Put $p_j=(\eta L_j-M_j)/\sqrt q$ and
+$d_j=(L_j-\eta M_j)/\sqrt q$. Their moduli are independent of
+the signs, and $p_jd_k-d_jp_k=L_jM_k-M_jL_k$.
+By expanding the square in~\eqref{eq:zero-wedge}, $J$ is
+$2/q^2$ times the expected real Gram matrix of
+$\overline p_j d_j$. The same scalar calculation as above gives
+$\operatorname{Re}(\overline p_j d_j)=q h_j/\eta$, while
+$\operatorname{Im}(\overline p_j d_j)=
+\operatorname{Im}(\overline L_j M_j)$.
+Thus $R$ is $2/q^2$ times the second moment matrix of these
+imaginary parts. Independence of the fair signs proves the
+assertion on the disjoint supports.
+\end{proof}
+
+\section{A quadratic test after splitting a vertex}\label{sec:response-split}
+\subsection{A quadratic form after deleting both endpoints}
+\label{sec:split-laplacian}
+
+Return to the unscaled columns $c,d$ of Section~\ref{sec:zero-inertia}.
+There is no background copy of $vi$ in the following elimination.
+The matrix $H$ in~\eqref{eq:zero-schur} admits a formula using only
+the graph left after deleting $v,i$. In this section $T$ denotes
+both this graph and its vertex set. Write $p,l$ for the vectors
+of edge weights from $v,i$ to $T$. Put $m=p+l$ and $N=M_T(m)$.
+Use the mixed derivative notation $K_Y$ of~\eqref{eq:forestelim}
+on $T$. For a vector $z$ on $T$ and real $\lambda$ set
+\[
+ C_z^*=K_{zz\T}-(Nz)(Nz)\T,\qquad
+ B_m(z,\lambda)=
+ \tfrac12\partial_z^2N+2\lambda\partial_zN+\lambda^2N-C_z^* .
+\]
+Here $\partial_z$ varies the diagonal marks in direction $z$.
+When differentiating $u=p\T Nl$ we hold both $p,l$ fixed.
+We have $u\ge0$ and $q=1/(1+u)$.
+
+\begin{theorem}\label{thm:split-laplacian}
+For all $z,\lambda$,
+\begin{align}
+ \frac{H[z]}{2q^4}
+ &=p\T B_m(z,0)l+(\partial_z u)^2,\label{eq:split-H}\\
+ (B_m(z,\lambda)m)_j
+ &=\tfrac12 D_j[z-\lambda\mathbf e_j/N_{jj}].\label{eq:split-row}
+\end{align}
+Here $D_j=-2\partial_jN-\nabla^2N_{jj}$ is the matrix of
+Proposition~\ref{prop:pinned}, now on $T$.
+\end{theorem}
+\begin{proof}
+Delete $v$ only and use marks $(0,p)$ at $i,T$.
+Write $M$ for the optional-mark matrix on that graph. Set
+\[
+ W=\diag l+ll\T,\qquad a=Nl,\qquad b=\diag K_W,\qquad
+ L_W=\tfrac12\nabla^2\operatorname{tr}(WN)
+\]
+with $b$ a vector. Root elimination at $i$ gives
+\[
+ M_{ii}=q,\quad M_{T,i}=qa,\quad M_{T,T}=N+qK_W,\quad
+ q^{-1}=1+\sum_j l_j-\operatorname{tr}(WN)=1+p\T Nl .
+\]
+The first identity counts the forests separating $v,i$. The last
+uses $Nm=\mathbf1-\diag N$.
+
+Write $D_i^{\rm old}$ for the pinned matrix on this larger graph.
+Varying the mark at $i$ adds that mark to $q^{-1}$ and leaves
+$N,K_W$ unchanged. The gradient and Hessian of $q^{-1}$ in the
+other marks are $b,-2L_W$. Consequently
+\[
+ c=q^2 b,\quad
+ (D_i^{\rm old})_{T,T}
+  =2q^2(K_W-L_W-qbb\T),\quad
+ (D_i^{\rm old})_{T,i}=2q^2(a-qb).
+\]
+Use the connection derivative formula of
+Proposition~\ref{prop:pinned}. For $w=\mathbf1-\diag(M_{T,T})$
+it gives
+\[
+ C_{T,T}=wc\T+cw\T-(D_i^{\rm old})_{T,T},\qquad
+ d=(1-q)c+q^2w-2q^2(a-qb).
+\]
+Substitution in~\eqref{eq:zero-schur} yields
+\[
+ H/(2q^4)=K_W-L_W-aa\T+(b-a)(b-a)\T .
+\]
+Since $\sum l_j-\operatorname{tr}(WN)=(m-l)\T Nl$ as a function
+of $m$, differentiation gives
+\[
+ \nabla u=b-a,\qquad
+ \tfrac12\partial_z^2 u=-L_W[z]+l\T K_{\diag z}z .
+\]
+
+For the remaining cancellation we use
+\begin{equation}\label{eq:split-curvature}
+ C_z^*m=K_{\diag z}z-\diag K_{zz\T}.
+\end{equation}
+To see this, add a vertex with attachments $f$ to $T$ and use
+marks $m-f$ on $T$ and zero at the new vertex. Put
+$W_f=\diag f+ff\T$, $g=1+(m-f)\T Nf$. The row identity for the
+enlarged graph and the block formula above give
+\[
+ K_{W_f}(m-f)+\diag K_{W_f}=gNf.
+\]
+For positive $m$ this holds on a box with nonempty interior.
+Compare the terms of degree two in $f$, then set $f=z$ and use
+continuity for zero marks. This proves~\eqref{eq:split-curvature}.
+Also $l\T C_z^* l=C_l^*[z]$ by symmetry of mixed derivatives.
+Using $p=m-l$ gives
+\begin{equation}\label{eq:split-centered}
+ p\T B_m(z,0)l=(K_W-L_W-aa\T)[z],
+\end{equation}
+hence~\eqref{eq:split-H}.
+
+For~\eqref{eq:split-row} differentiate $Nm=\mathbf1-\diag N$
+twice in direction $z$ and subtract~\eqref{eq:split-curvature}.
+This gives $(B_m(z,0)m)_j=K_{\mathbf e_j\mathbf e_j\T}[z]
+-\tfrac12\partial_z^2N_{jj}$.
+The linear term follows by one differentiation of the row identity
+and the relation
+$D_j\mathbf e_j=2N_{jj}(N_{\cdot j}-\diag K_{\mathbf e_j\mathbf e_j\T})$.
+Finally $(D_j)_{jj}=2N_{jj}^2(1-N_{jj})$, proving the quadratic term.
+\end{proof}
+
+For a symmetric matrix $B$ and positive $m$, define
+\[
+ \mathcal L_m^{\rm lap}(B)=\diag\big((Bm)_j/m_j\big)-B .
+\]
+Conjugation by $\diag m$ gives the Laplacian with possibly signed
+weights $m_jm_k B_{jk}$. For $B=B_m(z,\lambda)$,
+\begin{equation}\label{eq:split-sum}
+ p\T Bl=\mathcal L_m^{\rm lap}(B)[p]+
+ \sum_j \frac{p_j l_j}{2m_j}
+        D_j[z-\lambda\mathbf e_j/N_{jj}] .
+\end{equation}
+This follows by expanding the right side with~\eqref{eq:split-row}.
+
+\begin{corollary}\label{cor:split-laplacian}
+Suppose
+\begin{equation}\label{eq:split-hyp}
+ \mathcal L_m^{\rm lap}(B_m(z,\lambda))\succeq0
+\end{equation}
+for every finite graph, positive $m$, real vector $z$ and real
+$\lambda$. Then $D_j\succeq0$ on every marked graph, hence the
+weighted conjecture holds. Moreover for $u>0$,
+\[
+ H[z]\ge 2q^4(1+1/u)(\partial_z u)^2 .
+\]
+\end{corollary}
+\begin{proof}
+Induct on the number of vertices to show $D_j\succeq0$. For one
+vertex this is its diagonal formula. In the induction step use
+the notation $D_i^{\rm old}$ of the theorem, with $i$ the tested
+vertex and $p$ the other marks. We may first set the mark at $i$
+to zero. Indeed, increasing it by $t$ transforms $D_i^{\rm old}$
+into $d_0^2(D_i^{\rm old}+2td_0kk\T)$, where
+$d_0=1/(1+tq)$ and $k=-\partial_i\diag M$, by
+\eqref{eq:markshiftlocal}.
+
+On the smaller graph $T$, induction and~\eqref{eq:split-sum}
+give $p\T B_m(z,\lambda)l\ge0$, first for positive $m$, then by
+continuity. On a vector $(y,z)$ use
+$\lambda=-q(y+b\T z)$. The blocks of $D_i^{\rm old}$ give
+\[
+ \frac{D_i^{\rm old}[(y,z)]}{2q^2}
+ = p\T B_m(z,\lambda)l+
+       \big(y+a\T z-q(y+b\T z)\big)^2 .
+\]
+Indeed expand the square, use~\eqref{eq:split-centered} and
+$\partial_z u=(b-a)\T z$, and cancel with $q(1+u)=1$.
+This proves the induction step even for $u=0$.
+For $u>0$, minimizing
+\[
+ p\T B_m(z,\lambda)l=
+ p\T B_m(z,0)l+2\lambda\partial_z u+\lambda^2u
+\]
+gives $p\T B_m(z,0)l\ge(\partial_z u)^2/u$.
+The bound on $H$ follows from~\eqref{eq:split-H}.
+\end{proof}
+
+Condition~\eqref{eq:split-hyp} remains to be established. It removes
+the split $p,l$ from the hypothesis but retains a matrix inequality
+for all marks and real parameters.
+
+\paragraph{A skew square for the signed Laplacian.}
+The entries of $B$ need not be nonnegative, even on a path.
+For the three-vertex unit path in its natural order take
+$m=(1,1,1)\T$, $z=(-1,-1,1)\T$, $\lambda=0$. Direct summation
+gives $B_{23}=-5/1536$ with indices starting at one.
+The program \texttt{SplitLaplacianCheck.py} verifies this example and
+the derivative identities on four graphs using rational arithmetic.
+
+\begin{proposition}\label{prop:split-skew}
+For a forest $T$, condition~\eqref{eq:split-hyp} holds for all
+$z,\lambda$. For a cactus $T$ it holds at $\lambda=0$ whenever
+$z$ is supported on at most two vertices. On a cactus,
+$\mathcal L_m^{\rm lap}(B_m(z,\lambda))[p]\ge0$ also holds for
+all $z,\lambda$ when $p$ is supported on at most two vertices.
+\end{proposition}
+\begin{proof}
+Use the cycle matrices $U,G$ of Section~\ref{sec:cycle} for each
+choice of signs. For a forest use $U=\alpha$ from
+Section~\ref{sec:forestpin}. Put
+\[
+ R=\diag m,\quad A=R^{1/2}UR^{1/2},\quad
+ F=R^{1/2}GR^{1/2}=A(I+A)^{-1},
+\]
+\[
+ X=\diag(p_j/m_j),\quad Z=\diag(z_j/m_j).
+\]
+In particular $F+AF=A$. Define
+\[
+ V=FZ-\lambda I,\qquad
+ W=(I+A)^{1/2}X V(AF)^{1/2},\qquad
+ J=(W-W^*)/(2\mathrm i).
+\]
+For each sign choice, its contribution to the Laplacian form is
+\begin{equation}\label{eq:split-skew}
+ \tfrac12\|W-W^*\|_F^2-
+   (\operatorname{Im}\operatorname{tr}W)^2
+ =2\operatorname{tr}(J^2)-(\operatorname{tr}J)^2 .
+\end{equation}
+The average is a lower bound for the full form, with equality
+for a forest or a single cycle block.
+
+Here are details of the calculation. Write $B_\epsilon$ for the
+contribution to $B$ obtained by using $N_\epsilon$ in
+\eqref{eq:cactusfirst} and the corresponding single-sign term of
+\eqref{eq:cactuscorrection} in $C_z^*$. In that correction use $z$
+as the vector of the rank-one direction, allowed by polynomial
+identity. Subtract the diagonal direction $K_{\diag z}$ to get
+$C_z^*$ from $R_*$. Thus by~\eqref{eq:cycleminor}, for a test
+vector $p$ the term from $C_z^*$ is
+\[
+ \operatorname{tr}(AXFZAZFX)
+ -\operatorname{Re}\operatorname{tr}((XFZA)^2)
+ -(\operatorname{Im}\operatorname{tr}(XFZA))^2 .
+\]
+For a forest this is~\eqref{eq:forestskew} with its diagonal
+direction removed. Differentiating the resolvent in the first
+three terms of $B$ gives
+$\operatorname{tr}(AX(FZFZF-2\lambda FZF+\lambda^2F)X)$.
+Consequently, putting $L=-FZAFZF-2\lambda FZF+\lambda^2F$,
+\[
+ B_\epsilon[p]=\operatorname{tr}(AXLX)
+ +\operatorname{Re}\operatorname{tr}((XFZA)^2)
+ +(\operatorname{Im}\operatorname{tr}(XFZA))^2.
+\]
+Polarize at the arguments $X^2,I$ to obtain the diagonal term of
+the Laplacian. The last square contributes zero because
+$\operatorname{tr}(FZA)$ is real. In the first two terms use
+$LA+FZAFZA=FZAFZF-2\lambda FZAF+\lambda^2FA$.
+Taking real parts gives $\operatorname{tr}(X^2 VAFV^*)$.
+Expanding $F+AF=A$ also gives
+\[
+ B_\epsilon[p]=-\operatorname{tr}(XAX VAFV^*)
+ +\operatorname{Re}\operatorname{tr}((XVA)^2)
+ +(\operatorname{Im}\operatorname{tr}(XVA))^2 .
+\]
+Subtracting now proves~\eqref{eq:split-skew}, since
+$(AF)^{1/2}(I+A)^{1/2}=A$.
+
+The correction to $C_z^*$ in~\eqref{eq:cactuscorrection} is
+positive semidefinite by the proof there. It annihilates $m$,
+since each $N_\epsilon m=\mathbf1-\diag N_\epsilon$ by
+$GRU=U-G$, and the diagonal is independent of the signs.
+Thus it contributes a nonnegative term to the Laplacian.
+
+In the real case $\operatorname{tr}J=0$. Otherwise it suffices
+that $W$ have rank at most two. Indeed $J$ vanishes as a form
+on $\ker W$, so it has at most two eigenvalues of each strict
+sign. The trace bound follows as in~\eqref{eq:cycletrace}.
+This rank condition holds when $X$ has rank at most two, or
+when $\lambda=0$ and $Z$ has rank at most two.
+\end{proof}
+
+\subsection{Moving a direct edge between the two poles}
+\label{sec:cross-direction}
+
+Use the notation of Theorem~\ref{thm:split-laplacian}. The split
+$p+l=m$ can be varied while keeping the smaller graph and its
+matrix $N$ fixed. For the test of order two this removes at least
+one of the four possible edges from the poles to the two tested
+vertices.
+
+\begin{lemma}\label{lem:cross-direction}
+Put $B=B_m(z,\lambda)$. For every real $z,\lambda$,
+\begin{equation}\label{eq:cross-row}
+ B_{jj}+(Bm)_j=\big((Nz)_j-\lambda\big)^2.
+\end{equation}
+Moreover $B[z]\ge0$ for arbitrary support.
+\end{lemma}
+\begin{proof}
+For $\lambda=0$, add the diagonal entry of $B$ to
+\eqref{eq:split-row}. The two second derivatives cancel, as do
+the two mixed derivatives since
+$(K_{zz^{\mathsf T}})_{jj}=K_{\mathbf e_j\mathbf e_j^{\mathsf T}}[z]$.
+The other coefficients follow by using $Nm+\diag N=\mathbf1$
+and differentiating this identity once.
+
+For the second assertion take $m>0$ and $z\ne0$. Let $P(x,t)$ be
+the full matrix forest polynomial on $T$ evaluated at
+$\diag x+tzz^{\mathsf T}$. It is real stable by the matrix
+stability theorem of~\cite{IK}, since strictly positive imaginary
+parts give a positive definite imaginary part of the matrix.
+Each variable acts through a rank-one direction, so the polynomial
+is multiaffine. Its coefficients are nonnegative by Cauchy--Binet
+on each forest determinant, whose directions are outer products.
+Consequently
+\[
+ \widetilde P(x,t,s)=s^n P(x/s,t/s),\qquad n=|T|,
+\]
+is real stable. Indeed normalize by $P(\mathbf1,1)$ to obtain the
+generating polynomial of a probability measure, apply
+\cite[Theorem~4.2]{BBL} and set all the new symmetrizing variables
+equal to $s$. Divide by the extra power of $s$, using that the
+degree is $n$ by the empty forest.
+
+Consider $Q(s,t)=\widetilde P(sm+z,t,s)$. This is stable since
+each coordinate of $sm+z$ has positive imaginary part when $s$
+does. The polynomial $Q(s,0)$ is real-rooted by specialization
+and has leading coefficient $P(m,0)>0$. For $\operatorname{Im}s>0$
+the quotient
+\[
+ f(s)=\frac{\partial_t Q(s,0)}{Q(s,0)}
+     =\frac1s\, z^{\mathsf T}M_T(m+z/s)z
+\]
+has nonpositive imaginary part. Otherwise $-1/f(s)$ would be
+a zero of $Q(s,\cdot)$ in the upper half-plane by affinity.
+This real rational function vanishes at infinity. Its poles are
+real and simple with positive residues. Indeed a leading pole term
+of order at least two would take both signs of its imaginary part
+on a small upper semicircle, and a negative residue at a simple
+pole gives the wrong sign directly above it. Partial fractions give
+\[
+ f(s)=\sum_\nu\frac{a_\nu}{s+\mu_\nu},\qquad
+ F(t):=z^{\mathsf T}M_T(m+tz)z
+       =\sum_\nu\frac{a_\nu}{1+\mu_\nu t},\qquad
+ a_\nu>0,\quad \mu_\nu\in\mathbb R .
+\]
+Since $C_z^*[z]=0$ by rank-one affinity,
+\[
+ B[z]=F''(0)/2+2\lambda F'(0)+\lambda^2 F(0)
+      =\sum_\nu a_\nu(\lambda-\mu_\nu)^2\ge0 .
+\]
+Continuity allows zero marks. The case $z=0$ is immediate.
+\end{proof}
+
+\paragraph{A direct square for two coordinates.}
+For the order-two test one may also verify this step without
+homogenization. Take $z\ne0$ supported on $j,k$.
+Write $x=z_j$, $y=z_k$, $a=N_{jj}$, $b=N_{kk}$, $c=N_{jk}$ and
+$w=-\partial_j N_{kk}$. Then
+\[
+ 0\le ab-w,\qquad w\ge c^2.
+\]
+Indeed $ab-w$ is the mixed mark derivative of the partition
+function divided by its value, and the second inequality is
+$C_{\mathbf e_j}^*\succeq0$ from Proposition~\ref{prop:response-criterion}.
+
+Write $F(t)=z^{\mathsf T}M_T(m+tz)z$ with $M_T$ the optional-mark
+matrix. Multiaffinity in the two marks gives
+\[
+ F(t)=\frac{n+Lt}{1+At+Dt^2},\qquad
+ n=ax^2+2cxy+by^2,\quad A=ax+by,
+\]
+\[
+ D=(ab-w)xy,\quad L=D(x+y).
+\]
+In the numerator, after clearing the partition function the
+mixed entry is independent of both marks since its distinguished
+tree contains both vertices. The diagonal entries come from
+differentiating the partition function in the two marks.
+The empty forest gives $n>0$. Expansion yields
+\begin{align*}
+ n F''(0)/2-F'(0)^2
+ &=nAL-n^2 D-L^2\\
+ &=(ab-w)x^2y^2\left(
+ ((a-c)x-(b-c)y)^2+(w-c^2)(x+y)^2\right)\ge0 .
+\end{align*}
+By rank-one affinity $C_z^*[z]=0$. Therefore
+$nB[z]=n F''(0)/2-F'(0)^2+(F'(0)+\lambda n)^2\ge0$.
+
+\begin{theorem}\label{thm:cross-direction}
+Fix $T$, $m>0$, a real vector $z$ and $\lambda\in\mathbb R$. If $p^{\mathsf T}B_m(z,\lambda)l<0$ for
+some nonnegative split $p+l=m$, there is a negative split with
+all of the following properties.
+\begin{enumerate}
+\item Some fraction $p_j/m_j$ equals zero and some fraction
+equals one.
+\item At least one vertex in the support of $z$ has fraction
+zero or one.
+\item The restriction of $B_m(z,\lambda)$ to the coordinates
+with strictly intermediate fractions is negative definite if
+there are any such coordinates.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Put $B=B_m(z,\lambda)$ and $G(p)=p^{\mathsf T}B(m-p)$.
+For $z=0$ the matrix is $\lambda^2N$, which is entrywise
+nonnegative. On a single vertex~\eqref{eq:cross-row} gives the
+sign directly. Thus assume $z\ne0$ and at least two vertices.
+
+If $(Bm)_j<0$ for some $j$, then $B_{jj}>0$ by
+\eqref{eq:cross-row}. Consequently
+$G(m_j\mathbf e_j)=m_j(Bm)_j-m_j^2 B_{jj}<0$, giving all three
+properties. For the remaining case suppose $Bm\ge0$ entrywise.
+By symmetry $G(p)=G(m-p)$ and
+\[
+ G(\tau p)=\tau^2G(p)+\tau(1-\tau)p^{\mathsf T}Bm.
+\]
+Increase $\tau$ from one until a fraction reaches one.
+Negativity persists. Apply the same operation to the complementary
+split. This preserves the attained extreme and gives the other one.
+
+Among negative splits attaining both extremes maximize the number
+of fractions equal to zero or one. If a nonzero $w$ supported
+on the intermediate coordinates had $B[w]\ge0$, then
+$G(p+tw)$ would be concave in $t$. At one endpoint of the bounded
+feasible interval its value would be no larger than at zero,
+with a further fraction at an extreme. This contradiction gives
+the third property. Lemma~\ref{lem:cross-direction} applied to
+$w=z$ gives the second.
+\end{proof}
+
+In particular it suffices for the weighted conjecture to establish
+$p^{\mathsf T}B_m(z,0)l\ge0$ for these restricted splits with $z$ supported on at most two vertices.
+Indeed the theorem removes the split restrictions, and
+\eqref{eq:split-H} adds a square to give all principal tests
+of order two in Proposition~\ref{prop:zero-inertia}. Zero total
+marks follow by continuity. For $z$ supported on $j,k$ the second
+property says that at least one of $vj,ij,vk,ik$ is absent.
+This reduction uses the stronger centered inequality and does
+not assert concavity of the determinant itself.
+
+There is also an equivalence for the stronger pinned matrix.
+Nonnegativity on the restricted splits for all $z,\lambda$ is
+equivalent to $D_i\succeq0$ for every marked graph and every $i$.
+Indeed the theorem first gives all splits. The reconstruction square
+in Corollary~\ref{cor:split-laplacian} then gives the pinned
+inequality. Conversely positive semidefiniteness of that
+pinned matrix at zero mark on $i$ gives the bound $p\T B_m(z,0)l\ge(\partial_z u)^2/u$
+for $u>0$ by taking the Schur complement at $i$ and hence nonnegativity for every $\lambda$ by completing
+the square. When $u=0$ the diagonal entry at $i$ is zero, so
+the entire corresponding column vanishes. This forces
+$\partial_z u=0$, and the remaining block gives the claim.
+
+\subsection{Splitting a vertex in a common proportion}
+\label{sec:proportional-response}
+
+The row identity~\eqref{eq:split-row} gives an inductive rule
+for the strengthened response matrix. The smaller graphs require
+tests only at the vertex that is split and its neighbours.
+
+\begin{theorem}\label{thm:split-vertex-response}
+Let $G_0$ have a vertex $w$ with nonempty neighbourhood $I$ of
+positive-weight neighbours. Suppose $R$ of
+Section~\ref{sec:response-composition} is positive semidefinite
+for $(G_0,w,j)$ for each $j\in I$. Split $w$ into $v,i$ by
+distributing every incident weight in the same proportions
+$\alpha,1-\alpha$, where $0<\alpha<1$. Then $R$ is positive
+semidefinite for the new poles $v,i$. An arbitrary nonnegative
+weight may be added between them.
+
+If two distinct tests in the hypothesis are positive definite
+after omitting their poles, then the conclusion is also positive
+definite after omitting the new poles.
+\end{theorem}
+\begin{proof}
+First omit the direct edge. Let $T=G_0-w$, let $m_j$ be the
+original weights from $w$ into $T$ and put $p=\alpha m$,
+$l=(1-\alpha)m$. Use the notation of
+Theorem~\ref{thm:split-laplacian}. Here $u=p^{\mathsf T}Nl>0$
+is the new pole odds, and $h$ of~\eqref{eq:composition-K} equals
+$\nabla u$, varying only the marks of $N$ and holding $p,l$ fixed.
+Indeed the vector $b$ in~\eqref{eq:composition-K} is $Nl$ by
+conditioning on the separated forest. Each tree in $T$ takes
+at most one attachment, and on the tree of $j$ the conditional
+chance of attaching to $i$ is its total $l$-weight divided by
+one plus its total $m$-weight. The rescaled response column at
+$v$ is $Nl+\nabla u$ by the computation of~\eqref{eq:split-H},
+proving the identification. Thus~\eqref{eq:split-H} gives
+\begin{equation}\label{eq:split-vertex-min}
+ \begin{aligned}
+ \tfrac12 R[z]
+ &=p^{\mathsf T} B_m(z,0)l-(\partial_z u)^2/u\\
+ &=\min_{\lambda\in\mathbb R}p^{\mathsf T} B_m(z,\lambda)l\\
+ &=\frac{\alpha(1-\alpha)}2
+   \min_{\lambda\in\mathbb R}\sum_{j\in I}m_j
+       D_j[z-\lambda\mathbf e_j/N_{jj}] .
+ \end{aligned}
+\end{equation}
+The second equality completes a square in $\lambda$. The third uses
+\eqref{eq:split-row}. Here $D_j$ is the pinned form on $T$ with
+marks $m$, so it is a positive multiple of the restriction of
+$F_{wj}(G_0)$ off $w$ by Section~\ref{sec:substitution}.
+The hypothesis and~\eqref{eq:composition-R} imply $D_j\succeq0$
+by~\eqref{eq:polesquare}.
+
+If the hypothesis is strict at $j$ then $D_j\succ0$, by the
+same square completion since the coefficient at the other pole
+is strictly positive. For two such indices a nonzero $z$ cannot
+annul both terms at the minimizing $\lambda$. Finally, adding
+an edge between the poles adds a positive semidefinite term
+to $R$ by~\eqref{eq:composition-parallel}.
+\end{proof}
+
+\paragraph{The exact remainder.}
+With the direct edge omitted, let $q'_j$ be the separation
+probability for $w,j$ in $G_0$, and $t'_j=1-q'_j$.
+Write $R'_j$ for its strengthened matrix with these poles.
+Use $g_j,L_j$ of Section~\ref{sec:substitution} with first pole
+$w$ and test coordinate zero there. Put
+\[
+ b_j=q'_j(g_j-L_j),\quad d_j=m_jt'_j,\qquad
+ \bar b=\frac{\sum_{j\in I}d_j b_j}{\sum_{j\in I}d_j}.
+\]
+Here the $b_j$ depend linearly on the test vector. We have
+$N_{jj}=q'_j$ by differentiating the partition function in
+the mark $m_j$. Since $g_j-L_j$ changes by exactly the change
+of the test coordinate at $j$, \eqref{eq:polesquare} gives
+\[
+ D_j[z-\lambda\mathbf e_j/N_{jj}]
+ =(q'_j)^2 R'_j[z]+2t'_j(b_j-\lambda)^2.
+\]
+Thus~\eqref{eq:split-vertex-min} has the explicit form
+\[
+ \frac{R[z]}{\alpha(1-\alpha)}
+ =\sum_{j\in I}m_j(q'_j)^2R'_j[z]
+   +2\sum_{j\in I}d_j(b_j-\bar b)^2 .
+\]
+Each $R'_j$ ignores the two pole coordinates. This constructs
+a Gram representation from those of the smaller graphs.
+
+\begin{corollary}\label{cor:clique-response}
+On at least three vertices, give each a positive parameter $u_j$. Let all pair weights
+be $u_j u_k$ except for the direct pole edge, whose weight is
+arbitrary and nonnegative. Then $R\succeq0$ and the spherical
+representation~\eqref{eq:composition-sphere} applies. With at
+least four vertices, $R$ is positive definite off the poles.
+\end{corollary}
+\begin{proof}
+We assume there are at least three vertices so that the poles are
+connected in the positive support even without the direct edge.
+For three vertices the path has $R=0$ by series composition.
+Its middle vertex has nonzero $h$, so adding a positive direct
+edge gives strict positivity by~\eqref{eq:composition-parallel}.
+For the induction step replace $v,i$ by one vertex of parameter
+$u_v+u_i$. This gives a smaller multiplicative clique with every
+edge positive. All tests at the new vertex and its neighbours
+are strict by induction. Apply Theorem~\ref{thm:split-vertex-response}
+with $\alpha=u_v/(u_v+u_i)$.
+\end{proof}
+
+A second application permits arbitrary weights inside $T$ when
+$T$ has neither $K_4$ nor the three-sun as a minor. In this
+case every $D_j\succeq0$ directly by
+Theorems~\ref{thm:ladder} and~\ref{thm:phaseclass},
+so~\eqref{eq:split-vertex-min} applies to any pair of nonzero
+proportional attachment vectors. These constructions can in turn
+be used as pieces in Theorem~\ref{thm:response-composition}.
+
+\paragraph{A diagonal lower bound.}
+In Corollary~\ref{cor:clique-response} write $n$ for the number
+of vertices, $U=\sum_j u_j$ and $A_{vi}=Z_{G/vi}$ for the mass
+separating the poles. When $n\ge4$, or when $n=3$ and the direct
+weight is $u_vu_i$, the matrix on the interior satisfies
+\begin{equation}\label{eq:response-clique-bound}
+ \widehat R_{vi}:=
+ \frac{A_{vi}^2 R_{vi}}{u_vu_i\prod_{j\ne v,i}u_j^2}
+ \ \succeq\
+ 2(n-3)!\,\diag\left(\frac1{1+u_kU}\right)_{k\ne v,i}.
+\end{equation}
+Indeed let $G'=G/vi$, with merged vertex $w$, and use primes for
+the corresponding quantities in $G'$. In~\eqref{eq:split-vertex-min},
+write $q'_j=A'_{wj}/A_{vi}$ for the separation probability of $w,j$
+in $G'$. Dropping the square in~\eqref{eq:polesquare} yields
+\[
+ D_j[z-\lambda\mathbf e_j/N_{jj}]
+ \ge (q'_j)^2 R'_{wj}[z],
+\]
+since $D_j=q'_j F_{wj}(G')$ off $w$ and $R'_{wj}$ vanishes on
+its poles. Now $\alpha(1-\alpha)m_j=u_vu_i u_j/(u_v+u_i)$.
+Multiplication by the normalizing factor gives
+$\widehat R_{vi}\succeq\sum_{j\ne v,i}\widehat R'_{wj}$,
+extending each summand by zero at $j$.
+
+For a terminal triangle with pole parameters $a,b$ and remaining
+parameter $c$, set $A=1+(a+b)c$. The path has odds $abc^2/A$
+and $h=-abc^2/A^2$ at its middle vertex. Adding the direct edge
+of weight $ab$ in parallel gives
+$R=2abc^2/(A^2(A+c^2))$, and hence
+$\widehat R=2/(1+cU)$. Merging the parameters preserves $U$.
+Each possible last interior vertex occurs $(n-3)!$ times, giving
+\eqref{eq:response-clique-bound}.
+
+\subsection{Equivalence with the cycle comparison}\label{sec:response-cycle}
+
+We collect the implications for the unrestricted matrix problem.
+For disconnected poles we set $J=R=0$, as in
+Section~\ref{sec:zero-phase}.
+
+\begin{theorem}\label{thm:response-cycle}
+The following assertions, each quantified over all finite weighted
+graphs in its domain, are equivalent.
+\begin{enumerate}
+\item The zero-mark derivative $C$ has at most one positive eigenvalue.
+\item The strengthened form $R$ is positive semidefinite.
+\item Every optional-mark pinned matrix $D_i$ is positive semidefinite.
+\item With the notation of Theorem~\ref{thm:cross-direction}, the split form
+$p\T B_m(z,\lambda)l$ is nonnegative on the restricted splits
+and tests, allowing arbitrary $z$ and $\lambda$.
+\item The cycle matrices of Theorem~\ref{thm:precision} satisfy
+\eqref{eq:precision-order} for nonadjacent poles $a,b$ whenever
+adding $ab$ gives a simple $3$-vertex-connected graph.
+\end{enumerate}
+Each assertion implies the weighted edge inequality.
+\end{theorem}
+\begin{proof}
+The first assertion is universal positivity of $J$ by
+Proposition~\ref{prop:zero-inertia}. The pendant construction
+following~\eqref{eq:composition-series} makes this equivalent to the
+second. The equivalence with the third follows from
+\eqref{eq:composition-R} and~\eqref{eq:polesquare}, since every
+marked graph is obtained by deleting an apex and recording its
+incident activities as marks. Disconnected poles give a zero
+pinned form by independence. The fourth assertion was proved
+equivalent to the third in Section~\ref{sec:cross-direction}.
+
+For the fifth, the extended form $\mathcal F$ on vertices and edge
+labels is obtained by a change of coordinates from the ordinary
+pinned form after one subdivision of every edge, as shown in
+Section~\ref{sec:precision}. Thus the third assertion implies
+the fifth. Conversely Corollary~\ref{cor:precision-core} gives
+the comparison at every pair of nonadjacent poles. The ordinary
+form is a restriction of $\mathcal F$, so this proves the second
+assertion for nonadjacent poles. Restore direct edges by
+\eqref{eq:composition-parallel}. If the poles were originally
+disconnected, the added edge simply joins two components and
+$R=0$. Finally, the first assertion gives the edge inequality
+by Proposition~\ref{prop:zero-inertia}.
+\end{proof}
+
+The equivalence uses an extra vertex to pass from $J$ to $R$.
+It gives no equivalence between the full matrix order and the
+scalar conjecture. The two-coordinate test of
+Section~\ref{sec:cross-direction} is sufficient for the latter.
+The restriction to two direct cross edges in
+Theorem~\ref{thm:two-direct} applies to the scalar conjecture
+independently of these stronger tests.
+
 \section*{Verification and availability}
 The source, programs and verification logs are available in the
 \href{https://github.com/Hokma-edtech/correlation-negative-conjecture}{companion repository}.
@@ -8672,6 +10064,31 @@ on all six edges. Its proof includes the determinant factorization.
 The larger grids are checked separately in Python. The universal
 determinant estimate remains open.
 
+For Theorem~\ref{thm:two-direct}, \texttt{DirectEdges.lean}
+checks the contraction algebra, the quadratic coefficients on the
+fixed-total line and the strict sign contradiction under the
+first-derivative bound. The graph identifications, three-terminal
+inequality and constrained minimum argument are on paper.
+\texttt{DirectEdgesCheck.py} works symbolically on all fifteen
+partitions, with fourteen independent normalized masses, and
+checks the derivatives.
+For Theorem~\ref{thm:pair-tests}, \texttt{DirectPair.graph\_iff}
+proves the exact two-edge test for homogeneous integer weights,
+including initial vertex identifications, by recursion on the
+two added edges. The theorem \texttt{DirectPair.negative} transfers
+the test to the enumerated forest inequality.
+The theorem \texttt{EightVertices.all\_six} proves the six signs
+from the integer tables. The calculation of these tables from the
+graph and the independent root isolation use Python. \texttt{Composition.lean} and
+\texttt{ZeroPhase.lean} check the scalar composition formulas
+and the trace and projection algebra. \texttt{SplitLaplacian.lean}
+verifies the reduction from the specified derivative data, including
+the finite-sum identity and the reconstruction square.
+\texttt{CrossDirection.lean} verifies the two-coordinate square,
+the sign given the partial fractions and the scalar boundary steps.
+The representation arguments and the proof of the partial fractions
+are on paper. None of these modules assumes the conjecture as an axiom.
+
 \paragraph{Use of AI tools.}
 OpenAI Codex assisted with the literature search, mathematical exploration,
 preparation of the text and implementation of the verification programs.
@@ -8681,6 +10098,10 @@ preparation of the text and implementation of the verification programs.
 \bibitem{Bado} I. O. Bado, Negative edge correlation for uniform random
 forests on wheel graphs, \emph{Statist. Probab. Lett.} \textbf{241}
 (2027), 110960. \href{https://doi.org/10.1016/j.spl.2026.110960}{doi:10.1016/j.spl.2026.110960}.
+\bibitem{BBL} J. Borcea, P. Br\"and\'en and T. M. Liggett,
+Negative dependence and the geometry of polynomials,
+\emph{J. Amer. Math. Soc.} \textbf{22} (2009), 521--567.
+\href{https://arxiv.org/abs/0707.2340}{arXiv:0707.2340}.
 \bibitem{BH} P. Br\"and\'en and J. Huh, Lorentzian polynomials,
 \emph{Ann. of Math.} \textbf{192} (2020), 821--891.
 \href{https://arxiv.org/abs/1902.03719}{arXiv:1902.03719}.

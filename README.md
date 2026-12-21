@@ -44,6 +44,11 @@ For a finite multigraph, choose an unrooted spanning forest with probability pro
 | Theorem 19.4, Corollary 19.5 and Theorem 19.6 | The normalized residue increases along specified lines in the two endpoint marks. The inertia condition reduces to two convex matrix functions, one per axis. | [Endpoint.lean](Endpoint.lean) and [Axis.lean](Axis.lean) check scalar steps. [EndpointCheck.py](EndpointCheck.py) and [AxisCheck.py](AxisCheck.py) verify the formulas on graph counts. |
 | Theorem 19.7 and Proposition 19.8 | A three-coordinate compression yields a cubic discriminant bound. A degree-two transfer works under (140). | [CubicPivot.lean](CubicPivot.lean), [LeafTransfer.lean](LeafTransfer.lean), [CubicPivotCheck.py](CubicPivotCheck.py) and [LeafTransferCheck.py](LeafTransferCheck.py). |
 | Proposition 19.9 | A nonpositive order-four determinant suffices. The factorization on four vertices gives the exact sign for every choice of the six weights. | [FourResponse.lean](FourResponse.lean) proves the graph implication and the full four-vertex case for natural weights. [FourResponseCheck.py](FourResponseCheck.py) tests 6,093,689 assignments on larger graphs. |
+| Theorem 20.1 and Corollary 20.2 | With the interior fixed and total direct activity bounded, a maximum of $nu/(AB)$ at least one uses at most two of the four direct cross edges. This reduction applies to every uniform factor bound. | [DirectEdges.lean](DirectEdges.lean) proves the scalar contradiction. [DirectEdgesCheck.py](DirectEdgesCheck.py) verifies the contractions and derivatives for fourteen free partition masses. |
+| Theorem 20.3 | Six polynomial tests of degree at most four decide the sign for every choice of the six activities on the four marked endpoints of a fixed background. | [DirectPair.lean](DirectPair.lean) proves the two-edge criterion for homogeneous integer weights. [EightVertices.lean](EightVertices.lean) proves all six tests on tables computed by [DirectPairCheck.py](DirectPairCheck.py). |
+| Theorems 21.1 and 21.3, Corollary 21.2 | Series and parallel formulas give a spherical representation of the normalized response, strict signs for assemblies of positive edges and Wheatstone bridges, and projected Gram formulas in two graph classes. | [Composition.lean](Composition.lean) and [ZeroPhase.lean](ZeroPhase.lean) check the composition algebra, trace identities and projection. |
+| Theorem 22.1, Corollary 22.2 and Proposition 22.3 | A signed Laplacian bound implies the pinned matrix inequality. A skew square proves the bound for forests and for specified cactus tests. | [SplitLaplacian.lean](SplitLaplacian.lean) verifies the algebraic reduction including the reconstruction square. The skew square is proved on paper. |
+| Lemma 22.4 and Theorems 22.5–22.6, Corollary 22.7 and Theorem 22.8 | A positive partial fraction expansion restricts failures of the stronger split test. Proportional vertex splitting gives a quantitative matrix bound on multiplicative cliques. Universal full inertia is equivalent to the cycle comparison on the indicated 3-connected graphs. | [CrossDirection.lean](CrossDirection.lean) verifies the sign given the residues, the two-coordinate square and the scalar boundary steps. The spectral and graph arguments are on paper. |
 
 ## Applying the local test
 
@@ -101,6 +106,25 @@ The map $\mathcal B$ in Section 15.1 is positive. For $c<1$ the needed estimate 
 
 Section 17 gives an independent formulation. Write $R_G$ for the edge correction in the inverse of the extended connection matrix. For nonadjacent poles $a,b$ the full order $R_{G/ab}\succeq R_G$ is sufficient. Equation (122) shows that the original conjecture needs only the directions $e_{h_1}-e_{h_2}$ from splitting an edge into two parallel copies. The minimality conclusion of Corollary 17.7 concerns the full order.
 
+### Testing every activity between four fixed terminals
+
+For marks $01,23$, remove the four possible direct cross edges $02,03,12,13$ and keep everything else fixed. Theorems 20.1 and 20.3 reduce exact testing to the six choices of two of these edges. For each choice insert weights $s,t$ and write
+
+$$
+AB-nu=\alpha(s)t^2+\beta(s)t+\gamma(s).
+$$
+
+The contraction bound gives $\alpha(s)\ge0$. It remains to prove $\gamma(s)\ge0$ for $s\ge0$ and $4\alpha(s)\gamma(s)-\beta(s)^2\ge0$ wherever $\beta(s)<0$ on this half-line. The last polynomial has degree at most two for incident edges and degree four with negative leading coefficient for disjoint edges. Each case needs at most one isolated interior minimum, as well as boundary and tail checks. **The unresolved step is to prove these tests for the tables of all interiors.** The restriction to two edges is proved for the scalar correlation problem. It does not presume the stronger matrix test below.
+
+[DirectPairCheck.py](DirectPairCheck.py) exposes a reusable function called with a vertex count and a list of background triples with rational weights. The first four vertices are the marked endpoints. Run Python with assertions enabled. For instance, this verifies all six tests with one additional vertex.
+
+~~~python
+from DirectPairCheck import check_pairs
+masses, certificates = check_pairs(5, [(0,4,1), (1,4,3), (2,4,2), (3,4,5)])
+~~~
+
+For the eight-vertex example on page 109, the interior is a complete graph with weights 1 through 6 and the attachment matrix has determinant 2102. The [log](checks/DirectPairLog.txt) records all twelve sign intervals and the comparison of the 44 integer inputs with the Lean tables. The interior and its attachments are fixed while all four direct activities and both marked activities are free.
+
 ### A sufficient determinant test
 
 Keep all the vertices and differentiate the connection probabilities in the activity of $vi$ at zero. Let $C_{jk}$ denote these derivatives. For any other pair $jk$ it suffices to show
@@ -127,7 +151,9 @@ The theorem `ThreePaths.negative` has no such hypotheses. It verifies the graph 
 
 The theorem [FourResponse.cycle_negative](FourResponse.lean) starts with the four edges joining $\{0,1\}$ to $\{2,3\}$, with probes 01 and 23. All six weights are arbitrary natural numbers. The graph enumeration supplies all entries of the derivative matrix. The theorem FourResponse.negative on general graphs takes the four incident signs and the determinant inequality as hypotheses.
 
-The audit builds 66 Lean files and prints the axiom dependencies of 300 distinct declarations. They use at most `propext`, `Classical.choice` and `Quot.sound`. The exact graph examples include [12 forests](ForestPinCheck.py), [14 unicyclic interiors](CycleCheck.py), [four cacti with nonzero correction](CactusCheck.py) and [two-pole and vertex-sum checks](TerminalCheck.py).
+Theorem 20.1 uses the three-terminal bound and constrained optimization on paper. Lean checks the contradiction between the one-sided derivative and the fixed-total quadratic coefficient. The theorem [DirectPair.graph_iff](DirectPair.lean) takes the remaining two free edge weights in homogeneous coordinates. [EightVertices.all_six](EightVertices.lean) checks the six signs from the supplied integer tables. Python computes the tables from the graph. Passage to real activities uses continuity.
+
+The audit builds 73 Lean files and prints the axiom dependencies of 347 distinct declarations. They use at most `propext`, `Classical.choice` and `Quot.sound`. The exact graph examples include [12 forests](ForestPinCheck.py), [14 unicyclic interiors](CycleCheck.py), [four cacti with nonzero correction](CactusCheck.py) and [two-pole and vertex-sum checks](TerminalCheck.py).
 
 ## Reproduction
 
@@ -168,12 +194,18 @@ python3 AxisCheck.py
 python3 CubicPivotCheck.py
 python3 LeafTransferCheck.py
 python3 FourResponseCheck.py
+python3 DirectEdgesCheck.py
+python3 DirectPairCheck.py
+python3 CompositionCheck.py
+python3 ZeroPhaseCheck.py
+python3 SplitLaplacianCheck.py
+python3 CrossDirectionCheck.py
 python3 RCcheck.py
 pdflatex -halt-on-error ForestCorrelations.tex
 pdflatex -halt-on-error ForestCorrelations.tex
 ```
 
-[Verification logs](checks/) include the Lean audit and outputs from the 33 Python programs. No numerical optimizer or graph sample is used in the interval covering proof.
+[Verification logs](checks/) include the Lean audit and outputs from the 39 Python programs. No numerical optimizer or graph sample is used in the interval covering proof.
 
 ## Related documents
 

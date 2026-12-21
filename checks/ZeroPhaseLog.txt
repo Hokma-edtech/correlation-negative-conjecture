@@ -1,0 +1,2 @@
+Verified the projected Gram identity on 9 rung choices in 3 weighted products.
+Verified the wedge identity and projected ranks 1, 2, 3 on three cacti.
