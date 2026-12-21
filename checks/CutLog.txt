@@ -1,0 +1,4 @@
+verified crossing polynomials for all 25 pairs of partitions
+rank-one cases 625 cyclic matching cases 75
+forced matching cases 225
+terminal arm example, margin 8848/37179

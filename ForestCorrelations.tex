@@ -6041,6 +6041,300 @@ In particular, if $J-e$ consists of three internally disjoint paths
 from $L$ to $R$, one of the form $L,v,R$ and another containing $i$
 in its interior, the other two path lengths are arbitrary.
 
+\subsection{Contacts in trees attached to the cycle}
+\label{sec:projected-contacts}
+
+Each vertex of a connected unicyclic graph projects to the first
+cycle vertex on its path to the cycle. A cycle vertex projects to
+itself. In the notation of Theorem~\ref{thm:cycle-contacts}, put
+$S=\{s_1,s_2,s_3\}$ and let $c_j$ be the projection of $s_j$.
+
+\begin{theorem}\label{thm:coincident}
+Suppose $H=J-v$ is connected and unicyclic and $v$ has exactly
+three neighbours, including $i$. If two of these neighbours have
+the same projection, then the edge sign holds for all nonnegative
+activities and all terminal attachments.
+\end{theorem}
+\begin{proof}
+Take positive weights and marks. Suppose $c_1=c_2=c$. Let $T$
+consist of $c$ and all vertices projecting there. Choose phases
+one on the tree $T$. Both $U_{TT}$ and $G_{TT}$ are real.
+Indeed the rest of the network meets $T$ only at $c$, so
+elimination changes only the real diagonal entry there.
+
+Take a nonzero real vector $b$ on $S$ supported on $s_1,s_2$
+and satisfying $(UEb)_c=0$. There is only one real equation.
+Then $u=UEb$ is real on $T$ and zero outside it, by solving
+the homogeneous system there with boundary value zero at $c$.
+By the congruence in the proof of Theorem~\ref{thm:five-mark},
+\[
+ b^* V^{1/2} A N V^{1/2} b
+   =u^*(Y-RGY)u\in\mathbb R .
+\]
+Indeed only $G_{TT}$ enters the right side. The imaginary Hermitian
+part of $AN$ is therefore not definite. Proposition~\ref{prop:det-three}
+gives $\Psi(y)\ge0$ for all real $y$. Apply the residue and row
+identities, and then continuity.
+\end{proof}
+
+We next give a condition for distinct projections. It uses only
+inverses on the individual branches and arcs. In particular the
+split of each mark between the two poles plays no role.
+Use positive marks and weights. Put $C=\{c_1,c_2,c_3\}$ in this
+order, $I=V(H)\setminus C$, and set
+\[
+ A_0=U^{-1},\qquad A_1=G^{-1}=U^{-1}+R+E P_S E^*.
+\]
+Here $E$ inserts the coordinates of $S$ and $P_S$ includes the
+negative activity at $i$ as in Section~\ref{sec:three-residue}.
+Let $K_d$ be the Schur complement of $(A_d)_{II}$, let $T_d$
+extend data on $C$ by solving $(A_d T_d)_{I,:}=0$, and let
+$B_d$ be the inverse of $(A_d)_{II}$ extended by zero. Then
+\[
+ A_d^{-1}=B_d+T_d K_d^{-1}T_d^* .
+\]
+With phases chosen one in all attached trees, $D_d=E^*T_d$
+is diagonal and strictly positive. Also $B_{d,S}=E^*B_dE$ is
+diagonal and nonnegative. Indeed each component of $I$ containing
+a contact is a tree incident to just its own projection. The real
+tree inverses are entrywise positive by the argument in
+Theorem~\ref{thm:cycle-contacts}.
+
+Put $F=I_3+B_{0,S}P_S$ and assume $F$ has positive diagonal.
+Define
+\[
+ M=K_0+D_0^2P_S F^{-1},\qquad W=K_1,\qquad
+ \Lambda=D_0^{-1}F D_1=\diag(\lambda_1,\lambda_2,\lambda_3).
+\]
+For $j\ne k$ let $\beta_{jk}=W_{jk}/(K_0)_{jk}$. These numbers
+belong to $(0,1]$ by the single-arc argument in the preceding
+theorem. The matrix $M$ is the Schur complement after adding
+$P_S$ alone. Thus $\lambda_j$ is the ratio of the extension
+factor from $c_j$ to $s_j$ after adding the marks to that before
+adding them, in both cases with $P_S$ included. It equals one
+for $s_j=c_j$.
+
+\begin{theorem}\label{thm:projected}
+Suppose $H=J-v$ is connected and unicyclic, with three neighbours
+of $v$ having distinct projections. With the notation and positivity
+assumptions above, the edge sign holds for all splits if
+\begin{equation}\label{eq:arc-branch}
+ \lambda_j\lambda_k\ge\beta_{jk}\qquad(1\le j<k\le3).
+\end{equation}
+More generally it suffices that there be $\mu>0$ with
+$\mu W-\Lambda M\Lambda\succ0$ and
+$\lambda_j\lambda_k\ge\mu\beta_{jk}$ for all $j<k$.
+\end{theorem}
+\begin{proof}
+First we justify the assertions about $M,\Lambda$ and check the
+more general condition at $\mu=1$ under \eqref{eq:arc-branch}.
+The interior block of $A_0+E P_S E^*$ is positive definite since
+the updates belong to separate tree components and $F>0$.
+Eliminating this block gives $M$ by rank-one inversion and the
+extension factors on $S$ become $F^{-1}D_0$. Adding the positive
+marks can only decrease the extension factors by the inverse
+identity on each of those trees. Thus $0<\lambda_j\le1$.
+
+The difference $W-M$ is the sum of the positive diagonal of
+marks on $C$ and positive semidefinite contributions from the
+components of $I$, each supported on at most two coordinates.
+Indeed on each component the inverse of the interior block
+decreases under its diagonal shift. In
+$\Lambda(W-M)\Lambda$ the off-diagonal entry at $jk$ comes
+from that arc alone. To obtain $W-\Lambda M\Lambda$ one adds
+$(1-\lambda_j^2)W_{jj}$ on the diagonal and decreases the modulus
+of the off-diagonal entry at $jk$, since
+\[
+ 0\le\lambda_j\lambda_k-\beta_{jk}
+    \le\lambda_j\lambda_k(1-\beta_{jk}).
+\]
+Such a decrease preserves positive semidefiniteness of each
+two-coordinate contribution. The strictly positive diagonal
+from the marks is retained.
+
+For the general condition apply the construction of
+Lemma~\ref{lem:phase-symmetry} to $\Lambda M\Lambda/\mu$ and $W$.
+It gives $H_0\succ0$ such that $H_0\Lambda M\Lambda W^{-1}$
+has real diagonal and its off-diagonal entries are real multiples
+of the corresponding entries of $W$. Set
+\[
+ H_1=\Lambda H_0\Lambda,\qquad L=H_1 M\Lambda W^{-1}.
+\]
+Then $L$ has the same entry property. Consequently $LW$ and
+$K_0L$ have real diagonals. So does $K_0 L W$, since
+$M L W=M H_1 M\Lambda$ has real diagonal and $M-K_0$ is real
+diagonal.
+
+For $Z_d=T_d+B_d E D_d^{-1}K_d$, the inverse formulas give
+$U E= Z_0 K_0^{-1}D_0$, $G E=Z_1 W^{-1}D_1$ and
+$J_0=B_{0,S}+D_0K_0^{-1}D_0$. With $Q=D_0^{-1}K_0$,
+\begin{align*}
+ Q^* V^{1/2} AN V^{1/2} Q
+ &= Q^*(I+J_0P_S)E^*G Y U E Q\\
+ &=M\Lambda W^{-1} Z_1^* Y Z_0 .
+\end{align*}
+Indeed $Q^*(I+J_0P_S)D_1=K_0D_0^{-1}F D_1+D_0P_S D_1
+=M\Lambda$.
+
+The trace of the last expression against $H_1$ is real. To see
+this, expand $\operatorname{tr}(L Z_1^*Y Z_0)$. The term
+$\operatorname{tr}(L T_1^*Y T_0)$ is real by the arc argument
+of Theorem~\ref{thm:cycle-contacts}. The other three terms
+are traces of $LW,K_0 L,K_0LW$ against real diagonal matrices.
+Indeed $E^*B_1YT_0,T_1^*YB_0E,E^*B_1YB_0E$ are real diagonal
+because each off-cycle contact lies in its own attached tree.
+This proves the trace claim. Since $Q$ is invertible and
+$H_1\succ0$, the imaginary Hermitian part of $AN$ cannot be
+definite. Proposition~\ref{prop:det-three} and the residue and
+row identities finish the proof.
+\end{proof}
+
+For example, let $J-e$ consist of three internally disjoint paths
+between $L,R$, with $v$ and $i$ inside different paths. The three
+projections are $L,R,i$. Here $F>0$ automatically since $i$ lies
+on the cycle. If the three arcs have an interior vertex each,
+then with their marks fixed and positive, condition
+\eqref{eq:arc-branch} holds for all sufficiently small positive
+marks strictly between $v$ and either $L$ or $R$. Indeed all
+$\beta_{jk}<1$ whereas both branch ratios tend to one. This
+allows both distances from $v$ to $L,R$ to be arbitrary.
+
+\subsection{A three-dimensional obstruction in arbitrary degree}
+\label{sec:three-compression}
+
+The definiteness conclusion of Proposition~\ref{prop:det-three}
+has an inertia analogue for matrices of any order.
+
+\begin{theorem}\label{thm:three-compression}
+Let $Z_1$ be Hermitian with eigenvalues
+$\lambda_1,\ldots,\lambda_d>0$ and $-\gamma$, where $d\ge2$
+and $\gamma\ge1+\sum_{j=1}^d\lambda_j$. Put $A=I+Z_1^{-1}$.
+For a complex matrix $N$ of the same order write
+\[
+ \Phi(N)=\operatorname{tr}(N^* A N)
+   -\operatorname{Re}\operatorname{tr}(N^2)
+   +\operatorname{Re}\big((\operatorname{tr}N)^2\big).
+\]
+If $\Phi(N)<0$, each of $\operatorname{Im}_{\rm H}N$ and
+$\operatorname{Im}_{\rm H}(AN)$ has at least three strictly
+positive eigenvalues or at least three strictly negative eigenvalues.
+\end{theorem}
+\begin{proof}
+Work in the eigenbasis, with $\lambda_{d+1}=-\gamma$. Write
+$N=D+\mathrm i K$ with $D,K$ Hermitian. We first minimize
+$\Phi$ over $D$ for fixed $K$. The result is
+\begin{equation}\label{eq:imaginary-minimum}
+ \mathcal Q(K)=2\operatorname{tr}K^2-(\operatorname{tr}K)^2
+          +2\sum_{j,l}\frac{|K_{jl}|^2}{\lambda_j+\lambda_l}.
+\end{equation}
+Indeed the remaining terms before minimization are
+$\operatorname{tr}(Z_1^{-1}NN^*)+(\operatorname{tr}D)^2$.
+The part depending on the diagonal of $D$ is nonnegative
+by the same weighted Cauchy--Schwarz argument as in
+Proposition~\ref{prop:one-eigenvalue}, and is zero at zero.
+For $j<l$, putting $a=1/\lambda_j$, $b=1/\lambda_l$, we have
+$a+b>0$. The minimum in $z$ of
+$a|z+\mathrm i w|^2+b|z-\mathrm i w|^2$
+is $4ab|w|^2/(a+b)$. This proves \eqref{eq:imaginary-minimum}.
+
+Let $\mathcal Q(K)<0$, changing the sign of $K$ if necessary
+so that $\operatorname{tr}K\ge0$. Suppose $K$ has at most two
+positive eigenvalues. Put
+\[
+ L=\diag(\lambda_1,\ldots,\lambda_d),\qquad
+ K=\begin{pmatrix}B&b\\ b^*&t\end{pmatrix}.
+\]
+Let $V$ have orthonormal columns spanning a subspace for the two
+largest eigenvalues of $B$. Choose the two columns within this
+space so that $F=V^*LV=\diag(f_1,f_2)$. Put
+\[
+ K'=\begin{pmatrix} V^* B V & V^* b\\ b^*V&t\end{pmatrix},
+ \qquad \gamma'=1+\operatorname{tr}F.
+\]
+We show $\mathcal Q(K)\ge\mathcal Q'(K')$ with the three
+eigenvalues $f_1,f_2,-\gamma'$. The trace satisfies
+$\operatorname{tr}K'\ge\operatorname{tr}K\ge0$ since every
+discarded eigenvalue of $B$ is nonpositive by interlacing.
+Also $\operatorname{tr}B^2\ge\operatorname{tr}(V^*BV)^2$
+and $-t^2/\gamma\ge-t^2/\gamma'$.
+
+For the weighted term on the positive block use
+\[
+  \sum_{j,l\le d}\frac{|B_{jl}|^2}{\lambda_j+\lambda_l}
+  =\max_{X=X^*}
+     \big(2\operatorname{tr}(BX)-2\operatorname{tr}(LX^2)\big).
+\]
+Restricting to $X=V X' V^*$ gives the corresponding lower
+bound with $F,V^* B V$. It remains to compare the terms
+in $b$, namely $4b^* U b$ where $U=I-(\gamma I-L)^{-1}$.
+We claim
+\[
+ V^* U^{-1} V\preceq
+ I_2+((\operatorname{tr} F) I_2-F)^{-1}
+      =\big(I_2-(\gamma'I_2-F)^{-1}\big)^{-1}.
+\]
+Indeed $U^{-1}=I+((\gamma-1)I-L)^{-1}$. In an orthonormal
+completion of $V$ write
+$L=\left(\begin{smallmatrix}F&C\\ C^*&J\end{smallmatrix}\right)$.
+The lower block $(\gamma-1)I-J$ is at least
+$(\operatorname{tr} F) I$. Moreover
+$\|C\|_F^2\le\operatorname{tr}(F)\operatorname{tr}(J)$ by the
+two-coordinate minors of $L$. Its Schur correction is therefore
+at most $(\operatorname{tr} J)I_2$, giving the claim by inversion.
+The case $d=2$ uses the same inequality without a correction.
+Finally $b^* U b\ge (V^* b)^*(V^* U^{-1}V)^{-1}(V^* b)$
+by minimizing over vectors with fixed compression.
+
+We obtain $\mathcal Q'(K')<0$. Its minimum is attained by a
+three-by-three matrix with imaginary Hermitian part $K'$.
+By Proposition~\ref{prop:det-three}, $K'$ is definite, and hence
+positive definite by its trace. This contradicts our assumption
+on the positive inertia of $K$. For the second assertion apply
+the first one to $A^{-1/2}N^* A^{1/2}$. Its value of $\Phi$
+is unchanged, and its imaginary Hermitian part is congruent
+to $-\operatorname{Im}_{\rm H}(AN)$.
+\end{proof}
+
+\begin{corollary}\label{cor:two-separator}
+Suppose $H=J-v$ is connected and unicyclic, with an arbitrary
+number of neighbours $S$ of $v$, including $i$. Suppose a real
+number $\tau$ and a vertex set $D$ of size at most two have the
+following property. For every $j\in H$ with positive mark and
+$w_{aj}/m_j\ne\tau$, every path from $j$ to $S$ meets $D$,
+including paths of length zero. Then $p_{ef}\le p_e p_f$.
+The split at $v$ is unrestricted.
+\end{corollary}
+\begin{proof}
+Take positive marks. For $|S|=1$ the form of Proposition~\ref{prop:one-eigenvalue} is nonnegative by its single eigenvalue $-\gamma\le-1$ and \eqref{eq:realtrace-form}. When $|S|=2$ the spectral estimate in
+Theorem~\ref{thm:residue-budget} is automatic. Otherwise, in the
+notation of Proposition~\ref{prop:one-eigenvalue} take the leading
+block of $Z$ on its range and $N=Z_1 C_{11}(y)$. The identity
+\eqref{eq:realtrace-form} gives $\Psi(y)\ge\Phi(N)$, as in the
+three-neighbour case. With $y_j=w_{aj}-(w_{av}/m_v)r_j$,
+write $y=\sigma r+x$ where
+$\sigma=\tau-w_{av}/m_v$. The entries of $x$ vanish outside the
+indicated set. The inverse precision $U$ has
+$\operatorname{rank} U_{\operatorname{supp}x,S}\le2$.
+Indeed, on each component of $H-D$ meeting $\operatorname{supp}x$
+there are no source vertices in $S$. There the columns of $UE$
+are determined linearly by their at most two boundary rows on $D$.
+By $F^* C(x) F=E^{\mathsf T}G_0(\diag x) U E$
+the matrix $Z_1 C_{11}(x)$ has rank at most two.
+Since $C(r)=I$, the imaginary Hermitian part of $N$ vanishes
+as a form on the kernel of $Z_1 C_{11}(x)$. This subspace has codimension at most two.
+Neither strict inertia index exceeds two, so
+Theorem~\ref{thm:three-compression} gives $\Psi(y)\ge0$.
+
+For the diagonal correction in the terminal formula we also need
+$-(T_e)_{jj}\ge0$ for each vertex. The coordinate tests on $H$
+have the same rank bound, now with a single supported coordinate.
+The coordinate at $v$ has the adjacent-edge sign from
+Theorem~\ref{thm:residue}. The row identity and the terminal
+formula therefore prove the result. For zero marks, one may
+assume $\tau\in[0,1]$ by truncation. Assign this split to any
+new positive marks on $H$ and use continuity.
+\end{proof}
+
 \section{Orthogonal phases and graph minors}\label{sec:orthogonal}
 
 \subsection{Moving the distinguished vertex by a Clifford representation}

@@ -3,10 +3,10 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
 \definecolor{accent}{HTML}{17465A}
-\usepackage[colorlinks=true,allcolors=accent,pdftitle={The first nonzero Rayleigh coefficient for spanning forests},pdfauthor={Idriss Olivier Bado}]{hyperref}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={Negative edge correlation in spanning forests with layered structure},pdfauthor={Idriss Olivier Bado}]{hyperref}
 \usepackage{fancyhdr}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\itshape The first nonzero Rayleigh coefficient for spanning forests}
+\fancyhead[L]{\small\itshape Edge correlations in layered spanning forests}
 \fancyhead[R]{\small I. O. Bado}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.25pt}
@@ -28,28 +28,26 @@
 \DeclareMathOperator{\tr}{tr}
 \newcommand{\one}{\mathbf 1}
 \newcommand{\Op}{\mathcal O}
-\title{\bfseries The first nonzero Rayleigh coefficient\\for spanning forests}
+\title{\bfseries Negative edge correlation in spanning forests\\with layered structure}
 \author{Idriss Olivier Bado\\[3pt]\small Aix-Marseille University, Marseille, France}
 \date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-Give a spanning forest $A$ of a finite graph probability proportional
-to $\lambda^{|A|}\prod_{g\in A}w_g$, with fixed positive weights.
-We prove that two distinct edges on a common cycle are strictly
-negatively correlated for all sufficiently large $\lambda$.
-We determine the first nonzero coefficient even when both the
-transfer current and the next electrical term vanish. The proof
-propagates a positive semidefinite quadratic form between successive
-vertex sets. A differential identity for the boundary partition
-function controls the error at each step. If the block of the two
-edges has $n$ vertices and $m$ edges, the covariance has order
-$\lambda^{-k}$ with $2k+2\le n$ and $4k+2\le m$. Both bounds are
-sharp. We characterize equality in the vertex bound and give a
-factorization valid at every positive fugacity in that case.
-More generally, the sign holds along the entire ray when $n\le2k+4$.
-The proof includes a closure argument for chains of three-vertex
-layers with rank-one weights between consecutive layers.
+We study the covariance of two edge indicators in a random unrooted
+spanning forest with edge activities $\lambda w_g$. For edges on a
+common cycle, let $k$ be the order of vanishing of their covariance
+at $\lambda=\infty$. We prove nonpositive covariance at every
+positive fugacity when their common block has at most $2k+4$ vertices.
+Our proof of Kortchemski's large-fugacity theorem by harmonic
+extension produces a sequence of interfaces and gives the sharp
+lower bound $4k+2$ on the number of edges in the block. We establish
+the sign for marks on terminal pairs in chains of arbitrary networks
+linked by rank-one cuts on triples. For marks in the interiors, we
+show that a counterexample minimizing edges or vertices cannot have such a cut
+separating the marks. Finally, for a block with $n$ vertices and
+$m$ edges at common activity $x$, we prove strict negativity when
+$(m-n)x(2+x)\le 1/2$ by a weighted count of pairs of forests.
 \end{abstract}
 
 \noindent\textit{Keywords.} Arboreal gas, random spanning forests,
@@ -68,6 +66,11 @@ and Winkler asks whether $\Cov(X_e,X_f)\le0$ for every positive
 activity vector $x$ \cite{GW,KN}. We study the ray $x=\lambda w$
 for a fixed vector $w>0$. The sign at its upper end is determined by
 the first nonzero term of the expansion about the spanning tree measure.
+Kortchemski \cite[Theorems~1.1 and~1.2]{IKlarge} established its sign and the
+bound on its order in terms of distance. We give a proof that records
+the sizes of successive vertex sets and the numbers of edges between
+them. This extra information lets us pass from an asymptotic statement
+to a sign criterion valid for every $\lambda>0$.
 
 \begin{theorem}\label{thm:main}
 If $e,f$ lie on no common cycle, their indicators are independent
@@ -79,6 +82,7 @@ such that
      =a\lambda^{-k}+O(\lambda^{-k-1}),\qquad
  2k+2\le n,\quad 4k+2\le m .
 \end{equation}
+In fact $k$ is at most the graph distance between the endpoint sets.
 In particular, for every fixed $G,w$, all edge pairs satisfy the
 conjecture simultaneously for all sufficiently large $\lambda$.
 \end{theorem}
@@ -95,6 +99,22 @@ the terms of orders $1,\lambda^{-1},\lambda^{-2}$ in the covariance
 all vanish. The proof uses
 Erickson's result for graphs on at most seven vertices \cite{Erickson}
 and an argument with five terminal partitions.
+Proposition~\ref{prop:three-three} reduces the next case
+$n\le 2k+5$ to one explicit family on nine vertices.
+
+There are two other ways in which local structure yields information
+at finite activities. First, Theorem~\ref{thm:decorated-chain} allows
+arbitrary networks within a layer when only three terminals are
+exposed to other layers. Schubr \cite{three,rank} studies unmarked
+networks attached across three terminals and replacement of a
+background with product-form attachments. Here we also consider
+cuts carrying a tested edge on each side. For arbitrary positions
+of the marks, Theorem~\ref{thm:cut-replacement} replaces a violating
+rank-one cut between two triples by a matching under local tests
+that hold automatically in a minimum-edge counterexample. Proposition~\ref{prop:contract-matching} also reduces the vertex count.
+Second, a decomposition by the union of two forests gives an
+explicit test on $m-n$ activities for each common cycle
+(Theorem~\ref{thm:outside}).
 
 The case $k=0$ follows from the transfer-current formula for
 spanning trees \cite{BP}. For common activity,
@@ -102,10 +122,14 @@ spanning trees \cite{BP}. For common activity,
 Section~4]{CR} express the next coefficient as a sum of squares
 when the first vanishes. They describe simultaneous equality in
 terms of equipotentials and exhibit chains with long initial
-strings of zeros. Theorem~\ref{thm:main} treats an arbitrary number
-of successive cancellations. It uses a determinant representation
-related to the forest polynomials in \cite{IK,Purbhoo}. All identities
-needed for the expansion are proved below.
+strings of zeros. Kortchemski \cite{IKlarge} treats arbitrarily many
+cancellations by a fixed matrix recursion. His Theorem~1.3 also
+explains the difficulty of obtaining a uniform large-fugacity
+threshold. Our argument uses a growing boundary and a determinant
+representation related to the forest polynomials in \cite{IK,Purbhoo}.
+Theorem~\ref{thm:triples} gives a second criterion for all positive
+activities, using rank-one connections between successive triples.
+All identities needed for the expansion are proved below.
 
 Acyclicity can be tested separately in each block, since every
 cycle lies in a block. The partition function therefore factors
@@ -546,7 +570,12 @@ zero value and zero source. The Laplacian equation requires a
 second neighbour of opposite sign. The crossing edges are all
 new since $T$ is outside $V(R)$. Thus at least four edges are
 added at every enlargement. Starting with $e$ and reserving $f$
-gives the two bounds in \eqref{eq:leading}. The procedure must
+gives the two bounds in \eqref{eq:leading}. After $j\ge1$ enlargements
+every vertex at distance less than $j$ from the endpoints of $e$
+is internal. Indeed each enlargement internalizes the entire old
+region and adds every neighbour of that region. This proves the
+distance bound since neither endpoint of $f$ is internal.
+The procedure must
 terminate by detection. Equations \eqref{eq:detect} and \eqref{eq:cov}
 give the result, and there are only finitely many pairs.
 \end{proof}
@@ -758,6 +787,348 @@ Process successive layers, deferring the last mark until the end.
 Lemmas~\ref{lem:internal} and \ref{lem:crossing} give the assertion.
 \end{proof}
 
+\subsection{Arbitrary networks within the layers}
+
+\begin{theorem}\label{thm:decorated-chain}
+Take vertex-disjoint finite networks in linear order, with at most
+three designated terminals in each. Add edges only between terminals
+of consecutive networks, with a nonnegative matrix of rank at most
+one at each cut. Then any two distinct edges each joining terminals
+within its own network are nonpositively correlated. The two networks
+containing the marks may coincide.
+\end{theorem}
+
+\begin{proof}
+Keep the interval from the first marked network to the last. Absorb
+everything before or after this interval into its respective end
+network. This preserves the stated form, since all contacts lie among
+the designated terminals. Pad to three terminals using isolated
+vertices and temporarily remove both marks. For each unmarked network
+divide the five terminal masses by its discrete mass. Denote the
+result by
+\[
+ (1,t_1,t_2,t_3,t_1t_2+t_1t_3+t_2t_3+\delta).
+\]
+The normalization factors are independent of the marks. We use
+\begin{equation}\label{eq:decorated-defect}
+ 0\le\delta\le\min_i t_i .
+\end{equation}
+The lower bound is the three-point inequality of
+\cite[Theorem~1.3]{IK}. For the upper bound, in the matrix forest
+polynomial of \cite[Corollary~2.4]{IK} give the three terminals the
+shift $X-I-L$, where $L$ is the triangle Laplacian with activities
+$t_i$, and use zero elsewhere. Expanding the five determinants and
+dividing by the discrete mass gives
+\[
+ \det X-\tr(KX)-2\delta,\qquad
+ K=\diag(t_3,t_2,t_1)-\delta\one\one\T .
+\]
+In an orthonormal eigenbasis of $K$ use $X=\diag(s,t,z)$.
+The Rayleigh inequality in $s,t$ for these orthogonal rank-one
+directions gives $\kappa_3 z^2+2\delta z+\kappa_1\kappa_2\ge0$
+for every real $z$, where $\kappa_i$ are the eigenvalues.
+Permuting the coordinates yields $K\succeq0$ and hence the upper
+bound on its diagonal.
+
+Enlarge \eqref{eq:rays} by the three generators
+\[
+ G_i=B_{ji}+B_{li}-F_i,\qquad \{i,j,l\}=\{1,2,3\}.
+\]
+The terminal functional $U\wedge V$ takes value $-4$ on $G_i$
+when the last mark has type $i$, and zero otherwise. Gluing in
+a network at the current triple has the same effect on states
+as adding the three individual edges of activities $t_i$, followed
+by adding $\delta u_4$ to the image of $u_0$ alone. Indeed the
+triple state is compatible only with the discrete state. On
+$B_{ij},C_i,D_i,G_i$ this extra summand vanishes in the exterior
+square. Ordinary edge insertions preserve the enlarged cone by
+Lemma~\ref{lem:internal} and its formulas for $B_{ij}$ and $F_i$.
+On $A_i$ the full action gives
+\[
+ A_i+(t_j-\delta)B_{ji}+(t_l-\delta)B_{li}+\delta G_i
+   +t_j^2 F_j+t_l^2 F_l+t_jt_l C_i .
+\]
+This belongs to the enlarged cone by \eqref{eq:decorated-defect}.
+
+It remains to check the crossing on $G_1$ by symmetry. With the
+notation of Lemma~\ref{lem:crossing}, take the three minors of
+\[
+ 2m_0\wedge m_4+(m_2+m_3)\wedge m_1-m_1\wedge m_4 .
+\]
+Expanding \eqref{eq:transfer} gives
+\begin{align*}
+ a&=2xy\big(4+h(2s+5z)+2h^2zl\big),\\
+ b&=2xy\big(3(2s+z)+2hl(2s+3z)+4h^2zl^2\big),\\
+ b+h^2d&=2xy\big(3(2s+z)+2hl(2s+3z)+h^2l^2(2s+3z)+2h^3zl^3\big).
+\end{align*}
+Thus \eqref{eq:three-polys} holds, so each crossing sends the enlarged
+cone into the original cone. Start with the first mark before
+gluing in the first network and evaluate the second mark after
+gluing in the last. The terminal sign proves the theorem.
+\end{proof}
+
+\subsection{Arbitrary marks across a rank-one cut}
+
+The following local criterion allows both marks to lie arbitrarily
+far from the cut. In either part of the graph, a \emph{probe} at a
+pair of vertices means a new edge at that pair, tested against the
+mark in the same part. Its activity is immaterial by multiaffinity.
+
+\begin{theorem}\label{thm:rank-one-cut}
+Let $H,H'$ be disjoint networks containing $e,f$ respectively.
+Join their designated triples of terminals by edges of activities
+$X p_i q_j$, where $X\ge0$ and $p,q$ are probability vectors.
+Assume the Rayleigh inequality holds on each side for each of the
+three terminal probes, and, after identifying any terminal pair,
+for the probe from the merged vertex to the third terminal. A mark
+becoming a loop gives a zero test.
+
+Then $e,f$ are nonpositively correlated if
+\begin{equation}\label{eq:cut-threshold}
+ X^3+5X^2+9X\ge9 .
+\end{equation}
+The same conclusion holds for every $X$ if on at least one side
+the probability that all three terminals are connected has
+nonnegative derivative in the marked activity, evaluated before
+joining the networks. It also holds for every $X$ if either triple
+has at most two active contacts.
+\end{theorem}
+
+\begin{proof}
+On $H$ write $D_{ij}$ for the probability that $i,j$ lie in
+distinct components, $D_0$ for the probability that the three
+terminals lie in distinct components, and $T$ for the probability
+that they lie in a single component. Use a dot for differentiation
+with respect to the mark. Put
+\[
+ U=\sum_{i<j}p_i p_j D_{ij},\qquad V=p_1p_2p_3D_0,\qquad
+ A=-\dot U,\qquad B=-\dot V,\qquad C=UB-VA.
+\]
+Use primes for the corresponding quantities on $H'$ with $q$.
+By deletion and contraction $D_{ij}$ is the ratio of the forest
+sum after identifying $i,j$ to the original sum. The corresponding
+ratio for the remaining identification is $D_0/D_{ij}$.
+Hence both ratios have nonpositive derivative by the probe tests.
+This gives $-\dot D_0\ge0$ and
+$D_{ij}(-\dot D_0)\ge D_0(-\dot D_{ij})$ for each pair. Thus
+\begin{equation}\label{eq:cut-wedge}
+ A,B\ge0,\qquad 0\le3C\le B,
+\end{equation}
+where we used $U\le\sum_{i<j}p_i p_j\le1/3$.
+
+For the joined forest sum put $J=Z/(Z_H Z_{H'})$. Then
+\[
+ J=(1,U,V)
+ \begin{pmatrix}
+ 1+X&X^2&X^3\\
+ X^2&X^2(X-2)&X^3(X-3)\\
+ X^3&X^3(X-3)&X^3(X^2-5X+3)
+ \end{pmatrix}
+ (1,U',V')\T.
+\]
+Indeed in \eqref{eq:transfer} take $x_i=Xp_i$, $y_j=q_j$.
+Then $l=X$, $h=1$, and the means of $u,v$ over the forests
+of $H$ are $X^2U,X^3V$. A pair state is compatible with a forest
+on the right precisely when that pair is separated there. The
+connected state requires the discrete partition on the right.
+Thus $J$ is the mean of $P+QU'+RV'$, giving the displayed matrix.
+
+Taking the negative of its matrix of second minors gives
+\begin{align*}
+ \frac{\Delta_{ef}}{(Z_H Z_{H'})^2}
+ &=J_eJ_f-JJ_{ef}=X^2(A,B,C)K(A',B',C')\T,\\
+ K&=\begin{pmatrix}
+ X+2 & X(2X+3) & X^3\\
+ X(2X+3) & X(4X^2+2X-3) & X^3(2X-3)\\
+ X^3 & X^3(2X-3) & X^3(X^2-4X+6)
+ \end{pmatrix}.
+\end{align*}
+Here the wedge of $(1,U,V)$ with its derivative is $(-A,-B,-C)$,
+and the factors depending on one mark alone cancel in the first
+equality.
+
+By \eqref{eq:cut-wedge} we can write
+$(B,C)=(B-3C)(1,0)+3C(1,1/3)$, and similarly on the right.
+On these two generators the lower right block of $K$ has entries
+$X L/9,X M/9,X N/9$, in the order diagonal, mixed, diagonal, with
+\[
+ L=9(4X^2+2X-3),\quad M=3(X+3)(2X^2+3X-3),\quad
+ N=(X+3)(X^3+5X^2+9X-9).
+\]
+For $0\le X\le1$ we have
+$L-M=3X^2(3-2X)\ge0$ and $M-N=X^2(1-X)(X+3)\ge0$.
+For $X\ge1$ all three entries are positive. This proves the
+conclusion under \eqref{eq:cut-threshold}.
+
+At every $X\ge0$ each of $L,M,N$ is at least $-27$ by expansion.
+Thus the block contributes at least $-3XBB'$, while the mixed
+terms involving $A,A'$ contribute at least $3X(AB'+BA')$.
+Consequently the sign follows whenever
+\[
+ AB'+BA'\ge BB'.
+\]
+This holds if $B$ or $B'$ vanishes, as for a zero contact weight.
+Finally the number of connected pairs gives
+$\sum_{i<j}(1-D_{ij})=1-D_0+2T$. Hence
+\[
+ A\ge p_1p_2p_3\sum_{i<j}(-\dot D_{ij})
+   =B+2p_1p_2p_3\dot T.
+\]
+Thus $\dot T\ge0$ on either side also suffices.
+\end{proof}
+
+\subsection{Replacing a rank-one cut by a matching}
+
+\begin{theorem}\label{thm:cut-replacement}
+Under the local probe hypotheses of Theorem~\ref{thm:rank-one-cut},
+if the covariance is positive, it remains positive for at least one
+of three replacements. Replace the entire cut by a perfect matching
+of the triples, of common activity $X/(1+X)$, using the
+three cyclic shifts of a fixed ordering. The two sides, including
+the marked activities, remain unchanged.
+\end{theorem}
+\begin{proof}
+We have $X,B,B'>0$ by the preceding proof. Index each terminal
+pair by its omitted vertex. Write $c_i=1-D_{jk}$ for its connection
+probability, $b=-\dot D_0$, $l_i=\dot c_i/b$, and $u=\sum_i l_i$.
+Use primes on the opposite side and set $v=\sum_i l_i'$.
+Then $b>0$, $l_i\ge0$, and
+\[
+ A/B=\sum_i l_i/p_i\ge u,\qquad
+ 2\dot T=b(u-1).
+\]
+In particular $u+v<1$, since otherwise $AB'+BA'\ge BB'$.
+
+In the preceding decomposition of $K$, each of $L,M,N$ is at
+least $9(2X-3)$. The respective remainders are
+$36X^2$, $27X^2+6X^3$ and $24X^2+8X^3+X^4$.
+Drop the nonnegative terms involving $AC'+CA'$ and divide the
+bilinear form by $BB'$. Its negativity implies
+\begin{equation}\label{eq:necessary-cut}
+ (2+X)uv+X(3+2X)(u+v)<X(3-2X).
+\end{equation}
+
+Averaging over the three cyclic shifts gives a shift $\pi$ for
+which $3\sum_i l_i l'_{\pi(i)}\le uv$. Use this matching and
+put $d=1+2X$. For its forest sum $Z_{\pi}$ define
+\[
+ j=\frac{(1+X)^3 Z_{\pi}}{Z_H Z_{H'}}
+   =d^3-dX^2\sum_i c_i c'_{\pi(i)}+2X^3 TT'.
+\]
+Indeed each pair of matching edges creates a cycle precisely
+when the corresponding endpoints on both sides are connected.
+A simple cycle traversing the cut uses exactly two edges.
+An intersection of two forbidden events requires all three edges
+and both triples connected, and then the third event holds as well.
+Inclusion and exclusion gives the formula.
+
+Write $j_e=-X^2 b r$, $j_f=-X^2 b's$ and $j_{ef}=X^2bb'z$.
+Differentiating gives
+\begin{align*}
+ 0\le r&=d\sum_i l_i c'_{\pi(i)}+X(1-u)T'
+          \le (1+X)u+X=:P(u),\\
+ 0\le s&\le P(v),\qquad j\ge d(1+4X+X^2)=:j_0,\\
+ 6z&\ge 3X(1-u)(1-v)-2d uv=:Q .
+\end{align*}
+We claim that $6X^2P(u)P(v)<j_0 Q$. Indeed the left side minus
+the right side is $a_0uv+a_1(u+v)-a_2$, where
+\begin{align*}
+ a_0&=8X^4+25X^3+30X^2+13X+2,\\
+ a_1&=12X^4+33X^3+18X^2+3X,\qquad
+ a_2=27X^3+18X^2+3X .
+\end{align*}
+Put $w=X(3-2X)>0$. Direct expansion gives
+\begin{align*}
+ a_2(2+X)-a_0 w&=2X^2(8X^4+13X^3+6X^2+4X+2),\\
+ a_2 X(3+2X)-a_1 w&=6X^3(4X^3+14X^2+9X+2).
+\end{align*}
+Multiplying \eqref{eq:necessary-cut} by $a_2/w$ proves the claim.
+In particular $Q>0$, so $X^2rs<jz$. Thus $j_ej_f-jj_{ef}<0$,
+which proves positive covariance for the matching.
+\end{proof}
+
+\begin{corollary}\label{cor:cut-obstruction}
+A counterexample with the fewest edges has no rank-one cut with
+at most three contacts on each side separating the marks.
+\end{corollary}
+\begin{proof}
+Pad each side to three contacts. The local tests use fewer edges,
+as they omit the opposite mark and at least one crossing edge and
+add only one probe. The marks are independent if there is no crossing
+edge. Theorem~\ref{thm:rank-one-cut} requires all nine edges to be
+present in a violation, and Theorem~\ref{thm:cut-replacement} then
+removes six of them.
+\end{proof}
+
+\begin{proposition}\label{prop:contract-matching}
+Under the hypotheses of Theorem~\ref{thm:cut-replacement}, a positive
+covariance also persists under a replacement reducing the number
+of vertices. Match the contacts in opposite orders of $l_i,l'_i$.
+Identify any one matched pair and give the two remaining matching
+edges activity $X/2$.
+\end{proposition}
+\begin{proof}
+Keep the notation of that theorem. Write $m=A/B$, $n=A'/B'$,
+so $u\le m$, $v\le n$ and $m+n<1$. We have $0<X<1$ by
+Theorem~\ref{thm:rank-one-cut}. Each of $L,M,N$ is at least
+$9(2X-3)+24X^2$. Thus the argument for \eqref{eq:necessary-cut}
+now gives
+\[
+ 3(2+X)mn+3X(3+2X)(m+n)<W:=X(9-6X-8X^2).
+\]
+Relabel both sides so that the matching is the identity and
+pair three is identified. The rearrangement inequality and
+Cauchy--Schwarz give
+\[
+ 9\sum_i l_i l'_i\le9\Big(\sum_i\sqrt{l_i l'_i}\Big)^2
+ \le\Big(\sum_i\sqrt{l_i}\Big)^2\Big(\sum_i\sqrt{l'_i}\Big)^2
+ \le mn,
+\]
+since $\sum_i l_i/p_i=m$ and $\sum_i p_i=1$.
+
+Put $D=2+X$, $D_1=D_2=D$, $D_3=X$. For the new forest
+sum $Z_*$, the same inclusion and exclusion, with matching
+edge three forced, gives
+\[
+ j=\frac{4Z_*}{Z_H Z_{H'}}=D^2-X\sum_iD_i c_i c'_i+2X^2TT'
+ \ge4-2X^2=:J .
+\]
+Write $j_e=-Xbr$, $j_f=-Xb's$, $j_{ef}=Xbb'z$. Then
+\begin{align*}
+ 0\le r&=\sum_iD_i l_i c'_i+X(1-u)T'\le 2m+X=:P(m),\qquad
+ 0\le s\le P(n),\\
+ 18z&\ge9X(1-m)(1-n)-2Dmn=:Q .
+\end{align*}
+Expanding $18XP(m)P(n)-JQ$ gives $a_0mn+a_1(m+n)-a_2$ with
+\[
+ a_0=2(7X^3-4X^2+22X+8),\quad
+ a_1=18X(2+2X-X^2),\quad a_2=36X(1-X^2).
+\]
+The two comparisons follow from
+\begin{align*}
+ 3a_2(2+X)-a_0W
+ &=2X\big(56X^5+10X^4+35X^3+60X^2+(8X-6)^2\big),\\
+ 3a_2X(3+2X)-a_1W
+ &=18X^3(2X+3)\big(2+X+4X(1-X)\big).
+\end{align*}
+Multiplying the strict bound by $a_2/W$ thus yields
+$18XP(m)P(n)<JQ$. Hence $Q>0$ and $Xrs<jz$, giving
+$j_ej_f-jj_{ef}<0$ as required.
+\end{proof}
+
+\begin{corollary}\label{cor:vertex-cut}
+A counterexample with the fewest vertices has no rank-one cut
+with at most three contacts on each side separating the marks.
+\end{corollary}
+\begin{proof}
+Each local probe test in Theorem~\ref{thm:rank-one-cut} uses
+fewer vertices. Isolated vertices used for padding either give a
+bridge as probe or disappear upon identification, so they can be
+omitted from these tests. A violation therefore requires three
+active contacts on both sides. Proposition~\ref{prop:contract-matching}
+then reduces the vertex count.
+\end{proof}
+
 \section{A criterion for all positive fugacities}
 \begin{proof}[Proof of Theorem~\ref{thm:slack}]
 It suffices to work in the common block. Parallel edges may be
@@ -865,6 +1236,447 @@ $U\wedge V$ for the last pair $12$. The top degree is $13$,
 three below $2n-4=16$, and the first nonzero
 coefficient in \eqref{eq:ray} is $810000$.
 
+\section{One additional vertex}\label{sec:additional}
+
+The next reduction controls a larger range of the index. The
+following two lemmas will allow us to remove an end pair completely
+and to stop the three-terminal recursion at a general graph.
+
+\begin{lemma}\label{lem:twins}
+Suppose the two ends $a,b$ of a mark have proportional activities
+$\rho x_i,(1-\rho)x_i$ to the remaining graph $H$, with
+$0<\rho<1$. Assume $f\in E(H)$. To prove the sign, it suffices
+to know it for $f$ against every additional edge $ij$ with
+$x_ix_j>0$ in $H$ augmented by edges of weights $\theta x_ix_j$,
+for all $\theta>0$.
+\end{lemma}
+\begin{proof}
+If all $x_i$ vanish the mark is independent of $f$.
+By the merging argument in
+Theorem~\ref{thm:slack}, it suffices to show
+$\partial_c\partial_{w_f}\log W(c)\le0$
+for the graph with a
+single extra vertex of incident activities $cx_i$. Write
+$X=\sum x_i>0$, and $Z(\theta)$ for the forest sum of the
+augmented graph on $H$. We use
+\begin{equation}\label{eq:staruse}
+ W(c)=\frac{c^3e^{cX}}{\sqrt{2\pi}}
+ \int_0^\infty \theta^{-5/2}
+       e^{-c^2/(2\theta)-X^2\theta/2} Z(\theta)\,d\theta .
+\end{equation}
+We derive this identity from the random Schr\"odinger operator
+of Sabot, Tarr\`es and Zeng~\cite{STZ}. For any graph with activity
+matrix $V$ and zero diagonal put $B=\diag(t)-V$. On $B\succ0$
+give $t$ density
+\[
+ (2\pi)^{-n/2}(\det B)^{-1/2}
+  \exp\left(\sum_{i<j}V_{ij}-\tfrac12\sum_i t_i\right).
+\]
+Eliminating a coordinate $s$ by Schur complement and subtracting
+$z_i^2/s$ from each remaining coordinate, where $z_i$ are its
+incident weights, leaves the same density with added weights
+$z_i z_j/s$, times
+$(2\pi s)^{-1/2}\exp(-(s-\sum z_i)^2/(2s))\,ds$.
+This factor integrates to one, by averaging with the substitution
+$s\mapsto(\sum z_i)^2/s$ and using $\sqrt s-\sum z_i/\sqrt s$
+as variable, or directly if the sum vanishes. Thus the density
+is normalized by induction. Scaling each $t_i$ by $1+q_i$ yields
+\[
+ \log\mathbb E e^{-\sum_i q_it_i/2}
+ =-\tfrac12\sum_i\log(1+q_i)
+    +\sum_{i<j}V_{ij}(1-\sqrt{1+q_i}\sqrt{1+q_j}).
+\]
+Hence $\mathbb E t_i=1+\sum_jV_{ij}$. Centered products on distinct
+coordinates have expectations given by sums over pairings with
+factor $-V_{ij}$ per pair, by taking squarefree terms.
+Expanding $\det B$ in these centered variables shows that its mean
+is the forest sum by \eqref{eq:op} at $t=1$ and zero shift.
+Eliminating the extra vertex in this expectation contributes a
+further factor $s$ from the determinant. Setting $\theta=c^2/s$
+gives \eqref{eq:staruse}.
+
+Now $\partial_{w_f}\log W$ is the mean of
+$\partial_{w_f}\log Z(\theta)$ under the normalized integrand.
+Its derivative in $c$ is the covariance of that function with
+$-c/\theta$. Differentiation is justified by exponential decay
+at both ends. The first function is nonincreasing by the
+hypothesized edge signs and the second increasing, which proves
+the result.
+\end{proof}
+
+\begin{lemma}\label{lem:cap}
+A chain as in Theorem~\ref{thm:triples} may end immediately after
+a crossing at a triple shared with any graph $H$ containing $f$,
+provided $H$ has at most seven vertices. All edges within the
+shared triple may belong to $H$.
+\end{lemma}
+\begin{proof}
+The last crossing in Lemma~\ref{lem:crossing} gives a nonnegative
+combination of $A_i,E,F_i,D_i$ alone. For $H$ write $n$ for the
+total mass, $d$ for the discrete mass, and $h_i$ for the mass
+accepting a new edge at pair $i$. The masses compatible with
+$u_0,u_i,u_4$ on the chain side are $n,h_i,d$ respectively.
+With primes for $f$ derivatives, the Rayleigh differences contributed
+by $A_i,F_i$ are $n'h_i-nh_i'$ and $h_i'd-h_i d'$.
+They are nonnegative by Erickson's theorem, using the pair probe
+in $H$ and a probe between the remaining terminals after identifying
+pair $i$. If $f$ becomes a loop, the latter expression vanishes.
+The contribution from $E$ is
+\[
+ n'd-nd'=\frac d{h_i}(n'h_i-nh_i')
+                 +\frac n{h_i}(h_i'd-h_i d').
+\]
+Since $n\ge h_i>0$, this also dominates the contribution from
+$F_i$, proving the assertion for $D_i$.
+\end{proof}
+
+\begin{proposition}\label{prop:three-three}
+If the conjecture fails on any block with $n\le 2k+5$, it fails
+on a nine-vertex block with $k=2$ of the following form.
+Three terminals separate two triples. Each triple contains a
+mark $ab$ and an additional vertex $c$. Independently on each
+side, for nonnegative row vectors $X,Y$ and positive $s,t$,
+the activities to the terminals from $a,b,c$ are respectively
+\[
+ X,\qquad (s+t)X+sY,\qquad Y.
+\]
+The activities of $bc,ac$ are respectively $q\ge0$ and
+$((s+1)q+s\sum_i Y_i)/t$. The edges among terminals are unrestricted.
+An absent edge has activity zero.
+\end{proposition}
+\begin{proof}
+Take a smallest failure within the stated range, merging parallel
+classes as before. The argument using pair boundaries in
+Theorem~\ref{thm:slack} applies unchanged with three units of
+excess. In particular, no intermediate boundary is a pair,
+in either orientation of the construction. We have $n\ge8$ and
+$k\ge2$ by Erickson's theorem.
+
+Write $D$ for the support of the voltage across $e$ grounded at
+an endpoint of $f$, and $F$ for its counterpart across $f$
+grounded at an endpoint of $e$. Thus $D$ is the first enlarged
+interior. The latter voltage vanishes on every $S_j$, $0\le j<k$,
+and throughout the corresponding interiors, by harmonicity.
+It follows that
+\[
+ |D|+3(k-1)+|F|
+ \le |D|+\sum_{j=1}^{k-1}|S_j|+|F|
+ \le n\le 2k+5.
+\]
+Both supports contain at least two vertices, whence $k\le4$.
+
+A support of size two gives proportional activities to the
+exterior by harmonicity, as in Theorem~\ref{thm:slack}.
+For $k=2$ a single such pair suffices, since
+Lemma~\ref{lem:twins} leaves tests on at most seven vertices.
+For $k=3$, if both supports are pairs, apply that lemma twice.
+Indeed the added edges and probes at the first step lie
+outside the other pair because $F$ misses $D\cup S_1$.
+Thus the second pair retains its proportional activities, and
+the remaining tests involve at most $n-4\le7$ vertices.
+
+For $k=3$ with a larger support, the sizes must be $2,3$ in
+some order. Orient the construction from the pair. For $k=4$
+both sizes must be two. In either case equality holds throughout
+the count. Thus from the initial pair through $S_{k-1}$
+every intermediate layer is a triple and every crossing has rank
+one, by the dimension argument of Theorem~\ref{thm:slack}.
+Indeed before reaching $S_{k-1}$ each enlargement adds precisely
+the old boundary to the interior. The graph still to be processed
+has vertex set $S_{k-1}\cup F$ of size at most six, so
+Lemma~\ref{lem:cap} rules out a failure.
+
+Only $k=2$ with $|D|=|F|=3$ remains. Then $S_1$ consists of
+the three remaining vertices, with no edges between $D$ and $F$.
+On either support orient and rescale the voltage so that
+the additional vertex $c$ has positive value $s$ and the
+minimum is $-1$ at $b$. The maximum at $a$ is $s+t$ for some
+$t>0$, by strictness of the extrema. Harmonicity at the
+terminals and at $c$ gives exactly the displayed parametrization.
+\end{proof}
+
+\begin{proposition}\label{prop:tangent}
+Suppose two graphs meet in three terminals, with one mark on each
+side. The second graph has at most six vertices. Write the normalized
+terminal masses of the first graph as
+$(1,p_1,p_2,p_3,Q(p)+\delta)$, with $Q(p)=\sum_{i<j}p_ip_j$,
+numbering pairs by the opposite terminal. If at some activity of
+the first mark all four derivatives $p'_1,p'_2,p'_3,\delta'$
+are nonnegative, the edge correlation is nonpositive.
+
+More generally, when $\delta>0$, choose positive $r_i$ with
+$r_i\ge\delta/p_i$ and
+\begin{equation}\label{eq:star-parameters}
+ \sum_i r_i+\prod_i r_i/\delta=1.
+\end{equation}
+It suffices that the derivative vector be a nonnegative combination
+of the coordinate vectors and the three directions
+\begin{equation}\label{eq:star-directions}
+ (-r_jr_l,\ r_l(1-r_i),\ r_j(1-r_i),\ r_jr_l(1-2r_i))
+ \quad\text{in the order }(p_i,p_j,p_l,\delta),
+\end{equation}
+where $(i,j,l)$ runs through the cyclic permutations of $(1,2,3)$.
+Each direction may use a separate admissible triple of parameters
+since the same normalized table is realized in every case.
+\end{proposition}
+\begin{proof}
+We use Schubr's representation by a star and a triangle
+\cite[Section~4]{three}. The discriminant inequality in the proof
+of \eqref{eq:decorated-defect} gives $\det K\ge\delta^2$,
+or $p_1p_2p_3\ge\delta Q(p)+\delta^2$. If $\delta=0$
+use the triangle of activities $p_i$. Otherwise start with
+$r_i=\delta/p_i$ and increase $r_1$ until
+\eqref{eq:star-parameters} holds, which is possible by the
+inequality. This choice requires at most one direct edge.
+
+Indeed for any such choice take a star of arm activities
+$u_i=r_i/(1-\sum_j r_j)$ and put $h=1+\sum_i u_i$.
+By enumeration the star alone has normalized pair masses
+$u_ju_l/h=\delta/r_i$ and defect $u_1u_2u_3/h^2=\delta$.
+Add direct edges of activities $p_i-\delta/r_i$ to obtain
+the required state. Varying $u_i$ with the direct edges fixed
+and differentiating these formulas gives \eqref{eq:star-directions}.
+
+Let $n,h_i,d$ on the second graph be as in Lemma~\ref{lem:cap}.
+After removing the normalization factor independent of the second
+mark, the forest sum is
+\[
+ L=n+\sum_i p_i h_i+(Q(p)+\delta)d.
+\]
+Write $\partial_f$ for differentiation in the second mark.
+Each $\partial_{p_i}\partial_f\log L$ is nonpositive
+by Erickson's theorem applied to an additional pair probe
+in the realization just constructed, on at most seven vertices.
+The same theorem gives nonpositive directional derivatives of
+$\partial_f\log L$ along \eqref{eq:star-directions}, by taking
+a star arm as the probe. Finally
+\[
+ L^2\partial_{\delta}\partial_f\log L
+ =n\partial_f d-d\partial_f n+
+   \sum_i p_i(h_i\partial_f d-d\partial_f h_i)\le0
+\]
+by Lemma~\ref{lem:cap}. The chain rule proves both assertions.
+The Rayleigh difference is independent of the marked activities,
+so the test may in particular be made with the first mark absent.
+\end{proof}
+
+\begin{corollary}\label{cor:arm-test}
+In Proposition~\ref{prop:tangent} suppose $\delta>0$ and
+$(p'_i,p'_j,p'_l,\delta')=(-u,b,c,f)$ with $u,b,c>0$. Put
+\[
+ L=\max\left\{\frac{\delta}{p_i},\frac{1-f/u}{2}\right\},
+ \qquad
+ S=\min\left\{1-\frac{b\delta}{up_j},1-\frac{c\delta}{up_l}\right\}.
+\]
+For $0<t<1$ set
+\[
+ y(t)=\max\left\{\frac{\delta}{p_j},\frac{u(1-t)}b\right\},
+ \quad z(t)=\max\left\{\frac{\delta}{p_l},\frac{u(1-t)}c\right\}.
+\]
+The derivative vector is a nonnegative multiple of a single
+$i$-arm direction plus a nonnegative vector with zero $i$-th coordinate
+if and only if
+$L<1$ and at least one of $t=L,\max\{L,S\}$ satisfies
+\begin{equation}\label{eq:arm-test}
+ y(t)+z(t)+t y(t)z(t)/\delta\le 1-t.
+\end{equation}
+In particular either successful test proves the correlation sign.
+\end{corollary}
+\begin{proof}
+Take $r_i=t$. Matching the first coordinate exactly fixes the
+multiplier of the arm at $u/(r_jr_l)$.
+Then the required inequalities are $t\ge L$, $r_j\ge y(t)$ and
+$r_l\ge z(t)$. By increasing $r_j$ if necessary one obtains
+\eqref{eq:star-parameters} precisely when \eqref{eq:arm-test} holds.
+Divide its left side by $1-t$. Below $S$ the quotient is
+$u/b+u/c+t(1-t)u^2/(bc\delta)$, a concave quadratic. Above $S$
+at least one maximum has become constant. The quotient is then
+nondecreasing, as one sees by substituting either branch of the
+other maximum. Thus the stated two values suffice.
+\end{proof}
+
+\paragraph{An example with a negative derivative.}
+Use the parametrization of Proposition~\ref{prop:three-three} on
+one side with $X=(0,0,3)$, $Y=(2,2,0)$, $s=2$, $t=4$ and $q=0$.
+The opposite side can be any graph on at most six vertices.
+In pair order $12,13,23$ the five forest sums, as a function of
+the marked activity $w$, are
+\[
+ (972,1224,2916,2916,16584)+w(218,272,672,672,3864).
+\]
+For instance, these numbers can be obtained by conditioning on
+the two internal edges $ab,ac$. For each choice, contract the
+selected edges. A resulting vertex with activities $(h_1,h_2,h_3)$
+to the terminals has discrete weight $1+\sum h_i$, pair weights
+$h_i h_j$ and triple weight $h_1 h_2 h_3$. Multiply these tables,
+retaining at most one triple or two different pairs as the
+nontrivial states. Summing over the four choices gives the formula.
+
+At $w=0$ this yields, in the displayed pair order,
+\[
+ (p,\delta)=(34/27,3,3,41/81),\qquad
+ (p',\delta')=(-17/6561,1/54,1/54,128/19683).
+\]
+For the arm at terminal $3$ one obtains $L=41/102$ and
+$y(L)=z(L)=41/243$. The right side of \eqref{eq:arm-test}
+exceeds the left by $8848/37179$. Thus the sign holds for every
+$w>0$ and all activities on the other side.
+
+The tests in this section do not yet decide the whole family
+of Proposition~\ref{prop:three-three}.
+
+\section{A bound in terms of edges outside a cycle}\label{sec:outside}
+We give an activity test independent of the order of cancellation.
+Work in the common block of $e,f$, and write $\mathcal C$ for its
+cycles through both marks. For each $C\in\mathcal C$, contract the
+whole cycle to a vertex, retaining every edge outside $C$, including
+any resulting loops. Choose any spanning tree $T_C$ of this quotient,
+and put $P_C=E\setminus(C\cup T_C)$. Thus $|P_C|=m-n$.
+Write $y_g=x_g(2+x_g)$ and
+\[
+ H_C=\sum_{\substack{D\subseteq P_C\\|D|\ge2}}
+ (4^{|D|-1}-1)\prod_{g\in D}y_g .
+\]
+\begin{theorem}\label{thm:outside}
+If $H_C\le1$ for every $C\in\mathcal C$, the covariance is nonpositive.
+It is strictly negative if at least one of these inequalities is strict.
+In particular, strict negativity holds if for each such $C$
+\begin{equation}\label{eq:outside-test}
+ \prod_{g\in P_C}(1+4y_g)<1+4\prod_{g\in P_C}(1+y_g) .
+\end{equation}
+\end{theorem}
+
+The activities on $C$ and $T_C$ are absent from the test for
+that cycle. A simpler sufficient condition is
+$s=\sum_{g\in P_C} y_g\le 1/2$ for each $C$. Indeed, expanding
+both products and bounding each elementary symmetric function of
+degree $j$ by $s^j/j!$ gives
+\[
+ \prod_{g\in P_C}(1+4y_g)-4\prod_{g\in P_C}(1+y_g)
+ \le e^{4s}-4e^s\le e^2-4e^{1/2}<1.
+\]
+Here the linear terms cancel and all higher coefficients are positive.
+The last inequality follows from $e^{1/2}>13/8$ and $e^2<15/2$,
+the latter by summing through degree six and bounding the tail
+from degree seven by a geometric series of ratio $1/4$.
+
+For example, at common activity $x$ it suffices that
+$(m-n)x(2+x)\le 1/2$. This estimate is unchanged by subdivisions.
+More generally each $T_C$ may be a maximum weight spanning tree
+for the weights $y_g$, minimizing the sum in this sufficient condition.
+
+\begin{proof}
+Expand $\Delta_{ef}$ as a signed sum over ordered pairs of forests.
+Color the first forest red and the second blue. The edge $e$ occurs
+only in red. The edge $f$ occurs only in blue with sign $+1$ or
+only in red with sign $-1$. Omit the weights of the two marks.
+Each other edge in the union has one of three states, red only,
+blue only, or both, of total weight $y_g$.
+
+Group by the union $U$ of the two forests. Unless $e,f$ are in the
+same block of $U$, switching colors in the block of $f$ cancels
+the contribution. If they are in the same block $B$, denote by
+$D_B$ the signed sum with union exactly $B$. The rest of the union
+contributes a factor $W_B\ge1$, the total weight of pairs of
+forests off $B$ whose union with $B$ leaves $B$ a block. Indeed
+acyclicity is tested independently on each block. Thus
+\[
+ \Delta_{ef}=\sum_B W_B D_B .
+\]
+For later use note that each component of the union outside $B$
+meets $V(B)$ in at most one vertex. Otherwise an outside path
+between two vertices of $B$ would enlarge the block.
+
+When $B=C$ the negative term excludes precisely the colorings in
+which all unmarked edges carry red. Consequently
+\[
+ D_C=b_C:=\prod_{g\in C\setminus\{e,f\}}x_g(1+x_g)>0.
+\]
+Write $r(B)=|B|-|V(B)|$, counting only incident vertices.
+We claim that $D_B\ge0$ if $r(B)=1$ and that for $r(B)\ge2$
+\begin{equation}\label{eq:outside-charge}
+ D_B\ge-\sum_{C\in\mathcal C,\ C\subseteq B}
+  (4^{r(B)-1}-1) b_C\prod_{g\in B\setminus C}y_g .
+\end{equation}
+
+Suppose $B$ is not a cycle. Split $B$ into paths between vertices
+of degree at least three, with all internal degrees two. There
+are no returning paths by two-connectivity. If the marks lie on
+the same path, changing $f$ from red to blue maps each negative
+term injectively to a positive term. A new blue cycle would have
+to traverse $e$. Thus we may assume the two marked paths differ.
+
+Suppress the unmarked edges on both marked paths, replacing each
+path by one mark. This extracts precisely
+$\prod_g x_g(1+x_g)$ over the suppressed edges from $D_B$.
+Indeed for one path let $a=\prod_g(1+x_g)$, $b=\prod_g x_g$
+over its unmarked edges. With all other edges unchanged the forest
+sum is
+\[
+ [a+(a-b)x_e] Z_{\rm del}+ b x_e Z_{\rm con}
+\]
+where the two sums refer to the deletion and contraction of the
+replacement edge. The Rayleigh difference in $e,f$ is therefore
+$ab$ times the difference after replacement. Each monomial in
+$ab$ uses every suppressed edge, so taking just the terms of full
+support on the other unmarked edges gives the asserted rule.
+The same argument applies to $f$.
+
+If $r(B)=1$ there are two vertices of degree three and three paths
+between them. Indeed $\sum_v(\deg_B v-2)=2r(B)$, and a single
+branch vertex would require a returning path. After suppression
+the two marks are parallel, giving no negative term.
+
+For the remaining paths call a path active when at least one
+color occurs on all its edges. Keep the two marks as active single
+edges. Inactive paths cannot participate in a monochromatic cycle.
+In the graph of active paths, treating each as one edge, the
+contributions cancel unless the marks lie on a common cycle.
+Indeed otherwise we may interchange colors along all the paths
+in the block containing $f$. This preserves the set of active
+paths and the acyclicity tests for both colors.
+
+We bound the weight of surviving negative terms by summing over
+all possible active cycles through the marks. Each lifts to a
+cycle $C$ of $B$. If $C$ traverses $h$ paths, then
+$h\le2r(B)$ by the degree sum and simplicity of the cycle.
+Each of the $h-2$ unmarked paths on $C$ can be made active in
+two colors, with weight at most $\prod_g x_g(1+x_g)$ for each
+choice. The marks are fixed red in the negative terms. Including
+the previously extracted factors gives a weight of at most $b_C$
+for each choice of colors. The all-red choice is impossible since
+it closes a red cycle, so the total is at most $(2^{h-2}-1)b_C$. Off the cycle all states together cost at most
+$\prod_{g\in B\setminus C}y_g$. This proves
+\eqref{eq:outside-charge} since $2^{h-2}\le4^{r(B)-1}$.
+
+Fix $C$ and group all blocks $B\supseteq C$ by $D=B\cap P_C$.
+The essential comparison is
+\begin{equation}\label{eq:forest-injection}
+ \sum_{\substack{B\supseteq C\\B\cap P_C=D}}
+ W_B \prod_{g\in B\cap T_C}y_g\le W_C .
+\end{equation}
+For each pair counted by $W_B$, insert every edge of $B\cap T_C$
+in any of its three nonempty color states. After contraction of
+$C$ the inserted edges form a forest. The old exterior components
+meet $B$ at most once each. Thus neither color acquires a cycle,
+and $C$ remains a block of the union with $C$. This gives a
+weight-preserving map to pairs counted by $W_C$. It is injective
+even across the different choices of $B$. Given the image pair,
+adjoin $C$ and the fixed set $D$ to its union. The resulting
+block of $e$ is exactly $B$. Removing the inserted edges then
+recovers the original pair.
+
+Since $B\cap T_C$ is acyclic after contraction of $C$, its size
+is at most $|V(B)|-|V(C)|$. Hence $r(B)\le|D|$. Combining
+\eqref{eq:outside-charge} and \eqref{eq:forest-injection} gives
+\[
+ \Delta_{ef}\ge\sum_{C\in\mathcal C} W_C b_C(1-H_C).
+\]
+Finally the difference of the first product in
+\eqref{eq:outside-test} and four times the second product equals
+$4H_C-3$ by expansion. This proves the asserted tests.
+\end{proof}
+
 \section{The two ends of a ray}
 \begin{proposition}
 Let $g$ be the length of a shortest cycle containing $e,f$.
@@ -903,7 +1715,8 @@ throughout that interval for arbitrary graphs.
 OpenAI tools assisted with the mathematical arguments, the examination
 of proofs, the literature search and the preparation of the manuscript.
 
-\begin{thebibliography}{9}
+\begingroup\small
+\begin{thebibliography}{99}\setlength{\itemsep}{2pt}
 \bibitem{BP} R. Burton and R. Pemantle, Local characteristics, entropy
 and limit theorems for spanning trees and domino tilings via
 transfer-impedances, \emph{Ann. Probab.} \textbf{21} (1993), 1329--1371.
@@ -924,7 +1737,22 @@ forests and connected graphs, \emph{Random Structures Algorithms}
 \bibitem{IK} I. Kortchemski (contributor), \emph{Connectivity inequalities and
 approximate negative correlation in random spanning forests}, 14 December 2026.
 \href{https://hexagonmath.org/2612.02026v1}{Hexagon 2612.02026v1}.
+\bibitem{IKlarge} I. Kortchemski (contributor), \emph{Negative correlation at
+large fugacity in random spanning forests}, 14 December 2026.
+\href{https://hexagonmath.org/2612.02155v1}{Hexagon 2612.02155v1}.
 \bibitem{Purbhoo} K. Purbhoo, \emph{Negative correlation for spanning
 forests}, 2026. \href{https://arxiv.org/abs/2612.21051}{arXiv:2612.21051}.
+\bibitem{three} S. Schubr, \emph{Negative edge correlation across a
+three-terminal forest interface}, version 15, 16 December 2026.
+\href{https://doi.org/10.5281/zenodo.25313022}{doi:10.5281/zenodo.25313022}.
+\bibitem{rank} S. Schubr, \emph{Stable stars, rank-one replacement and
+negative edge correlation in random forests}, version 2, 16 December 2026.
+\href{https://doi.org/10.5281/zenodo.25314130}{doi:10.5281/zenodo.25314130}.
+\bibitem{STZ} C. Sabot, P. Tarr\`es and X. Zeng,
+The vertex reinforced jump process and a random Schr\"odinger
+operator on finite graphs, \emph{Ann. Probab.} \textbf{45} (2017), 3967--3986.
+ \href{https://arxiv.org/abs/1507.04660}{arXiv:1507.04660}.
+
 \end{thebibliography}
+\endgroup
 \end{document}

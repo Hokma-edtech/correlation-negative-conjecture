@@ -1,0 +1,8 @@
+parallel marks 10 marked blocks 80 coefficients 270 negative 0
+theta marks 15 marked blocks 34 coefficients 350 negative 0
+K4 marks 15 marked blocks 105 coefficients 816 negative 3
+subdivided K4 marks 36 marked blocks 264 coefficients 14264 negative 82
+K4 with attached cycle marks 36 marked blocks 108 coefficients 822 negative 3
+K3,3 marks 36 marked blocks 900 coefficients 35928 negative 360
+K5 marks 45 marked blocks 5430 coefficients 227220 negative 525
+verified 6921 marked blocks and 279670 coefficients

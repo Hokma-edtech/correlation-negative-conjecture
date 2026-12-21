@@ -97,6 +97,13 @@ The transformation in the proof preserves the edge count but introduces
 a vertex. This distinction matters because subdividing an edge also
 destroys triangles, at the cost of increasing the edge count.
 
+A different choice of extremum minimizes the vertex count and
+allows all missing edges to vary. Theorem~\ref{thm:tight-pairs}
+rules out a vertex away from the marks whose neighbours all belong
+to the closed neighbourhood of another vertex.
+Corollary~\ref{cor:tight-quarter} gives a quantitative constraint
+on triangles at that extremum.
+
 For disjoint edges write $e=01$ and $f=23$. Fix every edge with at
 least one endpoint outside $T=\{0,1,2,3\}$, including its activity.
 Call an edge between $\{0,1\}$ and $\{2,3\}$ a \emph{direct cross edge}.
@@ -1110,6 +1117,175 @@ the whole allowance. Isolated vertices may be discarded.
 Moreover no untested edge joins two neighbours of such a
 three-contact vertex, since including that edge in the part
 would bring its size to four.
+
+\subsection{Strict directions at a maximum on a fixed vertex set}
+\label{sec:tight-pairs}
+
+For this subsection only, minimize the number of vertices in a
+counterexample. We allow changes of the support on this fixed set.
+Maximize $R=nu/(AB)$ over all nonnegative background activities
+and then minimize the number of positive background edges among
+maximizers. Such a choice exists. Indeed the covariance argument
+of Lemma~\ref{lem:attain} applies to the complete graph. A divergent
+activity would leave a contracted graph with fewer vertices.
+Finite zero coordinates are kept as missing edges. Nonmarked
+parallel classes merge by adding activities. A copy of $e$ in
+the background is unnecessary, since adding one of weight $t$
+replaces $R$ by $(n+tA)u/(A(B+tu))$, strictly decreasing in $t$
+when $R>1$. The same argument applies to a copy of $f$.
+
+For each pair $ij$ let $K^C_{ij}$ denote the probability of
+connection in cell $C\in\{n,A,B,u\}$, counting the required marks
+as present. Write
+\[
+ D_{ij}=K^n_{ij}+K^u_{ij}-K^A_{ij}-K^B_{ij},\qquad D_{ii}=0.
+\]
+An added probe of unit activity between $i,j$ has acceptance
+probability $1-K^C_{ij}$ in cell $C$. Thus $-D_{ij}$ is the
+logarithmic derivative of $R$ in the probe activity at zero.
+In particular $D_{ij}\ge0$ everywhere and $D_{ij}=0$ on the
+support. In fact $D_{01}=u/B-A/n>0$ and $D_{23}=u/A-B/n>0$
+for the marked pairs $01,23$. Call a pair \emph{tight} if $D_{ij}=0$.
+
+\begin{theorem}\label{thm:tight-pairs}
+At this maximum let $v$ be a vertex outside the four marked
+endpoints and let $N(v)$ be its background neighbourhood. For
+every $j\ne v$ there exists $k\in N(v)$ with $D_{kj}>0$.
+In particular $N(v)$ is contained in no other vertex's closed
+neighbourhood. If $v$ has degree three, then every pair of
+distinct vertices in $N(v)$ has strictly positive $D$.
+\end{theorem}
+
+\begin{proof}
+For probe pairs $g,h$ let $a_g^C,a_{gh}^C$ denote the
+probabilities that a forest in cell $C$ accepts $g$ and accepts
+both probes together, respectively. We differentiate in the
+activities themselves, so these quantities require no factors of
+the original activities. Set
+\[
+ p_g=a_g^n-a_g^A,\qquad q_g=a_g^n-a_g^B,\qquad
+ \gamma_{gh}=a_{gh}^n+a_{gh}^u-a_{gh}^A-a_{gh}^B.
+\]
+Repeated probes are parallel and $\gamma_{gg}=0$.
+For tight $g$, stationarity gives
+$p_g=a_g^B-a_g^u\ge0$ by testing $g,e$ after contracting $f$,
+and similarly $q_g\ge0$. Both are strictly positive. Indeed,
+multiplying the four counts by $1+t a_g^C$ describes adding a
+parallel probe of activity $t$. If $p_g q_g=0$ the ratio would
+be unchanged for all $t$ by stationarity. Forcing the probe
+would then give a violation on fewer vertices.
+
+On the support together with any \emph{one} extra tight pair, the
+Hessian argument of Proposition~\ref{prop:pair-geometry} gives
+\begin{equation}\label{eq:tight-metric}
+ \gamma_{gh}=p_g p_h\|z_g-z_h\|^2 .
+\end{equation}
+Indeed the first derivatives vanish and either a direction or
+its negative is feasible, so the quadratic form is positive
+semidefinite. Distinct supported edges have $\gamma_{gh}>0$.
+To see this, use the same comparison as in that proposition to
+make $c_n=c_A$ while decreasing one of the two activities and
+increasing the other. If $\gamma_{gh}=0$ this also gives
+$c_B=c_u$. Forcing an edge contradicts vertex minimality, while
+deleting one contradicts the choice of support among maximizers.
+
+We next use the first edge of the unique path from $v$ to $j$.
+In any of the four cells, let $T^C_{vkj}$ be the probability
+that $v,k,j$ belong to the same tree. Removing the first edge
+gives the identity
+\[
+ K^C_{vj}=\sum_{k\in N(v)} w_{vk}(K^C_{kj}-T^C_{vkj}).
+\]
+Indeed $v$ is not incident to a required mark, and after the
+removal $k,j$ are connected and separated from $v$. The inverse
+operation is insertion of $vk$. The two probes $vk,vj$ are
+accepted together precisely when all three vertices are separate.
+Hence
+\[
+ 2T^C_{vkj}=a^C_{vk,vj}-1+K^C_{vk}+K^C_{vj}+K^C_{kj}.
+\]
+This holds also for $k=j$, when joint acceptance is impossible.
+Taking the alternating sum and using $D_{vk}=0$ yields
+\begin{equation}\label{eq:tight-first}
+ (2+d_v)D_{vj}
+ =\sum_{k\in N(v)} w_{vk}\big(D_{kj}-\gamma_{vk,vj}\big),
+ \qquad d_v=\sum_k w_{vk}.
+\end{equation}
+
+Suppose every $D_{kj}$ in this sum were zero. For $k\ne j$
+the same three-vertex separation event gives
+$\gamma_{vk,vj}=\gamma_{vk,kj}\ge0$ by \eqref{eq:tight-metric}.
+Thus \eqref{eq:tight-first} forces $D_{vj}=0$ and
+$\gamma_{vk,vj}=0$ for every $k$. Now apply
+\eqref{eq:tight-metric} with $vj$ as the single extra tight
+pair. All supported edges at $v$ would have identical vectors,
+which is impossible. There are at least two such edges because
+an isolated vertex or leaf could be deleted.
+
+Finally, if $N(v)=\{1,2,3\}$, put
+$E_{ij}=w_{vi}w_{vj}(D_{ij}-\gamma_{vi,vj})$. Applying
+\eqref{eq:tight-first} at each neighbour gives zero row sums
+for this symmetric three-by-three matrix with zero diagonal.
+Thus every $E_{ij}=0$, and strict separation proves the claim.
+\end{proof}
+
+The degree-three identity also holds at the extremum in
+Lemma~\ref{lem:attain} for a minimum-edge failure. It uses only
+stationarity and strict separation on the support. In that setting
+an unmarked degree-three vertex cannot lie in a background
+triangle, and it cannot be adjacent to both vertices of a pair
+$u,j$ for which $u$ is unmarked and $N(u)\subseteq N(j)$.
+Indeed \eqref{eq:tight-first} at $u$ would give $D_{uj}<0$ since
+every $\gamma_{uk,uj}=\gamma_{uk,kj}$ is strictly positive.
+
+\begin{corollary}\label{cor:tight-quarter}
+At the fixed-vertex maximum, let $v$ be outside the four endpoints.
+For $S\subseteq N(v)$ put
+\[
+ W(S)=\sum_{i<j\ \mathrm{in}\ S}w_{vi}w_{vj}\gamma_{vi,vj},
+ \qquad
+ \alpha(S)=\frac{\sum_{i\in S}w_{vi}p_{vi}}
+                 {\sum_{i\in N(v)}w_{vi}p_{vi}} .
+\]
+If every pair in $S$ is tight, then
+\[
+ W(S)\le \alpha(S)(1-\alpha(S)) W(N(v))
+ \le \tfrac14 W(N(v)).
+\]
+The same holds with $q$ in place of $p$. In particular the
+bound applies to the two neighbours of $v$ in any supported
+background triangle. When $v$ has degree at least four,
+$N(v)$ contains two disjoint pairs with strictly positive $D$.
+\end{corollary}
+\begin{proof}
+Abbreviate $N=N(v)$ and write $Y(S)$ for $W(S)$ with $D_{ij}$
+in place of $\gamma_{vi,vj}$. By \eqref{eq:tight-first} the
+two weighted arrays have equal row sums. Subtracting the sums
+of rows in $N\setminus S$ from those in $S$ gives
+\[
+ W(S)-W(N\setminus S)=Y(S)-Y(N\setminus S).
+\]
+In particular $W(N)=Y(N)$, and if $S$ consists of mutually tight
+vertices then $W(S)\le W(N\setminus S)$. Write $\alpha=\alpha(S)$
+and take both sets nonempty. The decomposition of weighted
+variance within and between the two sets, applied to
+\eqref{eq:tight-metric} with weights $w_{vi}p_{vi}$, gives
+\[
+ W(N)\ge\frac{W(S)}{\alpha}
+               +\frac{W(N\setminus S)}{1-\alpha}
+ \ge\frac{W(S)}{\alpha(1-\alpha)} .
+\]
+Indeed the omitted term is the squared distance between the two
+weighted means times the product of the two weight sums.
+Exchanging the marks proves the other inequality.
+
+For the last assertion, the graph of pairs with $D>0$ on $N$
+has no isolated vertex by Theorem~\ref{thm:tight-pairs}.
+It is not a star, since deleting its centre would give a
+mutually tight set $S$ with $0<W(S)\le W(N\setminus S)=0$.
+An intersecting family of pairs is a star or is supported on a
+triple, which finishes the proof.
+\end{proof}
 
 \section{A determinant bound and four quadratic tests}\label{sec:remainder}
 The cross-pair masses form a two-by-two matrix. Define
