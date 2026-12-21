@@ -1,5 +1,6 @@
 // C++17. Exact expansion in the 26 background weights on eight labelled vertices.
 // Compile with -O3 and run with a filename argument to export the remainder.
+// Use -DINCIDENT for marks 01,02. The default marks are 01,23.
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -13,7 +14,14 @@
 using namespace std;
 using Word = uint64_t;
 using Coeff = int64_t;
-constexpr int N=8, M=26, G=96;
+#ifdef INCIDENT
+constexpr bool adjacent = true;
+#else
+constexpr bool adjacent = false;
+#endif
+constexpr int N=8, M=26, G=adjacent ? 120 : 96;
+constexpr int f0=adjacent ? 0 : 2, f1=adjacent ? 2 : 3;
+constexpr int freeStart=adjacent ? 3 : 4;
 int U[M],V[M],idx[N][N];
 Word one(int i){return Word(1)<<(2*i);}
 int degree(Word x,int i){return int(x>>(2*i))&3;}
@@ -36,22 +44,25 @@ Orbit classes[1<<20];
 void setup(){
     int m=0;
     auto edge=[&](int i,int j){idx[i][j]=idx[j][i]=m; U[m]=i; V[m++]=j;};
-    for(int i=0;i<4;i++)for(int j=4;j<8;j++)edge(i,j);
-    for(int i=4;i<8;i++)for(int j=i+1;j<8;j++)edge(i,j);
-    for(int i=0;i<2;i++)for(int j=2;j<4;j++)edge(i,j);
+    // Both ranges of edge indices, [0,16) and [16,26), are invariant.
+    for(int i=0;i<freeStart;i++)for(int j=freeStart;j<8;j++)edge(i,j);
+    if(adjacent)edge(1,2);
+    assert(m==16);
+    for(int i=freeStart;i<8;i++)for(int j=i+1;j<8;j++)edge(i,j);
+    if(!adjacent)for(int i=0;i<2;i++)for(int j=2;j<4;j++)edge(i,j);
     assert(m==M);
     int k=0;
     array<int,8> a={0,1,2,3,4,5,6,7};
     do {
-        for(int l=0;l<4;l++){
-            a[0]=l&1; a[1]=1-a[0]; a[2]=2+(l>>1);a[3]=5-a[2];
+        for(int l=0;l<(adjacent ? 1 : 4);l++){
+            if(!adjacent){a[0]=l&1; a[1]=1-a[0]; a[2]=2+(l>>1); a[3]=5-a[2];}
             Perm &g=P[k++];
             for(int e=0;e<m;e++)g.edge[e]=one(idx[a[U[e]]][a[V[e]]]);
             for(Word x=0;x<65536;x++){
                 g.lo[x]=g.act(x);g.hi[x]=g.act(x<<16);
             }
         }
-    }while(next_permutation(a.begin()+4,a.end()));
+    }while(next_permutation(a.begin()+freeStart,a.end()));
     assert(k==G);
     for(int t=0;t<1<<20;t++){
         bool ok=true;
@@ -88,7 +99,7 @@ int path[N+1], plen;
 bool treepath(Word x,int u,int prev){
     if(u==0)return true;
     for(int v=0;v<N;v++)if(v!=u&&v!=prev){
-        bool marked=min(u,v)==2&&max(u,v)==3;
+        bool marked=min(u,v)==f0&&max(u,v)==f1;
         if(!marked&&(!(x&one(idx[u][v]))||(min(u,v)==0&&max(u,v)==1)))continue;
         path[plen++]=v;
         if(treepath(x,v,u))return true;
@@ -106,7 +117,7 @@ void cycle(Word x){
     for(int i=0;i<l;i++){
         int a=path[i],b=path[i+1];ori[i]=a<b?1:-1;
         if(i==0)ids[i]=-2;
-        else if(min(a,b)==2&&max(a,b)==3)ids[i]=-1;
+        else if(min(a,b)==f0&&max(a,b)==f1)ids[i]=-1;
         else {ids[i]=idx[a][b];h|=one(ids[i]);}
     }
     for(Word s=h;;s=(s-1)&h){
@@ -122,7 +133,7 @@ void cycle(Word x){
                 if(start<0){start=nb++;reps[start]=p;}
                 else if(ids[p]<ids[reps[start]])reps[start]=p;
             }
-            assert(nb>=1&&nb<=4);
+            assert(nb>=1&&nb<=(adjacent ? 3 : 4));
             if(nb<4){
                 int j=0; while(ids[reps[j]]!=-2)j++;
                 rotate(reps,reps+j,reps+nb);
@@ -138,12 +149,12 @@ void cycle(Word x){
 }
 void forests(int first,Word x,State st){
     State a=st,b=st;
-    bool i=a.join(0,1),j=b.join(2,3);
+    bool i=a.join(0,1),j=b.join(f0,f1);
     Z.emplace_back(x,1);
     if(i)A.emplace_back(x,1);
     if(j)B.emplace_back(x,1);
     if(i&&j){
-        if(a.join(2,3))D.emplace_back(x,1);
+        if(a.join(f0,f1))D.emplace_back(x,1);
         else cycle(x);
     }
     for(int k=first;k<M;k++){
@@ -199,7 +210,7 @@ int main(int argc,char**argv){
     cout<<"Products counted: "<<countTerms<<endl;
     cout<<"Monomial orbits: "<<total.size()<<endl;
     cout<<"Nonzero terms of the remainder: "<<terms.size()<<endl;
-    if(terms.size()!=3696) return 1;
+    if(terms.size()!=(adjacent ? 0 : 3696)) return 1;
     if(argc==2){
         ofstream f(argv[1]);if(!f)return 1;
         for(auto [x,v]:terms){

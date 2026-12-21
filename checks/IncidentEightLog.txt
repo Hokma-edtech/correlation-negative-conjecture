@@ -1,0 +1,5 @@
+Forests, accepting e, accepting f, accepting both: 332868 103788 103788 21504
+Squares: 3092
+Products counted: 21587924448
+Monomial orbits: 4110709
+Nonzero terms of the remainder: 0

@@ -1,0 +1,922 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{accent}{HTML}{17465A}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={Cycle expansions and negative edge correlation in weighted spanning forests},pdfauthor={Idriss Olivier Bado}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Cycle expansions for weighted spanning forests}
+\fancyhead[R]{\small I. O. Bado}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\Ray}{\mathcal R}
+\newcommand{\diag}{\operatorname{diag}}
+
+\DeclareMathOperator{\Cov}{Cov}
+\allowdisplaybreaks[2]
+\raggedbottom
+\emergencystretch=1.5em
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Op}{\mathcal O}
+\title{\bfseries Cycle expansions and negative edge correlation\\in weighted spanning forests}
+\author{Idriss Olivier Bado\\[3pt]\small Aix-Marseille University, Marseille, France}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a quantitative negative correlation inequality for edge
+indicators in random unrooted spanning forests on at most eight
+vertices, with arbitrary nonnegative edge activities. The same bound
+holds in every size if deleting the endpoints of the two edges
+leaves a graph of matching number at most one. In particular, we
+obtain the weighted correlation inequality for every graph with
+a vertex cover of size at most three. Each simple
+cycle through the two edges contributes an explicit lower bound to
+the Rayleigh difference, and these bounds add. We also disprove the
+cycle sum of squares conjecture attributed to Wagner. On the
+eight-vertex M\"obius ladder the proposed identity fails even with
+arbitrary real vectors in place of signs. Our proof of the inequality
+uses an exact finite polynomial calculation. The remaining terms are
+controlled by grouping cycles through a third edge and completing
+four squares. A degree bound for the remainder of the cycle
+expansion gives the extension to arbitrarily many vertices.
+\end{abstract}
+
+\noindent\textit{Keywords.} Random forests, negative correlation,
+Rayleigh difference, cycle expansion, graphic matroid.
+
+\section{Introduction}
+
+Let $G$ be a finite loopless multigraph with nonnegative activities
+$w_g$ on its edges. Write
+\[
+ Z_G=\sum_{A\text{ acyclic}} w^A,\qquad
+ w^A=\prod_{g\in A}w_g.
+\]
+A forest has probability $w^A/Z_G$. Isolated vertices are allowed
+and no roots are chosen. For two distinct edges $e,f$ put
+\[
+ \Delta_{ef}=(\partial_e Z_G)(\partial_f Z_G)
+                 -Z_G\partial_e\partial_f Z_G .
+\]
+By multiaffinity this polynomial is independent of $w_e,w_f$.
+The covariance of the two inclusion indicators is
+$-w_e w_f\Delta_{ef}/Z_G^2$. The weighted forest correlation
+conjecture asks whether $\Delta_{ef}\ge0$ for every $G$ and
+every choice of activities \cite{GW,KN}.
+
+For a simple cycle $C$ let $G/C$ be obtained by identifying all its
+vertices and removing loops. Two parallel edges form a cycle of
+length two. Write $\mathcal C_{ef}$ for the cycles containing both
+marks.
+
+\begin{theorem}\label{thm:main}
+If the common block of $e,f$ has at most eight vertices, then
+\begin{equation}\label{eq:bound}
+ \Delta_{ef}\ \ge\
+ \sum_{C\in\mathcal C_{ef}} w^{C\setminus\{e,f\}} Z_{G/C}^2 .
+\end{equation}
+If there is no common cycle, both sides vanish. In particular, for
+positive activities on a graph with at most eight vertices, the
+covariance is strictly negative exactly when the two edges lie on a
+common cycle.
+\end{theorem}
+
+For the second result there is no restriction on the number of
+vertices. We call a vertex unmarked if it is an endpoint of neither
+$e$ nor $f$.
+
+\begin{theorem}\label{thm:matching}
+Suppose the subgraph induced by the unmarked vertices has no
+two vertex-disjoint edges of positive activity. Then
+\eqref{eq:bound} holds.
+\end{theorem}
+
+The unmarked subgraph may be a star with any number of isolated
+vertices, or a triangle with isolated vertices. Each of these
+vertices can be attached to all four endpoints of disjoint marks
+with arbitrary activities. Corollary~\ref{cor:cover} applies this
+criterion to graphs with a vertex cover of size at most three.
+
+Grimmett and Winkler \cite{GW} verified the uniform inequality on
+graphs with at most eight vertices and on nine-vertex graphs with
+at most eighteen edges. Erickson \cite[Corollary~5.3.2]{Erickson}
+proved the weighted inequality through seven vertices using a
+cycle sum of squares. For incident edges the sign is known without
+a size restriction, for example by Purbhoo \cite[Theorem~1.2]{Purbhoo}.
+Our lower bound keeps the entire contribution of each completed
+cycle, including the square of the mass of its possible extensions.
+
+The cycle identity proposed by Wagner, recorded in
+\cite[Conjecture~5.2.6]{Erickson}, would imply \eqref{eq:bound}
+in all sizes. We show in Section~\ref{sec:obstruction} that the
+identity itself fails on eight vertices. The obstruction concerns
+the allowed monomials in each square. It persists when one replaces
+the signs by vectors of arbitrary lengths and dimensions.
+
+The proof of Theorem~\ref{thm:main} starts by keeping only selected
+sets that form at most three components together with the marks.
+For disjoint marks, four components first become possible on eight
+vertices. We express the remainder in terms of cycles through a
+third edge. The two vertices left over after fixing these three
+edges yield a quadratic form in five signed sums. A small fraction
+of the two-edge squares suffices to make this form nonnegative.
+
+Section~\ref{sec:nine-lift} gives a formula on nine vertices in
+which the same eight-vertex polynomial is evaluated after a
+rank-one update of the joining activities. Section~\ref{sec:arbitrary}
+uses this formula as the base case of an induction. The key point
+is that the first two homogeneous parts of the Rayleigh difference
+are already accounted for by the squares for the empty set and
+the singletons.
+
+\section{The cycle expansion}\label{sec:cycles}
+
+Acyclicity is tested separately in the blocks, so $Z_G$ factors over
+them. For marks in distinct blocks the indicators are independent.
+For marks in a common block both sides of \eqref{eq:bound} acquire
+the same squared factor from the other blocks, since contracting
+a cycle in one block preserves acyclicity tests in the others.
+We may therefore restrict to that block.
+
+If $e,f$ are parallel, then $\Delta_{ef}=Z_{G/e}^2$ and the bound
+is an equality. Otherwise combine each parallel class by summing
+its activities. Differentiation in one member is differentiation in
+the sum. On the right of \eqref{eq:bound}, the marks themselves
+are fixed, the choices in each other class on the cycle sum to its
+combined weight, and all copies parallel to a cycle edge become loops.
+For Theorem~\ref{thm:main}, pad the simple graph to eight vertices by
+adding isolated vertices and give absent edges weight zero.
+
+Delete the marks to obtain the background graph. Call a background
+forest $A$ admissible if it accepts either mark separately but
+does not accept both together. Thus $A\cup\{e,f\}$ has a unique
+cycle $C_A$, and that cycle contains both marks. Consider background
+edge sets $S$ contained in at least one such cycle. Let $c(S)$ be the
+number of components of $S\cup\{e,f\}$, ignoring isolated vertices.
+For $c(S)\le3$ define
+\[
+ B_S=\sum_{A\text{ admissible},\ S\subseteq C_A}
+       \epsilon(S,C_A)w^{A\setminus S},
+ \qquad
+ H=\Delta_{ef}-\sum_{c(S)\le3}w^S B_S^2 .
+\]
+
+Here is the sign convention. Label the vertices $0,\ldots,7$ and
+orient each edge from smaller to larger endpoint. Order the edges
+with $e$ first, $f$ second, then the remaining edges in any fixed
+order. Traverse $C_A$ in the direction of $e$. In each selected
+component choose its first edge in the fixed order. Multiply the
+orientation signs of these representatives along the traversal by
+the sign of the permutation taking their fixed order to their order
+of occurrence, starting with the component of $e$. If the whole
+cycle is selected, use sign $+1$.
+
+Changing a representative on a selected path multiplies its
+orientation sign by a factor independent of the traversal, since
+reversal changes both signs. Reordering the representatives also
+contributes a fixed sign. Consequently these choices leave the
+squares unchanged. If $S=C\setminus\{e,f\}$ then the cycle is
+already determined, and
+\begin{equation}\label{eq:complete}
+ B_S=Z_{G/C}.
+\end{equation}
+Indeed the edges off the cycle form exactly a forest after contraction.
+In particular, the right side of \eqref{eq:bound} is a subcollection
+of the retained squares.
+
+\subsection{A third edge}
+
+Suppose the marks are disjoint, say $e=01$, $f=23$. Choose an
+edge $h=cd$ of the four remaining vertices and call the other two
+vertices $a,b$, with $a<b$ and $c<d$. Put $w=w_{ab}$. Traverse
+the simple cycles through $e,f,h$, omitting the three specified
+activities and using the sign for $S=\{h\}$. Divide the signed
+sum into five parts as follows.
+\[
+\begin{array}{clc}
+\toprule
+\text{sum}&\text{condition on the cycle}&\text{number of terms}\\
+\midrule
+F&\text{neither }a\text{ nor }b&8\\
+X& a\text{ only}&24\\
+Y& b\text{ only}&24\\
+U&\text{edge }ab\text{ used, with its activity omitted}&48\\
+V& a,b\text{ both used, without the edge }ab&48\\
+\bottomrule
+\end{array}
+\]
+These are sums over cycles alone. Forests attached to the cycle
+will be accounted for in Section~\ref{sec:pos}. For example,
+to obtain $X$, start with $01$, permute the blocks $23,cd,a$
+and allow either direction for each two-vertex block. Multiply
+the joining activities cyclically. The sign is the product of the
+orientation signs for $23,cd$, reversed if $cd$ precedes $23$.
+
+\begin{lemma}\label{lem:finite}
+For incident marks $H=0$. For disjoint marks,
+\begin{equation}\label{eq:rem}
+ 2H=\sum_{h=cd} w_{cd}w_{ab}\big(U^2-4XY+4VF\big),
+\end{equation}
+where $F,X,Y,U,V$ are formed afresh for each of the six edges $h$.
+\end{lemma}
+
+\begin{proof}
+We give the finite coefficient calculation. Work on $K_8$ in the
+$26$ background variables. For each forest $A$ write $\alpha(A)$,
+$\beta(A)$ and $\gamma(A)$ for the indicators that it accepts
+$e$, $f$ and both marks, respectively. Generate forests in increasing
+edge order, adding only edges with ends in distinct current trees.
+For each ordered pair $A,A'$ add
+$\alpha(A)\beta(A')-\gamma(A')$ at the exponent vector of
+$w^A w^{A'}$. This computes $\Delta_{ef}$ with the marks set
+to zero.
+
+For each admissible forest, obtain $C_A$ by adjoining $e$ to the
+path between its ends in $A\cup\{f\}$. List the subsets of its
+background edges with $c(S)\le3$. For every two entries with
+the same $S$, including coincident entries and counting both orders
+when distinct, subtract
+$\epsilon(S,C_A)\epsilon(S,C_{A'})$ at exponent vector
+$\one_A+\one_{A'}-\one_S$. This completes the calculation of $H$.
+
+For clarity, in the incident case use the $120$ permutations
+fixing $0,1,2$ for marks $01,02$. In the disjoint case use the
+$96$ permutations preserving each marked pair setwise.
+Relabelling preserves the sign product for a fixed pair of entries.
+Indeed the changes of representatives and orientations give
+constant factors for fixed $S$. Reversing the traversal changes
+all path orientations and reverses the order after the first
+component, also giving a factor depending only on $S$.
+One may thus accumulate coefficients at the least exponent vector
+in each orbit. Use one representative of the first factor, including
+$S$ when present, with its orbit size as multiplicity, and run over
+all second factors compatible with this representative. Division
+by the orbit size of the resulting monomial gives its coefficient.
+The counts, with ordered products counted before symmetry reduction,
+are
+\[
+\begin{array}{lrr}
+\toprule
+ &01,02&01,23\\
+\midrule
+\text{forests}&332\,868&338\,946\\
+\text{accepting a specified mark}&103\,788&97\,710\\
+\text{accepting both}&21\,504&27\,582\\
+\text{sets }S\text{ retained}&3\,092&5\,673\\
+\text{ordered products}&21\,587\,924\,448&19\,577\,880\,504\\
+\text{monomial orbits visited}&4\,110\,709&5\,184\,468\\
+\text{nonzero monomials in }H&0&3\,696\\
+\bottomrule
+\end{array}
+\]
+
+For the right side of \eqref{eq:rem}, permute the blocks as above
+with neither, one or both singletons included. For $U$ take the
+two singletons consecutively in either order and omit their joining
+activity. For $V$ take them nonconsecutively. Add the products
+with multipliers $1,-4,4$ as in \eqref{eq:rem}. After division by
+two the coefficient lists agree at every exponent. The common
+distribution of nonzero coefficients is
+\[
+\begin{array}{c|rrrrr}
+\text{coefficient}&-4&-2&1&2&4\\ \hline
+\text{multiplicity}&216&1\,608&144&1\,488&240 .
+\end{array}
+\]
+All operations are on integers, with exponents at most two.
+\end{proof}
+
+The sign of $H$ alone can be negative. For instance, assign
+activity one to the ten edges $02$, $13$, $07$, $16$, $25$, $34$, $46$, $47$, $56$, $57$ and zero to the
+other background edges. Equation~\eqref{eq:rem} gives $H=-2$.
+We return to this graph in Section~\ref{sec:obstruction}.
+
+\section{A local inequality}\label{sec:pos}
+
+We continue with disjoint marks. For the chosen $h=cd$, write
+$I=\{0,1,2,3,c,d\}$ and
+\[
+ m=\sum_{i\in I}w_{ai},\qquad n=\sum_{i\in I}w_{bi},\quad
+ r=1+w+m,\quad s=1+w+n,\quad g=rs,\quad d_0=g-w(w+1).
+\]
+In particular,
+\begin{equation}\label{eq:den}
+ k_0:=d_0-w=1+(1+w)(m+n)+mn> w(m+n).
+\end{equation}
+Use the following combinations of the five cycle sums.
+\[
+ L=sX+rY,\qquad D=sX-rY,\qquad P=L+wU+2V,\qquad
+ T=d_0 F+P-V .
+\]
+
+\begin{lemma}\label{lem:group}
+We have $B_{\{h\}}=T$. For each edge $j$ from $\{a,b\}$ to
+$I$ one can choose $b_j=\pm B_{\{h,j\}}$ such that
+\begin{equation}\label{eq:sum}
+ \sum_j w_j b_j=2P .
+\end{equation}
+\end{lemma}
+\begin{proof}
+With only $b$ off the cycle its possible attachments, including
+isolation, have total weight $s$. With only $a$ off the cycle
+the weight is $r$. With both off the cycle, split according to
+the use of $ab$. The extension weight is
+\[
+ (1+m)(1+n)+w(1+m+n)=d_0 .
+\]
+Thus $B_{\{h\}}=d_0F+sX+rY+wU+V=T$.
+
+Adding $j$ to the three fixed edges extends one of the three
+paths. Use $e,f,h$ as representatives, which changes each
+$B_{\{h,j\}}$ by at most an overall sign. A cycle in $X$ or $Y$
+then contributes twice to the left side of \eqref{eq:sum}, with
+the same extension weight as before. A cycle in $U$ offers one
+choice at $a$ and one at $b$, and a cycle in $V$ offers two
+choices at each. The result is $2sX+2rY+2wU+4V$.
+\end{proof}
+
+\begin{lemma}\label{lem:sos}
+Put $Q=2T^2+w(U^2-4XY+4VF)$. Then
+\begin{equation}\label{eq:local}
+ 4Q+\sum_j w_j b_j^2\ge0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The decisive square completion is
+\begin{align}
+ Q+\frac{w}{d_0-w}P^2
+  ={}&2w^2F^2+\frac{2(d_0T+wV-w^2F)^2}{d_0^2-w^2}
+        \notag\\
+     &+\frac{w}{g}D^2
+      +\frac{w(gU+wL)^2}{(d_0+w)g}.
+ \label{eq:sos}
+\end{align}
+To check it, replace $D^2$ by $L^2-4gXY$ and collect the last
+two terms. They give $-4wXY+wU^2+w(L+wU)^2/(d_0+w)$.
+Substitution of $L+wU=P-2V$ and $T=d_0F+P-V$ gives
+\eqref{eq:sos}. All denominators are positive by \eqref{eq:den}.
+
+Now \eqref{eq:sum} and Cauchy--Schwarz give
+$4P^2\le(m+n)\sum_j w_j b_j^2$. Consequently
+\[
+ \frac{4wP^2}{d_0-w}\le\sum_j w_j b_j^2 .
+\]
+Combining the two inequalities proves \eqref{eq:local}, including
+the case $m+n=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If the marks are incident, the result follows from
+Lemma~\ref{lem:finite} and \eqref{eq:complete}. For disjoint marks
+multiply \eqref{eq:local} by $w_h/8$ and sum over the six choices
+of $h$. By \eqref{eq:rem} the resulting nonnegative quantity is
+\[
+ H+\sum_h w_h B_{\{h\}}^2+
+ \frac18\sum_h\sum_j w_hw_j B_{\{h,j\}}^2 .
+\]
+Every two-edge set occurs at most twice in the last sum, since
+one of its members must be chosen as $h$. Its total coefficient
+is therefore at most a quarter of the available coefficient.
+All the sets used here have three components together with the
+marks. The one-component terms \eqref{eq:complete} remain in full.
+Adding the unused portions of the squares proves \eqref{eq:bound}.
+Since the empty forest gives $Z_{G/C}\ge1$, the strict sign for
+positive activities follows.
+\end{proof}
+
+\section{An obstruction on the M\"obius ladder}\label{sec:obstruction}
+
+Wagner's proposed formula permits a choice of sign for each set
+$S$ and cycle through the marks containing $S$. We allow a separate
+Euclidean vector for each admissible forest, including all $S$
+regardless of $c(S)$. This includes every positive semidefinite
+Gram matrix on the prescribed monomials.
+
+\begin{proposition}\label{prop:wagner-gram}
+There is no polynomial identity on $K_8$ of the form
+\[
+ \Delta_{ef}=\sum_S w^S
+ \left\|\sum_{A\,\colon\, S\subseteq C_A} v_{S,A} w^{A\setminus S}\right\|^2
+\]
+for disjoint marks, with real vectors $v_{S,A}$ of any common
+dimension for each $S$. The inner sum runs over admissible forests.
+\end{proposition}
+\begin{proof}
+Set all background activities to zero except the following ten,
+named in the indicated order.
+\[
+ (a,b,u,v,w,x,p,q,r,s)=(02,13,07,16,25,34,46,47,56,57).
+\]
+Together with $e=01,f=23$ they form a M\"obius ladder with rim
+$(0,1,6,5,2,3,4,7)$. We use words in the ten letters for edge
+sets and write $C$ for the background part of a cycle through
+both marks.
+
+First restrict to the edges of a single admissible $A$. After
+including the marks there is just one cycle. Hence
+\[
+ \Delta_{ef}=w^C\prod_{i\in C}(1+w_i)
+                    \prod_{i\in A\setminus C}(1+w_i)^2.
+\]
+Indeed all subsets of $A$ accept each mark separately, and precisely
+those missing an edge of $C$ accept both. Every surviving vector
+on the proposed right side has this same cycle. Comparing the
+monomial with exponent one on $S\subseteq C$ and two on $A\setminus S$
+gives $\|v_{S,A}\|=1$. Lowering the exponent of one edge
+$i\in A\setminus C$ from two to one gives
+$\langle v_{S,A},v_{S,A\setminus\{i\}}\rangle=1$.
+Thus the vectors depend only on $S,C$.
+
+The seven possible $C$, numbered in order, are
+\[
+ ab,\quad avxp,\quad uvwxqr,\quad buwpqr,\quad
+ buws,\quad uvwxps,\quad avxqrs .
+\]
+Write $[ij]_S$ for the inner product of the vectors for cycles
+$i,j$ and the same $S$, omitting the empty subscript. For the
+monomial with singleton set $P$ and doubled set $D$, let $l,r$
+count terms in the two products defining $\Delta_{ef}$, in order.
+The proposed vector identity would give $l-r=d+2E$, with $d$
+the contribution from equal cycles. The following are the six
+coefficients needed.
+\[
+\begin{array}{ccrrrl}
+ P&D&l&r&d&E\\\hline
+ abr&uwpq&4&2&0 &[14]_b\\
+ abs&vxqr&4&2&0 &[17]_a\\
+ abwxps&uv&36&20&4 &[16]+[25]+2[12]_a+2[15]_b\\
+ bvxpqr&uw&32&34&0 &[34]_{qr}\\
+ auwqrs&vx&32&34&0 &[37]_{qr}\\
+ abuvwxpqrs&\varnothing&372&298&28&E_*
+\end{array}
+\]
+Here
+\begin{align*}
+ E_*={}&[13]+[16]+4[25]+10[12]_a+[17]_a+[14]_b\\
+       &+10[15]_b+[24]_p+[47]_{qr}+[57]_s .
+\end{align*}
+To obtain $l,r$, partition $P$ into two ordered parts and add $D$
+to both. For $l$ test the two forests with $e,f$ respectively,
+and for $r$ test them with neither and both marks, respectively.
+For $d+2E$, split $P$ into three ordered parts $S,I,J$.
+Keep the term if $A=S\cup I\cup D$ and $A'=S\cup J\cup D$
+are admissible and their cycles both contain $S$. Count one
+for equal cycles, and group the remaining terms in pairs under
+$I\leftrightarrow J$.
+
+The first three rows force each of the six inner products therein
+to equal one. The next two give $[34]_{qr}=[37]_{qr}=-1$, so the
+unit vectors for $4,7$ at $qr$ are equal. Thus $[47]_{qr}=1$,
+and bounding the other three terms below by $-1$ gives
+$E_*\ge25$. The last row requires $E_*=23$, a contradiction.
+\end{proof}
+
+In particular, taking one-dimensional vectors with entries in
+$\{-1,1\}$ cannot give the identity in
+\cite[Conjecture~5.2.6]{Erickson}. The obstruction is confined to
+the specified supports. The square completion \eqref{eq:sos}
+uses rational functions of the activities, which are well defined
+on the whole nonnegative orthant.
+
+\section{A cycle expansion on nine vertices}\label{sec:nine-lift}
+
+Use the same definition of $H$ on nine vertices with disjoint
+marks $01,23$ in a simple graph. Write $\psi=U^2-4XY+4VF$ for the eight-vertex
+polynomial in \eqref{eq:rem}. Regard its arguments as four
+disjoint pairs, the two marks followed by $h,ab$. Swapping the
+last two pairs leaves $\psi$ unchanged. Indeed, the expansion
+in Lemma~\ref{lem:finite} for a fixed $h$ gives the same
+$1\,320$ terms with coefficients in either order. Every monomial
+has degree two at each vertex, where the degree at a vertex
+counts incident edge factors with multiplicity.
+
+Let $\mathcal P$ consist of sets $S$ for which $S\cup\{e,f\}$
+is a union of four vertex-disjoint nonempty paths, ignoring
+isolated vertices. The two marks lie in different paths. A path containing both
+would require at least four vertices, leaving at most five vertices
+for three nonempty paths.
+Take the endpoint pairs of the four paths, with the two marked
+paths first. Define $\Psi_S$ as follows.
+\begin{itemize}
+\item When the four paths cover all nine vertices, use $\psi$
+on the eight endpoints with their original joining activities.
+\item When one vertex $z$ is left over, put
+\[
+ d_z=1+\sum_{i\ne z}w_{iz},\qquad
+ w'_{ij}=w_{ij}+\frac{w_{iz}w_{jz}}{d_z},\qquad
+ \Psi_S=d_z^2\psi(w').
+\]
+\end{itemize}
+The prefactor $w^S$ below always uses the original activities.
+
+\begin{proposition}\label{prop:nine-lift}
+For disjoint marks on nine vertices,
+\begin{equation}\label{eq:nine-lift}
+ H=\sum_{S\in\mathcal P}w^S\Psi_S .
+\end{equation}
+\end{proposition}
+\begin{proof}
+First, expand $\psi(w_{ij}+t w_{iz}w_{jz})=\sum_k t^k P_k$.
+For each monomial choose $k$ of its eight factors and replace
+each chosen $ij$ by $iz,jz$. Collecting gives
+\[
+\begin{array}{c|rrrr}
+ k&0&1&2&3\text{ through }8\\\hline
+ \#\text{ nonzero coefficients}&1\,320&9\,696&19\,584&0 .
+\end{array}
+\]
+Thus in the second case $\Psi_S=d_z^2P_0+d_zP_1+P_2$.
+The right side of \eqref{eq:nine-lift} has total degree at most
+twelve, with individual edge exponents at most two. The latter
+claim follows also because each old vertex has degree two in
+$P_k$, and the single replacement in $P_1$ uses distinct ends.
+
+We next compare both sides at small vertex degrees. Let $z$ be
+unmarked and $x_i=w_{iz}$. For a polynomial $R$ on the remaining
+vertices set $D_zR=\sum_{i<j}x_i x_j\partial_{w_{ij}}R$.
+Writing subscripts for the number of vertices, we have
+\begin{equation}\label{eq:lift-low}
+ [\deg_z\le2]H_9=d_z^2 H_8+D_z H_8 .
+\end{equation}
+In each forest, deletion of an isolated vertex or leaf gives
+the factor $d_z$, while suppression of a two-edge path through
+$z$ differentiates the weight of its shortcut. Applying this
+to both factors gives the displayed rule for $\Delta_{ef}$.
+A shortcut parallel to a mark simply shifts its activity,
+which does not affect the difference. For each cycle square,
+if $S$ avoids $z$, the same rule applies to the two factors
+$B_S$. A single selected edge at $z$ requires another incident
+edge in each factor, so the degree is at least three.
+Two selected edges through $z$ suppress to one selected shortcut,
+giving exactly the derivative of $w^S$. Suppression preserves
+the component count and the sign product, since the change of
+representative along a path contributes a fixed sign.
+The right side of \eqref{eq:nine-lift} obeys the same rule.
+An unused $z$ gives $d_z^2P_0+P_1$ through degree two, with
+$P_1=D_z\psi$. An endpoint $z$ has degree at least three,
+and an internal $z$ again differentiates the prefactor.
+The two rules agree by Lemma~\ref{lem:finite}.
+
+For an endpoint $i$ of a mark, keep only one incident background
+edge $iz$ of activity $x$. Suppress $i$, moving its mark to $z$.
+The series identity gives $\Delta_9=x(1+x)\Delta_8$.
+Indeed, if $y$ denotes the marked activity, the forest polynomial
+is $(1+x+y)Z_8+xy\partial_y Z_8$ with the moved mark evaluated
+at zero. At degree one in $x$ a cycle square must have $iz$
+selected, and then suppresses to the corresponding square
+with the moved mark. Hence the linear coefficient is $H_8$
+and the constant term vanishes. The same holds on the proposed
+right side, since $i$ must be internal to its marked path to
+contribute at degree one. If the moved mark is incident to the
+other mark, such a four-path term is impossible and the
+eight-vertex remainder vanishes by Lemma~\ref{lem:finite}.
+
+It remains to compare coefficients with degrees at least two
+at all four marked endpoints and at least three at all five
+other vertices. The total degree is at least $\lceil23/2\rceil=12$
+and at most $14$. At degree $14$ only spanning trees in the
+Rayleigh difference and the leading part of $B_\varnothing^2$
+contribute. They agree by the matrix-tree formula. In detail,
+let $L$ be a reduced Laplacian of the background, $p,q$ the
+reduced incidence columns of the marks. The determinant lemma
+applied to $L+u pp\T+v qq\T$ gives the tree difference
+$(p\T\operatorname{adj}(L)q)^2$. Cauchy--Binet applied to
+$\det(L+tqp\T)$ identifies the coefficient of $t$ with the
+signed two-tree sum, up to an overall sign. Indeed, the two
+incidence determinants vanish unless each mark joins the
+trees, and their product records their relative orientation
+across the cut. This is the leading part of $B_\varnothing$.
+
+Here is the remaining coefficient calculation. Distribute one
+or three additional units over the minimum vertex degrees
+$(2,2,2,2,3,3,3,3,3)$ according to the total degree.
+Take one degree sequence per orbit under permutations preserving
+the unordered pair of marks. Generate multisets of background
+edges in lexicographic order, completing the first vertex of
+unfilled degree and allowing at most two copies of each edge.
+Keep the first multiset under the stabilizer of the sequence.
+A permutation interchanging the marks can also change the starting
+component of a traversal. For $c(S)=3$ a cyclic shift is even.
+For $c(S)=2$ the two components are either always exchanged or
+always fixed for a given relabelling. The traversal may also
+reverse on some cycles. For two or three components the reversal
+factor $(-1)^{c(S)+\binom{c(S)-1}{2}}$ is $+1$. For one component
+the selected path fixes the relative directions of both marks,
+or the cycle is complete. Thus all sign products are invariant.
+
+For each multiset let $D$ be its doubled edges and $E$ its
+single edges. For $A\subseteq E$ use the pair
+$D\cup A,D\cup(E\setminus A)$ in the Rayleigh difference,
+discarding cyclic factors. For the cycle squares add a subset
+$S\subseteq A$ to the second factor, keeping precisely those
+pairs of admissible forests with $S$ on both cycles and
+$c(S)\le3$. Subtract the product of the signs. For the proposed
+right side only degree twelve can occur here. For each of the
+fifteen two-edge sets $S$ take
+$w^S((d_z-1)^2 P_0+(d_z-1)P_1+P_2)$.
+The coefficient comparisons give
+\[
+\begin{array}{c|rrr}
+ \text{degree}&\text{orbits}&\text{nonzero orbits in }H&
+              \text{discrepancies}\\\hline
+ 12&4\,627&1\,105&0\\
+ 13&137\,255&0&0.
+\end{array}
+\]
+This exhausts the possible coefficients.
+\end{proof}
+
+\begin{corollary}\label{cor:matching}
+Let $e,f$ be disjoint marks in a graph on nine vertices. Suppose
+that among the other five vertices there are no two vertex-disjoint
+edges of positive activity. Then \eqref{eq:bound} holds. For positive
+activities the covariance is strictly negative if the two marks
+belong to a common cycle.
+\end{corollary}
+\begin{proof}
+Combine parallel classes as in Section~\ref{sec:cycles}.
+Each of the two paths without a mark in a member of $\mathcal P$
+contains an edge between unmarked vertices. These edges are
+disjoint, so $w^S=0$. Proposition~\ref{prop:nine-lift} gives
+$H=0$ and \eqref{eq:complete} proves the result.
+\end{proof}
+
+When two such edges are present, the terms in
+\eqref{eq:nine-lift} can have either sign. Section~\ref{sec:pos}
+uses the fact that fixing a third edge on eight vertices leaves
+exactly two vertices to attach. On nine vertices one must also
+account for their interactions with a third vertex. The expansion
+alone does not establish the general nine-vertex inequality.
+
+
+\section{An arbitrary number of vertices}\label{sec:arbitrary}
+
+We now remove the restriction to nine vertices in
+Corollary~\ref{cor:matching}. We first bound the degree of $H$
+without any restriction on the graph induced by the unmarked
+vertices. The degree at a vertex counts incident edge factors
+with multiplicity.
+
+\begin{lemma}\label{lem:cycle-top}
+For disjoint marks on $n$ vertices, $\deg H\le 2n-6$.
+\end{lemma}
+\begin{proof}
+We may use the complete graph and work by polynomial continuation.
+Ground $0$, label the marks $01,23$, and write $L$ for the
+grounded Laplacian, $T=\det L$, $K=L^{-1}$. Evaluate at zero
+marked activities after differentiation. Put
+\[
+ u=K\mathbf e_1,\quad v=K(\mathbf e_2-\mathbf e_3),
+ \quad \nu=v_1,\quad B=T\nu,\qquad
+ \alpha_i=u_2K_{3i}-u_3K_{2i},\quad W_{ij}=u_i v_j-u_j v_i ,
+\]
+using zero values at the ground. The transfer-current identity
+gives $\Delta_{ef}(T)=B^2$, where $\Delta_{ef}(P)=P_eP_f-PP_{ef}$.
+By the two-tree calculation in Section~\ref{sec:nine-lift}, $B$ is
+the top part of $B_\varnothing$. This accounts for degree $2n-4$.
+Indeed an admissible forest has at most $n-2$ edges, so the
+square indexed by $S$, including its prefactor, has degree at
+most $2n-4-|S|$.
+
+Let $D_i$ denote differentiation with respect to an
+additional diagonal shift at $i$, and use the same shift in $B$
+and in the weight derivatives. Put $D_0=0$ and
+\[
+ \mathcal L=\sum_i D_i-\sum_{ij}w_{ij}D_iD_j .
+\]
+Each unoriented edge occurs once. A diagonal shift is an extra
+edge to the ground, so the matrix-tree theorem evaluates its
+derivatives by counting rooted forests. The two-tree sum is $\mathcal L T$. Indeed, for a two-tree
+forest with non-grounded tree $C$, the vertex sum counts $|C|$
+and the edge sum counts $|C|-1$ by deleting a tree edge.
+The part of $B_\varnothing$ of degree $n-3$ is
+\[
+ B_*=(\mathcal L-D_2-D_3)B .
+\]
+To see this, regard $B$ as the coefficient of $z$ in
+$\det(L+z\mathbf e_1(\mathbf e_2-\mathbf e_3)\T)$.
+For $D_i B$ the three-tree formula requires distinct trees
+containing $0,i$ and gives on the third tree $C$ the factor
+$\one_{1\in C}(\one_{2\in C}-\one_{3\in C})$.
+The vertex and edge counts in $\mathcal L$ leave one copy for
+each choice of the tree of $i$. Subtracting $D_2 B+D_3 B$
+removes the terms in which that tree contains the other endpoint
+of $f$. This yields exactly $B_*$.
+
+For a background edge $g=ij$, the part of degree $n-3$ of $B_{\{g\}}$, up to an
+overall sign, is
+\[
+ T(\alpha_i-\alpha_j-W_{ij}).
+\]
+For details, take two matrices $P,Q$ with $n-1$ rows and two columns each and
+expand the coefficient of $z_1z_2$ in
+$\det(L+P\diag(z_1,z_2)Q\T)$. It is $T\det(Q\T K P)$.
+Each three-tree forest contributes its weight times the product
+of the two determinants obtained by summing rows of $P,Q$
+over the two trees avoiding the ground. Indeed, in each
+Cauchy--Binet determinant one may contract the common forest
+columns by eliminating leaf rows. The signs of these eliminations
+are the same in both determinants.
+
+Deleting $g$ in the leading terms leaves three trees.
+On the two not containing
+$0$ use coordinates $M,N$, with $1$ in $M$ if possible.
+For an oriented pair $l=ab$ put
+$l_N=\one_{a\in N}-\one_{b\in N}$ and
+$l_{MN}=\one_{a\in M}\one_{b\in N}-\one_{b\in M}\one_{a\in N}$.
+Apply the formula first to rows $2,3$ with columns
+$\mathbf e_1,\mathbf e_i-\mathbf e_j$, then to rows $i,j$
+with columns $\mathbf e_1,\mathbf e_2-\mathbf e_3$.
+The difference gives the factor
+$f_{MN}g_N-g_{MN}f_N$ when $1\in M$, and zero when $1$ is
+grounded. The factor is zero unless
+$e,f,g$ form a triangle on the three trees. On a triangle it is
+exactly the signed traversal factor with all three edges listed.
+When $g$ touches a mark, using a single representative for a
+path instead changes this sign by a fixed factor.
+
+Write $R$ for the component of degree $2n-5$ of $\Delta_{ef}$.
+Applying $\mathcal L$ to $T_eT_f-TT_{ef}=B^2$ and using the
+product rule gives
+\begin{align*}
+ R={}&2B\mathcal L B+T D_2D_3T_e-T_e D_2D_3T\\
+ &+\sum_{ij}w_{ij}\big((D_iT_e)(D_jT_f)+(D_jT_e)(D_iT_f)\\
+ &\hspace{19mm}-(D_iT)(D_jT_{ef})-(D_jT)(D_iT_{ef})-2(D_iB)(D_jB)\big).
+\end{align*}
+The two terms involving $D_2D_3$ result from differentiating the explicit
+coefficient $-w_f$ in $\mathcal L$. By $D_i K=-K\mathbf e_i
+\mathbf e_i\T K$ and $D_iT=TK_{ii}$, the bracket is
+$T^2 W_{ij}^2$. In fact if $p=K_{11}$ and
+$q=K_{22}+K_{33}-2K_{23}$, use $T_e=Tp$, $T_f=Tq$,
+$T_{ef}=T(pq-\nu^2)$ and
+$D_i(p,q,\nu)=-(u_i^2,v_i^2,u_i v_i)$.
+The terms involving $D_2D_3$ sum to
+$-T^2(u_2^2 K_{33}+u_3^2 K_{22}-2u_2u_3K_{23})
+=-T^2\alpha\T L\alpha$.
+Finally,
+\[
+ \nu\big((K_{22}+K_{33})\nu-u_2v_2-u_3v_3\big)
+ =\alpha\T L\alpha-\sum_{ij} w_{ij} W_{ij}(\alpha_i-\alpha_j).
+\]
+Indeed $\sum_j w_{ij}W_{ij}=v_i(Lu)_i-u_i(Lv)_i$ and
+$\alpha_1=0$. The bracket on the left is $(D_2+D_3)B/T$.
+Consequently
+\[
+ R=2BB_*+T^2\sum_{ij} w_{ij}(\alpha_i-\alpha_j-W_{ij})^2 .
+\]
+This is precisely the degree $2n-5$ contribution of the retained
+squares. No larger terms remain after the transfer-current square.
+\end{proof}
+
+\begin{lemma}\label{lem:contract}
+Suppose $e,f$ are disjoint and the graph induced by their
+unmarked vertices has matching number at most one. For any edge
+$g$ between unmarked vertices,
+\[
+ [w_g^2]H_G=H_{G/g}.
+\]
+\end{lemma}
+\begin{proof}
+Keep the labels of parallel edges after contraction. All eligible
+sets are retained on both sides. Indeed four components would
+require two disjoint edges between unmarked vertices. The
+coefficient of $w_g^2$ in $\Delta_{ef}$ is the Rayleigh difference
+of the contraction by deletion and contraction. Terms with $g\in S$
+are linear in $w_g$. Otherwise the quadratic coefficient uses
+forests containing $g$ in both factors. They correspond bijectively
+to admissible forests after contraction. The cycle loses $g$ if
+it uses it, and is otherwise unchanged.
+
+For a fixed $S$ it remains to compare the signs. Keep the
+orientations of the surviving edges. If the selected paths meet at
+most one end of $g$, their order and orientations do not change.
+If both ends occur, $g$ must lie on the cycle. Ends on the same
+selected path force a completed cycle after contraction, with
+constant signs. Otherwise two successive paths merge. If one of
+them contains $e$, the direction of $e$ fixes both orientations
+and their relative positions. There is at most one further path.
+If neither contains $e$, there are exactly three paths before
+contraction. Reversing the merged path reverses both old
+representatives and transposes the two paths in the traversal.
+The old sign thus changes by $-1$, just as the new sign does.
+In each case the ratio is fixed for $S$ and cancels on squaring.
+
+Parallel edges in the contraction can now be combined. A forest
+takes at most one member of a class. If $S$ meets the class,
+summing over its selected label adds the activities in $w^S$.
+Otherwise the substitution takes place inside $B_S$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:matching}]
+First consider disjoint marks. We prove the stronger identity
+$H_G=0$. For at most eight vertices it follows from
+Lemma~\ref{lem:finite}, since every term of \eqref{eq:rem}
+uses two disjoint unmarked edges. For nine vertices it follows
+from the proof of Corollary~\ref{cor:matching}.
+
+Suppose $n\ge10$ and use induction on $n$. We can work on a
+simple graph with all possible edges at marked endpoints.
+Ignore edges of zero activity. A family of pairwise intersecting
+two-element sets either has a common member or consists of the
+three sides of a triangle. Indeed an edge missing the common
+vertex of two intersecting edges must join their other ends.
+
+Suppose first that all unmarked edges meet a vertex $v$.
+This includes the empty family. Each of the $n-5$ unmarked
+vertices $z\ne v$ has neighbours only among the four marked
+endpoints and $v$. Apply the deletion identity
+\eqref{eq:lift-low} with $H_n,H_{n-1}$ in place of $H_9,H_8$.
+Its proof by suppression works for every $n$.
+Each possible shortcut between neighbours of $z$ preserves
+the hypothesis, so by induction the remainder on $G-z$ and its
+first derivatives along these shortcuts vanish. This reasoning
+also works for $v$, since each derivative needs only one shortcut
+among the remaining independent vertices.
+Every nonzero monomial of $H_G$ must have degree at least three
+at each such $z$. These $n-5$ vertices form an independent set,
+so the monomial has total degree at least $3(n-5)$.
+
+In the triangle case the same deletion argument applies to every
+unmarked vertex. A shortcut between unmarked neighbours can only
+join two vertices of the triangle. The sum of the unmarked
+degrees is therefore at least $3(n-4)$. By Lemma~\ref{lem:contract}
+and induction each triangle edge has exponent at most one,
+since its contraction leaves at most one unmarked edge after
+parallel classes are combined. Only these three edges are counted
+twice in the degree sum. The total degree is again at least
+$3(n-4)-3=3(n-5)$.
+
+Both conclusions contradict Lemma~\ref{lem:cycle-top}, since
+$3(n-5)>2n-6$ for $n\ge10$. This proves the identity and hence
+\eqref{eq:bound} for disjoint marks.
+
+For incident, nonparallel marks split their common vertex into
+two, placing one mark at each copy and distributing all other
+incident edges between the copies. Add an edge of activity $t$
+joining the copies. The unmarked induced graph is unchanged.
+For each original common cycle $C$, select all the background
+edges of $C$ in the split graph, omitting the joining edge.
+Together with the marks they form a single path between the
+copies. Its signed sum has constant sign. The terms using the
+joining edge contribute exactly $t Z_{G/C}$, since that edge
+closes the path.
+These sets are distinct for distinct original cycles. They have
+one component, and the disjoint-mark proof retained all such
+squares because $H_G=0$. Divide by $t^2$ and let $t$ tend to
+infinity. By contraction the left side tends to the original
+Rayleigh difference, while the indicated squares give
+\eqref{eq:bound}. Parallel marks were treated in
+Section~\ref{sec:cycles}.
+\end{proof}
+
+\begin{corollary}\label{cor:cover}
+If a graph has a vertex cover of size at most three, its weighted
+forest measure has nonpositive pairwise edge covariances.
+In particular this holds for all subgraphs of $K_{3,N}$ with
+arbitrary edge activities.
+\end{corollary}
+\begin{proof}
+Two disjoint marks meet at least two distinct cover vertices.
+After their endpoints are removed at most one cover vertex
+remains. Apply Theorem~\ref{thm:matching}. For incident marks
+use the adjacent-edge theorem of \cite[Theorem~1.2]{Purbhoo}.
+\end{proof}
+
+\paragraph{Use of artificial intelligence.}
+OpenAI tools assisted with the derivation and examination of the
+mathematical arguments, the literature search, the exact coefficient
+calculations and the preparation of the manuscript.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\raggedright
+\bibitem{CF} Y. Cao and H. Fu, \emph{Negative edge correlation in
+complete bipartite graphs}, 2026.
+\href{https://arxiv.org/abs/2610.36749}{\mbox{arXiv:2610.36749}}.
+\bibitem{Erickson} A. Erickson, \emph{Negative Correlation Properties for
+Matroids}, Master of Mathematics thesis, University of Waterloo, 2008.
+\href{https://hdl.handle.net/10012/4165}{hdl:10012/4165}.
+\bibitem{GW} G. R. Grimmett and S. N. Winkler, Negative association in uniform
+forests and connected graphs, \emph{Random Structures Algorithms}
+\textbf{24} (2004), 444--460.
+\href{https://arxiv.org/abs/math/0302185}{arXiv:math/0302185}.
+\bibitem{KN} J. Kahn and M. Neiman, Negative correlation and log-concavity,
+\emph{Random Structures Algorithms} \textbf{37} (2010), 367--388.
+\href{https://arxiv.org/abs/0712.3507}{arXiv:0712.3507}.
+\bibitem{Purbhoo} K. Purbhoo, \emph{Negative correlation for spanning
+forests}, 2026. \href{https://arxiv.org/abs/2612.21051}{arXiv:2612.21051}.
+\end{thebibliography}
+\endgroup
+\end{document}

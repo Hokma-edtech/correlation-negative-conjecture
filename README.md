@@ -1,17 +1,39 @@
 # Edge correlations in weighted random forests
 
-[Layered networks and cycle bounds](HighFugacity.pdf) · [Structural reductions](Submission.pdf) · [Technical companion](ForestCorrelations.pdf) · [Lean audit](checks/LeanLog.txt)
+[Cycle expansions](Eight.pdf) · [Layered networks and cycle bounds](HighFugacity.pdf) · [Structural reductions](Submission.pdf) · [Technical companion](ForestCorrelations.pdf) · [Lean audit](checks/LeanLog.txt)
 
 For a finite multigraph, choose an unrooted spanning forest with probability proportional to the product of its edge weights. The empty forest has weight one. The weighted Kahn–Grimmett–Winkler conjecture asks whether the indicators of any two distinct edges have nonpositive covariance.
 
-**Status.** The general conjecture remains open here. The two English articles contain proofs, with code and verification logs kept separately. The [technical companion](ForestCorrelations.tex) includes the computer-assisted bound 81/80.
+**Status.** The general conjecture remains open here. The three English articles contain proofs, with code and verification logs kept separately. The [technical companion](ForestCorrelations.tex) includes the computer-assisted bound 81/80.
 
+* Theorem 1.1 of [Cycle expansions](Eight.pdf) gives the weighted sign whenever the common block of the two marks has **at most eight vertices**. Theorem 1.2 gives the same quantitative bound in **arbitrary size** when deleting the endpoints of the two marks leaves no two vertex-disjoint edges of positive activity. In particular all graphs with a vertex cover of size at most three satisfy the weighted sign, including every subgraph of $K_{3,N}$.
+* Proposition 4.1 in the same paper disproves the cycle sum of squares conjecture attributed to Wagner in Erickson's thesis, even for arbitrary vector coefficients on those supports. The eight-vertex Möbius ladder satisfies the correlation inequality.
 * Theorem 1.2 of [the layered networks article](HighFugacity.pdf) proves the sign for all common scales when the block size satisfies $n\le 2k+5$. The parameter $k$ is the order of cancellation at infinite fugacity. Thus a violation in a common block requires $n\ge 2k+6$. The proof includes a finite polynomial calculation.
-* Theorems 1.3 and 13.2 reduce the **existence** of a violation with $n\le 2k+d$ to at most $\max(d+4,3d-10)$ vertices for every fixed integer $d\ge6$. For $d=6$ the only cases needed are eight vertices with $k=1$ and both voltage supports of size at least four, or ten vertices with $k=2$ and two triples attached to all four other vertices by matrices of rank two. Neither class is settled in full. Weights remain arbitrary positive real numbers.
+* Theorems 1.3 and 13.2 reduce the **existence** of a violation with $n\le 2k+d$ to at most $\max(d+4,3d-10)$ vertices for every fixed integer $d\ge6$. For $d=6$ it now suffices to consider ten vertices with $k=2$ and two marked triples attached to all four remaining vertices by matrices of rank two. This class remains open here.
 * Theorem 11.2 replaces a marked triple having three exterior neighbours by at most one new vertex in a violating graph. Theorem 11.3 proves the sign for a marked harmonic triple against an exterior edge on up to eight vertices, using an exact polynomial expansion and three additional squares.
 * At every positive activity, a counterexample minimizing either the number of edges or the number of vertices cannot have a rank-one cut on at most three terminals per side separating the tested edges. Under local probe tests, a violation transfers to a three-edge matching. Another replacement identifies a pair and retains two crossing edges.
 * At common activity $x$, two edges on a common cycle have strictly negative covariance if $(m-n)x(2+x)\le 1/2$, with $m,n$ the numbers of edges and vertices of their block. The weighted test can ignore a spanning tree after contracting each common cycle.
 * [Kortchemski, Theorems 1.1 and 1.2](https://hexagonmath.org/2612.02155v1) gives the sign at sufficiently large fugacity and the order bound by distance. The paper below gives a boundary proof, an edge count, and criteria covering the entire ray. Kortchemski's [Lean formalization](https://github.com/igor-kortchemski/large-fugacity-spanning-forests/) is separate from the checks in this repository.
+
+## Cycle expansions and negative edge correlation in weighted spanning forests
+
+[Article](Eight.pdf) · [LaTeX](Eight.tex)
+
+For cycles $C$ through the two marks and the forest partition function $Z$, Theorems 1.1 and 1.2 give
+
+$$
+Z_e Z_f-ZZ_{ef}\ \ge\ \sum_{C\ni e,f} w^{C\setminus\{e,f\}} Z_{G/C}^2 .
+$$
+
+In these cases, with positive activities, covariance is strictly negative exactly when the marks lie on a common cycle. Theorem 1.2 allows a star or a triangle with arbitrarily many isolated vertices **in the induced graph after deleting the marked endpoints**. All attachments to the endpoints are free.
+
+| Result | Verification |
+| --- | --- |
+| Lemma 2.1 | [HarmonicTriple.cpp](HarmonicTriple.cpp) performs the two full integer expansions for [incident marks](checks/IncidentEightLog.txt) and [disjoint marks](checks/HarmonicTripleLog.txt). [EightCyclesCheck.py](EightCyclesCheck.py) compares the 3,696 nonzero remainder coefficients, the six oriented sums and the [multiplicities of the reserved squares](checks/EightCyclesLog.txt). |
+| Lemmas 3.1 and 3.2, Theorem 1.1 | [EightCycles](EightCycles.lean) verifies the four-square identity and its sign. [EightAssembly](EightAssembly.lean) checks the weighted square comparison for any list of activities and the final bound given the cycle identities and the allocation of the remaining terms. The large coefficient expansion is external to Lean. |
+| Proposition 4.1 | [WagnerCounts](WagnerCounts.lean) checks the 1,024 edge masks of the Möbius ladder and all six coefficient equations in the Lean kernel. [WagnerGram](WagnerGram.lean) proves the numerical contradiction from these equations and positive semidefiniteness constraints. The unit-vector argument is on paper. [WagnerGramCheck.py](WagnerGramCheck.py) independently checks the [counts](checks/WagnerGramLog.txt). |
+| Proposition 5.1 and Corollary 5.2 | [NineLiftCheck.py](NineLiftCheck.py) expands the rank-one substitution. [NineRemainder.cpp](NineRemainder.cpp) compares [4,627 degree-twelve and 137,255 degree-thirteen orbits](checks/NineLiftLog.txt) exactly. The other degrees and the reductions by vertex degree are proved in the paper. The expansion does not settle the unrestricted nine-vertex case. |
+| Section 6 and Theorem 1.2 | [CycleDegree](CycleDegree.lean) checks the scalar cancellations, star-or-triangle classification and degree counts, including the induction for all orders under the base, degree, deletion and contraction hypotheses. The determinant interpretation and the graph identities supplying these hypotheses are proved on paper. Corollary 6.3 uses Purbhoo's adjacent-edge result. |
 
 ## Negative edge correlation in spanning forests with layered structure
 
@@ -40,7 +62,7 @@ The index is the number of boundary enlargements before the voltage across $f$ b
 | Proposition 10.6 | [Nine](Nine.lean) checks translation, the two square identities, bounds on their linear terms and the final sign implication. [Average](Average.lean) constructs the convex mixtures and proves the comparison from the estimates on the individual directions. The identification of the directions, permutations and partition compatibility are on paper. |
 | Lemma 10.7 and Theorem 10.8 | [BalancedArm](BalancedArm.lean) proves the two sign cases from scalar coefficient hypotheses. [BalancedArm.cpp](BalancedArm.cpp) verifies those polynomial signs using integer arithmetic with exponent and overflow checks. Its [calculation](checks/BalancedArmLog.txt) is separate from Lean. [NineCheck.py](NineCheck.py) compares the four summands with independent forest counts on [36 weighted instances](checks/NineLog.txt). The reduction from graphs to these statements and the proof of Theorem 1.2 are not formalized end to end. |
 | Proposition 10.9 | The comparison also handles a four-vertex interior for every scale $\lambda>0$ and every parameter $w\ge2$. [FourCap](FourCap.lean) checks the coefficient lists in the Lean kernel, proves the polynomial evaluation rules and verifies failure of the balancing step at scale one for $w=33$. [FourCapFamily](FourCapFamily.lean) checks the two-variable coefficients, the square identity and the leading term in the extension. [FourCapCheck.py](FourCapCheck.py) reconstructs both sets of Lean inputs from the graph and [checks](checks/FourCapLog.txt) a family of ten-vertex blocks with $k=2$ for all $w\ge2$. This family lies at $n=2k+6$. The full range $n\le 2k+6$ is unresolved here. |
-| Proposition 10.10 and Corollary 10.11 | [ShiftedCriterion](ShiftedCriterion.lean) proves the square completion and the two comparison bounds. [ShiftCheck.py](ShiftCheck.py) verifies the expansion and [45 polynomial sign tests](checks/ShiftLog.txt) for a family where both earlier tests can fail. |
+| Proposition 10.10 and Corollary 10.11 | [ShiftedCriterion](ShiftedCriterion.lean) proves the square completion and the two comparison bounds. [ShiftCheck.py](ShiftCheck.py) verifies the expansion and [45 polynomial sign tests](checks/ShiftLog.txt) for a family where both earlier tests can fail. [ShiftTables](ShiftTables.lean) checks the 45 coefficient tests in the Lean kernel and [ShiftTablesCheck.py](ShiftTablesCheck.py) matches the [ten inputs](checks/ShiftTablesLog.txt) to the graph counts. |
 | Lemma 11.1 and Theorem 11.2 | [ArmReduction](ArmReduction.lean) proves the concavity argument, the activity bound, the star identities and the final correction from scalar hypotheses. [ArmReduction.cpp](ArmReduction.cpp) checks the [endpoint coefficient inequality](checks/ArmReductionLog.txt), including 23 negative coefficients covered by their 46 neighbours. The terminal realization and use of probe tests are on paper. |
 | Theorem 11.3 and Corollary 11.4 | [HarmonicTriple.cpp](HarmonicTriple.cpp) expands the weighted eight-vertex forest difference and 5,673 cycle squares by permutation orbits. [HarmonicTripleCheck.py](HarmonicTripleCheck.py) verifies the four shears and [matches the 463 normalized monomials](checks/HarmonicTripleLog.txt) to the four cyclic classes in [HarmonicTriple](HarmonicTriple.lean). Lean proves the identity for these classes and the sign of the three remaining squares. The forest expansion and the reduction by row operations are separate. |
 | Lemma 11.5 and Proposition 11.6 | [TriplePair](TriplePair.lean) verifies the diagonal formulas, the cofactor identity and 286 positive coefficients in the residual. The variance decomposition and matrix-tree argument are on paper. The large scale here applies only to the direct terminal edges. |
@@ -226,11 +248,11 @@ The theorem [FourResponse.cycle_negative](FourResponse.lean) starts with the fou
 
 Theorem 20.1 uses the three-terminal bound and constrained optimization on paper. Lean checks the contradiction between the one-sided derivative and the fixed-total quadratic coefficient. The theorem [DirectPair.graph_iff](DirectPair.lean) takes the remaining two free edge weights in homogeneous coordinates. [EightVertices.all_six](EightVertices.lean) checks the six signs from the supplied integer tables. Python computes the tables from the graph. Passage to real activities uses continuity.
 
-The audit builds 123 Lean files and prints the axiom dependencies of 788 distinct declarations. They use at most `propext`, `Classical.choice` and `Quot.sound`. The exact graph examples include [12 forests](ForestPinCheck.py), [14 unicyclic interiors](CycleCheck.py), [four cacti with nonzero correction](CactusCheck.py) and [two-pole and vertex-sum checks](TerminalCheck.py).
+The audit builds 129 Lean files and prints the axiom dependencies of 835 distinct declarations. They use at most `propext`, `Classical.choice` and `Quot.sound`. The exact graph examples include [12 forests](ForestPinCheck.py), [14 unicyclic interiors](CycleCheck.py), [four cacti with nonzero correction](CactusCheck.py) and [two-pole and vertex-sum checks](TerminalCheck.py).
 
 ## Reproduction
 
-The Lean audit uses Lean 4.36.0 with its standard library. The coefficient checks for Lemmas 10.7 and 11.1 and Theorem 11.3 use a C++17 compiler (GCC or Clang). The script builds in a fresh temporary directory with `--trust=0`. Python 3.12 and SymPy 1.14 were used for the polynomial calculations.
+The Lean audit uses Lean 4.36.0 with its standard library. The coefficient checks for Lemmas 10.7 and 11.1 and Theorem 11.3 in the layered networks article, as well as the eight- and nine-vertex expansions, use a C++17 compiler (GCC or Clang). The script builds in a fresh temporary directory with `--trust=0`. Python 3.12 and SymPy 1.14 were used for the polynomial calculations.
 
 ```sh
 sh check-lean.sh
@@ -286,6 +308,7 @@ python3 CutCheck.py
 python3 NineCheck.py
 python3 FourCapCheck.py
 python3 ShiftCheck.py
+python3 ShiftTablesCheck.py
 c++ -std=c++17 -O3 BalancedArm.cpp -o /tmp/BalancedArm
 /tmp/BalancedArm
 c++ -std=c++17 -O3 ArmReduction.cpp -o /tmp/ArmReduction
@@ -293,7 +316,16 @@ c++ -std=c++17 -O3 ArmReduction.cpp -o /tmp/ArmReduction
 c++ -std=c++17 -O3 HarmonicTriple.cpp -o /tmp/HarmonicTriple
 /tmp/HarmonicTriple /tmp/HarmonicTriple.txt
 python3 HarmonicTripleCheck.py /tmp/HarmonicTriple.txt
+python3 EightCyclesCheck.py /tmp/HarmonicTriple.txt
+c++ -std=c++17 -O3 -DINCIDENT HarmonicTriple.cpp -o /tmp/IncidentEight
+/tmp/IncidentEight
+python3 WagnerGramCheck.py
+python3 NineLiftCheck.py /tmp/NineLift.txt
+c++ -std=c++17 -O3 NineRemainder.cpp -o /tmp/NineRemainder
+/tmp/NineRemainder /tmp/NineLift.txt
 python3 OutsideCheck.py
+pdflatex -halt-on-error Eight.tex
+pdflatex -halt-on-error Eight.tex
 pdflatex -halt-on-error HighFugacity.tex
 pdflatex -halt-on-error HighFugacity.tex
 pdflatex -halt-on-error Submission.tex
@@ -302,7 +334,7 @@ pdflatex -halt-on-error ForestCorrelations.tex
 pdflatex -halt-on-error ForestCorrelations.tex
 ```
 
-[Verification logs](checks/) include the Lean audit and outputs from the 53 Python programs and three C++ checks. No numerical optimizer or graph sample is used in the interval covering proof.
+[Verification logs](checks/) include the Lean audit and outputs from the 57 Python programs and five C++ checks. No numerical optimizer or graph sample is used in the interval covering proof.
 
 ## Related documents
 

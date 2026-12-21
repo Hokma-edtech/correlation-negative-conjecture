@@ -1,0 +1,5 @@
+Rank-one expansion by degree: [1320, 9696, 19584, 0, 0, 0, 0, 0, 0]
+Fixed two pairs, coefficients retained: 97152
+923880 candidate coefficients read.
+Degree 12: 4627 orbits, 1105 nonzero, all exact.
+Degree 13: 137255 orbits, 0 nonzero, all exact.

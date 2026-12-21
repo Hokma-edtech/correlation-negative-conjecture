@@ -121,6 +121,12 @@ Checking ScalarCut.lean
 Checking TwinBoundary.lean
 Checking TriplePair.lean
 Checking ShiftedCriterion.lean
+Checking ShiftTables.lean
+Checking EightCycles.lean
+Checking EightAssembly.lean
+Checking CycleDegree.lean
+Checking WagnerCounts.lean
+Checking WagnerGram.lean
 Checking Audit.lean
 'ForestReduction.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestReduction.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -910,3 +916,50 @@ Checking Audit.lean
 'ShiftedCriterion.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwinBoundary.range' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwinBoundary.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftTables.upperSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftTables.lowerForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftTables.lower1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftTables.lower2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftTables.lower3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightCycles.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightCycles.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightCycles.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightCycles.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightCycles.cleared_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightCycles.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightAssembly.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightAssembly.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightAssembly.residual_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightAssembly.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightAssembly.Group.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightAssembly.sum_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightAssembly.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WagnerGram.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WagnerGram.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WagnerGram.contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WagnerCounts.catalogue' depends on axioms: [propext]
+'WagnerCounts.abr' depends on axioms: [propext]
+'WagnerCounts.abs' depends on axioms: [propext]
+'WagnerCounts.abwxps' depends on axioms: [propext]
+'WagnerCounts.bvxpqr' depends on axioms: [propext]
+'WagnerCounts.auwqrs' depends on axioms: [propext]
+'WagnerCounts.allEdges' depends on axioms: [propext]
+'CycleDegree.add_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleDegree.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleDegree.minimum_degree' depends on axioms: [propext, Quot.sound]
+'CycleDegree.no_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleDegree.triangle_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleDegree.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleDegree.independent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleDegree.star_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleDegree.triangle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleDegree.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleDegree.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleDegree.order_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleDegree.transfer_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleDegree.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleDegree.diagonal_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleDegree.divergence_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleDegree.current_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleDegree.square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleDegree.top_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]

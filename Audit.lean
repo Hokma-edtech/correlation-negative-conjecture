@@ -1,3 +1,9 @@
+import CycleDegree
+import WagnerCounts
+import ShiftTables
+import EightCycles
+import EightAssembly
+import WagnerGram
 import ArmReduction
 import HarmonicTriple
 import TripleConnection
@@ -941,3 +947,56 @@ import OrientedStar
 #print axioms ShiftedCriterion.direct
 #print axioms TwinBoundary.range
 #print axioms TwinBoundary.frontier
+
+#print axioms ShiftTables.upperSigns
+#print axioms ShiftTables.lowerForm
+#print axioms ShiftTables.lower1
+#print axioms ShiftTables.lower2
+#print axioms ShiftTables.lower3
+
+#print axioms EightCycles.difference
+#print axioms EightCycles.denominator
+#print axioms EightCycles.squares
+#print axioms EightCycles.parameters
+#print axioms EightCycles.cleared_nonnegative
+#print axioms EightCycles.nonnegative
+
+#print axioms EightAssembly.expand
+#print axioms EightAssembly.identity
+#print axioms EightAssembly.residual_nonneg
+#print axioms EightAssembly.charge
+#print axioms EightAssembly.Group.nonneg
+#print axioms EightAssembly.sum_nonnegative
+#print axioms EightAssembly.graph_bound
+
+#print axioms WagnerGram.forced
+#print axioms WagnerGram.bound
+#print axioms WagnerGram.contradiction
+
+#print axioms WagnerCounts.catalogue
+#print axioms WagnerCounts.abr
+#print axioms WagnerCounts.abs
+#print axioms WagnerCounts.abwxps
+#print axioms WagnerCounts.bvxpqr
+#print axioms WagnerCounts.auwqrs
+#print axioms WagnerCounts.allEdges
+
+#print axioms CycleDegree.add_edge
+#print axioms CycleDegree.count_bound
+#print axioms CycleDegree.minimum_degree
+#print axioms CycleDegree.no_internal
+#print axioms CycleDegree.triangle_count
+#print axioms CycleDegree.classification
+#print axioms CycleDegree.independent_bound
+#print axioms CycleDegree.star_bound
+#print axioms CycleDegree.triangle_bound
+#print axioms CycleDegree.obstruction
+#print axioms CycleDegree.all_orders
+#print axioms CycleDegree.order_nine
+#print axioms CycleDegree.transfer_current
+#print axioms CycleDegree.bracket
+#print axioms CycleDegree.diagonal_correction
+#print axioms CycleDegree.divergence_term
+#print axioms CycleDegree.current_correction
+#print axioms CycleDegree.square_sum
+#print axioms CycleDegree.top_cancellation

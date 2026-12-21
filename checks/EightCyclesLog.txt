@@ -1,0 +1,6 @@
+Twice the remainder: all 3696 coefficients agree.
+All six cycle expansions and twelve weighted sums agree.
+Distinct squared amplitudes by (size, multiplicity):
+(1, 1) 6
+(2, 1) 48
+(2, 2) 12

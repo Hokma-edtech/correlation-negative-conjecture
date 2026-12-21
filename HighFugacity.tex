@@ -39,10 +39,10 @@ spanning forest with edge activities $\lambda w_g$. For edges on a
 common cycle, let $k$ be the order of vanishing of their covariance
 at $\lambda=\infty$. We prove nonpositive covariance at every
 positive fugacity when their common block has at most $2k+5$ vertices.
-At the next size, we reduce the existence of a violation to two
-classes on eight and ten vertices. The reduction uses a replacement
-for a marked three-vertex network and a polynomial identity for
-eight vertices. More generally, for fixed $d\ge6$, any violation
+At the next size, using the eight-vertex bound of a companion
+paper, we reduce any failure to a ten-vertex network consisting
+of two marked triples and four shared terminals. Both attachment
+matrices must have rank two. More generally, for fixed $d\ge6$, any violation
 with $n\le2k+d$ already occurs with $n\le\max(d+4,3d-10)$.
 Our proof of Kortchemski's large-fugacity theorem by harmonic
 extension produces a sequence of interfaces and gives the sharp
@@ -118,27 +118,25 @@ be the set of vertices of nonzero potential, and define $F$
 by interchanging $e,f$.
 
 \begin{theorem}\label{thm:frontier}
-If positive covariance occurs for $n\le2k+6$, it occurs in at
-least one of the following two classes.
-\begin{enumerate}
-\item $n=8$, $k=1$, and both $D,F$ have size at least four.
-\item $n=10$, $k=2$, and $D,F$ are disjoint triples with no edges
+If positive covariance occurs for $n\le2k+6$, it occurs for
+$n=10$, $k=2$, with $D,F$ disjoint triples having no edges
 between them. Each has all four remaining vertices as exterior
 neighbours, and each of the two $3$ by $4$ attachment matrices
 has rank two.
-\end{enumerate}
 \end{theorem}
 
 For any fixed integer $d\ge6$, a failure with $n\le2k+d$ would
 already occur with $n\le\max(d+4,3d-10)$
 (Theorem~\ref{thm:finite}). The key step replaces a marked triple
 with three exterior neighbours by a single star and direct edges,
-carrying a violation to the smaller graph. For eight vertices we
-use a different argument. When one voltage support is a triple,
-the residual polynomial left by a partial cycle expansion is a
-sum of three weighted squares after a change of variables.
-The two classes in Theorem~\ref{thm:frontier} still involve
-arbitrary real activities.
+carrying a violation to the smaller graph.
+The eight-vertex bound used in Theorem~\ref{thm:frontier} comes
+from a cycle expansion and a local quadratic inequality
+\cite[Theorem~1.1]{Eight}. We also give a direct proof for the
+case of a harmonic triple, in which the remainder of the cycle
+expansion is itself a sum of three weighted squares. The
+ten-vertex class in Theorem~\ref{thm:frontier} still involves
+arbitrary real activities subject to the harmonicity equations.
 
 There are two other ways in which local structure yields information
 at finite activities. First, Theorem~\ref{thm:decorated-chain} allows
@@ -1352,7 +1350,7 @@ the result.
 \begin{lemma}\label{lem:cap}
 A chain as in Theorem~\ref{thm:triples} may end immediately after
 a crossing at a triple shared with any graph $H$ containing $f$,
-provided $H$ has at most seven vertices. All edges within the
+provided $H$ has at most eight vertices. All edges within the
 shared triple may belong to $H$.
 \end{lemma}
 \begin{proof}
@@ -1363,7 +1361,7 @@ accepting a new edge at pair $i$. The masses compatible with
 $u_0,u_i,u_4$ on the chain side are $n,h_i,d$ respectively.
 With primes for $f$ derivatives, the Rayleigh differences contributed
 by $A_i,F_i$ are $n'h_i-nh_i'$ and $h_i'd-h_i d'$.
-They are nonnegative by Erickson's theorem, using the pair probe
+They are nonnegative by \cite[Theorem~1.1]{Eight}, using the pair probe
 in $H$ and a probe between the remaining terminals after identifying
 pair $i$. If $f$ becomes a loop, the latter expression vanishes.
 The contribution from $E$ is
@@ -2852,7 +2850,7 @@ there is one with
 \end{theorem}
 \begin{proof}
 Minimize $n$ among violations in this range and merge parallel
-classes. We have $n\ge8$ by Erickson's theorem. If $k\ge2$,
+classes. We have $n\ge9$ by \cite[Theorem~1.1]{Eight}. If $k\ge2$,
 neither orientation has an intermediate boundary of size two.
 Indeed the factorization of Proposition~\ref{prop:smaller} writes
 $n-2k-2$ as a sum of two nonnegative excesses on smaller blocks.
@@ -2889,19 +2887,8 @@ is immediate from $n\le d+4$.
 \begin{proof}[Proof of Theorem~\ref{thm:frontier}]
 Take $d=6$ and choose a minimum violation as in
 Theorem~\ref{thm:finite}. Theorem~\ref{thm:slack} forces
-$n=2k+6$. By Erickson's theorem and the order bound, the only
-possible pairs $(n,k)$ are $(8,1)$ and $(10,2)$.
-
-If $k=1$, the voltage across either mark vanishes at the endpoints
-of the other after grounding at one of them. A two-vertex support
-is excluded by Lemma~\ref{lem:twins} and Erickson's theorem
-on the six remaining vertices. For a support of size three the
-same harmonicity equations as in Proposition~\ref{prop:three-three}
-hold at the five exterior vertices.
-Theorem~\ref{thm:harmonic-triple} excludes this possibility.
-The two supports thus have at least four vertices each.
-
-If $k=2$, $F$ misses $D\cup S_1$, so there are no edges
+$n=2k+6$. Since $n\ge9$ and $k\le2$, this leaves
+$n=10$ and $k=2$. Now $F$ misses $D\cup S_1$, so there are no edges
 between $D$ and $F$. Both supports have at least three vertices.
 At least three further vertices are needed for $S_1$.
 Consequently at least one support has size three. By the proof of
@@ -2920,10 +2907,13 @@ Theorem~\ref{thm:scalar-cut} rules out this possibility. Both
 matrices must have rank two.
 \end{proof}
 
-The reduction is for the existence of a violation. In particular
-a violation on ten vertices with support sizes four and three
-would imply an eight-vertex violation. The argument alone does
-not determine the sign on every graph of either size.
+This is a reduction for the existence of a violation. For example,
+a ten-vertex block with $k=2$ and support sizes four and three
+satisfies the sign inequality. Indeed, the triple then has at most
+three exterior neighbours. With three neighbours its removal
+leaves tests on at most eight vertices, and a boundary of size
+two is handled by Proposition~\ref{prop:smaller}. The case of
+two triples with four shared terminals remains open here.
 
 \section{A bound in terms of edges outside a cycle}\label{sec:outside}
 We give an activity test independent of the order of cancellation.
@@ -3117,6 +3107,9 @@ of proofs, the literature search and the preparation of the manuscript.
 
 \begingroup\small
 \begin{thebibliography}{99}\setlength{\itemsep}{2pt}
+\bibitem{Eight} I. O. Bado, \emph{Cycle expansions and negative edge correlation in weighted
+spanning forests}, companion manuscript, 2026.
+\href{https://github.com/Hokma-edtech/correlation-negative-conjecture/blob/main/Eight.pdf}{Full text}.
 \bibitem{BP} R. Burton and R. Pemantle, Local characteristics, entropy
 and limit theorems for spanning trees and domino tilings via
 transfer-impedances, \emph{Ann. Probab.} \textbf{21} (1993), 1329--1371.
