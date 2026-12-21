@@ -36,11 +36,14 @@
 We study the conjecture that two distinct edges of a random unrooted
 spanning forest with product weights have nonpositive covariance.
 If the conjecture fails, a counterexample with the fewest possible edges
-can be chosen so that deleting the two tested edges leaves a triangle-free
-graph. The proof replaces a triangle by a three-arm star at a stationary
-point of a ratio of forest sums. We also fix the graph away from the four
-endpoints and vary all edges between them. For the correlation inequality
-it suffices to consider the two matchings across the tested edges.
+can be chosen so that all its triangles contain a tested edge.
+There are at most two such triangles, and they are vertex-disjoint.
+Deleting both endpoints of a tested edge leaves one two-connected
+block containing the other edge, possibly with a single leaf.
+We prove these restrictions by replacing a triangle at an extremum
+and by realizing a negative terminal energy derivative with a cycle.
+For fixed data outside the four endpoints, it suffices to test the
+two matchings between the two pairs of endpoints.
 For a stronger bound involving a squared determinant, four univariate
 quadratics suffice. A covariance identity reduces the original inequality to four
 quadratic tests when the attachment profiles lie in a plane and
@@ -83,8 +86,13 @@ simple, with disjoint tested edges, and with the edges joining their
 respective endpoint sets forming a matching.
 \end{theorem}
 
-Only triangles avoiding both tested edges are excluded. A triangle
-in the background may contain endpoints of either tested edge.
+In fact every minimum-edge failure has at most one triangle
+through each tested edge, and the two possible triangles are disjoint
+(Corollaries~\ref{cor:one-marked-triangle} and
+\ref{cor:disjoint-marked-triangles}). Deleting the endpoints of
+a tested edge leaves a two-connected block with at most one leaf
+(Theorem~\ref{thm:pendant-reduction}). We disregard isolated vertices.
+A triangle in the background may contain endpoints of either tested edge.
 The transformation in the proof preserves the edge count but introduces
 a vertex. This distinction matters because subdividing an edge also
 destroys triangles, at the cost of increasing the edge count.
@@ -631,6 +639,477 @@ Consequently Theorem~\ref{thm:main} gives a dichotomy.
 A failure implies either a failure on a triangle-free graph or
 a negative energy derivative on three terminals in a graph obtained
 by deleting three edges of a minimum-edge failure.
+
+\subsection{A bound on triangles through each tested edge}\label{sec:promotion}
+
+We count edges when converting a terminal energy into an ordinary
+two-edge test. This count will let us use minimality a second time.
+
+\begin{lemma}\label{lem:cycle-probe}
+Let $H$ be a graph with an edge $f$ of variable activity $s$, and let
+$T$ have $k\ge2$ terminals. If $\mathcal E'_H(q)<0$ at $s=0$,
+then \eqref{eq:question} fails on a graph obtained by adding at most
+$k$ edges to $H$. The prime denotes the derivative in $s$ and the terms
+of the energy use the normalized single-pair masses on $T$.
+\end{lemma}
+\begin{proof}
+Normalize the largest and smallest potentials to $1,0$, respectively. By continuity
+we may perturb the potentials so that they are distinct. List the
+terminals in decreasing order. Join consecutive terminals by edges
+of activity $\lambda/r_i$, where $r_i>0$ is the drop in potential
+along the edge. Add a second tested edge between the two extremes
+with activity $\lambda y$. A parallel pair is allowed for $k=2$.
+Put $P=\prod_i r_i^{-1}$. After scaling each edge weight down by
+$\lambda$, the spanning tree weight of the cycle is $\tau=P(1+y)$
+because $\sum_i r_i=1$. If two terminals $i,j$ are identified and
+$w=|q_i-q_j|$, the corresponding tree weight is
+\[
+ \tau_{ij}=P\big(w+yw(1-w)\big).
+\]
+In fact one deletes an edge on each arc between $i$ and $j$ to obtain
+a tree after identification. The first arc has total drop $w$ and
+the complementary path edges have total drop $1-w$.
+
+Divide the augmented partition function by the discrete mass of $H$
+on $T$, obtaining $Z$. Its top coefficients in $\lambda$ are
+\[
+ [\lambda^{k-1}]Z=\tau,\qquad
+ [\lambda^{k-2}]Z=\sigma+\sum_{i<j}x_{ij}\tau_{ij},
+\]
+where $\sigma$ counts two-component forests of the added cycle
+and is independent of $s$. Indeed, a partition with $j$ blocks allows
+at most $j-1$ added edges. Since $\tau_s=0$, the coefficient of
+degree $2k-4$ in $Z_sZ_y-ZZ_{sy}$ is
+\[
+ \sum_{i<j}x'_{ij}\big(\tau_{ij}\tau_y-\tau(\tau_{ij})_y\big)
+ = P^2\mathcal E'_H(q),
+\]
+and all higher coefficients vanish. Division by the discrete mass
+rescales the difference by its inverse square, while differentiation
+in $y$ contributes a positive factor $\lambda$. Thus large $\lambda$
+gives a violation, which persists for small positive $s$.
+\end{proof}
+
+\begin{theorem}\label{thm:promotion}
+Let $m$ be the minimum number of edges in a failure of
+\eqref{eq:question}. Suppose $H$ has $m-k$ edges, including $f$,
+and $k$ terminals $T$ with $\mathcal E'_H(q)<0$ at $s=0$.
+Then no vertex outside $T$ has two edges other than $f$
+joining it to a maximum and a minimum of $q$, respectively.
+\end{theorem}
+\begin{proof}
+Normalize the range to $[0,1]$. Suppose the two edges join $l$
+to terminals $a,b$ with $q_a=1,q_b=0$. We may take all fixed
+activities positive, since otherwise Lemma~\ref{lem:cycle-probe}
+immediately contradicts minimality.
+
+Regard $l$ as an additional terminal. Write $x_i$ for the normalized
+single-pair mass at $il$, $a_{ij}$ for that at $ij$ with $i,j\in T$.
+Let $t_{ijl}$ denote the triple mass minus the sum of pairwise products
+of $a_{ij},x_i,x_j$. Write $P_{ij|lh}$ for the pairing mass minus
+$a_{ij}x_h$. Every unspecified terminal is a singleton. Put
+\[
+ b_{ij}=t_{ijl}+\sum_{h\in T\setminus\{i,j\}}P_{ij|lh},\qquad
+ B(q)=\sum_{i<j\ \mathrm{in}\ T} b_{ij}(q_i-q_j)^2 .
+\]
+These differences are unchanged by direct additions on $il$.
+Define
+\[
+ X=\sum_i x_i,\quad U=\sum_i q_i x_i,\quad V=\sum_i q_i^2 x_i,
+ \quad L=U-V,\quad E_0=\sum_{i<j\ \mathrm{in}\ T} a_{ij}(q_i-q_j)^2.
+\]
+Upon forgetting $l$, the discrete mass is multiplied by $1+X$
+and the normalized mass at $ij$ becomes
+$a_{ij}+(x_i x_j+b_{ij})/(1+X)$. Indeed, one sums the states
+$ij$, $ijl$ and $ij|lh$ over the remaining $h$. Consequently
+\begin{equation}\label{eq:forget-energy}
+ \mathcal E_H(q)=E_0+V+\frac{B(q)-V-U^2}{1+X}
+ =E_0+V+\frac{C-R^2}{R+S},
+\end{equation}
+where $R=U+1/2$, $S=1+X-R$ and $C=B(q)+L+1/4$.
+
+We need $C>0$ and $X'\ge0$. For a nonconstant binary vector $I$,
+identify all terminals at each of the two levels of $I$, retaining
+$l$ as a third vertex. Then $B(I)$ is the three-terminal defect.
+Indeed, an admissible forest joining the three classes has either
+a triple $ijl$ with $I_i\ne I_j$, or two pairs $ij|lh$ with
+$I_i\ne I_j$. All other nonsingleton states either leave classes
+separate or make a cycle. The single-pair masses after identification
+are $\sum_{I_i\ne I_j,\ i<j} a_{ij}$ and the two sums of $x_i$
+within levels. Expanding the defect gives the assertion.
+Thus $B(I)\ge0$, also for constant $I$, and
+$B(e_i)\le x_i$ by Lemma~\ref{lem:three}, with $e_i$ the
+coordinate vector. For independent Bernoulli variables $I_i$
+of means $q_i$ this gives
+\[
+ B(q)+L=\mathbb E B(I)+
+   \sum_i q_i(1-q_i)\big(x_i-B(e_i)\big)\ge0 .
+\]
+Identifying all members of $T$ makes $X$ the connection odds
+between their common vertex and $l$. The edge $f$ avoids $T$
+by Lemma~\ref{lem:energy} and the direct-edge square.
+Thus $X'\ge0$ by minimality, since adding a probe between these
+two vertices requires at most $m-k+1<m$ edges in total.
+
+Vary only the direct activities at $al,bl$ so that $R,S$ are
+multiplied by $\rho$. Each activity changes its own coordinate by
+the same additive amount. All derivatives $X',U',V',E_0',C'$
+and the value of $C$ are fixed. Differentiating
+\eqref{eq:forget-energy} and clearing the current squared denominator
+gives
+\[
+ F(\rho)=\rho^2 Q+\rho(R+S)C'-CX',\qquad
+ Q=(R+S)^2(E_0'+V')-2R(R+S)U'+R^2X'.
+\]
+Here $R,S$ denote the original coordinates. Decrease $\rho$ from
+one to the first value $\rho_0$ where an edge vanishes. Both
+coordinates stay at least $1/2$, so $0<\rho_0<1$. The resulting
+graph has at most $m-k-1$ edges and still has $k$ terminals.
+Lemma~\ref{lem:cycle-probe} forces $F(\rho_0)\ge0$ by minimality.
+As $F(1)<0$, the identity
+\[
+ \rho F(1)-F(\rho)=(1-\rho)(\rho Q+CX')
+\]
+implies $Q<0$. But $Q/(R+S)^2$ is precisely the energy derivative
+for $T\cup\{l\}$ at the extended potentials $q_l=R/(R+S)$,
+since the extra terms in that energy are $\sum_i x_i(q_i-q_l)^2$.
+The derivative is unchanged on deleting the two direct edges
+$al,bl$. This leaves $m-k-2$ edges, so a second application of
+Lemma~\ref{lem:cycle-probe}, now with $k+1$ terminals, contradicts
+minimality.
+\end{proof}
+
+\begin{corollary}\label{cor:one-marked-triangle}
+In every failure with the fewest edges, each tested edge belongs to
+at most one triangle.
+\end{corollary}
+\begin{proof}
+Suppose $01$ lies in two triangles with third vertices $k,l$.
+Neither $k$ nor $l$ is an endpoint of $f$ by
+Proposition~\ref{prop:marked-triangle}. Delete the triangle on
+$0,1,k$, obtaining a graph $H$ with $m-3$ edges.
+The proof of that proposition gives a negative energy derivative on
+$\{0,1,k\}$ with extrema at $0,1$. The two edges $0l,1l$ contradict
+Theorem~\ref{thm:promotion}.
+\end{proof}
+
+\subsection{An attachment at both endpoints of the varying edge}
+\label{sec:shared-triangle}
+
+We next show that the two possible marked triangles cannot meet.
+The argument uses \eqref{eq:matrix} on a larger terminal set.
+
+\begin{lemma}\label{lem:cut-form}
+Take a graph with terminals $T\cup R$, where $T\cap R=\{v\}$.
+Fix potentials $q$ on $T$ with $q_v=0$. For a nonempty set
+$S\subseteq R\setminus\{v\}$, identify its members to a vertex $l$
+and identify all of $R\setminus S$ to $v$. Use the notation
+$X_S,U_S,V_S,B_S(q)$ of Theorem~\ref{thm:promotion} with additional
+terminal $l$. Let
+\[
+ A_S=V_S+U_S^2-B_S(q).
+\]
+There exists a positive semidefinite quadratic form $A$ on
+$\mathbb R^{R\setminus\{v\}}$ with $A(\mathbf1_S)=A_S$ for all such $S$.
+\end{lemma}
+
+\begin{proof}
+Extend $q$ by zero on $R$ and a vector $r$ on $R\setminus\{v\}$
+by zero on $T$. They are orthogonal. For each partition $\pi$
+of the $n$ terminals into $n-2$ blocks, choose two edges spanning
+its nonsingleton blocks and denote their oriented incidence vectors
+by $u_\pi,w_\pi$. Write $m_\pi$ for its normalized mass.
+We claim that the required form is
+\begin{align*}
+ A(r)={}&\mathcal E(q)\mathcal E(r)
+ +\sum_{i<j}x_{ij}(q_i r_j-q_j r_i)^2\\
+ &-\sum_\pi m_\pi
+ \big((u_\pi\T q)(w_\pi\T r)-(w_\pi\T q)(u_\pi\T r)\big)^2 .
+\end{align*}
+The squared determinant is independent of the spanning edges,
+since changing the tree in a triple makes a unimodular change of basis.
+
+To prove the sign normalize $q,r$ to unit vectors by homogeneity.
+Let $P$ be the orthogonal projection onto their common orthogonal
+complement. Apply \eqref{eq:matrix} to the normalized terminal
+polynomial at $tP-I$ in the directions $qq\T,rr\T$.
+The four coefficients in that formula have degree at most $n-2$
+in $t$, and their coefficients at $t^{n-2}$ are, in order,
+\[
+ \mathcal E(q)\mathcal E(r)-A(r),\quad
+ \mathcal E(r),\quad \mathcal E(q),\quad 1 .
+\]
+Indeed the discrete partition contributes just to the last entry.
+For a single pair $ij$, the constant shift on the block coordinates
+is zero except for $-1$ on the merged block. Thus the first coefficient
+is minus the principal minor of $P$ deleting $i,j$, namely
+$-(q_i r_j-q_j r_i)^2$. For the second coefficient one appends the
+column $q$ to an orthonormal basis of the image of $P$ and sums
+rows $i,j$. The squared determinant is $(r_i-r_j)^2$ by expansion
+along the merged row. Similarly the third gives $(q_i-q_j)^2$.
+For $\pi$ with $n-2$ blocks the first coefficient is
+$\det(C_\pi P C_\pi\T)$, the squared determinant in the last sum.
+To see this, extend the indicator rows of $C_\pi$ by one coordinate
+row at each nonroot vertex of a spanning forest of the blocks.
+This is a unimodular matrix. Its inverse has the signed edge
+incidence columns in the added positions if the trees are rooted
+stars. The complementary minor identity applied after adjoining
+$q,r$ to the orthonormal basis gives the formula. Smaller partitions
+contribute nothing at this order. Dividing the Rayleigh inequality
+by $t^{2n-4}$ and passing to infinity proves $A(r)\ge0$.
+
+For $r=\mathbf1_S$, both vectors are constant on the classes being
+identified. The formula is unchanged by these identifications.
+Indeed, a pair collapsed to a loop contributes zero, and two edges
+making a cycle in the quotient have zero determinant. The surviving
+masses add to the corresponding masses of the quotient, whose
+discrete mass is unchanged. There $r=e_l$ and $q_l=0$.
+In the notation of \eqref{eq:forget-energy}, the first two terms
+of $A(r)$ are $X(E_0+V)$ and $V$. The last sum is
+\[
+ \sum_{i<j\ \mathrm{in}\ T}
+ (X a_{ij}+x_i x_j+b_{ij})(q_i-q_j)^2
+ = XE_0+XV-U^2+B(q).
+\]
+Indeed only triples $ijl$ and pairings $ij|lh$ contribute.
+Subtracting gives $A(\mathbf1_S)=V+U^2-B(q)$ as claimed.
+\end{proof}
+
+\begin{theorem}\label{thm:shared-triangle}
+Let $\mathcal E'_H(q)<0$ for the edge $f=ij$ at zero, on terminals
+$T$ disjoint from $i,j$. If a terminal $v$ is joined to both $i,j$,
+the activities of $vi,vj$ can be decreased until one vanishes
+while preserving the strict inequality.
+\end{theorem}
+\begin{proof}
+Shift $q$ so that $q_v=0$. Remove $vi,vj,ij$ and use
+Lemma~\ref{lem:cut-form} with $R=\{v,i,j\}$. Normalize counts
+by the discrete mass on $T\cup R$. Restore the three edges with
+activities $y,z,s$ respectively. Write $D$ for the resulting
+discrete mass on $T$ in the same units and $N=D\mathcal E_H(q)$.
+Write $b$ for the energy after identifying $R$ to $v$ before
+restoration. Selecting two of the three edges always gives this
+identification. Thus
+\[
+ D=(y+u)(z+w)+\gamma(y+u+z+w)+C+s(y+u+z+w),\qquad
+ N-bD=c-yA_{\{j\}}-zA_{\{i\}}-sA_{\{i,j\}},
+\]
+where $u,w,\gamma,C,c$ are independent of $y,z,s$ and
+$u,w>0$, $C>0$. For the first identity identify $T$ to $v$.
+The three single-pair masses on $vi,vj,ij$, before restoring
+the edges, are $u-1/2,w-1/2,\gamma-1/2$.
+Then $C$ is the defect plus $1/4$ by the three-terminal formula.
+
+For the second identity the quadratic terms cancel. Selecting
+only $vi$, only $vj$ or only $ij$ gives the cut construction
+of Lemma~\ref{lem:cut-form} with $S=\{j\},\{i\},\{i,j\}$,
+respectively. In each case one then forgets $l$.
+The discrete mass becomes $1+X$, and the energy when $l$ is
+instead identified to $v$ is $b=E_0+V$.
+Thus \eqref{eq:forget-energy} gives the coefficient of $N-bD$
+as $B(q)-V-U^2=-A_S$.
+
+Put $Y=y+u$, $Z=z+w$. Scale $Y,Z$ by $\rho$ and evaluate at
+$s=0$. With a constant $L$ the derivative numerator becomes
+\[
+ N_sD-ND_s=\rho^2 A(Z e_i-Y e_j)+\rho L-C A_{\{i,j\}}.
+\]
+Indeed the quadratic coefficient is
+$(Y+Z)(Y A_{\{j\}}+Z A_{\{i\}})-YZ A_{\{i,j\}}$.
+The leading coefficient is nonnegative and the constant is
+nonpositive. Hence negativity at $\rho=1$ persists for every
+$0<\rho\le1$ up to the first deletion.
+\end{proof}
+
+\begin{corollary}\label{cor:disjoint-marked-triangles}
+In a failure with the fewest edges, triangles containing different
+tested edges are vertex-disjoint.
+\end{corollary}
+\begin{proof}
+Proposition~\ref{prop:marked-triangle} leaves only the possibility
+of a common third vertex. Delete the first triangle. The resulting
+three-terminal energy has a negative derivative in the other tested
+activity. Theorem~\ref{thm:shared-triangle} removes one more edge
+without changing this sign, so Lemma~\ref{lem:cycle-probe} gives
+a smaller failure.
+\end{proof}
+
+\subsection{The block left by deleting two endpoints}\label{sec:pendant-reduction}
+
+We count a bridge as a block and discard isolated vertices.
+
+\begin{theorem}\label{thm:pendant-reduction}
+Suppose a failure with tested edges $e,f$ has the fewest possible
+edges. Deleting the endpoints of $e$ leaves a single
+$2$-vertex-connected block containing $f$, possibly with one leaf
+attached. Such a leaf was adjacent to both endpoints of $e$.
+The same conclusion holds with the roles exchanged. If $e$ belongs
+to a triangle, deleting all three vertices of this triangle leaves
+a single $2$-vertex-connected block containing $f$.
+\end{theorem}
+
+\begin{proof}
+Write $m$ for the number of edges. Parallel edges merge by addition of activities, and a tested
+parallel pair cannot occur together. Merging a parallel class
+preserves the sign of a mixed logarithmic derivative in distinct
+classes. Thus the graph is simple. We claim its minimum degree
+is at least three. A leaf edge is independent of all
+other edges. At a vertex of degree two the two activities $x,y$ can be
+replaced by one activity $xy/(1+x+y)$ between the neighbours, with a
+factor $1+x+y$ in the partition function. At most one of these edges
+is tested. If it is, the mixed logarithmic derivative in the tested
+activities is multiplied by a positive factor by the chain rule.
+Thus suppression preserves failure.
+
+Take as $T$ the endpoints of $e$, with the edge deleted, or the three
+vertices of a triangle containing $e$, with all three edges deleted.
+Write $H$ for the resulting graph, $k=|T|$, and $n$ for its edge count,
+respectively $m-1$ or $m-3$. We have a negative derivative of the
+energy on $T$ in the activity of $f$ at zero. This follows from
+\eqref{ratio} for two vertices and Proposition~\ref{prop:marked-triangle}
+for three. In either case $f$ avoids $T$. Components of $H-T$ contribute
+additively to the energy, so it must be connected. Indeed removing a
+component not containing $f$ would leave the derivative unchanged.
+For $k=2$ reinserting $e$ would now contradict minimality, and for
+$k=3$ use Lemma~\ref{lem:cycle-probe}.
+
+Suppose a nonempty piece branches off the block of $f$ at a vertex $v$.
+Write $H=A\cup Y$ with edge-disjoint pieces meeting on $T\cup\{v\}$,
+where $f$ is in $A$ and $Y$ consists of the branch, including its
+edges to $T$. Let $r$ be its number of edges. Compute the quantities
+$x_i,X,U,V,B,E_0$ of \eqref{eq:forget-energy} separately on $A,Y$,
+using $v$ as the additional terminal. Each quantity adds across
+the two pieces. For the triple and pairing differences this follows
+by expanding the cases from two single pairs on distinct pieces.
+In the triple, the crossing products of two distinct pair masses
+cancel those in the defining subtraction. In a pairing the same
+cancellation uses the two ways to assign its pairs to the pieces.
+
+Put $W=X_Y$. If $W=0$, there are no attachments from the branch
+to $T$, and it can be dropped. Otherwise put $p=U_Y/W$ and
+$J=V_Y-Wp^2$. We claim $J\ge B_Y(q)$. To see this, adjoin a fresh
+terminal of potential $p$ to $Y$ by an edge of activity $h$ to $v$.
+By \eqref{eq:forget-energy}, the energy after forgetting $v$ is
+\[
+ E_{0,Y}+J+\frac{B_Y(q)-J}{1+W+h}.
+\]
+Indeed the new terms in $U,V$ are $hp,hp^2$ and there are no new
+triple or pairing differences. Lemma~\ref{lem:energy} gives the claim.
+
+Replace $Y$ by just one new terminal at potential $p$ joined to
+$v$ by an edge of activity $W$. This preserves $X,U$, decreases
+$V$ by $J$, and removes $B_Y(q)$. Writing $\widehat{\mathcal E}$
+for the resulting energy after forgetting $v$, the same formula
+gives
+\[
+ \mathcal E_H-\widehat{\mathcal E}
+ =E_{0,Y}+J+\frac{B_Y(q)-J}{1+W+X_A},\qquad
+ \mathcal E_H'-\widehat{\mathcal E}'
+ =\frac{(J-B_Y(q))X_A'}{(1+W+X_A)^2}\ge0 .
+\]
+Indeed $X_A'\ge0$ by identifying $T$ in $A$ and testing $f$
+against the edge to $v$, using at most $n-r+1<m$ edges.
+The new derivative is therefore negative. Lemma~\ref{lem:cycle-probe}
+gives a failure with at most $n-r+1+(k+1)$ edges. Hence $r\le3$
+when $k=2$ and $r\le2$ when $k=3$.
+
+If there are $j\ge1$ vertices of $Y$ outside $T\cup\{v\}$, then
+$2r\ge3j+1$ by the minimum degree and the edge to $v$.
+Thus $j=1$, and its three neighbours must be $v$ and two members
+of $T$. This requires $r\ge3$ and hence $k=2$. There can be at most
+one such leaf by Corollary~\ref{cor:one-marked-triangle}.
+If the block of $f$ were a bridge, replace the possible single
+branch as above. This gives a negative derivative with interior
+consisting only of $f$. Write $x_i,y_i$ for the attachments to its
+two ends from all the current terminals, and put
+$a=\sum_i x_i$, $b=\sum_i y_i$, $u=\sum_i x_iq_i$, $w=\sum_i y_iq_i$.
+At activity $s$ of $f$, the single-pair masses apart from direct edges
+are
+\[
+ \frac{(1+b)x_i x_j+(1+a)y_i y_j+s(x_i+y_i)(x_j+y_j)}
+      {(1+a)(1+b)+s(1+a+b)} .
+\]
+Differentiating the energy at zero gives
+\[
+ (1+a)(1+b)\mathcal E'=
+ \frac b{1+a}\Big(u^2+\sum_i x_iq_i^2\Big)
+ +\frac a{1+b}\Big(w^2+\sum_i y_iq_i^2\Big)-2uw\ge0 .
+\]
+For $a,b>0$ the right side is at least $(bu-aw)^2/(ab)$ by
+Cauchy--Schwarz, and it vanishes if $ab=0$. This is a contradiction.
+\end{proof}
+
+\subsection{Eliminating a side with three boundary vertices}\label{sec:interface-move}
+
+Schubr's exact representation \cite[Section~4]{three} uses a triangle
+and a star. It suffices in fact to use a star and one direct edge when
+$d>0$. In the notation of Lemma~\ref{lem:three}, take the star with
+single-pair masses
+\[
+ U_*=\frac{d^2+dVW}{VW-d(V+W)},\qquad V,\qquad W.
+\]
+The denominator is positive and $U_*\le U$ by \eqref{eq:three}.
+The choice of $U_*$ gives equality in that bound, so adding the
+direct activity $U-U_*$ preserves the full table. For the ratio
+alone, a replacement depending on the rest of the graph saves
+one further edge.
+
+\begin{proposition}\label{prop:interface-move}
+Suppose the edges of a graph split into two parts meeting only at
+three vertices, with both tested edges in the first part. The second
+part can be replaced by a triangle or a three-arm star, allowing zero
+activities, without decreasing $nu/(AB)$. Consequently, in a
+minimum-edge failure, an untested part with at most three boundary
+vertices has at most three edges.
+\end{proposition}
+\begin{proof}
+Normalize the second part at its three boundary vertices and write
+$x,y,z$ for its pair masses and $d$ for its defect. Keep $y,z$ fixed.
+By Lemma~\ref{lem:three} the starting point belongs to the region
+\[
+ x,d\ge0,\qquad d^2+(x(y+z)+yz)d\le xyz .
+\]
+If a pair mass is zero, $d=0$ and the triangle suffices. Otherwise
+the lower boundary $d=0$ is a triangle and the upper boundary
+is a star. For any point of the region, use the five masses
+$1,x,y,z,xy+xz+yz+d$ in the gluing formula. Each of the four
+counts $n,A,B,u$ is positive and affine in $(x,d)$. Positivity
+follows by taking the discrete state and the empty background
+of the first part. No realization of an interior point is required.
+
+Through the starting point draw a line along which $n/A$ is
+constant. If this ratio is constant everywhere take a vertical line.
+On the interval of the line inside the region, $u/B$ is a quotient
+of affine functions with positive denominator and hence is monotone. The region is convex because $d$ is bounded above by the nonnegative root, an increasing concave function of $x$ (equivalently $x\ge(d^2+dyz)/(yz-d(y+z))$ for $0\le d<yz/(y+z)$).
+If both endpoints are finite, one of the two boundary replacements
+works. The same applies for a constant ratio, since there is always
+at least one finite endpoint. In the remaining case the preferred
+endpoint is at infinity. Since $0\le d\le yz/(y+z)$, this is a
+horizontal ray with $x\to\infty$.
+
+The slope of $n$ in $x$ is positive, since the single pair can
+coexist with the empty forest of the first part. Thus the slope
+of $A$ is positive as well. If the slope of $B$ vanishes, so
+does that of $u$, since every state counted by $u$ contributes
+also to $B$ and the five masses have nonnegative slopes. This
+would make $u/B$ constant. Otherwise all limiting ratios are
+given by ratios of slopes. The slopes are independent of $d$,
+so $d=0$ and $x\to\infty$ give the same limit, strictly above
+the starting ratio. A finite triangle therefore improves it.
+With fewer than three boundary vertices the usual two-terminal
+replacement by a single edge, or removal of a constant factor,
+suffices.
+\end{proof}
+
+In particular, every component of the graph obtained by deleting
+the four marked endpoints either touches all four endpoints or
+is a single vertex attached to exactly three of them. Indeed,
+with two contacts a nontrivial component can be compressed to
+one edge. With three contacts its three attachments already use
+the whole allowance. Isolated vertices may be discarded.
+Moreover no untested edge joins two neighbours of such a
+three-contact vertex, since including that edge in the part
+would bring its size to four.
 
 \section{A determinant bound and four quadratic tests}\label{sec:remainder}
 The cross-pair masses form a two-by-two matrix. Define

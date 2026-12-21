@@ -1,0 +1,7 @@
+Rank-one bipartite transfer | 5 input states | 512 subsets per state | 592 nonzero coefficients | all 25 entries agree
+Ten-vertex example | nonzero coefficients in degrees 6 to 13 | [72, 1728, 18360, 110880, 412992, 959472, 1303200, 810000]
+Widths 2-3-2 | vertices 7 | edges 14 | j 2 | H_j 1152 | T 1200
+Widths 2-3-3-2 | vertices 10 | edges 23 | j 3 | H_j 810000 | T 140625
+Widths 2-3-2-3-2 | vertices 12 | edges 26 | j 4 | H_j 1327104 | T 691200
+Widths 2-4-2 | vertices 8 | edges 18 | j 2 | H_j 49152 | T 9216
+Widths 2-3-3-2 | vertices 10 | edges 29 | j 3 | H_j 117398445227256960 | T 26808056872128

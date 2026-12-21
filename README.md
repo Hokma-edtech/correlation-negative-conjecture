@@ -1,20 +1,42 @@
 # Edge correlations in weighted random forests
 
-[English article](Submission.pdf) · [Article source](Submission.tex) · [Technical companion](ForestCorrelations.pdf) · [Lean audit](checks/LeanLog.txt)
+[First nonzero coefficient](HighFugacity.pdf) · [Structural reductions](Submission.pdf) · [Technical companion](ForestCorrelations.pdf) · [Lean audit](checks/LeanLog.txt)
 
 For a finite multigraph, choose an unrooted spanning forest with probability proportional to the product of its edge weights. The empty forest has weight one. The weighted Kahn–Grimmett–Winkler conjecture asks whether the indicators of any two distinct edges have nonpositive covariance.
 
-**Status. The general factor 1 remains open in this work.** The article gives structural reductions and an obstruction on abstract tables. The longer [technical companion](ForestCorrelations.tex) contains the computer-assisted bound 81/80 and earlier special cases. Proof scripts, exact computations and logs are separate from the journal manuscript.
+**Status.** For every finite graph and every fixed positive weight vector $w$, the sign holds at $\lambda w$ for all sufficiently large $\lambda$. The threshold may depend on $w$. We also give criteria covering the whole ray. The general sign at arbitrary activities remains unresolved here. The [technical companion](ForestCorrelations.tex) includes the computer-assisted bound 81/80. The two English articles contain mathematical proofs, with code and verification logs kept separately.
+
+## The first nonzero Rayleigh coefficient for spanning forests
+
+[Article](HighFugacity.pdf) · [LaTeX](HighFugacity.tex)
+
+For two edges on a common cycle let $n,m$ count the vertices and edges of their block. Theorem 1.1 gives
+
+$$
+-\mathrm{Cov}_{\lambda w}(X_e,X_f)/(w_e w_f)
+= a\lambda^{-k}+O(\lambda^{-k-1}),\qquad
+a>0,\quad 2k+2\le n,\quad 4k+2\le m .
+$$
+
+The index is the number of boundary enlargements before the voltage across $f$ becomes nonconstant on the current boundary. A differential identity with a mixed second derivative prevents lower-order remainders from contributing to the leading sign. The counts are sharp. Theorem 1.2 gives nonpositive covariance **for every $\lambda>0$ if $n\le 2k+4$**. Theorem 8.1 also covers chains of layers of size at most three with rank-one crossing weights, for the two end marks. Edges in different blocks are independent.
+
+| Result | What is checked |
+| --- | --- |
+| Lemmas 2.2 and 4.1, Proposition 5.1 | [BoundaryWard](BoundaryWard.lean) proves the contraction from cofactor relations, including the mixed term. [HarmonicStep](HarmonicStep.lean) checks the finite sum of squares and its kernel implications. [Transmission](Transmission.lean) checks propagation, detection and the two counting bounds from their local hypotheses. The graph construction, matrix identities and analytic argument are on paper. |
+| Corollary 7.1 and Section 10 | [ChainLayer](ChainLayer.lean) checks the product rule, four-cycle polynomial and positivity. [HighActivity](HighActivity.lean) derives the threshold from a positive leading coefficient and a finite tail of arbitrary signs. |
+| Theorem 8.1 | [LayerCone](LayerCone.lean) treats the fifteen generators and terminal pairing. [Crossing](Crossing.lean) proves the twelve sign inequalities. [LayerTransfer](LayerTransfer.lean) proves the sign for a list of nonnegative transfers over an ordered field. The interpretation of the five states as forest partitions is proved in the paper. |
+| Independent counts | [HighActivityCheck.py](HighActivityCheck.py) compares electrical propagation with exact forest counts in [8,777 labelled cases](checks/HighActivityLog.txt) through six vertices, four chains of complete graphs and two networks with rational weights. [LayerCheck.py](LayerCheck.py) checks all [25 transition polynomials](checks/LayerLog.txt) by enumerating the 512 subsets of a bipartite cut for each input state. It also checks the ten-vertex example, whose Rayleigh difference has degree 13 and leading coefficient 810000. |
 
 ## Triangle removal and edge correlations in random spanning forests
 
-The [article](Submission.pdf) uses two disjoint test edges 01 and 23. The background is the graph after deleting them. Direct cross edges are 02, 03, 12 and 13. Single-pair masses include paths through the interior and are divided by the mass of the discrete partition. In particular setting a direct activity to zero need not set its single-pair mass to zero.
+The [article](Submission.pdf) ([LaTeX](Submission.tex)) uses two disjoint test edges 01 and 23. The background is the graph after deleting them. Direct cross edges are 02, 03, 12 and 13. Single-pair masses include paths through the interior and are divided by the mass of the discrete partition. In particular setting a direct activity to zero need not set its single-pair mass to zero.
 
 | Article | Result | Scope of the checks |
 | --- | --- | --- |
 | Theorems 1.1 and 1.2 | If a violation exists, a graph with the fewest edges can be chosen with triangle-free background and the direct cross edges forming a matching. The matching reduction preserves strict violations of any uniform bound with factor at least one. | [IncidentDirect](IncidentDirect.lean) checks the descent and ratio comparison. [TriangleMove](TriangleMove.lean) checks the second variation, the star equation and cancellation. The graph replacement, the attachment derivative and attainment are proved in the article. |
 | Proposition 4.2 | At a maximizing minimum-edge failure the contrasts of all pairs of background edges are weighted squared Euclidean distances, with a strictly positive lower bound depending on the excess. | [PairGeometry](PairGeometry.lean) checks the Hessian entries, constructs the deletion or contraction comparison, and derives the separation bound given the boundary inequalities. |
 | Proposition 4.3 | A triangle containing a tested edge in a smallest failure forces a negative energy derivative after deleting the triangle. | [MarkedTriangle](MarkedTriangle.lean) verifies the scaling and the sign implications. |
+| Lemma 4.4 through Proposition 4.11 | Each tested edge in a smallest failure belongs to at most one triangle. The two possible triangles are vertex-disjoint. Deleting both endpoints of one mark leaves a two-connected block with at most one leaf. An untested side with at most three contacts can be compressed to at most three edges. | [Promotion](Promotion.lean), [SharedTriangle](SharedTriangle.lean), [PendantReduction](PendantReduction.lean) and [InterfaceMove](InterfaceMove.lean) check the scalar identities and comparison steps. The terminal identifications, stability argument and block decomposition are on paper. |
 | Theorem 5.1 | For fixed interior data, the stronger bound by a squared determinant reduces to four half-line quadratics. A six-vertex graph has a negative initial slope but a strictly positive minimum. | [DirectRemainder](DirectRemainder.lean) checks the two interpolation formulas and the sufficient quadratic test. [DirectSlope](DirectSlope.lean) enumerates the example in the kernel. |
 | Propositions 6.1 and 6.2 | If both axes are nonnegative but the interior of a matching fails, then the centered coefficient is less than $-24DE$, the sums of contraction defects are strictly ordered, and the complementary pair masses obey a strict imbalance bound. | [CenteredQuartic](CenteredQuartic.lean) and [Imbalance](Imbalance.lean) take the secant signs or the stationary point data as hypotheses. The existence arguments are in the article. |
 | Theorem 6.3 and Corollary 6.4 | The difference between the two sums of defects is twice a covariance difference on the interior. For nested planar attachment profiles four univariate tests decide the original sign. | [InteriorCovariance](InteriorCovariance.lean) verifies cancellation, polarization, the scalar variance inequality at the chosen shift and the orientation signs. The forest conditioning and the matrix stability input are in the article. |
@@ -57,6 +79,7 @@ The [article](Submission.pdf) uses two disjoint test edges 01 and 23. The backgr
 | Theorem 15.3, Proposition 15.4 and Corollary 15.5 | A spectral argument handles short crossed paths with arbitrary attachments. When deleting the chosen endpoint leaves a connected unicyclic graph, at most one negative eigenvalue is possible. | [TraceForm.lean](TraceForm.lean) checks the two-dimensional determinant and inequality. The spectral representation and range argument are on paper. |
 | Theorem 15.7 and Corollaries 15.8–15.9 | A real determinant suffices for the sign when deleting an endpoint leaves a unicyclic graph and the endpoint has three neighbours. Two of those neighbours consecutive on the cycle suffice for all splits. | [DetThree.lean](DetThree.lean) checks the scalar argument after polar decomposition. |
 | Theorem 15.10 and Corollary 15.11 | Deleting both endpoints of a crossed edge gives a tree and a two-by-two determinant. This yields the stated support conditions, including attachments on two opposite segments of arbitrary length. | Tree projection and the limiting argument are on paper. |
+| Theorem 15.12 and Theorem 15.14 | When deleting a vertex leaves a connected unicyclic graph, there is a sufficient bound in arbitrary degree. Three neighbours on the cycle suffice without a weight bound. | [ResidueBudget](ResidueBudget.lean) proves the diagonal estimate for finite lists. [PhaseSymmetry](PhaseSymmetry.lean) checks the scalar identities for the positive symmetrizer. |
 | Theorems 16.1–16.5 | The sign holds if deleting one endpoint after removing the marks leaves a graph excluding the complete graph on four vertices and the three-sun as minors. A separate local result applies to a surviving rung of a two-layer tree. | [Clifford](Clifford.lean), [Ladder](Ladder.lean), [Volume](Volume.lean), [ThreeSun](ThreeSun.lean) and [Rung](Rung.lean) verify algebraic steps. The graph characterization is on paper. |
 | Theorem 16.6 | In the graph left by deleting the two poles, it suffices that the block of the tested edge exclude $K_4$ and the three-sun as minors. This holds for every position of the tested edge. | [Rail.lean](Rail.lean) checks algebra at the cut. [RailCheck.py](RailCheck.py) tests 270 matrix entries and their derivatives. |
 | Theorems 17.1, 17.3 and 17.4 | An inverse matrix on vertices and edge labels isolates a cycle term. Testing differences of parallel labels is equivalent to the conjecture. | [Substitution.lean](Substitution.lean), [Precision.lean](Precision.lean) and [ParallelRule.lean](ParallelRule.lean) check identities and the quadratic comparison given the stated adjoint data. |
@@ -177,7 +200,7 @@ The theorem [FourResponse.cycle_negative](FourResponse.lean) starts with the fou
 
 Theorem 20.1 uses the three-terminal bound and constrained optimization on paper. Lean checks the contradiction between the one-sided derivative and the fixed-total quadratic coefficient. The theorem [DirectPair.graph_iff](DirectPair.lean) takes the remaining two free edge weights in homogeneous coordinates. [EightVertices.all_six](EightVertices.lean) checks the six signs from the supplied integer tables. Python computes the tables from the graph. Passage to real activities uses continuity.
 
-The audit builds 87 Lean files and prints the axiom dependencies of 451 distinct declarations. They use at most `propext`, `Classical.choice` and `Quot.sound`. The exact graph examples include [12 forests](ForestPinCheck.py), [14 unicyclic interiors](CycleCheck.py), [four cacti with nonzero correction](CactusCheck.py) and [two-pole and vertex-sum checks](TerminalCheck.py).
+The audit builds 101 Lean files and prints the axiom dependencies of 593 distinct declarations. They use at most `propext`, `Classical.choice` and `Quot.sound`. The exact graph examples include [12 forests](ForestPinCheck.py), [14 unicyclic interiors](CycleCheck.py), [four cacti with nonzero correction](CactusCheck.py) and [two-pole and vertex-sum checks](TerminalCheck.py).
 
 ## Reproduction
 
@@ -231,13 +254,17 @@ python3 ZeroPhaseCheck.py
 python3 SplitLaplacianCheck.py
 python3 CrossDirectionCheck.py
 python3 RCcheck.py
+python3 HighActivityCheck.py
+python3 LayerCheck.py
+pdflatex -halt-on-error HighFugacity.tex
+pdflatex -halt-on-error HighFugacity.tex
 pdflatex -halt-on-error Submission.tex
 pdflatex -halt-on-error Submission.tex
 pdflatex -halt-on-error ForestCorrelations.tex
 pdflatex -halt-on-error ForestCorrelations.tex
 ```
 
-[Verification logs](checks/) include the Lean audit and outputs from the 45 Python programs. No numerical optimizer or graph sample is used in the interval covering proof.
+[Verification logs](checks/) include the Lean audit and outputs from the 47 Python programs. No numerical optimizer or graph sample is used in the interval covering proof.
 
 ## Related documents
 

@@ -1,0 +1,930 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{accent}{HTML}{17465A}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={The first nonzero Rayleigh coefficient for spanning forests},pdfauthor={Idriss Olivier Bado}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape The first nonzero Rayleigh coefficient for spanning forests}
+\fancyhead[R]{\small I. O. Bado}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\Ray}{\mathcal R}
+\newcommand{\diag}{\operatorname{diag}}
+
+\DeclareMathOperator{\Cov}{Cov}
+\allowdisplaybreaks[2]
+\raggedbottom
+\emergencystretch=1.5em
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Op}{\mathcal O}
+\title{\bfseries The first nonzero Rayleigh coefficient\\for spanning forests}
+\author{Idriss Olivier Bado\\[3pt]\small Aix-Marseille University, Marseille, France}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Give a spanning forest $A$ of a finite graph probability proportional
+to $\lambda^{|A|}\prod_{g\in A}w_g$, with fixed positive weights.
+We prove that two distinct edges on a common cycle are strictly
+negatively correlated for all sufficiently large $\lambda$.
+We determine the first nonzero coefficient even when both the
+transfer current and the next electrical term vanish. The proof
+propagates a positive semidefinite quadratic form between successive
+vertex sets. A differential identity for the boundary partition
+function controls the error at each step. If the block of the two
+edges has $n$ vertices and $m$ edges, the covariance has order
+$\lambda^{-k}$ with $2k+2\le n$ and $4k+2\le m$. Both bounds are
+sharp. We characterize equality in the vertex bound and give a
+factorization valid at every positive fugacity in that case.
+More generally, the sign holds along the entire ray when $n\le2k+4$.
+The proof includes a closure argument for chains of three-vertex
+layers with rank-one weights between consecutive layers.
+\end{abstract}
+
+\noindent\textit{Keywords.} Arboreal gas, random spanning forests,
+Rayleigh difference, transfer current, harmonic extension.
+
+\section{Introduction}
+Let $G=(V,E)$ be a finite loopless multigraph. Put
+\[
+ Z_G(x)=\sum_{A\subseteq E\,:\, A\ \mathrm{acyclic}}\prod_{g\in A}x_g .
+\]
+Under the probability measure given by these monomials divided by
+$Z_G(x)$ each tree is unrooted and isolated vertices are allowed.
+For distinct edges $e,f$ let $X_e,X_f$ be their inclusion indicators.
+The weighted forest correlation conjecture of Kahn and of Grimmett
+and Winkler asks whether $\Cov(X_e,X_f)\le0$ for every positive
+activity vector $x$ \cite{GW,KN}. We study the ray $x=\lambda w$
+for a fixed vector $w>0$. The sign at its upper end is determined by
+the first nonzero term of the expansion about the spanning tree measure.
+
+\begin{theorem}\label{thm:main}
+If $e,f$ lie on no common cycle, their indicators are independent
+for every $\lambda>0$. Otherwise let $n,m$ count the vertices and edges
+in their common block. There exist an integer $k\ge0$ and $a>0$
+such that
+\begin{equation}\label{eq:leading}
+ -\frac{\Cov_{\lambda w}(X_e,X_f)}{w_e w_f}
+     =a\lambda^{-k}+O(\lambda^{-k-1}),\qquad
+ 2k+2\le n,\quad 4k+2\le m .
+\end{equation}
+In particular, for every fixed $G,w$, all edge pairs satisfy the
+conjecture simultaneously for all sufficiently large $\lambda$.
+\end{theorem}
+
+We also obtain a criterion for the sign on the entire ray.
+
+\begin{theorem}\label{thm:slack}
+With $n,k$ as in Theorem~\ref{thm:main}, if $n\le 2k+4$, then
+$\Cov_{\lambda w}(X_e,X_f)\le0$ for every $\lambda>0$.
+\end{theorem}
+
+For instance, in a block on ten vertices this applies as soon as
+the terms of orders $1,\lambda^{-1},\lambda^{-2}$ in the covariance
+all vanish. The proof uses
+Erickson's result for graphs on at most seven vertices \cite{Erickson}
+and an argument with five terminal partitions.
+
+The case $k=0$ follows from the transfer-current formula for
+spanning trees \cite{BP}. For common activity,
+\c{C}i\c{c}eksiz and Ravichandran \cite[Theorem~1.5 and
+Section~4]{CR} express the next coefficient as a sum of squares
+when the first vanishes. They describe simultaneous equality in
+terms of equipotentials and exhibit chains with long initial
+strings of zeros. Theorem~\ref{thm:main} treats an arbitrary number
+of successive cancellations. It uses a determinant representation
+related to the forest polynomials in \cite{IK,Purbhoo}. All identities
+needed for the expansion are proved below.
+
+Acyclicity can be tested separately in each block, since every
+cycle lies in a block. The partition function therefore factors
+over blocks, giving independence in the first assertion. We work
+henceforth in the common block of the marks, with bridges counted
+as one-edge blocks and parallel pairs as cycles of length two.
+A block on two vertices consists of parallel edges and satisfies
+\eqref{eq:leading} with $k=0$ and $a=(\sum_g w_g)^{-2}$.
+For $n\ge3$ our graph remains connected on removal of any one vertex.
+
+Put $t=1/\lambda$, write $c(A)$ for the number of trees of $A$,
+and set
+\[
+ F(t)=t^{n-1}Z_G(w/t)=\sum_{A\ \mathrm{acyclic}}w^A t^{c(A)-1},
+ \qquad w^A=\prod_{g\in A}w_g .
+\]
+Thus $F(0)=\tau$ is the weighted spanning tree sum. Subscripts on
+$F$ denote derivatives in $w$. With
+$\Delta_{ef}(x)=(\partial_e Z_G)(x)(\partial_f Z_G)(x)
+-Z_G(x)(\partial_e\partial_f Z_G)(x)$, we have
+\begin{align}
+ \Ray(t)&=F_eF_f-FF_{ef}=t^{2n-4}\Delta_{ef}(w/t),\label{eq:ray}\\
+ -\frac{\Cov_{\lambda w}(X_e,X_f)}{w_e w_f}
+   &=-\partial_{w_f}\partial_{w_e}\log F(t)=\frac{\Ray(t)}{F(t)^2}.
+ \label{eq:cov}
+\end{align}
+We will compute $k$ and the coefficient $[t^k]\Ray=\tau^2a$
+by solving Laplacian systems. At the first step $a$ is the
+transfer-current square if that square is positive. Otherwise
+the two endpoints of $e$ are equipotential for a unit current
+across $f$. We replace the edge direction at $e$ by a quadratic
+form on the boundary of a larger network and repeat the test.
+The main difficulty is to control the contribution of the discarded
+terms at the next step. Section~\ref{sec:boundary} gives the identity that prevents this.
+
+\section{A boundary determinant and its differential identity}\label{sec:boundary}
+Let $R$ be a connected network with nonempty boundary $S$.
+For a spanning forest $A$ of $R$, let $C_A$ have one row for
+each tree meeting $S$, equal to the indicator on $S$ of that
+tree. Let $j(A)$ count the remaining trees. For a real symmetric
+matrix $X$ indexed by $S$ define
+\begin{equation}\label{eq:boundary}
+ P_R(t,X)=\sum_{A\ \mathrm{acyclic}} w^A t^{j(A)}
+                   \det(tI+C_A X C_A\T).
+\end{equation}
+We extend shifts by zero to the other vertices as needed. For a
+polynomial $P$ on symmetric matrices write $D_{ij}P$ for its
+directional derivative along $(E_{ij}+E_{ji})/2$, so that
+$M_P=(D_{ij}P)$ is the gradient for the trace pairing.
+Write $\partial_{ii}=D_{ii}$ and $b_{ij}=\mathbf e_i-\mathbf e_j$.
+
+\begin{lemma}\label{lem:insertion}
+Adding an edge of weight $s$ between distinct boundary vertices
+$i,j$ acts on $P_R$ by $1+s\Op_{ij}(t)$, where
+\[
+ \Op_{ij}(t)=D_{ii}+D_{jj}-2D_{ij}-t\partial_{ii}\partial_{jj}.
+\]
+Writing $L_R=\sum_{ij}w_{ij} b_{ij}b_{ij}\T$, we have
+\begin{equation}\label{eq:op}
+ P_R(t,X)=\prod_{ij\in E(R)}(1-tw_{ij}\partial_{ii}\partial_{jj})
+                  \det(L_R+X+tI).
+\end{equation}
+The product acts on the full matrix argument before
+the shift is restricted to the boundary. Each edge is counted once.
+\end{lemma}
+\begin{proof}
+In a term of \eqref{eq:boundary} put $Q=tI+C_AXC_A\T$.
+If $i,j$ are in the same tree both the derivative along
+$b_{ij}b_{ij}\T$ and the mixed derivative $\partial_{ii}\partial_{jj}$
+give zero, the latter by affinity in a diagonal entry.
+Otherwise let $a,b$ be their two rows. The derivative along
+$b_{ab}b_{ab}\T$ of $\det Q$ is the determinant obtained by
+summing rows $a,b$ and columns $a,b$ into one row and column
+(by cofactor expansion). Its merged diagonal includes $2t$.
+Subtracting $t$ times the complementary principal minor deletes
+one copy of $t$ and gives exactly the merged forest term.
+
+Start with every vertex a boundary vertex and no edges.
+On a determinant of a shifted matrix the derivative in a
+rank-one direction squares to zero, and the product of
+$\partial_{ii}\partial_{jj}$ with the derivative along
+$b_{ij}b_{ij}\T$ vanishes, since the complementary minor
+omits both indices. Thus each edge operation factors into
+translation by $w_{ij}b_{ij}b_{ij}\T$ and the corresponding
+factor in \eqref{eq:op}. All the constant-coefficient operators
+commute. Finally restricting $X$ gives a factor $t$ for each
+tree missing $S$.
+\end{proof}
+
+Let $I_R$ denote the interior, $d_R=\det (L_R)_{I_R I_R}$,
+and $\Lambda_R$ the Schur complement of this interior block.
+Empty determinants equal one. By \eqref{eq:op},
+\begin{equation}\label{eq:zero}
+ P_R(0,X)=d_R\det(\Lambda_R+X),\qquad \Lambda_R\one=0.
+\end{equation}
+
+\begin{lemma}\label{lem:ward}
+For $P=P_R$ and each $i\in S$,
+\begin{equation}\label{eq:ward}
+ (M_P X\one)_i=P-t D_{ii}P
+       +t\sum_{j,l\in S} X_{jl}D_{il}\partial_{jj}P .
+\end{equation}
+This identity also holds for weight derivatives, linear combinations
+with coefficients independent of $X$, and exact polynomial quotients
+of such combinations by powers of $t$.
+\end{lemma}
+\begin{proof}
+It suffices to take $P=\det Q$ for $Q=tI+CXC\T$, where $C$ is a
+partition matrix. Write $\pi(i)$ for the row containing $i$,
+$N=\operatorname{adj} Q$ and $a=\pi(i)$. Then $M_P=C\T N C$, so
+\[
+ (M_P X\one)_i=P-t\sum_b N_{ab}.
+\]
+To evaluate the off-diagonal sum differentiate
+$\sum_c Q_{bc}N_{ac}=\delta_{ab}\det Q$ in $Q_{bb}$. This gives
+\[
+ \sum_c Q_{bc}\,\partial_{Q_{bb}}N_{ac}
+       =\delta_{ab}N_{bb}-N_{ab}.
+\]
+The term $c=b$ vanishes because the cofactor $N_{ab}$ is
+independent of $Q_{bb}$. We may therefore replace $Q$ on the
+left by $CXC\T$. Summing over $b$ and expanding this product
+gives exactly the last term in \eqref{eq:ward} after multiplication
+by $t$. The remaining assertions follow by linearity.
+\end{proof}
+
+\begin{corollary}\label{cor:ward}
+If a polynomial $A$ satisfies \eqref{eq:ward}, the function
+\[
+ Y\longmapsto
+ \frac{A(0,Y^{-1}-\Lambda_R)}{P_R(0,Y^{-1}-\Lambda_R)}
+\]
+is constant along every segment $Y+\alpha\one\one\T$ of positive
+definite matrices.
+\end{corollary}
+\begin{proof}
+Let $U$ be the gradient in $X$ of $A(0,X)/P_R(0,X)$.
+The quotient rule and \eqref{eq:ward} give $UX\one=0$.
+At $X=Y^{-1}-\Lambda_R$ this reads $UY^{-1}\one=0$.
+Pairing $U$ with $-Y^{-1}\one\one\T Y^{-1}$ proves the claim.
+\end{proof}
+
+\section{Enlarging the network}\label{sec:enlarge}
+Let $R'$ be connected and obtained from $R$ by adding vertices
+$W$ and edges with both ends in $S\cup W$. Take a nonempty new
+boundary $T\subseteq S\cup W$. Let $H$ send data on $T$ to their
+harmonic extension in $R'$, so that $(H\phi)|_T=\phi$ and
+$L_{R'}H\phi$ vanishes off $T$. In this section $X$ is a shift on $T$
+with $L_{R'}+X$ positive definite.
+
+\begin{lemma}\label{lem:glue}
+There is a linear operation $\mathcal G$ on the old boundary
+polynomials taking $P_R$ to $P_{R'}$. It commutes with old weight
+derivatives, including derivatives in weights of additional edges
+on $S$, and preserves divisibility by powers of $t$ in expansions
+at zero. If $H$ has identical rows on $S$ and $A$ satisfies
+\eqref{eq:ward}, then
+\begin{equation}\label{eq:discard}
+ \frac{(\mathcal G A)(0,X)}{P_{R'}(0,X)}
+ \quad\text{is independent of }X .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $J$ be the Laplacian of the new edges plus $X$ and an auxiliary
+symmetric matrix $K$ on $S\cup W$. In that order write
+\[
+ J=\begin{pmatrix}Z&D\\D\T&Y\end{pmatrix},\qquad
+ X_* = Z-D(Y+tI)^{-1}D\T .
+\]
+For a polynomial $B$ define
+\[
+ (\mathcal G B)(t,X)=
+ \left.\prod_{ij\ \mathrm{new}}(1-tw_{ij}\partial_{K_{ii}}\partial_{K_{jj}})
+ \left[\det(Y+tI) B(t,X_*)\right]\right|_{K=0}.
+\]
+If $W$ is empty use $X_*=Z$ and determinant one. Otherwise $Y$
+is positive definite near $K=0$ at the given shift. Thus the
+operation is analytic at $t=0$ and commutes with multiplication
+by functions of $t$ alone. To see that $\mathcal G P_R=P_{R'}$,
+apply the Schur determinant formula eliminating $W$ in
+\eqref{eq:op} for $R'$. Retain an independent auxiliary shift
+on all old vertices until the old differential operators have
+acted. These operators affect only the old determinant, leaving
+$P_R(t,X_*)$ on setting the old auxiliary shift to zero. The
+remaining operators give the displayed formula. The operation
+uses no old weights, proving the derivative assertion.
+
+At $t=0$ all exterior operators reduce to the identity. Hence the ratio
+in \eqref{eq:discard} reduces to the old quotient at the effective shift,
+$A(0,X_*)/P_R(0,X_*)$, with $K=0$.
+Two applications of block inversion yield
+\begin{align*}
+ (\Lambda_R+X_*)^{-1}
+   &=\big[(L_{R'}+X)^{-1}\big]_{SS}\\
+   &=\big[G_D+H(\Lambda_{R'}+X)^{-1}H\T\big]_{SS},
+\end{align*}
+where $G_D$ is the inverse interior block of the Laplacian,
+extended by zero on $T$. If the rows on $S$ coincide, changing
+$X$ changes this positive definite matrix by a multiple of
+$\one\one\T$. Corollary~\ref{cor:ward} applies.
+\end{proof}
+
+\section{The first variation for an equipotential pair}
+We compute the term that survives enlargement. In this section
+$G_{\{i,j\}}$ denotes the principal submatrix on $i,j$.
+A derivative in a new edge weight at zero will be called a probe.
+The following calculation keeps the full dependence on the boundary
+shift, which will allow us to iterate it.
+\begin{lemma}\label{lem:harmonic-step}
+Let a connected network have nonempty boundary $B$ and interior $I$.
+Write $L$ for the full Laplacian, $\Lambda$ for its Schur
+complement on $B$, and $H$ for harmonic extension from $B$.
+For a possibly absent edge $e=ab$ put
+$b_e=\mathbf e_a-\mathbf e_b$ and suppose $b_e\T H=0$.
+The activity of $e$ may be zero. For a real positive definite
+boundary shift $X$ put
+\[
+ Z_t(X)=\prod_{ij}(1-tw_{ij}\partial_{ii}\partial_{jj})
+           \det(L+X+tI),
+\]
+where $X$ is extended by zero, the derivatives act on the matrix
+argument before evaluation, and $tI$ is the scalar shift on all
+vertices. A probe at zero activity uses the same edge factor,
+differentiated before setting its activity to zero. Then
+\begin{equation}\label{eq:harmonic-step}
+ \partial_{w_e}\log Z_t(X)
+ =R_e+t\big(c_e+\tr((\Lambda+X)^{-1}M_e)\big)+O(t^2),
+\end{equation}
+where $R_e,c_e$ do not depend on $X$. Write $H_i=H\T\mathbf e_i$,
+$h=H_a=H_b$ and let $v$ be the unique solution of $Lv=b_e$ vanishing on $B$.
+Such a solution exists and
+\[
+ M_e=\sum_{ij}w_{ij}r_{ij}r_{ij}\T,\qquad
+ r_{ij}=v_j(H_i-h)-v_i(H_j-h).
+\]
+For any $\phi$ in the kernel of $M_e$, the extension $H\phi$ is
+constant, with value $h\T\phi$, on the support of $v$ and all
+its neighbours.
+\end{lemma}
+
+\begin{proof}
+Put $Y=(\Lambda+X)^{-1}$ and $G=(L+X)^{-1}$, with $L$ the ungrounded Laplacian.
+Block inversion gives
+\[
+ G=G_D+HYH\T,\qquad G_D=(L_{II})^{-1}
+ \quad\text{extended by zero}.
+\]
+Thus $Gb_e=G_Db_e=v$ independently of $X$, and $R_e=b_e\T v$.
+Jacobi's complementary minor formula gives
+\[
+ [t]\log Z_t(X)=\tr G-\sum_{ij}w_{ij}\det G_{\{i,j\}}.
+\]
+With $p_{ij}=v_j\mathbf e_i-v_i\mathbf e_j$, the identity
+$\partial_{w_e}G=-vv\T$ gives
+\[
+ [t]\partial_{w_e}\log Z_t(X)=
+ -v\T v+\sum_{ij}w_{ij}p_{ij}\T Gp_{ij}-\det G_{\{a,b\}} .
+\]
+The last determinant is
+$\det (G_D)_{\{a,b\}}+R_e h\T Yh$, since the added two by two
+matrix has all entries equal to $h\T Yh$. For $u=H\phi$ we have
+\[
+ \sum_{ij}w_{ij}(v_j-v_i)p_{ij}\T u
+ =\sum_i\big(v_i u_i(Lv)_i-v_i^2(Lu)_i\big)
+ =R_e h\T\phi.
+\]
+Indeed $u$ is harmonic on the support of $v$ and $u_a=u_b$.
+Since $\sum_{ij}w_{ij}(v_j-v_i)^2=R_e$, completing the square
+gives the stated coefficient. Multiplying \eqref{eq:harmonic-step} by
+$Z_t$ through order one yields polynomial identities in $X$, so
+the conclusion in that form extends to every real symmetric shift.
+
+If $\phi\in\ker M_e$, then $(u_i-h\T\phi)/v_i$ is constant on
+each connected component of the nonzero set of $v$. Every component
+contains $a$ or $b$, by the maximum principle with zero boundary.
+Hence all these constants vanish. On each edge joining the support
+to its complement the same equality $r_{ij}\T\phi=0$ forces the
+value $h\T\phi$ at the other endpoint as well.
+\end{proof}
+
+For a set $A$ of source vertices with $H_i=h$ on $A$, let
+$C=\sum_{e\subset A}\gamma_e b_e b_e\T$ be positive semidefinite with
+range the span of the $b_e$ on $A$. Individual $\gamma_e$ may be signed.
+Then $\sum_e\gamma_e M_e$ is positive semidefinite and its kernel is
+the intersection of the kernels of \emph{all} $M_e$ on $A$.
+Indeed, for each fixed network edge $ij$, its column $r_{ij}$
+depends linearly on $b_e$, say $r_{ij}=R_{ij}b_e$, since $h$
+is common. Thus the sum is $\sum_{ij}w_{ij}R_{ij} C R_{ij}\T$.
+
+In particular if every vertex of $B$ neighbours the support of
+some such $v$, the new form has kernel precisely the constants.
+Indeed its kernel forces a common value $h\T\phi$ at every
+boundary vertex. Conversely all constants belong to the kernel
+since $H\one=\one$.
+
+\section{Propagation of a boundary derivative}
+On a boundary $S$ with at least two vertices let $C$ be a symmetric
+positive semidefinite matrix with kernel $\mathbb R\one$. Write
+\[
+ C=\sum_{i<j\ \mathrm{in}\ S}\gamma_{ij}b_{ij}b_{ij}\T,\qquad
+ \gamma_{ij}=-C_{ij},\qquad
+ \Op_C(t)=\sum_{i<j\ \mathrm{in}\ S}\gamma_{ij}\Op_{ij}(t).
+\]
+By Lemma~\ref{lem:insertion}, $\Op_C(t)P_R$ is a linear combination
+of probes and satisfies \eqref{eq:ward}. In particular
+\begin{equation}\label{eq:trace}
+ \frac{\Op_C(0)P_R(0,X)}{P_R(0,X)}=\tr((\Lambda_R+X)^{-1}C)
+\end{equation}
+for positive definite $\Lambda_R+X$.
+
+We keep the following polynomial identity for a region $R$
+containing $e$, with a scalar polynomial $c(t)$ and a polynomial
+$A(t,X)$,
+\begin{equation}\label{eq:invariant}
+ \partial_{w_e}P_R=c(t)P_R+t^k\Op_C(t)P_R+t^{k+1}A(t,X).
+\end{equation}
+The error $A$ automatically satisfies \eqref{eq:ward} by
+Lemma~\ref{lem:ward}. Initially $R$ consists only of $e$, with
+its two endpoints as boundary, $k=0$, $C=b_e b_e\T$ and $c=A=0$.
+Indeed a parallel probe has the same derivative as $e$, since a
+forest cannot use both edges.
+
+\begin{proposition}\label{prop:step}
+Suppose \eqref{eq:invariant} holds and $R'$ is an enlargement as
+in Section~\ref{sec:enlarge}, with $|T|\ge2$ and $S$ in its interior.
+Assume harmonic extension from $T$ has equal rows on $S$.
+For each $i,j\in S$ let $v_{ij}$ solve $L_{R'}v_{ij}=b_{ij}$ with
+zero values on $T$. If every vertex of $T$ has a neighbour where
+some $v_{ij}$ is nonzero, then \eqref{eq:invariant} holds for
+$R',T$ at index $k+1$ with a positive semidefinite matrix $C'$
+having kernel $\mathbb R\one$.
+\end{proposition}
+\begin{proof}
+Write $P'=P_{R'}$ and work first at positive definite shifts $X$
+on $T$. Apply $\mathcal G$ to \eqref{eq:invariant}. The old
+probe combination becomes a combination of weight derivatives on
+$R'$. By Lemma~\ref{lem:harmonic-step} and the discussion that
+follows it, for scalars $r,s$ independent of $X$,
+\[
+ \frac{\mathcal G(\Op_C(t)P_R)}{P'}
+   =r+t\big(s+\tr((\Lambda_{R'}+X)^{-1}C')\big)+O(t^2),
+ \qquad C'=\sum_{i<j}\gamma_{ij}M_{ij},
+\]
+where $M_{ij}$ is the matrix of that lemma for the probe $ij$.
+The kernel assertion follows from the neighbour condition.
+By Lemma~\ref{lem:glue}, $(\mathcal G A)/P'=\alpha+O(t)$ with
+$\alpha$ independent of $X$. Put
+\[
+ c'(t)=c(t)+t^k r+t^{k+1}(s+\alpha).
+\]
+Using \eqref{eq:trace} on $T$ gives
+\[
+ \partial_{w_e}P'-c'(t)P'-t^{k+1}\Op_{C'}(t)P'=O(t^{k+2}).
+\]
+The left side is polynomial in $t,X$. Its coefficients through
+degree $k+1$ vanish on an open set of shifts and hence identically.
+Division by $t^{k+2}$ defines the next polynomial error. All
+coefficients so constructed use only the network inside $R'$.
+\end{proof}
+
+\section{Finding the first nonzero coefficient}\label{sec:iteration}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We may assume $G$ is a block with $n\ge3$. Fix an orientation of
+$f$ and a solution $v_f$ of $L_G v_f=b_f$. For a unit source and
+sink anywhere in $G$, the source is the unique maximum of the
+voltage and the sink its unique minimum. Indeed if another vertex
+attained the maximum, harmonicity would propagate the maximum
+along a path to the sink avoiding the source. Such a path exists
+by two-connectivity. The argument at the minimum is the same.
+
+Start with the one-edge region described above. At every step
+$f$ is outside $R$ and no vertex of $R$ off its boundary $S$
+is incident to an outside edge.
+
+\smallskip\noindent\emph{Detection.}
+Suppose $v_f$ is nonconstant on $S$. Enlarge $R$ to $G$ with
+new boundary a single endpoint $o$ of $f$ and shift $u>0$ there.
+This is allowed since $o$ is outside the old interior. Then
+\[
+ P_G(t,u)=(t+u)F(t),\qquad
+ G_u=(L_G+u\mathbf e_o\mathbf e_o\T)^{-1}.
+\]
+Glue \eqref{eq:invariant} and divide by $P_G$. The value of a probe
+at $t=0$ divided by $P_G(0,u)$ is $b_{ij}\T G_u b_{ij}$ by
+\eqref{eq:op}. Thus
+\[
+ \partial_{w_e}\log F(t)=c(t)+t^k\tr((G_u)_{SS}C)+O(t^{k+1}).
+\]
+Keep the chosen regions fixed. The old identity has no dependence
+on $w_f$, and the glued quotient is analytic near $(0,w_f)$ since
+$P_G(0,u)>0$. Hence we can differentiate the expansion in $w_f$.
+Since $G_u b_f$ differs from $v_f$ by a constant and
+$\partial_{w_f}G_u=-(G_u b_f)(G_u b_f)\T$, we get
+\begin{equation}\label{eq:detect}
+ -\partial_{w_f}\partial_{w_e}\log F(t)
+       =t^k (v_f|_S)\T C(v_f|_S)+O(t^{k+1}).
+\end{equation}
+The coefficient is strictly positive by the kernel condition.
+
+\smallskip\noindent\emph{Enlargement.}
+Suppose instead that $v_f$ is constant on $S$. Neither endpoint
+of $f$ lies in $S$, by strictness of the extrema and $|S|\ge2$.
+Both are therefore outside $V(R)$. For each $i,j\in S$, $i\ne j$,
+solve $L_G v_{ij}=b_{ij}$, normalizing to zero at one endpoint of
+$f$. Symmetry gives $b_f\T v_{ij}=b_{ij}\T v_f=0$, so both endpoints
+have value zero. In particular $v_{ij}(i)>0>v_{ij}(j)$.
+Define
+\[
+ D=\bigcup_{i\ne j\ \mathrm{in}\ S}\operatorname{supp} v_{ij},
+ \qquad K=V(R)\cup D,\qquad T=\{x\notin K:x\sim K\}.
+\]
+The set $D$ contains $S$. Each component of the support of
+$v_{ij}$ contains a source or sink by the maximum principle, so
+$K$ is connected. Let $R'$ have vertices $K\cup T$ and all
+edges incident to $K$. It contains $R$, misses $f$, and has no
+outside contact off $T$. There are at least two vertices in $T$,
+since a single one would separate $K$ from at least one endpoint
+of $f$ upon deletion.
+
+All edges omitted from $R'$ have zero voltage drop for every
+$v_{ij}$. Thus the restrictions to $R'$ solve
+$L_{R'}v_{ij}=b_{ij}$ and vanish on $T$. If $H$ is harmonic
+extension from $T$, then
+\[
+ b_{ij}\T H=v_{ij}\T L_{R'}H=0
+\]
+because $L_{R'}H$ is supported on $T$. Finally each vertex of $T$
+has a neighbour in $D$, since the old interior has no outside
+contacts and $S\subseteq D$. Proposition~\ref{prop:step} now
+increases the index by one.
+
+\smallskip\noindent\emph{Termination and bounds.}
+Each enlargement makes at least two new vertices internal, and
+both endpoints of $f$ stay outside the interior. Moreover each
+vertex of $T$ has at least two incident edges into $K$.
+For a voltage nonzero at one of its neighbours, that vertex has
+zero value and zero source. The Laplacian equation requires a
+second neighbour of opposite sign. The crossing edges are all
+new since $T$ is outside $V(R)$. Thus at least four edges are
+added at every enlargement. Starting with $e$ and reserving $f$
+gives the two bounds in \eqref{eq:leading}. The procedure must
+terminate by detection. Equations \eqref{eq:detect} and \eqref{eq:cov}
+give the result, and there are only finitely many pairs.
+\end{proof}
+
+\section{Equality and a two-vertex factorization}
+\begin{corollary}\label{cor:layer-bound}
+In a simple block on $n\ge3$ vertices, equality $2k+2=n$ holds
+precisely for a chain of pairs with $e,f$ as end rungs, complete
+bipartite connections of rank-one weights between consecutive
+pairs, and optional intermediate rungs. On any such chain, even
+without the rank-one condition, the two end edges are strictly
+negatively correlated for every positive activity vector.
+Equality $4k+2=m$ holds precisely for these rank-one chains
+without intermediate rungs.
+\end{corollary}
+\begin{proof}
+If $n=2k+2$, each enlargement adds exactly two vertices to the interior.
+They constitute the old boundary. The successive boundaries are
+therefore disjoint pairs, with the last one consisting precisely
+of the endpoints of $f$. No edge skips a pair because such an
+edge would have put its far endpoint on an earlier boundary.
+The two neighbours of opposite sign in the proof above must be the two vertices
+of the old pair. Harmonicity at the two new boundary vertices
+gives the same nonzero null vector for the two rows of the
+crossing matrix, proving the rank assertion.
+
+If $m=4k+2$, each enlargement adds exactly four edges, all
+crossing to the new pair. A new internal vertex would have to
+be joined to the old boundary by a path inside the enlarged interior,
+requiring another edge. Thus each former boundary accounts for
+the entire increase in the interior and only $f$ remains outside
+at detection. This forces $n=2k+2$ with no intermediate rung.
+
+In fact on any such chain the unnormalized Rayleigh difference
+factors exactly, even for arbitrary positive crossing weights.
+For two pieces sharing a pair, let $U,C$ denote their forest
+sums with that pair disconnected or connected, respectively.
+Allow a separate rung of activity $g$ at the pair. The total is
+\[
+ (U,C)
+ \begin{pmatrix}1+g&1\\1&0\end{pmatrix}
+ (U',C')\T.
+\]
+Taking the determinant of the matrix of the value, the two end
+derivatives and their mixed derivative gives the product rule
+for the Rayleigh differences on the two pieces, using the
+shared pair as an auxiliary mark on both pieces. Indeed the auxiliary derivative is the disconnected sum $U$, so the two piece differences are $U C_e-C U_e$ and $U' C'_f-C' U'_f$. The sign
+comes from the determinant $-1$ of the middle matrix. Thus each
+layer with crossing matrix $\left(\begin{smallmatrix}x&y\\z&w
+\end{smallmatrix}\right)$ contributes the positive factor
+\[
+ (xw-yz)^2+xw(1+x+w)+yz(1+y+z),
+\]
+by expanding the forest sums of the four-cycle. Explicitly the four
+quantities $Z,Z_e,Z_f,Z_{ef}$ at zero end weights are
+\[
+ (1+x)(1+y)(1+z)(1+w)-xyzw,\quad
+ (1+x+z)(1+y+w),\quad
+ (1+x+y)(1+z+w),\quad 1+x+y+z+w,
+\]
+respectively. Multiaffinity makes $\Delta_{ef}$ independent of the
+end weights. When every crossing matrix has rank one each factor has degree
+three under common scaling, so \eqref{eq:ray} gives index $k$ for
+a chain of $k$ layers. For unit weights
+and no intermediate rungs we obtain $(2\lambda^2+4\lambda^3)^k$
+after common scaling, with $n=2k+2$, $m=4k+2$, proving sharpness.
+\end{proof}
+
+
+\section{Chains of triples}\label{sec:triples}
+\begin{theorem}\label{thm:triples}
+Let the vertex set be partitioned into an ordered sequence of
+layers of size at most three. Edges lie within a layer or between
+consecutive layers. Assume that for each consecutive pair the
+matrix of crossing activities has rank at most one, with missing
+entries set to zero. Activities within layers are arbitrary.
+Then an edge in the first layer and a distinct edge in the last
+layer have nonpositive covariance.
+\end{theorem}
+
+We give the proof in detail since it supplies the last case of
+Theorem~\ref{thm:slack}. Pad each layer to three vertices by adding
+isolated vertices. The five partitions of a layer have basis
+vectors $u_0$ for the discrete partition, $u_1,u_2,u_3$ for the
+single pairs $12,13,23$ in that order, and $u_4$ for the connected
+partition. Store the forest sums classified by the partition of
+the current layer in a vector $p$. Write $p_e$ for its derivative
+in the first marked activity. A linear operation $L$ independent
+of this activity sends $p\wedge p_e$ to
+$(\bigwedge^2 L)(p\wedge p_e)$. Put $[ij]=u_i\wedge u_j$,
+$E=[04]$ and $F_i=[i4]$. Consider the cone generated by
+\begin{equation}\label{eq:rays}
+ A_i=[0i],\qquad B_{ij}=E+[ij],\qquad
+ C_i=F_j+F_l-F_i,\qquad D_i=E-F_i,
+\end{equation}
+where $(i,j,l)$ runs over the permutations of $(1,2,3)$.
+In particular $2F_i=C_j+C_l$ and $E=D_i+F_i$ belong to this cone.
+
+\begin{lemma}\label{lem:internal}
+The cone is preserved by addition of any untested edge within
+the current layer. At the final layer membership implies the
+required sign.
+\end{lemma}
+\begin{proof}
+An edge of pair type $r$ and activity $s$ acts by $I+sN_r$,
+where $N_r u_0=u_r$, $N_r u_i=u_4$ for $i\ne r$ in $\{1,2,3\}$
+and the other columns vanish. On the exterior square $A_r$ is
+fixed and $A_i$ for $i\ne r$ becomes $A_i+sB_{ri}+s^2 F_r$.
+All $F_i$ are fixed and $E$ becomes $E+sF_r$. The change in
+$B_{ij}$ is $2sF_i$ for $r=i$, zero for $r=j$, and $sC_j$
+for $r=l$. This proves preservation.
+
+At the last layer omit the second marked edge of type $r$. Let
+$U$ sum all coordinates and $V$ sum those indexed by $0$ and
+the two pairs different from $r$. Then $ZZ_{ef}-Z_eZ_f$
+equals $(U\wedge V)(p\wedge p_e)$, since $V$ counts the forests
+accepting the second edge. Its values on $A_i,E,F_i,[ij]$ are
+$-\delta_{ir},-1,\delta_{ir}-1,\delta_{ir}-\delta_{jr}$,
+respectively. They give a nonpositive value on every generator,
+as required for $Z Z_{ef}-Z_e Z_f$. Equivalently the Rayleigh
+difference is $-(U\wedge V)(p\wedge p_e)$.
+\end{proof}
+
+\begin{lemma}\label{lem:crossing}
+The cone is preserved when the current layer is replaced by
+the next one and the edges between them are included in the
+forest sum.
+\end{lemma}
+\begin{proof}
+Write the crossing weights as $x_i y_j$ for nonnegative factors
+and put $h=y_1+y_2+y_3$. In an old partition sum the $x_i$
+over each block, padding with zeros to obtain three numbers $z_i$.
+Write $l,u,v$ for their elementary symmetric functions in order.
+Put $p_1=y_1y_2$, $p_2=y_1y_3$, $p_3=y_2y_3$ and $q=y_1y_2y_3$.
+The transition sends the basis vector of that partition to
+\begin{equation}\label{eq:transfer}
+ P u_0+Q\sum_{i=1}^3 p_i u_i+R q u_4,
+\end{equation}
+where
+\begin{align*}
+ P&=1+lh+uh^2+vh^3,\\
+ Q&=l^2-2u+(lu-3v)h+lvh^2,\\
+ R&=l^3-3lu+3v+(l^2u-5lv)h+l^2vh^2 .
+\end{align*}
+Indeed contracting the old blocks and summing parallel weights
+leaves independent choices at each old vertex, subject to acyclicity.
+For the discrete new state every old vertex takes at most one edge.
+For a single pair one old vertex takes the two indicated edges, giving
+$Q=\sum_i z_i^2\prod_{j\ne i}(1+h z_j)$. For the connected state
+either one vertex takes all three or two vertices take distinct
+pairs with a common endpoint, giving
+\[
+ R=\sum_i z_i^3\prod_{j\ne i}(1+h z_j)
+       +2h\sum_{i<j}z_i^2 z_j^2\prod_{a\ne i,j}(1+h z_a).
+\]
+For the five old states denote the triples $(P,Q,R)$ by $m_i$,
+$0\le i\le4$. For a generator $g$ let $(a,b,d)$ be the three
+coordinates of its image under $[ij]\mapsto m_i\wedge m_j$,
+ordered as $PQ,PR,QR$. We claim that
+\begin{equation}\label{eq:three-polys}
+ a\ge0,\qquad b\ge0,\qquad c:=b+h^2d\ge0 .
+\end{equation}
+Here are explicit factorizations. Write $(x,y,z)=(x_1,x_2,x_3)$,
+$s=x+y$, $l=s+z$. Use $(x,y,z)$ in row zero,
+$(s,z,0),(x+z,y,0),(y+z,x,0)$ in the three pair rows,
+and $(l,0,0)$ in row four. Permutation symmetry reduces the
+claim to four cases.
+
+For $A_1$, expanding the three minors of rows zero and one gives
+\begin{align*}
+ a&=xy(1+hz)^2(2+hs),\\
+ b&=xy(1+hz)\big(3s+h(2s^2+3sz+4z^2)+2h^2szl\big),\\
+ c&=xy\big(3s+2hl(s+2z)+h^2l^2(s+2z)+3h^2sz^2\\
+ &\hspace{42mm}{}+2h^3zl(sl+z^2)+h^4sz^2l^2\big).
+\end{align*}
+For $B_{12}$ put $p=2x+y$, $r=2x(x+z)+y(y+z)$. The sum of
+the minors for rows $0,4$ and $1,2$ gives
+\begin{align*}
+ a&=z\big(2p+h(r+6xy)+2h^2xyl\big),\\
+ b&=z\big(3(r+2xy)+2hl(pl+xy)+4h^2xyl^2\big),\\
+ c&=b+h^2zl^2(r+2hxyl).
+\end{align*}
+For $C_1$ take $(m_2+m_3-m_1)\wedge m_4$. This gives
+\[
+ a=2xy(hl+2),\quad b=2xyl(2hl+3),\quad
+ c=2xyl(3+2hl+h^2l^2).
+\]
+Finally $(m_0-m_1)\wedge m_4$ for $D_1$ gives
+\begin{align*}
+ a&=xy\big(2+h(s+4z)+2h^2zl\big),\\
+ b&=xy\big(3s+2hl(s+2z)+4h^2zl^2\big),\\
+ c&=xy\big(3s+2hl(s+2z)+h^2l^2(s+2z)+2h^3zl^3\big).
+\end{align*}
+Every expression is nonnegative.
+
+By \eqref{eq:transfer} the full image is
+\[
+ a\sum_i p_i A_i+q\left(bE+d\sum_i p_i F_i\right).
+\]
+For $d\ge0$ it belongs to the cone. For $d<0$ the parenthesis is
+$(b+d\sum_i p_i)E-d\sum_i p_iD_i$, with
+$b+d\sum_i p_i\ge b+h^2 d\ge0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:triples}]
+Insert the first mark of type $i$ before all other edges. Then
+$p\wedge p_e=(u_0+w_eu_i)\wedge u_i=A_i$.
+Process successive layers, deferring the last mark until the end.
+Lemmas~\ref{lem:internal} and \ref{lem:crossing} give the assertion.
+\end{proof}
+
+\section{A criterion for all positive fugacities}
+\begin{proof}[Proof of Theorem~\ref{thm:slack}]
+It suffices to work in the common block. Parallel edges may be
+merged by summing their weights. If the marks belong to the same
+parallel class the sign is immediate. Otherwise merging preserves
+the mixed log derivative in \eqref{eq:cov}, hence also $k$.
+We may therefore assume the block is simple. We induct on $n$.
+For $n\le7$ the assertion follows from Erickson's theorem
+\cite{Erickson}.
+
+Let $S_0,\ldots,S_k$ be the successive boundaries of the proof
+of Theorem~\ref{thm:main}, with $S_0$ the endpoints of $e$.
+First suppose some $S_j$ with $0<j<k$ is a pair. Split the
+graph into the region at that stage and the remaining edges.
+The two sides meet only on $S_j$, and each has vertices outside
+the pair, since the endpoints of $f$ are still beyond $S_j$.
+Adjoin the pair as an auxiliary marked edge on each side.
+The augmented sides are two-connected. Indeed after deleting one
+vertex, paths in the original graph between remaining vertices of
+a side can be shortened across the other side using the auxiliary
+edge, or by deleting excursions if a shared vertex was removed.
+The two-vertex factorization of Corollary~\ref{cor:layer-bound}
+gives $\Delta_{ef}=\Delta_1\Delta_2$ with these auxiliary marks.
+An existing edge on the pair may be kept on either side.
+If $n_i,k_i$ are the corresponding parameters, then
+\[
+ n=n_1+n_2-2,\qquad k=k_1+k_2 .
+\]
+The second equality follows by comparing leading degrees in
+\eqref{eq:ray}. Consequently $n-2k-2$ is the sum of the two
+nonnegative integers $n_i-2k_i-2$. Both are at most two and both
+sides are smaller. Induction proves the claim in this case.
+
+Assume now that every intermediate boundary has size at least
+three. Since $n\ge8$ we have $k\ge2$. Counting internalized
+vertices and the two endpoints of $f$ gives
+\[
+  3k+1=2+3(k-1)+2\le n\le 2k+4.
+\]
+Thus $k=2$ or $3$.
+
+\smallskip\noindent\emph{Two enlargements.}
+Here $n=8$. Write $K$ for the first enlarged interior. It is
+exactly the support of the voltage across $e$ grounded at an
+endpoint of $f$. Since $k=2$, the voltage across $f$ is constant on $S_1$
+and therefore also throughout $K$ by harmonicity. Subtract this
+constant. Its support has at least two vertices and is disjoint
+from $K\cup S_1$. Since $|S_1|\ge3$, one of these two voltage
+supports has size two.
+
+Call the corresponding edge $ab$ and the other mark $f$,
+interchanging names if necessary. At every other vertex $j$
+harmonicity gives $w_{aj}v_a+w_{bj}v_b=0$ with $v_a>0>v_b$.
+Thus the exterior weights at $a,b$ are $\rho z_j,(1-\rho)z_j$
+for a fixed $0<\rho<1$. Merge $a,b$ and delete their edge.
+Let $W(x)$ be the resulting forest sum with weights $xz_j$
+at the merged vertex, with the common scale already absorbed
+into the activities. Put $r=\rho(1-\rho)$. Before merging,
+with $ab$ absent the forest sum at $x=1$ is
+\[
+ W(1)+r\left(\Big(\sum_j z_j\Big)W(1)-W'(1)\right),
+\]
+and the derivative in $ab$ is $W(1)$. Indeed for a fixed forest
+off $a,b$, each tree of total attachment $z$ contributes $1+z$,
+except that one tree may join both vertices with weight $rz^2$.
+Use $z^2/(1+z)=z-z/(1+z)$ and sum. Hence the Rayleigh
+difference is $r(W'W_f-WW'_f)$ at one, a nonnegative weighted
+sum of differences on the merged seven-vertex graph.
+
+\smallskip\noindent\emph{Three enlargements.}
+Here $n=10$ and equality holds in the vertex count just used.
+The successive layers have sizes $2,3,3,2$, the last pair being
+the endpoints of $f$. Each enlargement adds only the previous
+boundary to the interior, so no edge can skip a layer.
+Consider an old boundary $S$ and its successor $T$. The restrictions
+to $S$ of the voltages $v_{ij}$ used in the enlargement span a
+space of dimension $|S|-1$. Indeed the solution map on zero-sum
+sources $b$ on $S$, with zero values on $T$, is linear and
+injective upon restriction to $S$, since $b\T v=v\T L_{R'}v>0$
+for $b\ne0$. Harmonicity at each vertex of $T$ makes the
+corresponding row of crossing weights orthogonal to this space.
+There are no edges from $T$ into the earlier interior, and every
+voltage is zero on $T$. Thus the crossing matrix has rank one.
+Theorem~\ref{thm:triples} completes the proof.
+\end{proof}
+
+\paragraph{A ten-vertex example.}
+Take layers of sizes $2,3,3,2$ with all edges between successive
+layers, and just the two end rungs $e,f$ inside layers. Give every
+edge activity $\lambda$. Successive differences of unit sources
+within a layer have voltages supported there, by permutation
+symmetry, so the algorithm gives $k=3$. In fact, padding the
+end layers by a zero coordinate and applying \eqref{eq:transfer}
+three times gives
+\begin{align*}
+ \Delta_{ef}(\lambda\one)
+ &=72\lambda^6\big(1+24\lambda+255\lambda^2+1540\lambda^3\\
+ &\hspace{28mm}{}+5736\lambda^4+13326\lambda^5+
+ 18100\lambda^6+11250\lambda^7\big).
+\end{align*}
+To obtain this expression use $x_i=\lambda$ on the old vertices
+and $y_j=1$ on the new ones, with zero on padding vertices.
+Start from $u_0\wedge u_1$ and evaluate the negative of
+$U\wedge V$ for the last pair $12$. The top degree is $13$,
+three below $2n-4=16$, and the first nonzero
+coefficient in \eqref{eq:ray} is $810000$.
+
+\section{The two ends of a ray}
+\begin{proposition}
+Let $g$ be the length of a shortest cycle containing $e,f$.
+At the other end of the ray,
+\[
+ -\Cov_{\lambda w}(X_e,X_f)
+   =\lambda^g\sum_{\substack{B\ \mathrm{cycle}\\ e,f\in B,\ |B|=g}}w^B
+      +O(\lambda^{g+1})\qquad(\lambda\downarrow0).
+\]
+\end{proposition}
+\begin{proof}
+A Taylor coefficient of $\log Z_G$ at the origin is unchanged
+if edges outside its monomial support are deleted. A monomial
+involving $e,f$ with nonzero coefficient must therefore contain
+a common cycle in its support, by factorization over blocks.
+At degree $g$ its support is exactly a shortest such cycle $B$.
+On that cycle $Z_B=\prod_{i\in B}(1+x_i)-\prod_{i\in B}x_i$,
+so the coefficient of $\prod_{i\in B}x_i$ in $\log Z_B$ is $-1$.
+Apply $x_e x_f\partial_e\partial_f$ and set $x=\lambda w$.
+\end{proof}
+
+For a quantitative upper threshold, write
+$\Ray(t)=t^k(A+\sum_{i\ge1}r_i t^i)$, where $A=\tau^2a>0$, and
+put $B=\sum_{i\ge1}\max(0,-r_i)$. Then
+\[
+ \lambda>1+B/A\quad\Longrightarrow\quad
+ \Cov_{\lambda w}(X_e,X_f)<0 ,
+\]
+since for $0<t<1$ the parenthesis is at least $A-tB$.
+This threshold depends on the weights. The two expansions confine
+any possible positive covariance on a fixed ray to a compact
+subinterval of $(0,\infty)$. They do not determine the sign
+throughout that interval for arbitrary graphs.
+
+\paragraph{Use of artificial intelligence.}
+OpenAI tools assisted with the mathematical arguments, the examination
+of proofs, the literature search and the preparation of the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{BP} R. Burton and R. Pemantle, Local characteristics, entropy
+and limit theorems for spanning trees and domino tilings via
+transfer-impedances, \emph{Ann. Probab.} \textbf{21} (1993), 1329--1371.
+\bibitem{CR} R. Altar \c{C}i\c{c}eksiz and M. Ravichandran,
+\emph{Negative correlation for forests and the $q<1$ random-cluster
+model}, 2026.
+\href{https://arxiv.org/abs/2610.00549}{arXiv:2610.00549}.
+\bibitem{Erickson} A. Erickson, \emph{Negative Correlation Properties for
+Matroids}, Master of Mathematics thesis, University of Waterloo, 2008.
+\href{https://hdl.handle.net/10012/4165}{hdl:10012/4165}.
+\bibitem{GW} G. R. Grimmett and S. N. Winkler, Negative association in uniform
+forests and connected graphs, \emph{Random Structures Algorithms}
+\textbf{24} (2004), 444--460.
+\href{https://arxiv.org/abs/math/0302185}{arXiv:math/0302185}.
+\bibitem{KN} J. Kahn and M. Neiman, Negative correlation and log-concavity,
+\emph{Random Structures Algorithms} \textbf{37} (2010), 367--388.
+\href{https://arxiv.org/abs/0712.3507}{arXiv:0712.3507}.
+\bibitem{IK} I. Kortchemski (contributor), \emph{Connectivity inequalities and
+approximate negative correlation in random spanning forests}, 14 December 2026.
+\href{https://hexagonmath.org/2612.02026v1}{Hexagon 2612.02026v1}.
+\bibitem{Purbhoo} K. Purbhoo, \emph{Negative correlation for spanning
+forests}, 2026. \href{https://arxiv.org/abs/2612.21051}{arXiv:2612.21051}.
+\end{thebibliography}
+\end{document}

@@ -5833,6 +5833,214 @@ This is a weighted average of the original ratios $y_j/r_j$ and
 remains bounded in the perturbation. The same limit proves the claim.
 \end{proof}
 
+\subsection{A bound in terms of the incident activities}
+\label{sec:residue-budget}
+
+Keep the notation of Section~\ref{sec:one-eigenvalue}. At zero
+activity of $e=vi$ let $I$ be the set of positive neighbours of
+$v$ in $J-e$. Put $k=|I|$, $s=\sum_{j\in I}p_j$ and $t=m_v$.
+
+\begin{theorem}\label{thm:residue-budget}
+Suppose $H=J-v$ is connected and unicyclic and $k\ge1$.
+Then $p_{ef}\le p_ep_f$ holds for every split of the marks whenever
+\begin{equation}\label{eq:residue-budget}
+  2(k-1)s(s+t)\le kt .
+\end{equation}
+For positive marks define
+\[
+ L=(G_0)_{II},\qquad V=U_{II}-L,\qquad
+ D_I=\diag(p_j^{-1}:j\in I).
+\]
+One may replace $s$ in~\eqref{eq:residue-budget} by the smaller
+quantity $b=\operatorname{tr}((D_I+L)^{-1}V)$.
+A still weaker sufficient condition is
+\begin{equation}\label{eq:residue-budget-resolvent}
+ \operatorname{tr}((D_I+L+2V)^{-1}V)
+       \le \frac{t+b}{1+2(t+b)} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+First take positive marks. Write $\alpha_1\ge\cdots\ge\alpha_k>0$
+for the positive eigenvalues of $Z$, $a=\sum_j\alpha_j$ and
+$-\gamma=-(1+t+a)$ for its negative eigenvalue.
+The proof of Proposition~\ref{prop:one-eigenvalue} leaves only
+the imaginary diagonal terms of~\eqref{eq:realtrace-form}.
+For $u_j=\operatorname{Im} C_{jj}$ in an eigenbasis, their sum is
+\[
+  \sum_j\lambda_j(1+2\lambda_j)u_j^2-
+                  \left(\sum_j\lambda_j u_j\right)^2 .
+\]
+Weighted Cauchy--Schwarz gives nonnegativity whenever
+$\sum_{\lambda_j\ne0}\lambda_j/(1+2\lambda_j)\le1$.
+With $h(x)=x/(1+2x)$ this becomes
+\begin{equation}\label{eq:residue-budget-spectrum}
+ \sum_{j=1}^k h(\alpha_j)\le h(t+a).
+\end{equation}
+In particular, for $k=2$ the spectral test is exactly
+$4\alpha_1\alpha_2\gamma\le t$.
+
+In the definition of $Z$, replace the single negative entry of
+$P$ by zero and denote the result by $Z_+$. This increases $X$
+in the positive semidefinite order and hence $Z_+\succeq Z$ by
+order reversal under inversion. If $E_I$ inserts the coordinates
+in $I$ and $F_I=(R')^{1/2}D^{-1/2}U^{1/2}E_I$, the matrix inversion
+lemma gives
+\[
+ Z_+=F_I(D_I+L)^{-1}F_I^*,\qquad F_I^*F_I=V .
+\]
+Thus its positive eigenvalues $\beta_1\ge\cdots\ge\beta_k$
+are those of $(D_I+L)^{-1/2}V(D_I+L)^{-1/2}$. In particular
+$\alpha_j\le\beta_j$ by the min--max principle and
+\[
+ a\le\sum_j\beta_j=b\le\operatorname{tr}(D_I^{-1}V)
+          =\sum_{j\in I}p_j(1-(G_0)_{jj})\le s ,
+\]
+where $U$ has unit diagonal. The function
+$\sum_j h(x_j)-h(t+\sum_j x_j)$ is nondecreasing in every
+nonnegative argument since $h'$ is decreasing. Hence it suffices
+to check~\eqref{eq:residue-budget-spectrum} at $\beta$.
+Since $\sum_j h(\beta_j)=\operatorname{tr}((D_I+L+2V)^{-1}V)$,
+this proves~\eqref{eq:residue-budget-resolvent} is sufficient.
+By concavity, $\sum_j h(\beta_j)\le k h(b/k)$.
+Clearing denominators, $k h(b/k)\le h(t+b)$ amounts to
+$2(k-1)b(b+t)\le kt$. This follows from~\eqref{eq:residue-budget}.
+The residue and row identities now give the full interior inequality,
+and hence the edge sign. For~\eqref{eq:residue-budget} one may
+approximate zero marks by positive ones, keeping $t$ fixed if $k>1$
+and letting $t$ tend to zero if $k=1$ and $m_v=0$.
+\end{proof}
+
+For instance, let $J-e$ consist of three internally disjoint
+$L$--$R$ paths with $v,i$ internal to different paths.
+Here $k=2$, so $s<1$ and $m_v\ge s^2/(1-s)$ suffice.
+There is no restriction on the path lengths or on the remaining
+attachments.
+
+\subsection{Three contacts on the cycle}
+\label{sec:phase-symmetry}
+
+For a complex matrix $A$ write
+$\operatorname{Im}_{\rm H} A=(A-A^*)/(2\mathrm i)$.
+
+\begin{lemma}\label{lem:phase-symmetry}
+Let $M,W$ be Hermitian matrices of order three with $W\succ0$ and
+$W-M\succ0$. Suppose for each permutation $(i,j,k)$ of $(1,2,3)$,
+\[
+ M_{jk}=\gamma_i W_{jk},\qquad \gamma_i\ge1 .
+\]
+Let $B$ have real diagonal and $B_{jk}$ a real multiple of $W_{jk}$
+for each $j\ne k$. Then
+$\operatorname{Im}_{\rm H}(MW^{-1}B)$ cannot be positive or
+negative definite.
+\end{lemma}
+\begin{proof}
+Put $\Gamma=\diag(\gamma_i)$, $N_i=\gamma_i W-M\succ0$ and
+$d_j(t)=tW_{jj}-M_{jj}$. For complementary indices $j,k$ to $i$
+define
+\[
+ f_i=d_j(\gamma_k)d_k(\gamma_j)
+       -(\gamma_j-\gamma_i)(\gamma_k-\gamma_i)|W_{jk}|^2 .
+\]
+To see that $f_i>0$, write $x=\gamma_i-1$, $y=\gamma_j-1$,
+$z=\gamma_k-1$, $a=d_j(1)$, $b=d_k(1)$,
+$u=W_{jj}$, $v=W_{kk}$ and $h=|W_{jk}|^2$. Then
+\[
+ f_i=(ab-x^2h)+yz(uv-h)+ayv+bzu+x(y+z)h .
+\]
+The first parenthesis and $uv-h$ are principal minors of $W-M$
+and $W$, respectively. All remaining terms are nonnegative.
+
+Construct $H$ by taking as its $i$th row
+$f_i$ times row $i$ of $W\operatorname{adj}N_i$.
+The $jk$ entry of $N_i$ vanishes. Cofactor expansion gives
+\begin{align*}
+ (W\operatorname{adj} N_i)_{ij}
+ &=W_{ij}\big[
+ d_i(\gamma_k)d_k(\gamma_i)
+ -(\gamma_i-\gamma_j)(\gamma_k-\gamma_j)|W_{ik}|^2\big]
+ =W_{ij}f_j .
+\end{align*}
+The diagonal entry is real, since it equals
+\[
+ W_{ii}d_j(\gamma_i)d_k(\gamma_i)
+ -(\gamma_i-\gamma_k)|W_{ij}|^2d_k(\gamma_i)
+ -(\gamma_i-\gamma_j)|W_{ik}|^2d_j(\gamma_i).
+\]
+Thus $H$ is Hermitian, with $H_{ij}=f_i f_j W_{ij}$ for $i\ne j$.
+The defining row equation gives
+\[
+ HMW^{-1}=\Gamma H-\diag(f_i\det N_i).
+\]
+In particular $H$ is nonsingular. If $Hx=0$, multiplying this
+identity on the left by $x^*$ and on the right by $x$ forces
+$\sum_i f_i\det(N_i)|x_i|^2=0$.
+
+To see that $H$ is positive definite, keep $W$ fixed and replace
+$W-M$ continuously by its diagonal part, linearly scaling all its
+off-diagonal entries to zero. Strict positivity is preserved by
+convexity, and each $\gamma_i$ moves linearly to one.
+The construction stays nonsingular. At the diagonal endpoint,
+with $D=W-M$ diagonal, one has
+$H=(\det D)^2 D^{-1} W D^{-1}\succ0$. Thus $H\succ0$ throughout.
+Finally $\operatorname{tr}(HMW^{-1}B)$ is real, since the entries
+$H_{ij} B_{ji}$ are real. Hence
+$\operatorname{tr}(H\operatorname{Im}_{\rm H}(MW^{-1}B))=0$,
+which rules out either definiteness sign.
+\end{proof}
+
+\begin{theorem}\label{thm:cycle-contacts}
+Suppose $H=J-v$ is connected and unicyclic. If the three neighbours
+of $v$ in $J$, including $i$, all lie on the cycle of $H$, then
+$p_{ef}\le p_ep_f$ for all activities and all splits of the marks.
+\end{theorem}
+\begin{proof}
+Take positive weights and marks. Use the notation $J_0,L_0,V,B,T,T'$
+of Theorem~\ref{thm:open-gap}. Let $P_S$ be the restriction of
+the residue diagonal to the three neighbours in $S$. Put
+\[
+ D=J_0^{-1},\qquad E_0=L_0^{-1},\qquad
+ M=D+P_S,\qquad W=E_0+P_S.
+\]
+Here $W\succ0$ as a Schur complement of $G^{-1}$, and $W-M\succ0$
+since $G_0\prec U$. In the orthonormal basis used in
+Theorem~\ref{thm:open-gap}, the matrix inversion lemma gives
+$Z_1=V^{1/2}(P_S^{-1}+L_0)^{-1}V^{1/2}$, so
+\begin{align*}
+ V^{1/2}ANV^{1/2}
+ &=\big(I+V(P_S^{-1}+L_0)^{-1}\big)L_0 B J_0\\
+ &=(I+J_0 P_S)(I+L_0 P_S)^{-1}L_0 B J_0
+   =J_0 M W^{-1}B J_0 .
+\end{align*}
+
+Each pair of neighbours is joined by exactly one cycle arc avoiding
+the third. Its contribution to $D_{jk},(E_0)_{jk}$ comes from that
+arc alone, with any attached trees. Choose the phases separately
+for this computation so that the arc and its trees have real negative
+off-diagonal precision entries. A single edge contributes its unchanged
+entry. Otherwise the two entries are the same negative factor times
+the corresponding entry of the inverse interior precision, respectively
+without and with the positive diagonal shift by the marks. Both inverse
+entries are positive and the shift decreases them, by the inverse
+identity and entrywise nonnegativity of the two inverses. The latter
+also follows by expanding $(cI-A)^{-1}$ in a geometric series for the
+interior precision written as $cI-A$, $A\ge0$ entrywise, with $c$
+large. In this same gauge the rows of $T,T'$ supported on this
+component have real entries, by their block formulas. No other
+component contributes to $B_{jk}$ or $B_{kj}$. Diagonal contributions
+to $B$ are also real. Undoing the gauge, the three matrices therefore
+satisfy the phase and ratio conditions of Lemma~\ref{lem:phase-symmetry}.
+
+By that lemma and the displayed congruence,
+$\operatorname{Im}_{\rm H}(AN)$ is not definite.
+Proposition~\ref{prop:det-three} gives $\Psi(y)\ge0$ for every
+real $y$. The residue and row identities give the interior inequality
+and then the terminal sign. Continuity allows zero activities.
+\end{proof}
+
+In particular, if $J-e$ consists of three internally disjoint paths
+from $L$ to $R$, one of the form $L,v,R$ and another containing $i$
+in its interior, the other two path lengths are arbitrary.
+
 \section{Orthogonal phases and graph minors}\label{sec:orthogonal}
 
 \subsection{Moving the distinguished vertex by a Clifford representation}

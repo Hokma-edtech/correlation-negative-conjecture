@@ -1,0 +1,13 @@
+K4 chain, 1 blocks | vertices 4 | edges 6 | j 1 | H_j 4 | T 16
+K4 chain, 2 blocks | vertices 6 | edges 11 | j 2 | H_j 16 | T 192
+K4 chain, 3 blocks | vertices 8 | edges 16 | j 3 | H_j 64 | T 2304
+K4 chain, 4 blocks | vertices 10 | edges 21 | j 4 | H_j 256 | T 27648
+Rational, three contacts | vertices 6 | edges 14 | j 1 | H_j 906369484711/38102400000 | T 11721450187/592704000
+Rational, two layers | vertices 8 | edges 21 | j 2 | H_j 63332746105244737/1828915200000 | T 2056795093753373/213373440000
+All labelled unit blocks n=3, e=(0, 1), f=(0, 2) | 1 | orders {0: 1}
+All labelled unit blocks n=4, e=(0, 1), f=(0, 2) | 6 | orders {0: 6}
+All labelled unit blocks n=4, e=(0, 1), f=(2, 3) | 7 | orders {0: 6, 1: 1}
+All labelled unit blocks n=5, e=(0, 1), f=(0, 2) | 106 | orders {0: 106}
+All labelled unit blocks n=5, e=(0, 1), f=(2, 3) | 117 | orders {0: 102, 1: 15}
+All labelled unit blocks n=6, e=(0, 1), f=(0, 2) | 4128 | orders {0: 4128}
+All labelled unit blocks n=6, e=(0, 1), f=(2, 3) | 4412 | orders {0: 3940, 1: 470, 2: 2}

@@ -1,3 +1,17 @@
+import LayerTransfer
+import LayerCone
+import Crossing
+import ResidueBudget
+import PhaseSymmetry
+import Transmission
+import InterfaceMove
+import SharedTriangle
+import PendantReduction
+import Promotion
+import HighActivity
+import ChainLayer
+import BoundaryWard
+import HarmonicStep
 import MomentBounds
 import PinDerivative
 import CenteredMoment
@@ -539,3 +553,159 @@ import OrientedStar
 #print axioms MomentBounds.determinant_example
 #print axioms MomentBounds.discriminant
 #print axioms MomentBounds.component_sign
+
+#print axioms HarmonicStep.inverse_minor
+#print axioms HarmonicStep.common_row
+#print axioms HarmonicStep.divergence
+#print axioms HarmonicStep.edge_square
+#print axioms HarmonicStep.sum_square
+#print axioms HarmonicStep.complete
+#print axioms HarmonicStep.propagate
+#print axioms HarmonicStep.positive_cost
+#print axioms HarmonicStep.total_nonneg
+#print axioms HarmonicStep.semidefinite
+#print axioms HarmonicStep.kernel
+
+#print axioms BoundaryWard.pullback
+#print axioms BoundaryWard.block_ward
+#print axioms BoundaryWard.linear
+#print axioms BoundaryWard.zero_fugacity
+#print axioms BoundaryWard.quotient
+
+#print axioms ChainLayer.product
+#print axioms ChainLayer.four_cycle
+#print axioms ChainLayer.equal_weights
+#print axioms ChainLayer.rank_one
+#print axioms ChainLayer.positive
+#print axioms ChainLayer.counts
+
+#print axioms HighActivity.leading_zeros
+#print axioms HighActivity.covariance_identity
+#print axioms HighActivity.positive_power
+#print axioms HighActivity.strict_covariance
+#print axioms HighActivity.loss_nonneg
+#print axioms HighActivity.tail_bound
+#print axioms HighActivity.radius
+#print axioms HighActivity.positive_near_zero
+#print axioms HighActivity.reciprocal
+#print axioms HighActivity.high_activity
+#print axioms HighActivity.four_masses
+
+#print axioms Promotion.cycle
+#print axioms Promotion.forget
+#print axioms Promotion.cross_term
+#print axioms Promotion.centered
+#print axioms Promotion.round_energy
+#print axioms Promotion.round_loss
+#print axioms Promotion.binary_loss
+#print axioms Promotion.radial
+#print axioms Promotion.cut_bound
+#print axioms Promotion.promoted
+#print axioms Promotion.edge_count
+
+#print axioms PendantReduction.triple_add
+#print axioms PendantReduction.pairing_add
+#print axioms PendantReduction.leaf
+#print axioms PendantReduction.replace
+#print axioms PendantReduction.derivative
+#print axioms PendantReduction.budget
+#print axioms PendantReduction.degrees
+#print axioms PendantReduction.bridge
+#print axioms PendantReduction.bridge_square
+#print axioms PendantReduction.transfer
+#print axioms PendantReduction.bridge_sign
+
+#print axioms SharedTriangle.binary_value
+#print axioms SharedTriangle.single_edge
+#print axioms SharedTriangle.centered
+#print axioms SharedTriangle.polarization
+#print axioms SharedTriangle.numerator
+#print axioms SharedTriangle.difference
+#print axioms SharedTriangle.descent
+
+#print axioms InterfaceMove.affine
+#print axioms InterfaceMove.level
+#print axioms InterfaceMove.difference
+#print axioms InterfaceMove.endpoint
+#print axioms InterfaceMove.compare
+#print axioms InterfaceMove.better_limit
+
+#print axioms Transmission.step
+#print axioms Transmission.detect
+#print axioms Transmission.count
+#print axioms Transmission.bounds
+
+#print axioms PhaseSymmetry.cofactor
+#print axioms PhaseSymmetry.diagonal_endpoint
+#print axioms PhaseSymmetry.row_identity
+#print axioms PhaseSymmetry.factor_pos
+#print axioms PhaseSymmetry.expansion
+
+#print axioms ResidueBudget.imaginary_nonneg
+#print axioms ResidueBudget.monotone
+#print axioms ResidueBudget.imaginary_of_bound
+#print axioms ResidueBudget.two_positive
+
+#print axioms Crossing.formula0
+#print axioms Crossing.formula3
+#print axioms Crossing.formula9
+#print axioms Crossing.formula12
+#print axioms Crossing.nonnegative0
+#print axioms Crossing.nonnegative3
+#print axioms Crossing.nonnegative9
+#print axioms Crossing.nonnegative12
+
+#print axioms LayerCone.twice_X
+#print axioms LayerCone.C_other
+#print axioms LayerCone.insert_A_same
+#print axioms LayerCone.insert_A_other
+#print axioms LayerCone.insert_B_first
+#print axioms LayerCone.insert_B_second
+#print axioms LayerCone.insert_B_other
+#print axioms LayerCone.insert_X
+#print axioms LayerCone.insert_C
+#print axioms LayerCone.insert_D
+#print axioms LayerCone.X_mem
+#print axioms LayerCone.invariant
+#print axioms LayerCone.terminal
+#print axioms LayerCone.pairing_B
+#print axioms LayerCone.pairing_C
+#print axioms LayerCone.pairing_D
+#print axioms LayerCone.antisymm
+#print axioms LayerCone.compound_A
+#print axioms LayerCone.compound_B
+#print axioms LayerCone.compound_C
+#print axioms LayerCone.compound_D
+#print axioms LayerCone.compound_nonpos
+#print axioms LayerCone.terminal_list
+
+#print axioms LayerTransfer.minors_A
+#print axioms LayerTransfer.minors_B
+#print axioms LayerTransfer.minors_C
+#print axioms LayerTransfer.minors_D
+#print axioms LayerTransfer.swap12
+#print axioms LayerTransfer.swap23
+#print axioms LayerTransfer.cyclic
+#print axioms LayerTransfer.cyclic'
+#print axioms LayerTransfer.swap13
+#print axioms LayerTransfer.positive_A
+#print axioms LayerTransfer.positive_B
+#print axioms LayerTransfer.positive_C
+#print axioms LayerTransfer.positive_D
+#print axioms LayerTransfer.positive_minors
+#print axioms LayerTransfer.expansion
+#print axioms LayerTransfer.image_eq
+#print axioms LayerTransfer.E_mem
+#print axioms LayerTransfer.weighted_mem
+#print axioms LayerTransfer.image_mem
+#print axioms LayerTransfer.crossing_mem
+#print axioms LayerTransfer.op_mem
+#print axioms LayerTransfer.run_mem
+#print axioms LayerTransfer.table_sign
+#print axioms LayerTransfer.chain_sign
+#print axioms LayerTransfer.row_expansion
+#print axioms LayerTransfer.row_good
+#print axioms LayerTransfer.op_good
+#print axioms LayerTransfer.run_good
+#print axioms LayerTransfer.total_positive
+#print axioms LayerTransfer.probabilities
