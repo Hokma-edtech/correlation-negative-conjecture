@@ -1,12 +1,27 @@
 # Edge correlations in weighted random forests
 
-[ForestCorrelations.pdf](ForestCorrelations.pdf) · [LaTeX source](ForestCorrelations.tex) · [Lean audit](checks/LeanLog.txt) · [Integer certificate](checks/CertificateLog.txt)
+[English article](Submission.pdf) · [Article source](Submission.tex) · [Technical companion](ForestCorrelations.pdf) · [Lean audit](checks/LeanLog.txt)
 
 For a finite multigraph, choose an unrooted spanning forest with probability proportional to the product of its edge weights. The empty forest has weight one. The weighted Kahn–Grimmett–Winkler conjecture asks whether the indicators of any two distinct edges have nonpositive covariance.
 
-**Status. The general factor 1 remains open in this work.** The English manuscript gives a computer-assisted bound for every graph and proves the exact sign in several classes. The Lean files distinguish theorems about enumerated graphs from theorems about their partition tables.
+**Status. The general factor 1 remains open in this work.** The article gives structural reductions and an obstruction on abstract tables. The longer [technical companion](ForestCorrelations.tex) contains the computer-assisted bound 81/80 and earlier special cases. Proof scripts, exact computations and logs are separate from the journal manuscript.
 
-## Results
+## Triangle removal and edge correlations in random spanning forests
+
+The [article](Submission.pdf) uses two disjoint test edges 01 and 23. The background is the graph after deleting them. Direct cross edges are 02, 03, 12 and 13. Single-pair masses include paths through the interior and are divided by the mass of the discrete partition. In particular setting a direct activity to zero need not set its single-pair mass to zero.
+
+| Article | Result | Scope of the checks |
+| --- | --- | --- |
+| Theorems 1.1 and 1.2 | If a violation exists, a graph with the fewest edges can be chosen with triangle-free background and the direct cross edges forming a matching. The matching reduction preserves strict violations of any uniform bound with factor at least one. | [IncidentDirect](IncidentDirect.lean) checks the descent and ratio comparison. [TriangleMove](TriangleMove.lean) checks the second variation, the star equation and cancellation. The graph replacement, the attachment derivative and attainment are proved in the article. |
+| Proposition 4.2 | A triangle containing a tested edge in a smallest failure forces a negative energy derivative after deleting the triangle. | [MarkedTriangle](MarkedTriangle.lean) verifies the scaling and the sign implications. |
+| Theorem 5.1 | For fixed interior data, the stronger bound by a squared determinant reduces to four half-line quadratics. A six-vertex graph has a negative initial slope but a strictly positive minimum. | [DirectRemainder](DirectRemainder.lean) checks the two interpolation formulas and the sufficient quadratic test. [DirectSlope](DirectSlope.lean) enumerates the example in the kernel. |
+| Propositions 6.1 and 6.2 | If both axes are nonnegative but the interior of a matching fails, then the centered coefficient is less than $-24DE$, the sums of contraction defects are strictly ordered, and the complementary pair masses obey a strict imbalance bound. | [CenteredQuartic](CenteredQuartic.lean) and [Imbalance](Imbalance.lean) take the secant signs or the stationary point data as hypotheses. The existence arguments are in the article. |
+| Theorem 6.3 and Corollary 6.4 | The difference between the two sums of defects is twice a covariance difference on the interior. For nested planar attachment profiles four univariate tests decide the original sign. | [InteriorCovariance](InteriorCovariance.lean) verifies cancellation, polarization, the scalar variance inequality at the chosen shift and the orientation signs. The forest conditioning and the matrix stability input are in the article. |
+| Propositions 6.5 and 7.1 | A nine-vertex graph excludes monotone removal of an opposite edge for the normalized difference. Increasing only the all-connected mass gives an abstract table separating the sixth test from the other five, even under matrix stability after adding two same-side activities. | [Opposite](Opposite.lean) checks the suppressed graph and the sign tests. [OppositeCheck](OppositeCheck.py) counts the original graph. [MatrixOppositeCheck](MatrixOppositeCheck.py) checks the rational Gram identity and positivity. The perturbed table supplies no graph counterexample. |
+
+[CenteredQuarticCheck.py](CenteredQuarticCheck.py) checks both axes and the centered coefficient for 354,875 choices of the other activities. The two test activities 01, 23 and the two opposite activities 02, 13 remain arbitrary nonnegative reals. All 46,656 assignments on five vertices with other weights in 0–5, 177,147 on six vertices in 0–2 and 131,072 on seven vertices in 0–1 have $C\ge 1/2$. These [exact finite checks](checks/CenteredQuarticLog.txt) do not bound $C$ for general graphs.
+
+## Results in the technical companion
 
 | Manuscript | Result | Verification |
 | --- | --- | --- |
@@ -50,6 +65,8 @@ For a finite multigraph, choose an unrooted spanning forest with probability pro
 | Theorem 22.1, Corollary 22.2 and Proposition 22.3 | A signed Laplacian bound implies the pinned matrix inequality. A skew square proves the bound for forests and for specified cactus tests. | [SplitLaplacian.lean](SplitLaplacian.lean) verifies the algebraic reduction including the reconstruction square. The skew square is proved on paper. |
 | Lemma 22.4 and Theorems 22.5–22.6, Corollary 22.7 and Theorem 22.8 | A positive partial fraction expansion restricts failures of the stronger split test. Proportional vertex splitting gives a quantitative matrix bound on multiplicative cliques. Universal full inertia is equivalent to the cycle comparison on the indicated 3-connected graphs. | [CrossDirection.lean](CrossDirection.lean) verifies the sign given the residues, the two-coordinate square and the scalar boundary steps. The spectral and graph arguments are on paper. |
 
+Further theorem and equation numbers below refer to the technical companion unless explicitly attributed to the article.
+
 ## Applying the local test
 
 Let the two marks be disjoint edges $e$ and $f=ab$. For Theorem 9.4, delete $a,b$ and all their incident edges, keeping $e$. Find the block $X$ containing $e$, with a bridge counted as a block. Remove $e$ from $X$, discard loops and merge parallel edges. If every remaining edge belongs to at most one simple cycle, the exact sign holds at all nonnegative weights. Every other block can be arbitrary. Either mark may be used first.
@@ -87,7 +104,7 @@ $$
 a\ge0,\quad c\ge0,\quad b<0\quad\Longrightarrow\quad b^2\le 4ac.
 $$
 
-- [Mixture.lean](Mixture.lean) proves the equivalence in the homogeneous edge model. [IntegerCriterion.lean](IntegerCriterion.lean) proves that any failing integer-weight graph yields a strict violation on a smaller instance. The manuscript explains how to pass from integer weights to real weights.
+- [Mixture.lean](Mixture.lean) proves the equivalence in the homogeneous edge model. [IntegerCriterion.lean](IntegerCriterion.lean) proves that any failing integer-weight graph yields a strict violation on a smaller instance. The technical companion explains how to pass from integer weights to real weights.
 - [CrossSquare.lean](CrossSquare.lean) computes a graph family with $b=2-2k^2$ and $b^2<4ac$ for every integer $k\ge2$. A coefficientwise proof would fail already on this family.
 - The abstract vectors $(28,12,12,5)$ and $(15,4,4,1)$ pass the six endpoint inequalities and give a negative value at $t=1$. The proof must use more information about the common graph. These vectors carry no claim of graph realizability.
 - [Pinned.lean](Pinned.lean) supplies a second route via a two-by-two derivative matrix. Its general sufficient condition remains unproved.
@@ -108,7 +125,7 @@ Section 17 gives an independent formulation. Write $R_G$ for the edge correction
 
 ### Testing every activity between four fixed terminals
 
-For marks $01,23$, remove the four possible direct cross edges $02,03,12,13$ and keep everything else fixed. Theorems 20.1 and 20.3 reduce exact testing to the six choices of two of these edges. For each choice insert weights $s,t$ and write
+For marks $01,23$, remove the four possible direct cross edges $02,03,12,13$ and keep everything else fixed. Theorems 20.1 and 20.3 in the companion use all six choices of two edges. Theorem 1.2 in [the article](Submission.pdf) reduces these to $\{02,13\}$ and $\{03,12\}$. For each choice insert weights $s,t$ and write
 
 $$
 AB-nu=\alpha(s)t^2+\beta(s)t+\gamma(s).
@@ -153,7 +170,7 @@ The theorem [FourResponse.cycle_negative](FourResponse.lean) starts with the fou
 
 Theorem 20.1 uses the three-terminal bound and constrained optimization on paper. Lean checks the contradiction between the one-sided derivative and the fixed-total quadratic coefficient. The theorem [DirectPair.graph_iff](DirectPair.lean) takes the remaining two free edge weights in homogeneous coordinates. [EightVertices.all_six](EightVertices.lean) checks the six signs from the supplied integer tables. Python computes the tables from the graph. Passage to real activities uses continuity.
 
-The audit builds 73 Lean files and prints the axiom dependencies of 347 distinct declarations. They use at most `propext`, `Classical.choice` and `Quot.sound`. The exact graph examples include [12 forests](ForestPinCheck.py), [14 unicyclic interiors](CycleCheck.py), [four cacti with nonzero correction](CactusCheck.py) and [two-pole and vertex-sum checks](TerminalCheck.py).
+The audit builds 82 Lean files and prints the axiom dependencies of 410 distinct declarations. They use at most `propext`, `Classical.choice` and `Quot.sound`. The exact graph examples include [12 forests](ForestPinCheck.py), [14 unicyclic interiors](CycleCheck.py), [four cacti with nonzero correction](CactusCheck.py) and [two-pole and vertex-sum checks](TerminalCheck.py).
 
 ## Reproduction
 
@@ -196,21 +213,26 @@ python3 LeafTransferCheck.py
 python3 FourResponseCheck.py
 python3 DirectEdgesCheck.py
 python3 DirectPairCheck.py
+python3 OppositeCheck.py
+python3 MatrixOppositeCheck.py
+python3 CenteredQuarticCheck.py
 python3 CompositionCheck.py
 python3 ZeroPhaseCheck.py
 python3 SplitLaplacianCheck.py
 python3 CrossDirectionCheck.py
 python3 RCcheck.py
+pdflatex -halt-on-error Submission.tex
+pdflatex -halt-on-error Submission.tex
 pdflatex -halt-on-error ForestCorrelations.tex
 pdflatex -halt-on-error ForestCorrelations.tex
 ```
 
-[Verification logs](checks/) include the Lean audit and outputs from the 39 Python programs. No numerical optimizer or graph sample is used in the interval covering proof.
+[Verification logs](checks/) include the Lean audit and outputs from the 42 Python programs. No numerical optimizer or graph sample is used in the interval covering proof.
 
 ## Related documents
 
 - [Correlations_forets.pdf](Correlations_forets.pdf) · [French source](Correlations_forets.tex). Earlier research note with the original restricted matrix example. Its description of Lean coverage predates the expanded development.
 - [RCproof.pdf](RCproof.pdf) · [English source](RCproof.tex). Separate note on wheels, excluded minors and the random-cluster model. See also [Bado on uniform wheel forests](https://doi.org/10.1016/j.spl.2026.110960) and [Soga on weighted wheels](https://github.com/OpenRSI-Foundation/physics-commons/issues/150).
-- The main paper cites [the matrix method](https://hexagonmath.org/2612.02026v1), Schubr’s [three-terminal inequality](https://doi.org/10.5281/zenodo.25313022) and [rank-one replacement](https://doi.org/10.5281/zenodo.25314130), [Chen’s covered pairs](https://github.com/OpenRSI-Foundation/physics-commons/issues/782) and [Titov’s gluing method](https://github.com/OpenRSI-Foundation/physics-commons/issues/1068).
+- The technical companion cites [the matrix method](https://hexagonmath.org/2612.02026v1), Schubr’s [three-terminal inequality](https://doi.org/10.5281/zenodo.25313022) and [rank-one replacement](https://doi.org/10.5281/zenodo.25314130), [Chen’s covered pairs](https://github.com/OpenRSI-Foundation/physics-commons/issues/782) and [Titov’s gluing method](https://github.com/OpenRSI-Foundation/physics-commons/issues/1068).
 
 OpenAI Codex assisted with mathematical exploration, literature review, writing and implementation. No priority claim is made.

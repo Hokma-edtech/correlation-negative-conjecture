@@ -1,0 +1,3 @@
+n=5, weights 0..5, 46656 axis and coefficient tests, 46656 with C >= 1/2.
+n=6, weights 0..2, 177147 axis and coefficient tests, 177147 with C >= 1/2.
+n=7, weights 0..1, 131072 axis and coefficient tests, 131072 with C >= 1/2.

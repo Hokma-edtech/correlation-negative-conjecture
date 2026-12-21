@@ -1,0 +1,3 @@
+Derivative 0 volume margin 451688371675260/923521
+Derivative 1 volume margin 18621509276/923521
+Exact Gram identity and 14 positive leading principal minors.

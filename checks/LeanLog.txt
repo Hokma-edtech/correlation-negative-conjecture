@@ -71,6 +71,15 @@ Checking CrossDirection.lean
 Checking DirectEdges.lean
 Checking DirectPair.lean
 Checking EightVertices.lean
+Checking IncidentDirect.lean
+Checking DirectRemainder.lean
+Checking DirectSlope.lean
+Checking Opposite.lean
+Checking CenteredQuartic.lean
+Checking Imbalance.lean
+Checking TriangleMove.lean
+Checking MarkedTriangle.lean
+Checking InteriorCovariance.lean
 Checking Audit.lean
 'ForestReduction.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestReduction.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -419,3 +428,66 @@ Checking Audit.lean
 'EightVertices.test_yw' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EightVertices.test_zw' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EightVertices.all_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidentDirect.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidentDirect.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidentDirect.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidentDirect.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidentDirect.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidentDirect.energy_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidentDirect.decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidentDirect.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidentDirect.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Opposite.counts' does not depend on any axioms
+'Opposite.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Opposite.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Opposite.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Opposite.witness' does not depend on any axioms
+'ForestCenteredQuartic.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCenteredQuartic.first_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCenteredQuartic.repeated_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCenteredQuartic.second_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCenteredQuartic.third_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCenteredQuartic.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCenteredQuartic.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestDirectSlope.counts' does not depend on any axioms
+'ForestDirectSlope.negative' does not depend on any axioms
+'ForestDirectSlope.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectRemainder.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectRemainder.shrink_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectRemainder.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectRemainder.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectRemainder.incident' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectRemainder.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectRemainder.half_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Imbalance.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Imbalance.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Imbalance.gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Imbalance.hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Imbalance.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Imbalance.gradient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Imbalance.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Imbalance.small_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Imbalance.defect_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Imbalance.imbalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleMove.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleMove.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleMove.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleMove.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleMove.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleMove.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleMove.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleMove.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedTriangle.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedTriangle.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedTriangle.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedTriangle.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedTriangle.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InteriorCovariance.ordering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InteriorCovariance.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InteriorCovariance.orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InteriorCovariance.minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InteriorCovariance.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InteriorCovariance.rayleigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InteriorCovariance.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InteriorCovariance.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InteriorCovariance.nested' depends on axioms: [propext, Classical.choice, Quot.sound]

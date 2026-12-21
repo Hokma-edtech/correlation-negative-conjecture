@@ -1,3 +1,12 @@
+import InteriorCovariance
+import MarkedTriangle
+import Imbalance
+import TriangleMove
+import DirectRemainder
+import IncidentDirect
+import Opposite
+import CenteredQuartic
+import DirectSlope
 import EightVertices
 import DirectPair
 import DirectEdges
@@ -420,3 +429,67 @@ import OrientedStar
 #print axioms EightVertices.test_yw
 #print axioms EightVertices.test_zw
 #print axioms EightVertices.all_six
+
+#print axioms IncidentDirect.contraction
+#print axioms IncidentDirect.energy
+#print axioms IncidentDirect.affine
+#print axioms IncidentDirect.delta
+#print axioms IncidentDirect.shrink
+#print axioms IncidentDirect.energy_sign
+#print axioms IncidentDirect.decrease
+#print axioms IncidentDirect.denominator
+#print axioms IncidentDirect.ratio
+#print axioms Opposite.counts
+#print axioms Opposite.correction
+#print axioms Opposite.five
+#print axioms Opposite.bound
+#print axioms Opposite.witness
+#print axioms ForestCenteredQuartic.centered
+#print axioms ForestCenteredQuartic.first_difference
+#print axioms ForestCenteredQuartic.repeated_node
+#print axioms ForestCenteredQuartic.second_difference
+#print axioms ForestCenteredQuartic.third_difference
+#print axioms ForestCenteredQuartic.recover
+#print axioms ForestCenteredQuartic.obstruction
+#print axioms ForestDirectSlope.counts
+#print axioms ForestDirectSlope.negative
+#print axioms ForestDirectSlope.square
+#print axioms DirectRemainder.determinant
+#print axioms DirectRemainder.shrink_phi
+#print axioms DirectRemainder.axis
+#print axioms DirectRemainder.interpolation
+#print axioms DirectRemainder.incident
+#print axioms DirectRemainder.opposite
+#print axioms DirectRemainder.half_line
+#print axioms Imbalance.coefficients
+#print axioms Imbalance.stationary
+#print axioms Imbalance.gap_identity
+#print axioms Imbalance.hessian
+#print axioms Imbalance.gap
+#print axioms Imbalance.gradient_bound
+#print axioms Imbalance.order
+#print axioms Imbalance.small_baseline
+#print axioms Imbalance.defect_spread
+#print axioms Imbalance.imbalance
+#print axioms TriangleMove.increment
+#print axioms TriangleMove.split
+#print axioms TriangleMove.direction
+#print axioms TriangleMove.second
+#print axioms TriangleMove.curvature
+#print axioms TriangleMove.nonzero
+#print axioms TriangleMove.star
+#print axioms TriangleMove.improve
+#print axioms MarkedTriangle.derivative
+#print axioms MarkedTriangle.scale
+#print axioms MarkedTriangle.difference
+#print axioms MarkedTriangle.obstruction
+#print axioms MarkedTriangle.signs
+#print axioms InteriorCovariance.ordering
+#print axioms InteriorCovariance.common
+#print axioms InteriorCovariance.orientation
+#print axioms InteriorCovariance.minors
+#print axioms InteriorCovariance.center
+#print axioms InteriorCovariance.rayleigh
+#print axioms InteriorCovariance.variance
+#print axioms InteriorCovariance.exclusion
+#print axioms InteriorCovariance.nested

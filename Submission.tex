@@ -1,0 +1,1170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{accent}{HTML}{17465A}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={Triangle removal and edge correlations in random spanning forests},pdfauthor={Idriss Olivier Bado}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Edge correlations in weighted random forests}
+\fancyhead[R]{\small I. O. Bado}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\Ray}{\mathcal R}
+\newcommand{\diag}{\operatorname{diag}}
+
+\DeclareMathOperator{\Cov}{Cov}
+\allowdisplaybreaks[2]
+\raggedbottom
+\emergencystretch=1.5em
+\DeclareMathOperator{\tr}{tr}
+\title{\bfseries Triangle removal and edge correlations\\in random spanning forests}
+\author{Idriss Olivier Bado\\[3pt]\small Aix-Marseille University, Marseille, France}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the conjecture that two distinct edges of a random unrooted
+spanning forest with product weights have nonpositive covariance.
+If the conjecture fails, a counterexample with the fewest possible edges
+can be chosen so that deleting the two tested edges leaves a triangle-free
+graph. The proof replaces a triangle by a three-arm star at a stationary
+point of a ratio of forest sums. We also fix the graph away from the four
+endpoints and vary all edges between them. For the correlation inequality
+it suffices to consider the two matchings across the tested edges.
+For a stronger bound involving a squared determinant, four univariate
+quadratics suffice. A covariance identity reduces the original inequality to four
+quadratic tests when the attachment profiles lie in a plane and
+satisfy a nesting condition. We also exhibit a matrix-stable partition
+table for which one matching passes the correlation test and the
+other fails.
+\end{abstract}
+\noindent\textit{Keywords.} Random spanning forests, negative correlation,
+Rayleigh difference, star--triangle transformation, matrix stability.
+
+\section{Introduction}
+
+Let $G$ be a finite multigraph with edge activities $w_g\ge0$.
+A spanning forest $I$ is any acyclic subset of the edges, with isolated
+vertices allowed. Give $I$ probability
+\[
+ \PP(I)=\frac{1}{Z_G}\prod_{g\in I}w_g,\qquad
+ Z_G=\sum_{J\text{ acyclic}}\prod_{g\in J}w_g .
+\]
+Each tree is unrooted. For distinct edges $e,f$ let $p_e,p_f$ be their
+inclusion probabilities and $p_{ef}$ the probability that both occur.
+The weighted form of the forest correlation conjecture of Kahn and of
+Grimmett and Winkler asks whether
+\begin{equation}\label{eq:question}
+ p_{ef}\le p_e p_f
+\end{equation}
+for every such graph and every choice of activities
+\cite{GW,KN}. Our first result concerns the structure of a possible
+counterexample. We call the graph obtained by deleting $e,f$ the
+\emph{background}.
+
+\begin{theorem}\label{thm:main}
+If \eqref{eq:question} fails, there is a counterexample with the minimum
+number of edges whose background is triangle-free. It can be chosen
+simple, with disjoint tested edges, and with the edges joining their
+respective endpoint sets forming a matching.
+\end{theorem}
+
+Only triangles avoiding both tested edges are excluded. A triangle
+in the background may contain endpoints of either tested edge.
+The transformation in the proof preserves the edge count but introduces
+a vertex. This distinction matters because subdividing an edge also
+destroys triangles, at the cost of increasing the edge count.
+
+For disjoint edges write $e=01$ and $f=23$. Fix every edge with at
+least one endpoint outside $T=\{0,1,2,3\}$, including its activity.
+Call an edge between $\{0,1\}$ and $\{2,3\}$ a \emph{direct cross edge}.
+The four possibilities are $02,03,12,13$.
+
+\begin{theorem}\label{thm:matching}
+Fix the data outside $T$ as above and let $c\ge1$. Then
+$p_{ef}\le c\,p_e p_f$ holds for all nonnegative activities on $T$
+if and only if it holds when the direct cross edges of positive
+activity are contained in one of the two matchings
+\[
+ \{02,13\},\qquad \{03,12\}.
+\]
+Given a violation, one can obtain such a violation by decreasing
+direct cross activities and, if necessary, choosing smaller positive
+activities for the tested edges.
+\end{theorem}
+
+The case of incident tested edges follows from real stability
+\cite[Section 4.1]{IK}. Purbhoo \cite{Purbhoo} gives another
+stable-polynomial approach. Two further ingredients are the
+three-point excess inequality of \cite[Theorem 1.3]{IK} and the
+description of three-terminal forest laws in \cite{three}.
+We use the latter to replace a triangle at a maximum of the correlation
+ratio. The replacement changes its terminal law in a direction determined
+by the second variation. To prove Theorem~\ref{thm:matching}, we
+differentiate a three-terminal quadratic form and retain a rank-one
+lower bound. This additional term gives the determinant reduction
+of Section~\ref{sec:remainder}. Section~\ref{sec:quartic} considers
+the two remaining matchings and relates their coefficients to
+the covariance of connection weights in the interior graph.
+The final example separates these two tests even under matrix
+stability.
+
+\section{Terminal partitions and forest sums}\label{sec:tables}
+A forest partitions the terminals by connectivity. Normalize the
+mass of each partition by the mass of the discrete partition, which
+includes the empty forest. An edge of activity $t$ between two
+terminals adds $t$ to the single-pair mass joining these terminals.
+The discrete mass and all other single-pair masses are unchanged.
+
+Delete loops and combine parallel edges by addition of activities.
+When a tested edge has a parallel copy, its marginal and the joint
+probability are both the corresponding combined probabilities times
+its share of the activity. Parallel tested edges are mutually exclusive.
+
+\subsection{Three terminals}
+Write $1,U,V,W,T_3$ for the normalized masses, the three single
+pairs being $12,13,23$ in this order. Define the defect
+$d=T_3-UV-UW-VW$. A direct addition to the first pair increases
+$T_3$ by its activity times $V+W$. Thus direct additions preserve $d$.
+
+\begin{lemma}\label{lem:three}
+For every three-terminal graph,
+\begin{equation}\label{eq:three}
+ d\ge0,\qquad d^2+(UV+UW+VW)d\le UVW .
+\end{equation}
+In particular $d\le\min(U,V,W)$. If $U,V,W>0$, the positive root
+of equality in the second bound is realized by a three-arm star.
+\end{lemma}
+\begin{proof}
+The first inequality follows from \cite[Theorem 1.3]{IK}. We give a matrix
+derivation of the second bound of \cite[Lemma 2.1]{three}.
+For a graph $J$ define
+\[
+ \mathcal R_J(M)=\sum_{I\text{ acyclic}} w^I
+       \det(I_{\!c}+C_I M C_I\T),\qquad w^I=\prod_{g\in I}w_g ,
+\]
+where $C_I$ has one indicator row per tree and $I_{\!c}$ is the
+identity on the trees. At any real symmetric shift and in any two
+directions $v v\T,r r\T$, the polynomial in the two parameters is
+multiaffine and satisfies
+\begin{equation}\label{eq:matrix}
+ a+bs+ct+dst\quad\Longrightarrow\quad bc\ge ad
+\end{equation}
+by \cite[Corollary 2.4]{IK}. Restrict to terminal coordinates by
+setting all other rows and columns to zero.
+
+Let $L$ be the Laplacian of the triangle with weights $U,V,W$.
+Evaluate the restricted polynomial at $X-I_3-L$ and divide by the
+discrete mass. Expanding the five partitions gives
+\[
+ \det X-\tr(KX)-2d,\qquad
+ K=\diag(W,V,U)-d\,\mathbf 1\mathbf 1\T .
+\]
+Diagonalize $K$ orthogonally with eigenvalues $k_1,k_2,k_3$ and
+take $X$ diagonal in the same basis with entries $s,t,z$.
+Inequality~\eqref{eq:matrix} in $s,t$ gives
+$k_3z^2+2dz+k_1k_2\ge0$ for every real $z$. By permutation this gives
+$K\succeq0$ and $d^2\le\det K$, including the singular case.
+Expanding the determinant gives the bound.
+
+For the positive root $d$, give the arms incident to $1,2,3$
+weights $UV/d,UW/d,VW/d$, respectively. Their sum plus one equals
+$UVW/d^2$ by the root equation. This is the discrete mass of the
+star. The other normalized masses are $U,V,W,UVW/d$, as required.
+\end{proof}
+
+\subsection{Four terminals}
+From now on $e=01$ and $f=23$. Divide the forest sum by the
+four-terminal discrete mass of the background. Reinserting $e,f$
+with activities $r,s$ gives
+\begin{equation}\label{eq:four}
+ n+Ar+Bs+urs .
+\end{equation}
+Here $n$ counts all background forests, and $A,B,u$ count those
+admitting $e$, $f$, or both, respectively. Each count is at least
+one. For $r,s>0$,
+\begin{equation}\label{ratio}
+ \frac{p_{ef}}{p_e p_f}
+ =1-\frac{\Delta}{(A+us)(B+ur)},\qquad
+ \Delta=AB-nu,\qquad \lim_{r,s\downarrow0}\frac{p_{ef}}{p_e p_f}
+ =\frac{nu}{AB}.
+\end{equation}
+Thus \eqref{eq:question} is equivalent to $\Delta\ge0$.
+For $c\ge1$ a violation for some $r,s$ is equivalent to $nu/(AB)>c$.
+
+Write $a,b,x,y,z,w$ for the single-pair masses in the order
+$01,23,02,03,12,13$. In particular $x$ includes connections through
+vertices outside $T$, even when the direct activity at $02$ is zero.
+Let $d_{ij}$ be the defect in Lemma~\ref{lem:three} after identifying
+$i,j$ in the background. Set $F=d_{01}$ and $G=d_{23}$. Then
+\begin{align}
+ u&=1+x+y+z+w,\notag\\
+ A&=(1+x+z)(1+y+w)+bu+F,\label{eq:ab}\\
+ B&=(1+x+y)(1+z+w)+au+G.\notag
+\end{align}
+Indeed, both marks are admissible precisely for the discrete
+partition and the four single cross pairs. Identifying $0,1$
+selects the forests separating them. The new discrete mass is
+unchanged, and the new pair masses are $x+z,y+w,b$. This gives
+$A$, and interchanging the marks gives $B$. Each $d_{ij}$ is
+independent of the direct activities, since after identification
+a direct edge is still direct or becomes a loop.
+
+Subscripts $x,y,z,w$ indicate differentiation in the corresponding
+direct activity. Identifying $0,2$ gives pair masses $a+z,b+y,w$.
+Consequently
+\begin{align}
+ A_x&=1+b+y+w,\qquad B_x=1+a+z+w,\notag\\
+ n_x&=A_xB_x-w(1+w)+d_{02},\qquad
+ \tfrac12\Delta_{xx}=w(1+w)-d_{02}\ge w^2 .\label{eq:xx}
+\end{align}
+The last inequality uses Lemma~\ref{lem:three}. Forcing two edges
+that leave two terminal classes gives one plus the sum of the
+single-pair masses across that cut. In particular
+\begin{equation}\label{eq:nxy}
+ n_{xy}=1+a+z+w,\qquad n_{xw}=1+a+b+y+z .
+\end{equation}
+These formulas apply also at zero direct activities.
+
+\section{Removing incident direct edges}\label{sec:incident}
+\subsection{An attachment derivative}
+For terminals with single-pair masses $X_{ij}$ and real potentials
+$q_i$, define the energy
+\[
+ \mathcal E(q)=\sum_{i<j}X_{ij}(q_i-q_j)^2 .
+\]
+We need a quantitative bound when the varying edge runs from a
+terminal to an interior vertex.
+
+\begin{lemma}\label{lem:energy}
+Let $J$ be the graph after deleting the terminals, $p_i$ the
+column of activities from terminal $i$ to $J$, and $m=\sum_i p_i$.
+At $M=\diag(m)$ define a symmetric matrix $N$ by
+$D_H\log\mathcal R_J(M)=\tr(NH)$ for symmetric $H$.
+Give terminal $0$ potential zero and put $v=\sum_i q_i p_i$.
+If $h$ is the activity of an edge from $0$ to $j\in J$, then
+\[
+ \frac{\partial}{\partial h}\mathcal E(q)\ge ((Nv)_j)^2 .
+\]
+\end{lemma}
+\begin{proof}
+Give a forest of $J$ weight proportional to
+$w^I\prod_C(1+m(C))$, where $C$ runs through its trees and
+$m(C)=\sum_{k\in C}m_k$. Differentiation of the determinant gives
+\[
+ N_{jk}=\mathbb E\frac{\mathbf 1_{\{j\sim k\}}}{1+m(C(j))},
+ \qquad Nm=\mathbf 1-\diag N .
+\]
+Here $C(j)$ is the tree of $j$ and $\diag N$ is the diagonal
+column. For the discrete terminal partition, each tree may take
+at most one attachment. To join just $i$ and $l$, use a direct
+edge or let one tree take an attachment from each. This gives
+$X_{il}=w_{il}+p_i\T Np_l$, with $w_{il}$ the direct activity.
+Writing $\ell=\sum_i q_i^2p_i$, we obtain
+\begin{equation}\label{eq:terminal-M}
+ \mathcal E(q)=\sum_{i<l} w_{il}(q_i-q_l)^2+
+ \ell\T(\mathbf 1-\diag N)-v\T Nv .
+\end{equation}
+Set $K=-\partial_{m_j}N$. By \eqref{eq:matrix} with directions
+$e_je_j\T$ and $rr\T$, $r\T Kr\ge0$ for every $r$.
+The $j$th column of $N$ has a numerator independent of $m_j$
+in the forest formula above, since the factor for $C(j)$ cancels.
+Thus $K e_j=N_{jj}N e_j$ and $K_{jj}=N_{jj}^2>0$.
+Cauchy--Schwarz for $K$ gives $v\T Kv\ge((Nv)_j)^2$.
+Both $v$ and $\ell$ are independent of $h$, so the derivative
+in \eqref{eq:terminal-M} is $\ell\T\diag K+v\T Kv$.
+\end{proof}
+\subsection{Reducing the direct edges to a matching}\label{sec:incident-direct}
+
+We now vary two incident direct cross edges while keeping all other
+activities fixed.
+
+\begin{theorem}\label{thm:incident-direct}
+Fix the background and suppose the direct activities at $02,03$
+are positive. Both activities can be decreased until one vanishes
+so that $(AB-nu)/u$ never increases. If $nu/(AB)$ starts at a
+value at least one, it never decreases along this path, and it
+increases strictly if the initial value exceeds one.
+\end{theorem}
+
+\begin{proof}
+Put
+\[
+ d=B_x=B_y=1+a+z+w,\qquad V=du-B,\qquad
+ L_x=dA_x-n_x,\qquad L_y=dA_y-n_y.
+\]
+All four quantities are constant in $x,y$. Indeed $u_x=u_y=1$
+and $A_{xy}=1$, $n_{xy}=d$, with $A,n$ multiaffine.
+Thus $W=dA-n$ is affine with slopes $L_x,L_y$.
+
+We claim that for all real $R,S$,
+\begin{equation}\label{eq:incident-energy}
+ Q(R,S)=(R+S)(L_xR+L_yS)-VRS\ge(Rw-Sz)^2,\qquad V\ge0.
+\end{equation}
+To see this, remove the mark $f=23$, give $e=01$ activity $h$,
+and use just the three terminals $0,2,3$. Write $X,Y,Z$ for
+their normalized pair masses at $02,03,23$ in this graph.
+Its discrete mass, in units of the original four-terminal discrete
+mass, is $d+h$, since vertex $1$ may join at most one of these
+terminals. Contracting $02$, $03$, or $23$ gives, respectively,
+\[
+ \begin{aligned}
+ n_x+hA_x&=(d+h)(1+Y+Z),\\
+ n_y+hA_y&=(d+h)(1+X+Z),\\
+ B+hu&=(d+h)(1+X+Y).
+ \end{aligned}
+\]
+A dot denoting differentiation at $h=0$, we obtain
+\[
+ (L_x,L_y,V)=d^2(\dot Y+\dot Z,\dot X+\dot Z,\dot X+\dot Y).
+\]
+Consequently $Q(R,S)$ equals $d^2$ times the derivative of the
+terminal energy at potentials $(0,S,-R)$, and $V$ uses potentials
+$(0,1,1)$. The varying edge $01$ is an attachment to terminal $0$.
+Apply Lemma~\ref{lem:energy} with interior vertex $j=1$.
+At $h=0$ we have
+\[
+ d(Np_2)_1=z,\qquad d(Np_3)_1=w .
+\]
+Indeed, among forests separating $0,2,3$, the tree containing
+vertex $1$ in the interior takes an attachment to $2$ with
+probability $(Np_2)_1$. This is exactly the four-terminal
+single-pair event $12$, of conditional probability $z/d$.
+The other identity follows in the same way. The lemma now gives
+both bounds in \eqref{eq:incident-energy}.
+
+Now set
+\[
+ R=x+z+\tfrac12,\qquad S=y+w+\tfrac12,\qquad C=F+\tfrac14.
+\]
+Then $u=R+S$ and $A=RS+(b+\tfrac12)u+C$. Decrease $R,S$
+by the same factor $\rho$, starting at $1$ and stopping as soon
+as a direct activity is zero. This occurs at a positive factor
+because both coordinates stay at least $1/2$. Write primes for
+values at this factor or any intermediate one. From
+$\Delta=AB-nu=uW-VA$ and
+$W'=W-(1-\rho)(L_xR+L_yS)$ we get
+\begin{equation}\label{eq:incident-shrink}
+ \rho\Delta-\Delta'=(1-\rho)\{\rho Q(R,S)+VC\}\ge0.
+\end{equation}
+Since $u'=\rho u$, this proves the first assertion, also between
+any two intermediate points. For $\rho<1$,
+$A'<A$ and $0<B'=\rho B-(1-\rho)V\le\rho B$.
+Thus $A'B'/u'<AB/u$, giving the ratio assertion by writing
+$nu/(AB)=1-(\Delta/u)/(AB/u)$.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:matching}]
+Permuting the endpoints within a mark and exchanging the two
+marks brings any incident pair to $02,03$. If $nu/(AB)>c$,
+Theorem~\ref{thm:incident-direct} removes at least one positive
+direct activity and preserves this strict inequality. Iterating
+leaves a matching. Formula~\eqref{ratio} then gives the desired
+violation at small positive tested activities. The converse
+follows by restriction.
+\end{proof}
+
+\section{Triangles in an extremal graph}\label{sec:tri}
+\subsection{Attaining the maximum}
+\begin{lemma}\label{lem:attain}
+Fix a failing pair on a graph with the fewest possible edges among
+all failures. Its ratio $nu/(AB)$ attains a maximum greater than
+one at finite positive background activities.
+\end{lemma}
+\begin{proof}
+First maximize the covariance of the two inclusion indicators,
+varying all activities, including those of the tested edges.
+Take a maximizing sequence converging coordinatewise in $[0,\infty]$.
+If all limits are finite, a zero limit would yield a law on a
+smaller graph, with nonpositive covariance.
+
+Suppose instead that the set $J$ of edges with infinite limits is
+nonempty. With probability tending to one the restriction to $J$
+is a maximal forest there. Indeed, otherwise one can add an edge
+of $J$ joining distinct trees of the restriction, removing at most
+one edge outside $J$ to break a cycle. The weight ratio tends to
+infinity, and only finitely many forests occur. Conditional on
+maximality, the law factors into spanning-tree laws on the components
+of $J$ and the forest law after contracting these components. Each
+spanning-tree law has nonpositive pair covariances. By the matrix-tree
+theorem its partition function is the determinant of a reduced
+Laplacian $L$, and the mixed logarithmic derivative for distinct
+edges with reduced incidence columns $v,w$ is $-(v\T L^{-1}w)^2$.
+The remaining factor has fewer edges, and different factors are
+independent. The covariance therefore has nonpositive limit superior,
+contrary to a strict violation.
+
+For fixed background and $R=nu/(AB)>1$ the maximum covariance over
+the two remaining activities is
+\[
+ \max_{r,s>0}\frac{rs(nu-AB)}{(n+Ar+Bs+urs)^2}
+ =\frac{\sqrt R-1}{4(\sqrt R+1)}.
+\]
+Indeed, equality in the two arithmetic-geometric mean bounds
+occurs at $Ar=Bs$ and $urs=n$. The last expression is strictly
+increasing in $R$, which proves the assertion.
+\end{proof}
+
+\subsection{Replacing a triangle by a star}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Among failing pairs with the fewest edges choose one with the
+fewest background triangles. The graph is simple by the parallel
+reduction. The tested edges are disjoint by \cite[Section 4.1]{IK},
+and the direct cross edges form a matching by Theorem~\ref{thm:matching}
+and minimality. Choose maximizing activities by Lemma~\ref{lem:attain}.
+In this proof we use the four counts in~\eqref{eq:four} without
+normalizing by the four-terminal discrete mass. Their ratio is unchanged.
+Suppose a background triangle has weights $x_1,x_2,x_3$. For each
+of the four counts $C\in\{n,A,B,u\}$ write $c_C$ for the changed
+count divided by its value at this maximum. Set
+\[
+ P=c_Ac_B-c_nc_u .
+\]
+At the maximum all $c_C=1$ and $P=0$. Every change of the
+triangle weights in the same graph gives $P\ge0$.
+
+For increments $s=(s_1,s_2,s_3)$ write
+$H(s)=s_1s_2+s_1s_3+s_2s_3$. There are vectors $v_C$ and scalars
+$b_C$ such that
+\[
+ c_C=1+v_C\cdot s+b_C h,\qquad h=H(s).
+\]
+Indeed any two triangle edges give the same contraction and all
+three form a cycle. The same formula with $h=H(s)+d$ holds when
+the triangle is replaced by a three-terminal piece with normalized
+pair masses $x_i+s_i$ and defect $d$. Here one first divides the
+four changed counts by the discrete mass of the piece. The extra
+triple mass $d$ has exactly the same effect as a double contraction.
+This common division does not affect the ratio.
+
+At the original point stationarity gives
+$v_A+v_B=v_n+v_u$. Put
+\[
+ p=v_n-v_A,\quad q=v_n-v_B,\quad
+ r=b_n-b_A,\quad t=b_n-b_B,\quad
+ D=b_A+b_B-b_n-b_u .
+\]
+For either kind of change the exact identity is
+\begin{equation}\label{eq:triangle-move}
+ P=c_n D h+(p\cdot s+r h)(q\cdot s+t h).
+\end{equation}
+Choose a nonzero $z$ perpendicular to both $p$ and $(1,1,1)$.
+Then $H(z)=-\|z\|^2/2<0$. Ordinary changes $s=\epsilon z$
+give $[\epsilon^2]P=D H(z)\ge0$, hence $D\le0$.
+Also $p_iq_i>0$ for every $i$. In fact deleting just edge $i$
+gives $P=x_i^2p_iq_i$ and the ratio after deletion is at most
+one by minimality, strictly less than the original ratio.
+
+Now fix the last two pair masses and vary the first to $X>0$.
+Take the positive root $d(X)$ of
+\[
+ d^2+\big(X(x_2+x_3)+x_2x_3\big)d=Xx_2x_3.
+\]
+The star of Lemma~\ref{lem:three} realizes exactly
+these data with three arms and no additional edge.
+Since $0<d(X)\le\min\{X,x_2x_3/(x_2+x_3)\}$, the continuous
+function $p_1(X-x_1)+r d(X)$ has opposite signs near zero and
+near infinity. Choose a positive zero.
+Use this star with $s=(X-x_1,0,0)$. We have $h=d(X)>0$ and
+\eqref{eq:triangle-move} gives $P=c_n D d(X)\le0$.
+The new ratio is at least the original one and hence exceeds one.
+The new centre belongs to no background triangle, since no edge
+remains between its three neighbours. This contradicts the choice
+of the pair.
+\end{proof}
+
+\subsection{A triangle containing a marked edge}\label{sec:marked-triangle}
+
+\begin{proposition}\label{prop:marked-triangle}
+In a failure with the fewest edges, suppose a triangle consists of
+the tested edge $01$ and two background edges $0k,1k$. Delete the triangle,
+retaining the other mark $f$. Then neither endpoint of $f$ equals $k$, and
+the three-terminal energy on $0,1,k$ has a strictly negative
+derivative in the activity of $f$ at zero for some potentials. In fact, writing primes for derivatives
+of the pair masses on $01,0k,1k$, respectively, we have
+$X'<0$, $Y',Z'>0$ and $X'(Y'+Z')+Y'Z'<0$.
+\end{proposition}
+
+\begin{proof}
+Use normalized three-terminal masses on $0,1,k$ with discrete
+mass $D$ before normalization. Write $X,Y_0,Z_0$ for the single-pair
+masses at $01,0k,1k$ in the graph with the triangle deleted, and
+$d$ for the defect in~\eqref{eq:three}. Restore the two background
+edges with activities $y,z>0$. This replaces $Y_0,Z_0$ by
+$Y=Y_0+y,Z=Z_0+z$ and preserves $X,d,D$. Primes denote derivatives
+in the activity of $f$ at zero. In particular $Y'=Y_0'$ and $Z'=Z_0'$.
+
+Each of $X'+Y',X'+Z',Y'+Z'$ is nonnegative. For the last sign,
+identify $0,1$ in the graph with the triangle deleted. The odds
+of connection of the merged vertex to $k$ are $Y_0+Z_0$.
+Testing $f$ and a probe between these two vertices gives the sign
+by minimality. Indeed, if $N$ is the total weight and $D_2$
+the weight separating these vertices, the odds are $N/D_2-1$.
+Their derivative is $(D_2N'-ND_2')/D_2^2$, nonnegative by
+\eqref{ratio} applied to $f$ and the probe. The other identifications
+give the remaining signs. The marked edges are disjoint by the
+incident case, so none of these identifications collapses $f$.
+
+With the two background edges restored, let $n$ be the total mass
+and $A$ the mass accepting $01$, both as functions of the activity
+of $f$. Then
+\[
+ A=D(1+Y+Z),\qquad n=(1+X)A+D(YZ+d).
+\]
+Set $R=Y+1/2$, $S=Z+1/2$ and $C=d+1/4>0$. Differentiation gives
+\[
+ \frac{An'-nA'}{D^2}
+ = Q+(R+S)d'-C(Y'+Z'),\qquad
+ Q=(R+S)^2 X'+S^2Y'+R^2Z'.
+\]
+Replace $y,z$ by $\rho R-Y_0-1/2,\rho S-Z_0-1/2$, using the
+values at zero to set the new constant activities. The derivatives
+are unchanged, so the new normalized difference is
+\[
+ F(\rho)=\rho^2 Q+\rho(R+S)d'-C(Y'+Z').
+\]
+The smallest feasible factor $\rho_0$ lies strictly between zero
+and one. There an edge disappears, giving $F(\rho_0)\ge0$
+by minimality. Since $F(1)<0$, the identity
+\[
+ \rho F(1)-F(\rho)=(1-\rho)\big(\rho Q+C(Y'+Z')\big)
+\]
+at $\rho_0$ forces $\rho_0 Q+C(Y'+Z')<0$ and hence $Q<0$.
+The term in parentheses remains negative as $\rho$ increases,
+so the same identity gives $F(\rho)<0$ for every $\rho\ge1$.
+
+Now $Q$ is precisely the derivative of the energy on the graph
+with the triangle deleted at potentials $(S,-R,0)$. Lemma~\ref{lem:energy}, after
+shifting the potentials by a constant, therefore excludes an endpoint
+of $f$ at $k$. Also
+$Q=S^2(X'+Y')+R^2(X'+Z')+2RSX'$ forces
+$X'<0$ and $Y',Z'>0$. The matrix of this binary quadratic form
+has nonnegative diagonal and a negative direction, so its determinant
+$X'(Y'+Z')+Y'Z'$ is negative.
+\end{proof}
+
+Consequently Theorem~\ref{thm:main} gives a dichotomy.
+A failure implies either a failure on a triangle-free graph or
+a negative energy derivative on three terminals in a graph obtained
+by deleting three edges of a minimum-edge failure.
+
+\section{A determinant bound and four quadratic tests}\label{sec:remainder}
+The cross-pair masses form a two-by-two matrix. Define
+\[
+ \Omega=xw-yz,\qquad \Phi=\Delta-\Omega^2 .
+\]
+The inequality $\Phi\ge0$ would imply \eqref{eq:question}.
+Its dependence on opposite direct activities is simpler than
+that of $\Delta$.
+
+\begin{theorem}\label{thm:phi}
+Fix all activities outside $T$ as in Theorem~\ref{thm:matching}.
+Then $\Phi\ge0$ for all direct activities if and only if
+$\Phi\ge0$ when at most one direct cross activity is positive.
+More explicitly, write $\Phi_0$ for the value with all four
+direct cross activities zero. Let $b_{ij}$ be the derivative there
+in the direct activity $ij$, and let $a_{ij}$ be the single-pair
+mass on the opposite cross edge minus $d_{ij}$. Then $a_{ij}\ge0$,
+and the necessary and sufficient conditions are
+\begin{equation}\label{eq:four-tests}
+ \Phi_0\ge0,\qquad
+ b_{ij}\ge0\ \text{ or }\ b_{ij}^2\le4a_{ij}\Phi_0
+ \quad (ij=02,03,12,13).
+\end{equation}
+\end{theorem}
+\begin{proof}
+For two incident edges use the notation of
+Theorem~\ref{thm:incident-direct}. Write $L=Rw-Sz$ and $k=(z-w)/2$.
+Then $\Omega=L+k$ and $\Omega'=\rho L+k$. Subtracting the
+corresponding squares in \eqref{eq:incident-shrink} gives
+\[
+ \rho\Phi-\Phi'=(1-\rho)
+   \big\{\rho(Q(R,S)-L^2)+VC+k^2\big\}\ge0
+\]
+by \eqref{eq:incident-energy}. A violation therefore persists
+until only a matching remains.
+
+For opposite edges let $\Phi(s,t)$ denote the value after
+adding $s,t$ to $02,13$, and let $x,w$ denote the masses before
+these additions. Put $h=s+t$. Equations \eqref{eq:xx} and
+\eqref{eq:nxy} give
+\begin{align*}
+ \Phi(s,t)={}&\Phi(0,0)+s\Phi_x+t\Phi_w
+       +(w-d_{02})s^2+(x-d_{13})t^2\\
+ &+st\big(1+2x+2w+F+G-d_{02}-d_{13}+s+t\big).
+\end{align*}
+In particular, for $h>0$,
+\begin{equation}\label{eq:chord}
+ \Phi(s,t)=\frac{s}{h}\Phi(h,0)+\frac{t}{h}\Phi(0,h)
+        +st(1+x+w+F+G+h).
+\end{equation}
+At least one endpoint retains any strict violation. Finally,
+on the $02$ axis the quadratic coefficient $w-d_{02}$ is
+nonnegative by Lemma~\ref{lem:three}. Minimizing the four
+quadratics on $[0,\infty)$ gives \eqref{eq:four-tests}, including
+the linear case.
+\end{proof}
+\paragraph{A negative derivative with no other direct edge.}
+Take the background on six vertices with weights five on
+$05,24$ and one on $14,34,15,35,45$. Let $t$ be the activity
+of $02$. The discrete mass is $79$. Enumeration of the subsets
+of the seven background edges gives
+\begin{align*}
+ 79(n,A,B,u)&=(864,444,444,224)+t(489,199,199,79),\\
+ 79(x,y,z,w)&=(25+79t,50,50,20).
+\end{align*}
+Here the first three slopes count the forests accepting $02$,
+both $02,01$, or both $02,23$, respectively.
+Thus
+\[
+ 3\cdot79^4\Phi(t)=190(237t-14)^2+55365560.
+\]
+In particular $\Phi'(0)=-5320/79^3<0$, and the minimum
+occurs at $14/237$. Even with just one direct activity, reducing
+that activity to zero can increase the determinant remainder.
+
+\section{The two opposite pairs}\label{sec:quartic}
+\subsection{The exact half-line test}
+For $\Delta$ itself, Theorem~\ref{thm:matching} leaves two
+bivariate polynomials. We treat $02,13$. The other case follows by
+interchanging $2,3$. Let $s,t\ge0$ be the two direct activities.
+Set $X=X_0+s$, $Y=Y_0+t$, where $X_0=x_0+1/2$, $Y_0=w_0+1/2$
+use the masses at $s=t=0$, and put
+$D=1/4+d_{13}$, $E=1/4+d_{02}$. By \eqref{eq:xx} the two
+quadratic coefficients in $t$ and $s$ are $X^2-D$ and $Y^2-E$,
+respectively. In particular $X_0\ge\sqrt D$ and $Y_0\ge\sqrt E$.
+Subtracting the terms these coefficients determine leaves a
+multiaffine polynomial. Thus
+\begin{equation}\label{eq:centered-normal}
+ \Delta=X^2Y^2-DY^2-EX^2+LXY+MX+NY+P_0 .
+\end{equation}
+For fixed $X$ write $\Delta=\alpha t^2+\beta t+\gamma$, where
+\[
+ \alpha=X^2-D,\quad \beta=2Y_0\alpha+LX+N,\quad
+ \gamma=\Delta(X,Y_0).
+\]
+Since $\alpha\ge0$, it is necessary and sufficient that $\gamma\ge0$
+on $[X_0,\infty)$ and that
+\begin{equation}\label{eq:discriminant}
+ H(X)=4\alpha\gamma-\beta^2
+   =4(X^2-D)(P_0+MX-EX^2)-(LX+N)^2\ge0
+\end{equation}
+wherever $X\ge X_0$ and $\beta<0$. This includes $\alpha=0$,
+when a negative slope forces failure. Write
+\[
+ C=4(P_0+DE)-L^2
+\]
+for the quadratic coefficient of $H$. It is unchanged when the
+two variable edges are exchanged.
+
+\subsection{A necessary coefficient bound}
+\begin{proposition}\label{prop:centered-test}
+Suppose the difference is nonnegative on both axes $s=0$ and
+$t=0$, but strictly negative for some positive $s,t$. Then
+\begin{align}
+ C&<-12 E X_0(X_0+\sqrt D),&
+ M&> E(3X_0+\sqrt D),\label{eq:quartic-necessary}\\
+ C&<-12 D Y_0(Y_0+\sqrt E),&
+ N&> D(3Y_0+\sqrt E).\notag
+\end{align}
+In particular $C\ge-24DE$ suffices to remove the quartic test
+entirely provided the difference is nonnegative on both axes.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:discriminant} we have
+$H(X)=-4EX^4+4MX^3+CX^2+\cdots$.
+Its value at $a=\sqrt D$ is nonpositive. Let $c>X_0$ be the
+first coordinate of a strict violation. With
+$\beta(X)=2Y_0(X^2-D)+LX+N$ the linear coefficient in $t$,
+we have $\beta(c)<0$ and $H(c)<0$. Since $Y_0>0$, the interval
+where $X\ge X_0$ and $\beta(X)<0$ has finite endpoints $b,d_1$
+with $X_0\le b<c<d_1$. At either endpoint $H$ is nonnegative.
+At zeros of $\beta$ this follows from the axis $t=0$. If the
+left endpoint has $\beta(b)<0$, then $b=X_0$ and it follows
+by minimization on the axis $s=0$.
+
+Use divided differences of $H$ at $a,b,c,d_1$. The three first
+differences have signs $\ge0,<0,>0$. In case $a=b$, we have
+$H(a)=\beta(a)=0$ and
+$H'(a)=8a(AB-nu)|_{s=t=0}\ge0$, so the repeated-node convention
+gives the same signs. Hence the second differences satisfy
+$H[a,b,c]<0<H[b,c,d_1]$, and
+\[
+ 0<H[a,b,c,d_1]=4M-4E(a+b+c+d_1).
+\]
+Expanding the first second difference gives
+\[
+ H[a,b,c]=C+
+ 4E(ab+ac+ad_1+bc+bd_1+cd_1)
+ +(a+b+c)H[a,b,c,d_1].
+\]
+The first line of~\eqref{eq:quartic-necessary} follows since
+$b,c,d_1\ge X_0$. Exchanging the edges proves the second line.
+\end{proof}
+\subsection{A necessary ordering of the contraction defects}
+\label{sec:direct-imbalance}
+
+Take the two variable edges in~\eqref{eq:centered-normal} to be
+$02,13$, with $X=x+1/2$, $Y=w+1/2$. For each edge $ij$ let
+$d_{ij}$ be the three-terminal defect after contracting it. Thus
+$D=1/4+d_{13}$, $E=1/4+d_{02}$, $F=d_{01}$, $G=d_{23}$.
+Put
+\[
+ r=(D+E)/2,\quad H=(F+G+1/2)/2,\quad \tau=H-r,\quad
+ S=y+z,\quad T=yz,\quad m=\min(X_0,Y_0).
+\]
+
+\begin{proposition}\label{prop:direct-imbalance}
+Suppose $\Delta$ is nonnegative on both axes and negative at
+some interior point. Then
+\[
+ \tau>0,\qquad T>H+r/2,\qquad
+ (\tau+1/4)(y-z)^2>
+ r^2+2(r-1/4)T+\tfrac38 mS .
+\]
+In particular $d_{01}+d_{23}>d_{02}+d_{13}$, and equal
+single-pair masses on the other two cross edges rule out failure.
+\end{proposition}
+
+\begin{proof}
+Writing $J=F+1/4$, $K=G+1/4$, the coefficients satisfy
+\begin{equation}\label{eq:imbalance-expand}
+ L=2(\tau-T),\qquad
+ C/4=JK+DE-\tau^2+\tfrac12 S(M+N)-\tau(y^2+z^2)+2HT .
+\end{equation}
+For example, use $u=X+Y+S$ and
+\[
+ A=XY+yX+zY+T+(b+1/2)u+J,\qquad
+ B=XY+zX+yY+T+(a+1/2)u+K .
+\]
+The slopes of $n$ at $X=Y=0$ are $A_XB_X+E$ and
+$A_YB_Y+D$ there, and $n_{XY}=1+a+b+S$. Substitution in
+$AB-nu$ gives~\eqref{eq:imbalance-expand}, with the constant
+term of $n$ cancelling.
+
+Choose an interior negative minimum of~\eqref{eq:centered-normal}.
+It exists since $2Y(X^2-D)+LX+N>0$ for all $Y\ge Y_0$ once
+$X$ is sufficiently large, and likewise after exchange.
+Set $t=T-XY-\tau$. The Hessian and the vanishing gradient give
+\[
+ (XY-t)^2\le(X^2-D)(Y^2-E),\qquad
+ M=2tY+2EX,\qquad N=2tX+2DY .
+\]
+By the arithmetic-geometric mean inequality,
+\[
+ XY-t\le\tfrac12\big((Y/X)(X^2-D)+(X/Y)(Y^2-E)\big),
+ \qquad t\ge\tfrac18(Y/X+X/Y)\ge\tfrac14.
+\]
+Thus $M+N\ge X+Y$. Since $D\le X-1/4$, $E\le Y-1/4$,
+we get $T>H+r/2$ from
+\[
+ \begin{aligned}
+ 8XY(T-H-r/2)&\ge 8X^2Y^2+X^2+Y^2-6XY(X+Y)+3XY\\
+ &=8x^2w^2+2xw(x+w)-xw+1/4>0 .
+ \end{aligned}
+\]
+Now $C<0$ by Proposition~\ref{prop:centered-test}. If $\tau\le0$,
+then $y^2+z^2\ge2T>r\ge-\tau$, contradicting
+\eqref{eq:imbalance-expand}.
+
+Finally $m^2\le XY<T$ gives $2m<S$. The three-terminal bounds
+give $F\le\min(x+z,y+w)$ and $G\le\min(x+y,z+w)$.
+For this estimate evaluate at $X_0,Y_0$, since $F,G$ are
+invariant. Hence $|F-G|\le m+\max(y,z)$ and
+\[
+ \tfrac14(F-G)^2\le \tfrac14(y^2+z^2)+\tfrac58 mS .
+\]
+Using $JK=H^2-(F-G)^2/4$, $H^2-\tau^2\ge r^2$ and
+$M+N\ge2m$ in~\eqref{eq:imbalance-expand} gives the last bound.
+\end{proof}
+
+\subsection{A covariance on the interior graph}\label{sec:cov}
+The strict ordering in Proposition~\ref{prop:direct-imbalance}
+has a consequence that can be read from the attachment weights.
+Let $J$ be the graph after deleting the four terminals, with
+columns $p_i$ and sum $m$ as in Lemma~\ref{lem:energy}. Sample
+an interior forest with weight proportional to
+$w^I\prod_C(1+m(C))$. Write
+\[
+ B_I(v,w)=\sum_C\frac{v(C)w(C)}{1+m(C)},\qquad
+ U_{ij}=B_I(p_i,p_j),\qquad v(C)=\sum_{k\in C}v_k .
+\]
+
+\begin{theorem}\label{thm:profiles}
+For the variable pair $02,13$ we have
+\begin{equation}\label{eq:covariance}
+ \tau=\Cov(U_{02},U_{13})-\Cov(U_{01},U_{23}).
+\end{equation}
+Suppose that on each connected component of $J$ either one of
+the four columns vanishes or
+\begin{equation}\label{eq:orientation}
+ p_i=a_i v+b_i w\quad(0\le i\le3),\qquad
+ [03][12]\le0,\qquad [ij]=a_i b_j-b_i a_j,
+\end{equation}
+where the two vectors and the real coefficients may depend on the component.
+Then nonnegativity of $\Delta$ on the two axes implies
+nonnegativity on the whole quadrant.
+\end{theorem}
+\begin{proof}
+Write $m_{ij|kl}$ for the normalized two-pair mass and
+$P_{ij|kl}=m_{ij|kl}-x_{ij}x_{kl}$, with $x_{ij}$ the single-pair
+mass. For a triple, let $t_i$ be its mass minus the sum of
+products of its three single-pair masses taken two at a time,
+where $i$ is the omitted terminal. Identifying $0,1$ gives
+\[
+ d_{01}=t_0+t_1+P_{02|13}+P_{03|12}.
+\]
+Indeed, the connected state after identification comes from
+one of the two triples or one of the two pairings displayed.
+Permuting the terminals gives $\tau=P_{02|13}-P_{01|23}$.
+Conditional on the interior forest, each pair can be made by
+a direct edge or by a tree taking two attachments. The two
+pairs must use different trees. Hence
+\[
+ P_{ij|kl}=\Cov(U_{ij},U_{kl})
+ -\mathbb E\sum_C\frac{\prod_{h=0}^3 p_h(C)}{(1+m(C))^2}.
+\]
+The last term cancels, proving \eqref{eq:covariance}.
+
+We claim that for arbitrary real vectors $v,w$,
+\begin{equation}\label{eq:variance}
+ \operatorname{Var}B_I(v,w)\ge
+ \Cov\big(B_I(v,v),B_I(w,w)\big).
+\end{equation}
+Put $a=B_I(v,v)$, $c=B_I(v,w)$, $d=B_I(w,w)$ and
+$A=\mathbb E a$, $C=\mathbb E c$, $D=\mathbb E d$,
+$h=\mathbb E(ad-c^2)\ge0$. The matrix determinant lemma gives
+\[
+ \frac{\Ray_J(\diag m+xvv\T+yww\T+s(vw\T+wv\T))}
+ {\Ray_J(\diag m)}
+ =1+Ax+Dy+2Cs+h(xy-s^2).
+\]
+Apply \eqref{eq:matrix} to $x,y$ at real $s$.
+If $h>0$, setting $s=C/h$ yields $AD-C^2-h\ge0$.
+If $h=0$, the same bound follows from the positive semidefinite
+mean form. This is precisely \eqref{eq:variance}.
+
+The component forests are independent, so \eqref{eq:covariance}
+is additive over components. A missing column gives zero.
+Under \eqref{eq:orientation}, expansion by bilinearity on a
+component gives its contribution as
+\[
+ [03][12]\big(\operatorname{Var}B_I(v,w)-
+ \Cov(B_I(v,v),B_I(w,w))\big).
+\]
+Each contribution is nonpositive by \eqref{eq:variance}, contrary
+to the strict ordering necessary for an interior violation.
+\end{proof}
+
+\begin{corollary}\label{cor:nested}
+Suppose that on each component attached to all four terminals
+the profiles have the form $p_i=c_i(v+t_i w)$ with $c_i>0$.
+If the intervals with respective endpoints $t_0,t_1$ and
+$t_2,t_3$ are nested on each such component, then it suffices
+to test $\Delta$ on the four individual direct cross edges.
+\end{corollary}
+\begin{proof}
+Nesting implies both $[03][12]\le0$ and $[02][13]\le0$,
+since $[ij]=c_ic_j(t_j-t_i)$. Theorem~\ref{thm:profiles}
+therefore applies to both matchings. Use Theorem~\ref{thm:matching}
+with $c=1$.
+\end{proof}
+
+For example, take two nonproportional nonnegative columns $v_0,v_1$
+on an arbitrary connected interior and attach the four terminals
+with columns
+\[
+ v_0,\qquad v_1,\qquad (2v_0+v_1)/3,\qquad (v_0+2v_1)/3.
+\]
+Using $v=v_0$ and $w=v_1-v_0$, the intervals are $[0,1]$ and
+$[1/3,2/3]$. No pair of the four columns is proportional, yet
+Corollary~\ref{cor:nested} eliminates both bivariate tests.
+\subsection{Why the same descent fails for opposite edges}\label{sec:opposite-obstruction}
+
+Write $\Delta=AB-nu$. Even allowing arbitrary increases on the
+remaining edge, one cannot always remove one of two opposite
+direct edges without increasing $\Delta/u$.
+
+\begin{proposition}\label{prop:opposite-obstruction}
+For a fixed nine-vertex background, $\Delta/u$ at unit direct
+activities on $02,13$ is strictly smaller than at any point of
+the other five two-edge families, including all four axes.
+\end{proposition}
+\begin{proof}
+Use $x,y,z,w$ as edge labels for $02,03,12,13$. Give the edges
+$04,14,25,35$ activity $3$ and $45$ activity $1$. Add three
+two-edge paths on fresh internal vertices, joining the ends of
+$x,w,z$ with respective parameters $r=11,11,1106$. Each path
+has activities $2r,2r+1$. Suppressing it gives activity $r$,
+since the weights for the disconnected and connected states are
+$4r+2$ and $r(4r+2)$. Divide all counts by these common factors,
+with no other normalization. Thus $\Delta/u$ below is $62$ times its
+normalized value throughout. To obtain the following counts, first
+distinguish the two states of $45$. For the four arms, each subset
+has weight $3$ to the power of its size. For each of the three
+suppressed paths, keep a copy of the partition and also merge the
+indicated blocks with multiplier $r$ if they are distinct. Summing
+the resulting masses over the admissible partitions gives the
+coefficients for any forced direct edges.
+
+The initial counts are $(n,A,B,u)=(12438396,933474,933474,70034)$.
+Set $D=\Delta-3724u$. At unit activities on $x,w$ we have
+$D=-1128$ and $u=70158$. On $y,z$ every coefficient of $D$ is
+nonnegative and the constant is $2276596$.
+In ascending powers of the two activities, with rows indexed by
+the power of the first, the coefficient matrix is
+\[
+ \begin{pmatrix}
+ 2276596&261916&288\\
+ 5017945020&10023120&4960\\
+ 4707605232&8507888&3844
+ \end{pmatrix}.
+\]
+Reflection exchanges
+$x,w$ and fixes $y,z$, so it remains to check $y,w$ and $z,w$.
+Writing $s$ for the first activity and $t$ for the second, both
+give $D=519972t^2+\beta(s)t+\gamma(s)$. The polynomials
+$4\cdot519972\gamma-\beta^2$ in the two cases are respectively
+\[
+\begin{aligned}
+ &1376805632+10024340610427264s+808192603433072s^2,\\
+ &1376805632+489458252544s+437514480s^2.
+\end{aligned}
+\]
+Both are positive on the nonnegative half-line. Completing the
+square proves the claim.
+\end{proof}
+
+Equivalently, raise only the one-block partition mass from
+$10659055$ to $10662779$ in these units. This changes $\Delta$
+to $D$, since that partition admits no terminal edge. Every
+nonempty terminal contraction still agrees with the original
+graph. Consequently, even with these contractions fixed, positivity
+on five families does not imply the sixth for general nonnegative
+partition tables. At this stage the modified table cannot come from a graph.
+Indeed, forgetting terminal $0$ gives the unnormalized masses
+\[
+ (834,923331,9309,1071,11507575).
+\]
+The resulting defect is $3171831/834^2>1071/834$, contrary
+to Lemma~\ref{lem:three}. We next restore all the three-terminal
+bounds without changing any of the six tests.
+
+\section{A matrix-stable obstruction}\label{sec:stable}
+
+For a table of masses $m_\pi$ on partitions of four terminals write
+\begin{equation}\label{polynomial}
+ \Ray(M)=\sum_\pi m_\pi\det(I+C_\pi M C_\pi\T),
+\end{equation}
+where $C_\pi$ has the indicator rows of the blocks. Call the table
+\emph{matrix stable} if $\Ray(M)\ne0$ for every complex symmetric $M$
+with positive definite imaginary part. This is a necessary condition
+for graph realizability by \cite[Proposition 2.3]{IK} and restriction
+to the terminals. An edge addition acts on a table by retaining each
+partition and, when the endpoints are separate, adding a copy with
+their blocks merged and its mass multiplied by the activity.
+
+\begin{proposition}\label{prop:stable-opposite}
+Add edges $01,23$ of activity $10^4$ each to the modified table
+in Proposition~\ref{prop:opposite-obstruction}. The resulting
+positive table is matrix stable. It passes the sign tests on
+five of the six pairs and fails on the sixth. After arbitrary
+further nonnegative terminal edge additions it remains matrix
+stable, and every three-terminal marginal satisfies both
+inequalities in~\eqref{eq:three}.
+\end{proposition}
+\begin{proof}
+A direct expansion of the sum over partitions shows that the two
+additions translate the marked variables, preserving
+$\Delta$ at every choice of the cross activities. The extra mass
+$3724$ still contributes only to the one-block state. All nonempty
+terminal contractions agree with those of a graph, as before.
+
+Divide the table by $62$, its discrete mass. Write $L$ for the
+Laplacian with the resulting single-pair masses as weights.
+Set $Q(X)=\Ray(X-I-L)$, with $\Ray$ as in~\eqref{polynomial},
+and use $\partial_v$ for the derivative along $vv\T$.
+
+
+For $i=0,1$ and $Y=X_{\widehat i}$ the corresponding principal
+submatrix of order three, expansion gives
+\[
+ \partial_{e_i} Q=\det Y-\operatorname{tr}(W_iY)+k_i,
+ \qquad k_0=k_1=1787330/29791 .
+\]
+More explicitly,
+\[
+ 3844 W_i=
+ \begin{pmatrix}
+ 38444032 & -216 & -216\\
+ -216 & a_i & -135\\
+ -216 & -135 & b_i
+ \end{pmatrix},
+ \qquad
+ \begin{aligned}
+ (a_0,b_0)&=(42491,4251671),\\
+ (a_1,b_1)&=(207,42491).
+ \end{aligned}
+\]
+Both matrices are positive definite by their leading minors, with
+\[
+ 4\det W_i-k_i^2=
+ \begin{cases}
+ 451688371675260/923521 & (i=0),\\
+ 18621509276/923521 & (i=1).
+ \end{cases}
+\]
+In particular both derivatives are matrix stable. Indeed, put
+$Y=\sqrt{\det W_i}\,W_i^{-1/2}ZW_i^{-1/2}$ and divide by
+$\sqrt{\det W_i}$. The resulting polynomial in the eigenvalues
+of $Z$ is $z_1z_2z_3-z_1-z_2-z_3+\tau$ with $|\tau|<2$.
+This is the determinant of $\diag(z_1,z_2,z_3)+B$, where $B$ is
+Hermitian with zero diagonal, $B_{12}=B_{23}=1$ and
+$B_{31}=\exp(i\theta)$ with $2\cos\theta=\tau$. It cannot vanish
+since the eigenvalues $z_j$ lie in the upper half-plane when
+$\operatorname{Im}Z\succ0$.
+
+Partition the matrix into blocks of order two,
+\[
+ X=\begin{pmatrix}A&R\\R\T&H\end{pmatrix},\qquad
+ A=\begin{pmatrix}a&b\\b&c\end{pmatrix},\quad
+ R=\begin{pmatrix}p&q\\r&s\end{pmatrix},\quad
+ H=\begin{pmatrix}d&e\\e&f\end{pmatrix}.
+\]
+Then $Q=h\det A+\operatorname{tr}((\operatorname{adj} U)A)+V$
+with $h=\det H-10^4-1008/961$, $U=U\T$ and $V$ independent
+of $A$. For $\Delta_{v,w}Q=(\partial_vQ)(\partial_wQ)
+-Q\partial_v\partial_wQ$ we have
+\[
+ \Delta_{e_0,e_1}Q=(hb+U_{01})^2+\det U-hV,
+ \qquad \det U-hV=\xi\T G\xi .
+\]
+Here the entries of $\xi$ are
+$1,h,d,e,f,p,q,r,s$, the four entries of $R\operatorname{adj}H$
+in row order and $\det R$. The rational symmetric Gram matrix $G$
+is specified by matching coefficients and setting the following
+entries to zero, indexed from zero.
+\[
+ (0,j)\quad(5\le j\le13),\qquad
+ (2,4),\ (2,13),\ (3,13),\ (4,13),\ (12,9),\ (10,8).
+\]
+Equating monomials in $d,e,f,p,q,r,s$ gives a consistent linear
+system of rank $105$. For clarity, let $m_j$ be the order-$j$
+leading principal minor of its solution, $m_0=1$. Elimination
+gives the following integer parts of $100m_j/m_{j-1}$ in order,
+\[
+ \begin{gathered}
+ 181764022,\ 1000104,\ 44,\ 18065,\ 1150696,\ 11054780,\ 1106169522,\\
+ 53698,\ 11031934,\ 110604,\ 1105,\ 932,\ 4,\ 1000097 .
+ \end{gathered}
+\]
+Thus $G$ is positive definite and $\Delta_{e_0,e_1}Q\ge0$
+at all real symmetric $X$.
+
+To propagate it, fix a vector $v$ and use the three rank-one
+directions $e_0,e_1,v$. For a multiaffine polynomial $g$ in three variables,
+expansion of its eight coefficients gives
+$\operatorname{disc}_3\Delta_{12}g=\operatorname{disc}_2\Delta_{13}g$,
+where $\Delta_{ij}g=g_i g_j-g g_{ij}$ and the discriminant
+of $At^2+Bt+C$ means $B^2-4AC$. As $\Delta_{e_0,e_1}Q$
+is nonnegative along the third direction, $\Delta_{e_0,v}Q$ has
+nonpositive discriminant as a quadratic along $e_1e_1\T$.
+Its leading coefficient is $\Delta_{e_0,v}(\partial_{e_1}Q)$,
+which is nonnegative by the cubic stability above and the two-direction argument
+of \cite[Corollary 2.4]{IK}. For $v_0\ne0$
+it is generically positive, since its highest homogeneous part
+at $X=I$ equals $v_0^2$. This proves $\Delta_{e_0,v}Q\ge0$
+everywhere by continuity.
+
+For real symmetric $X$ and $B\succ0$, put
+$F(t)=Q(X+tB)$ and $g(t)=\partial_{e_0}Q(X+tB)$.
+Summing the last inequality over a rank-one decomposition
+of $B$ gives $gF'-Fg'\ge0$ on the real line.
+The cubic $g$ is real rooted and generically has simple roots.
+Indeed, on scaling $X$ and $t$ together the leading determinant
+can be chosen with three distinct roots. At simple roots the
+residues of $F/g$ are nonpositive, and its linear part has positive
+slope by the leading determinants. Hence $F/g$ has positive
+imaginary part in the upper half-plane. Thus $F$ is real rooted,
+also in the limit by continuity, proving matrix stability.
+
+Finally let $P$ be any such stable partition polynomial.
+Inserting an edge $ij$ of activity $t>0$ gives, by expansion in the two affected blocks of each partition,
+\[
+ P(N)-t\partial_{e_i}\partial_{e_j}P(N),\qquad
+ N=M+t(e_i-e_j)(e_i-e_j)\T .
+\]
+Indeed, in two distinct blocks the rank-one shift differentiates
+the determinant into the merged-block determinant plus the principal
+minor deleting both blocks. The mixed derivative equals this minor.
+For coincident blocks the shift has no effect and the mixed derivative vanishes. For $\operatorname{Im}M\succ0$,
+all roots of $P(N+z(e_ie_i\T+e_je_j\T))$ lie in the open lower
+half-plane. If quadratic, their product cannot equal $t>0$.
+If its degree is lower the mixed derivative vanishes. This
+proves preservation under additions.
+
+Marginalization sets one row and column to zero, preserving
+stability by a limit. The three-terminal defect $d$ is nonnegative
+because the perturbation increases only the triple mass of a
+graph marginal. In three terminals let $x,y,z$ be the normalized
+single-pair masses indexed by the opposite terminal. The analogous
+translation by the identity and the Laplacian gives
+$\det Y-\operatorname{tr}(WY)-2d$ where
+$W=\diag(x,y,z)-d\mathbf1\mathbf1\T$. Diagonalizing $W$ as in Lemma~\ref{lem:three}
+gives $d^2\le\det W=xyz-d(xy+xz+yz)$, as required.
+\end{proof}
+
+\section{Conclusion}
+Suppose a counterexample with the fewest edges has two direct
+cross edges, labelled $02,13$. Removing either one gives a
+smaller graph, so both axes satisfy the desired inequality.
+Consequently \eqref{eq:covariance} must be strictly positive.
+In particular, at least one interior component attaches to all
+four terminals and violates the profile condition in
+Theorem~\ref{thm:profiles}. Proposition~\ref{prop:direct-imbalance}
+also requires a strict imbalance between $y$ and $z$. Proposition~\ref{prop:stable-opposite}
+shows why the four-terminal matrix inequalities alone do not
+justify eliminating that case. Whether the table of
+Proposition~\ref{prop:stable-opposite} itself has a graph
+realization is a separate question. A realization would give a
+counterexample by adding $02$ and $13$ at unit activities. A sufficient alternative would be
+to establish \eqref{eq:four-tests} for every graph with all direct
+edges removed. The example in Section~\ref{sec:remainder} shows
+why that approach must control the minimum of each quadratic,
+including a possible minimum at a positive activity.
+The general sign in \eqref{eq:question} remains open here.
+
+\paragraph{Use of artificial intelligence.}
+OpenAI tools assisted with the mathematical arguments, the examination
+of proofs, the literature search and the preparation of the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{GW} G. R. Grimmett and S. N. Winkler, Negative association in uniform
+forests and connected graphs, \emph{Random Structures Algorithms}
+\textbf{24} (2004), 444--460.
+\href{https://arxiv.org/abs/math/0302185}{arXiv:math/0302185}.
+\bibitem{KN} J. Kahn and M. Neiman, Negative correlation and log-concavity,
+\emph{Random Structures Algorithms} \textbf{37} (2010), 367--388.
+\href{https://arxiv.org/abs/0712.3507}{arXiv:0712.3507}.
+\bibitem{IK} I. Kortchemski (contributor), \emph{Connectivity inequalities and
+approximate negative correlation in random spanning forests}, 14 December 2026.
+\href{https://hexagonmath.org/2612.02026v1}{Hexagon 2612.02026v1}.
+\bibitem{Purbhoo} K. Purbhoo, \emph{Negative correlation for spanning
+forests}, 2026. \href{https://arxiv.org/abs/2612.21051}{arXiv:2612.21051}.
+\bibitem{three} S. Schubr, \emph{Negative edge correlation across a
+three-terminal forest interface}, version 15, 16 December 2026.
+\href{https://doi.org/10.5281/zenodo.25313022}{doi:10.5281/zenodo.25313022}.
+\end{thebibliography}
+\end{document}
