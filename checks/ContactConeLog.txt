@@ -1,0 +1,14 @@
+Direct exponents (0, 0, 0) multiplicities [(0, 93), (1, 46), (2, 30)]
+Direct exponents (1, 0, 0) multiplicities [(0, 149), (1, 6), (2, 14)]
+Direct exponents (0, 1, 0) multiplicities [(0, 149), (1, 6), (2, 14)]
+Direct exponents (1, 1, 0) multiplicities [(0, 168), (2, 1)]
+Direct exponents (0, 0, 1) multiplicities [(0, 149), (1, 6), (2, 14)]
+Direct exponents (1, 0, 1) multiplicities [(0, 168), (2, 1)]
+Direct exponents (0, 1, 1) multiplicities [(0, 168), (2, 1)]
+Direct exponents (2, 0, 0) multiplicities [(0, 165), (1, 4)]
+Direct exponents (0, 2, 0) multiplicities [(0, 165), (1, 4)]
+Direct exponents (0, 0, 2) multiplicities [(0, 165), (1, 4)]
+Table supports [1785, 2628, 2628, 2628, 6183] [425, 582, 582, 582, 1458]
+Supports by degree [(2, 27), (3, 216), (4, 1017), (5, 3600), (6, 10614), (7, 27243), (8, 38061), (9, 77545)]
+Vectors in the cone 158323
+Eleven vertices, direct and glued differences 690144310089055554061640881772928 690144310089055554061640881772928

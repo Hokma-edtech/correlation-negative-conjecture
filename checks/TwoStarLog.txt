@@ -1,0 +1,5 @@
+Verified support rectangles, with the following positive coefficient counts.
+Direction [66, 66, 66, 66, 231]
+u = 0 [390, 390, 364, 3726]
+u = -v3 [390, 390, 364, 3726]
+Balancing obstruction for lambda >= 1 [88, 208, 208]

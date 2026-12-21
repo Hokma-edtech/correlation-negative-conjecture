@@ -133,6 +133,17 @@ supports and the vertices between them to two possibilities.
 For fixed activities after merging the marked pairs,
 Proposition~\ref{prop:four-lines} uses a planar polygon to
 reduce the remaining splits to line segments.
+There is a second way to parametrize the activities, by holding
+the voltages and the exterior attachments fixed.
+Theorem~\ref{thm:five} reduces the four resulting rays in the
+two-support case to five scalar tests under the ten-vertex
+hypothesis stated there. The proof uses the terminal energy
+inequalities of \cite{Eight}. Theorem~\ref{thm:contact-cone}
+treats an eleven-vertex family unconditionally. The two halves
+each have twelve independent parameters before adding the direct
+terminal edges and the two marks.
+Corollary~\ref{cor:forty} eliminates the three direct activities
+from the five conditional tests.
 
 When $k\ge1$, solve the electrical network equations with
 conductances $w$ and unit current across $e$. Ground one endpoint
@@ -3443,6 +3454,980 @@ distinct triples $(A,c_0,C)$. This proves the sign for each
 pairing. Summing with the nonnegative barycentric products gives
 the result.
 \end{proof}
+
+\subsection{Removing an edge from a four-vertex support}
+
+Take $a,b,c,d$ with mark $ab$, potentials $r,-1,s,t$ and
+activities $p,q,P,Q,w$ on $ac,bc,ad,bd,cd$, respectively. The rows
+to the exterior graph containing $f$ are $X,rX+sY+tZ,Y,Z$.
+Write $R=1+r$, $T=1+s$, $V=1+t$, $y=\sum_iY_i$,
+$u=\sum_i Z_i$, $z=p+q$, $k=P+Q$. All rows and activities are nonnegative. The two remaining harmonic
+equations are
+\[
+ rp-q=s(z+y+w)-tw,\qquad rP-Q=t(k+u+w)-sw .
+\]
+All smaller tests below use the fixed exterior graph with at most
+three added vertices, joined only to one another and to vertices
+touching the original support. Tests concern $f$ and a new edge.
+
+\begin{proposition}\label{prop:link}
+Suppose $0\le s\le t<r$ with $r>0$, and at most four exterior
+vertices touch the support. Suppose all the smaller tests have
+nonpositive covariance. Put $\pi=T/R$. If the marks have positive
+covariance, this persists upon decreasing $p,q$ in proportions
+$\pi,1-\pi$ until one becomes zero. The same holds without the
+assumption $s\le t$ if there are at most three contacts and
+$0\le s,t<r$.
+\end{proposition}
+
+\begin{proof}
+Measure increments $\xi$ of $p+q$ from the indicated boundary,
+keeping the other activities fixed. Thus $p,q$ increase by
+$\pi\xi,(1-\pi)\xi$, preserving the two harmonic equations.
+Let $N,M$ be the deleted and contracted sums at the boundary,
+$B,C$ the sums with $ac,bc$ contracted separately in the deleted
+graph, and $A$ the sum with $a,b,c$ identified. Put
+$D=\pi B+(1-\pi)C$, $\theta=\pi(1-\pi)$. The two sums become
+$N+\xi D+\xi^2\theta A$ and $M+\xi A$. Hence, using
+$[L,H]=H\partial_f L-L\partial_f H$, the Rayleigh difference is
+$c_0+c_1\xi+c_2\xi^2$ with
+\begin{align*}
+ c_0&=[N,M],\qquad
+ c_2=[D,A]-\theta[M,A],\\
+ c_1&=\frac{A}{M}c_0+\frac{M}{A}c_2+E[M,A],\qquad
+ E=\frac{N}{M}+\theta\frac{M}{A}-\frac{D}{A}.
+\end{align*}
+The smaller tests give $[M,A]\ge0$.
+
+\smallskip\noindent\emph{The leading coefficient.}
+For the moment keep $a,b,c$ as terminals of the deleted graph.
+Write $i,j,l$ for its normalized single-pair masses at $ab,ac,bc$,
+and $ij+il+jl+\delta$ for the normalized connected mass.
+We have $\delta\ge0$ by \eqref{eq:decorated-defect}.
+The normalization is $A$, and
+\[
+ M/A=1+j+l,\qquad D/A=1+i+\pi l+(1-\pi)j.
+\]
+Thus $R^2 c_2=A^2\partial_f(R^2 i+(r-s)^2 j+T^2 l)$.
+Indeed $R^2(1-\pi)^2=(r-s)^2$ and $R^2\pi^2=T^2$.
+Write $\mathcal E$ for this terminal energy inside the derivative.
+With $a,b,c$ identified to $h$, let $\ell$ be the total row from
+$h$ to the remaining vertices, including $d$, and $\mathcal L$ the
+Laplacian grounded at $h$. Let $K$ be the common-tree matrix off
+$h$, normalized by $A$. Thus $K_{ij}$ is the probability in the
+identified graph that $i,j$ are in the same tree avoiding $h$.
+If $\ell_a,\ell_b,\ell_c$ are the original three rows, then
+$v=r\ell_a-\ell_b+s\ell_c=t\mathcal L\mathbf e_d$, while
+$u_0=r^2\ell_a+\ell_b+s^2\ell_c$ has exterior row
+$rR X+sT Y+t Z$ and entry $r^2P+Q+s^2w$ at $d$.
+The terminal energy is, up to a constant independent of $f$,
+\[
+ \mathcal E\equiv-u_0^\top\mathrm{diag}(K)-v^\top K v .
+\]
+Indeed each single-pair mass is the corresponding direct activity
+plus $\ell_i^\top K\ell_j$, by summing over the unique exterior
+tree attached to both terminals, and $K\ell=\mathbf 1-\mathrm{diag}(K)$.
+
+Write $U$ for the sum with $h,d$ identified, $D_Z$ for the
+directional derivative adding $Z$ to the row at $h$, and
+$F(H)=[A,H]$. By the same second-moment computation as in the
+proof of Theorem~\ref{thm:two-centres}, now with third vertex $d$,
+\[
+ R^2 c_2=F\big(rR A_X+sT A_Y+tV A_Z+
+    (r^2P+Q+s^2w+t^2)U+t^2(D_Z^2-2D_Z)U\big).
+\]
+Here $A_X,A_Y,A_Z$ denote row derivatives at $h$ and $\mathrm{diag}(K)$ gives the arm derivatives divided by $A$
+and the quadratic term gives the just cited second moment.
+To see the sign, the first two arm terms are nonnegative after
+applying $F$. The compensation in Theorem~\ref{thm:two-centres}
+uses only that the row $RX+TY+tZ$ dominates $tZ$ and that
+\[
+ (r^2P+Q+s^2w)(k+w)\ge (rP-Q+sw)^2=t^2(k+w+u)^2 .
+\]
+These hold by nonnegativity and Cauchy--Schwarz. Explicitly, with
+$\kappa=V^2(k+w)+Vtu-t^2$, the same comparison bounds the remaining
+terms below by $F(U)$ times
+\[
+ r^2P+Q+s^2w+t^2-2t^2u+\min(\kappa,0)(1+k+w+u).
+\]
+This is nonnegative by the preceding square bound and the calculation
+following \eqref{eq:positive-margin}. The case $k+w=0$ gives $tu=0$
+and follows directly. Thus $c_2\ge0$.
+
+\smallskip\noindent\emph{The constant in the linear coefficient.}
+The terminal table gives
+\[
+ E(1+j+l)=\delta+h(1-h),\qquad h=\pi(1+j+l)-j.
+\]
+We show $0\le h\le1$. Extend $Y$ by $w$ at $d$ to a vector $Y_*$.
+From the single-pair formulas, harmonicity and $K\ell=\mathbf 1-
+\mathrm{diag}(K)$ one gets
+\[
+ Rh=T-s\,\mathrm{diag}(K)^\top Y_*+
+       t(w-\mathbf e_d^\top \mathcal L K Y_*).
+\]
+Fix the forest of the exterior graph and group $X,Y,Z$ by its
+trees, still indexed by $i$. Define
+\begin{align*}
+ L_i&=R X_i+T Y_i+t Z_i,\quad W_i=1+L_i+Z_i,\quad
+ b=1+k+w+\sum_i L_iZ_i/W_i,\\
+ J&=w+\sum_iY_i Z_i/W_i,\qquad v=\sum_i Z_i/W_i .
+\end{align*}
+The conditional values of $\mathrm{diag}(K)^\top Y_*$ and
+$w-\mathbf e_d^\top\mathcal L K Y_*$ are respectively
+\[
+ A_0=\sum_iY_i/W_i+
+   \frac{w+\sum_iY_iZ_i(1+Z_i)/W_i^2}{b},\qquad
+ B_0=\frac{(1-v)J+\sum_i Y_i Z_i^2/W_i^2}{b}.
+\]
+Indeed the total extension weight is $b\prod W_i$ and the
+conditional common-tree probabilities are $K_{dd}=1/b$,
+$K_{di}=Z_i/(bW_i)$, $K_{ij}=Z_i Z_j/(bW_iW_j)$ for distinct
+exterior trees, and $K_{ii}=1/W_i+Z_i(1+Z_i)/(bW_i^2)$.
+Substitution gives both formulas.
+
+We have $B_0\le J/b\le\min(1,A_0)$, using $L_i\ge Y_i$,
+$b\ge L_i Z_i/W_i$ and
+$\sum_iY_i Z_i^2/W_i^2\le vJ$. Thus
+$T-sA_0+tB_0\le1+\max(s,t)\le R$.
+For the lower bound, if $m$ is the number of exterior vertices
+touching the support, then
+\[
+ T-sA_0+tB_0\ge T-\frac{ms}{T}+\frac{sVv}{T}
+     -(s-t+tv)J/b,\qquad v\le m/V ,
+\]
+since $TY_i+VZ_i\le W_i$ and $1+Z_i\le W_i$.
+If $s\le t$ and $m\le4$, the term with $J/b$ can be dropped
+when its coefficient is nonnegative, giving at least
+$T-4s/T\ge0$. Otherwise put $J/b\le1$ and use $v\le4/V$ to
+obtain at least $V-4t/V\ge0$.
+If $s\ge t$ and $m\le3$, the second harmonic equation gives
+\[
+ TJ-Vb\le tv-V\le0 .
+\]
+Indeed $(s-t)w\le Vk+tu$ and
+$TY_i-VL_i\le-t(TY_i+VZ_i)-VRX_i$.
+Substituting $J/b\le V/T$ in the lower bound gives at least
+\[
+ \frac{T^2-3s-(s-t)V}{T}
+ =\frac{(s-1)^2-(s-1)t+t^2}{T}\ge0 .
+\]
+Taking expectations gives the claim about $h$, hence $E\ge0$.
+If $c_0\ge0$ all three coefficients are now nonnegative, proving
+the proposition.
+\end{proof}
+
+\begin{lemma}\label{lem:opposite-h}
+In the preceding notation let $0<s<r$ and $t=-\alpha$ with
+$0<\alpha<1$. When there are at most four exterior contacts,
+at least one of the two choices of the link pair, $ac,bc$ or
+$ad,bd$, gives $0\le h\le1$. With at most three contacts both
+choices work. Here the second choice uses the simultaneous exchanges
+$a\leftrightarrow b$, $c\leftrightarrow d$ and the voltage
+rescaling by $-1/r$.
+\end{lemma}
+
+\begin{proof}
+Fix an exterior forest as above. We have
+$L_i=X_i+(rX_i+sY_i-\alpha Z_i)+Y_i\ge Y_i$ and
+$r(X_i+Y_i)\ge \alpha Z_i$, so
+$v\le4r/(r+\alpha)$. Thus $\alpha(v-1)\le r$, by
+$(r-\alpha)^2\ge0$. The bounds $A_0\ge J/b$ and
+$B_0\ge(1-v)J/b$ imply
+\[
+ T-sA_0-\alpha B_0\le T+(r-s)J/b\le R.
+\]
+For the lower bound, harmonicity gives
+$Vk\ge\alpha u+(s+\alpha)w$, where $V=1-\alpha$.
+Since $TY_i-VL_i=\alpha(W_i-1)-RX_i$, we obtain
+\[
+ TJ-Vb=(s+\alpha)w-V(1+k)+
+      \sum_i(TY_i-VL_i)Z_i/W_i\le -V-\alpha v .
+\]
+Put $y_0=\sum_i Y_i/W_i$. Using $A_0\le y_0+J/b$ and
+$B_0\le J/b$ we find
+\begin{equation}\label{eq:opposite-choice}
+ T-sA_0-\alpha B_0
+ \ge T-sy_0-(s+\alpha)V/T
+ =s+\alpha-sy_0+V^2/T ,
+\end{equation}
+where the equality uses $s+\alpha=T-V$. For at most three
+contacts $Ty_0\le3$, and multiplying the last lower bound by $T$
+gives at least
+\[
+ T^2-3s-(s+\alpha)V=(s-1)^2+\alpha(s-1)+\alpha^2\ge0.
+\]
+
+For four contacts we must choose a pair independently of the
+exterior forest. On the original exterior vertices $i$, before
+grouping, define
+\[
+ y_*=\sum_i\frac{Y_i}{1+L_i+Z_i},\qquad
+ z_*=\sum_i\frac{Z_i}{1+L_i+Z_i}.
+\]
+Grouping can only increase each denominator, so $y_0\le y_*$
+for every forest. The exchange in the statement preserves the
+denominators, interchanges $y_*,z_*$ and replaces $(s,\alpha)$
+by $(\alpha/r,s/r)$. Hence \eqref{eq:opposite-choice} gives the
+desired sign for the first pair if $y_*\le1+\alpha/s$, and for
+the second if $z_*\le1+s/\alpha$. At least one inequality holds
+since $y_*+z_*\le4\le2+\alpha/s+s/\alpha$. Taking expectations
+for the chosen pair proves the lemma.
+\end{proof}
+
+\paragraph{A prescribed pair.}
+A prescribed choice can fail at four contacts. Take
+$r=2$, $s=1$, $t=-1/2$, $w=1$,
+$(p,q,P,Q)=(27/2,0,0,3)$ and $X_i=Z_i=0$, $Y_i=3$
+at each of four isolated exterior vertices. Taking $f$ at zero
+activity gives $b=5$, $J=1$, $v=0$, so for $ac,bc$ we have
+$Rh=2-12/7-3/10=-1/70$. The strict inequality persists for
+sufficiently small positive activity of $f$. This is a failure
+of the auxiliary interval condition only.
+
+\subsection{Boundary tests for the remaining supports}
+
+We apply two consequences of the cycle expansion. If $T$ is a
+terminal set, let $I_T$ denote identification of $T$, and let
+$E_q$ denote the sum over single terminal pairs, each pair
+weighted by its squared potential difference, without dividing
+by the separating mass. The quotient $E_q Z/I_T Z$ is the
+terminal energy. By \cite[Corollary~5.6]{Eight}, its derivative
+in an exterior activity is nonnegative whenever there are at
+most seven vertices outside $T$. By \cite[Theorem~5.7]{Eight},
+for two terminal sets with no edge between them,
+\[
+ (E_q I_{T'}Z)(I_T E_{q'}Z)-(I_T I_{T'}Z)(E_q E_{q'}Z)\ge0
+\]
+whenever at most seven vertices remain after both identifications.
+The distinction between these two bounds matters at eleven vertices.
+
+Use the notation of Proposition~\ref{prop:link}. We call
+$(p,q)$ and $(P,Q)$ the two pairs of links. At fixed voltages,
+exterior rows and $w$, the feasible activities of each pair form
+a ray. Its origin is where at least one of the two activities
+vanishes. In the opposite-sign case we allow $-1<t<0<s<r$.
+For other orientations interchange the poles and rescale the
+voltages as necessary. We work with voltages strictly between the two pole values
+at $c,d$. This is automatic on a two-connected block by the
+maximum principle. A vertex attaining a pole value would force
+all vertices on a path to the other pole avoiding the first
+one to have that value.
+
+\begin{theorem}\label{thm:five}
+In the first alternative of Proposition~\ref{prop:four-lines},
+a violation persists on moving one of the two pairs to its
+origin. If there are at most three contacts, both pairs can be
+moved to their origins.
+
+For the second alternative fix all the data except the four
+parameters on the rays, two on each side. Suppose there is no
+violation in the first alternative, including harmonic splits with
+degenerate boundary data as in \eqref{eq:four-harmonic-row}. Write $P_0$ for the Rayleigh
+difference at the four origins and $P_i$ for the coefficient of
+$\xi_i^2$ with the other three parameters zero, $1\le i\le4$.
+Then the sign holds on the entire orthant if and only if
+\[
+                      P_0,P_1,P_2,P_3,P_4\ge0 .
+\]
+One may omit the two leading tests on each side where the two interior
+voltages have the same sign.
+\end{theorem}
+
+\begin{proof}
+For ten or fewer vertices, the leading coefficient
+$c_2$ in Proposition~\ref{prop:link} is nonnegative for
+either sign by the single energy inequality with $T=\{a,b,c\}$.
+The comparison $[M,A]\ge0$ uses at most nine vertices.
+For the same sign apply Proposition~\ref{prop:link}, and
+for opposite signs use Lemma~\ref{lem:opposite-h} in the same
+linear coefficient identity. The count of contacts does not
+increase. This proves the first assertion.
+
+Now take the eleven-vertex graph. Each smaller test in
+Proposition~\ref{prop:link} keeps the opposite support intact and
+uses at most ten vertices, with at most three contacts on that
+support. By hypothesis its sign holds. Thus on each ray, at
+arbitrary fixed values of the other parameters, nonnegativity at
+the origin and of the leading coefficient implies nonnegativity
+on the ray. In the same-sign case the leading coefficient is
+automatically nonnegative.
+
+\smallskip\noindent\emph{A leading coefficient as an energy.}
+Take the leading coefficient in the pair at $c$. Normalize
+the three potentials to $\zeta=(1,0,\pi)$, where $\pi=(1+s)/R$.
+On deleting $ab$, the identity
+\[
+ D-\theta M=E_\zeta Z+(1-\theta)A,\qquad A=I_T Z
+\]
+follows from the three single-pair entries in the proof of
+Proposition~\ref{prop:link}. Thus the leading operation replaces
+the deleted and contracted sums by $E_\zeta Z,I_T Z$ in the
+alternating determinant. It is independent of the two direct
+links at $c$ up to a multiple of $I_T Z$ in the first entry,
+which has no effect. All these statements also hold after any
+identifications on the other side.
+
+Consider a second ray on the opposite side. In the quadratic
+identity of Proposition~\ref{prop:link}, replace the ordinary
+deletion and contraction on the first side by $E_\zeta,I_T$.
+The identity is algebraic in the two evaluations. The terminal
+table used to compute $h,\delta$ is evaluated with $I_T$ on the
+first side, so it is an ordinary nonnegative forest table.
+The bracket $[M,A]$ now tests $E_\zeta$ against a single probe
+on the second side after a merge, leaving at most seven vertices
+outside $T$. It is nonnegative. The coefficient of the two squared
+parameters is the two-energy determinant above, with seven vertices
+after both identifications. Consequently the leading coefficient
+in the first parameter is nonnegative throughout the opposite
+ray if it is nonnegative at its origin.
+
+\smallskip\noindent\emph{The other ray on the same side.}
+We give the corresponding calculation for $d$. Work at the
+origin of its ray. Mark $T\cup\{d\}$ as terminals and denote the
+separating mass by $A_*$. Let $x_i$ be the normalized mass of the
+single pair $id$ for $i\in T$, and let $e_0$ be the sum of the
+other normalized pair masses with factors
+$(\zeta_i-\zeta_j)^2$. Write
+\[
+ X=\sum x_i,\qquad U=\sum\zeta_i x_i,\qquad
+ V=\sum\zeta_i^2 x_i,\qquad Y=1+X .
+\]
+Forgetting $d$ gives $I_T Z=Y A_*$. Define a quadratic form
+$B$ by
+\[
+ E_\zeta Z/A_* = e_0Y+VX-U^2+B(\zeta).
+\]
+On a binary potential, identify the terminals at each of the
+two levels. The resulting three terminals have defect
+$B(\zeta)$, since the normalized connected weight is the sum
+of the three pairwise products plus the defect. Indeed the
+two pair masses incident to $d$ are $U,X-U$ and the third
+is $e_0$. The defect is unchanged by direct additions from
+$d$ to the terminals. This also holds for constant potentials,
+when $B=0$. Binary vectors determine a quadratic form, so
+$B$ itself is unchanged by these additions. By
+\eqref{eq:decorated-defect}, $B$ is nonnegative on binary
+vectors and $B(\mathbf e_i)\le x_i$. Taking independent binary
+variables $J_i$ of means $\zeta_i$ gives
+\[
+ B(\zeta)+U-V=\mathbb E B(J)+
+       \sum_i\zeta_i(1-\zeta_i)(x_i-B(\mathbf e_i))\ge0 .
+\]
+
+Put $\gamma=(1+t)/R$. Increasing the second ray parameter by
+$\xi$ replaces $(X,U,V)$ by
+$(X+\xi,U+\gamma\xi,V+\gamma\xi)$.
+Hence the first entry $N_*=E_\zeta Z$ increases by
+\[
+ \xi D_*+\gamma(1-\gamma)\xi^2 A_*,
+ \qquad D_*/A_*=e_0+V+\gamma X-2\gamma U ,
+\]
+and $M_*=I_T Z$ increases by $\xi A_*$. The same quadratic
+identity applies. Its middle correction is nonnegative because
+\[
+ Y\left(\frac{N_*}{M_*}+\gamma(1-\gamma)Y-\frac{D_*}{A_*}\right)
+  =B(\zeta)+U-V+h_*(1-h_*),\qquad h_*=\gamma Y-U .
+\]
+To bound $h_*$, condition on the forest of the exterior alone.
+For each tree let $L_i,Z_i$ be the grouped rows as before and
+$v=\sum_i Z_i/(1+L_i+Z_i)$. Here $X$ denotes the sum of the $x_i$. Its conditional value is
+$k+w+\sum_i L_i Z_i/(1+L_i+Z_i)$. Weighting the three masses
+$x_i$ by $r,-1,s$ gives, conditionally,
+\[
+ rP-Q+sw-t\sum_i Z_i^2/(1+L_i+Z_i)=t(X+v)
+\]
+by harmonicity. Thus $Rh_*$ is the average of $1+t-tv$.
+When $t\ge0$ the bound $L_i\ge tZ_i$ gives $v\le3/(1+t)$
+and $0\le1+t-tv\le R$. When $t=-\alpha<0$ use
+$rL_i\ge\alpha Z_i$, giving $v\le3r/(r+\alpha)$ and the same
+conclusion. The bound holds as well after interchanging $c,d$,
+by reversing the poles if needed.
+
+The bracket $[M_*,A_*]$ is a link test on nine vertices.
+The new leading coefficient is the energy derivative for all
+four terminals at potentials $(\zeta,\gamma)$ multiplied by
+$A_*^2$, since
+$D_*/A_*-\gamma(1-\gamma)Y=e_0+V-2\gamma U+\gamma^2 X
+-\gamma(1-\gamma)$. It is nonnegative by the single energy
+inequality with seven exterior vertices.
+
+It follows that each first leading coefficient is nonnegative
+on its three remaining rays if it is nonnegative at their joint
+origin. Indeed one may successively set each remaining parameter
+to zero in any negative value, by the comparisons just proved.
+Repeating the argument for the original difference reduces it
+to $P_0$. Conversely, a negative $P_i$ for $i>0$ gives a negative
+value on its axis at sufficiently large finite parameter.
+\end{proof}
+
+\subsection{A star test for a null direction}\label{sec:null-star}
+
+Use the notation of Proposition~\ref{prop:two-tables} and put
+$\eta=d-B(p,v)$. In the next two statements the derivative
+$(0,v,d)$ may be rescaled by a positive factor. For $s,t\ge0$
+write $s:t=st/(s+t)$, with $0:0=0$.
+
+\begin{lemma}\label{lem:scalar-shift}
+Suppose the unmarked table comes from a network and $v=(-u,b,c)$ with $u,b,c\ge0$, $b+c=1$ and
+$q=Q(v)=bc-u\ge0$. Write $p=(x,y,z)$ and
+$\tau=\min_{v_i>0}p_i/v_i$. If
+\begin{equation}\label{eq:scalar-shift}
+                     \eta+\tau q\ge u ,
+\end{equation}
+then the two inequalities in \eqref{eq:two-tables} hold.
+\end{lemma}
+\begin{proof}
+Interchange the last two coordinates if necessary so that
+$b>0$ and $\tau=y/b$. Thus $H=1$ and
+$P=(x+\tau u,0,z-\tau c)$. The discriminant bound of
+Proposition~\ref{prop:tangent} gives $\sigma\le y:(x:z)$
+when $Q(p)>0$. When $Q(p)=0$ both sides vanish.
+For all $s,t\ge0$ one has $s:t\le c^2s+b^2t$, by multiplying
+by $s+t$ and completing a square. The map $t\mapsto s:t$
+is increasing and $1$-Lipschitz. Consequently
+\[
+ \sigma\le c^2y+b^2(x:z)
+ \le c^2\tau b+b^2\big(\tau c+P_1:P_3\big)
+ =\tau bc+b^2R_2 .
+\]
+Now $D=\eta+2\tau q-u\ge0$ and
+$\sigma_*=\sigma-\tau\eta-\tau^2q$. Hence
+\[
+ D+b^2R_2-\sigma_*
+ \ge D-\tau(bc-\eta-\tau q)
+ =(1+\tau)(\eta-u+\tau q)\ge0 .
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:null-star}
+Assume that the mark has nonpositive covariance with a direct
+probe at pair $1$ after adding any star on the three terminals
+and any nonnegative direct terminal activities. In the notation
+of Lemma~\ref{lem:scalar-shift}, put
+\[
+ A=1+y+z,\qquad m=cy-bz,\qquad
+ C=(\textstyle\sum_i v_i+d)A-(1+x+y+z+Q(p)+\sigma).
+\]
+For every $T\ge0$ and $-b\le a\le c$ one has
+\begin{equation}\label{eq:star-envelope}
+ qT^2+(\eta+2qA-bc)T+C+2maT+a^2T(1+T)\ge0 .
+\end{equation}
+In particular $\eta+2qA+2\sqrt{qC}\ge bc$.
+If $q=0$, the hypotheses of Proposition~\ref{prop:two-tables}
+on this side are satisfied.
+\end{proposition}
+\begin{proof}
+Adding an unmarked network with normalized data $(h,\delta)$
+replaces $p,\sigma,d$ by $p+h,\sigma+\delta,d+B(h,v)$.
+Thus $\eta$ is unchanged. The sign for the probe, before addition,
+is $C\ge0$ since $v_2+v_3=1$. Expansion gives
+\[
+ C=\big(m+(c-b)/2\big)^2+q A^2+\eta A-\sigma-1/4 .
+\]
+In particular the expression is independent of $x$.
+For $T>0$ write $h_2=T(b+a)$ and $h_3=T(c-a)$.
+Add a star with arm activities $(T,Mh_3,Mh_2)$ and let
+$M\to\infty$. The second and third normalized pair masses
+tend to $h_2,h_3$ and the defect tends to $h_2h_3/T$, by the
+star formulas in Proposition~\ref{prop:tangent}. The first
+pair mass drops out of the probe expression for each finite $M$.
+In the limit $A$ becomes $A+T$, $m$ becomes $m+aT$ and
+$\sigma$ increases by $T(b+a)(c-a)$. Substitution proves
+\eqref{eq:star-envelope}, including $T=0$ by continuity.
+
+Taking $a=0$ and minimizing the quadratic on $T\ge0$ gives the
+stated bound for $q>0$. For $q=0$ its slope must be nonnegative,
+so $\eta\ge bc=u$. Apply Lemma~\ref{lem:scalar-shift}.
+\end{proof}
+
+\begin{corollary}\label{cor:null-star}
+Suppose two marked networks meet in three terminals, each network
+has at most eight vertices, and the normalized direction $v$ on
+each side is nonzero and satisfies $Q(v)=0$. Then the marks are
+nonpositively correlated, with arbitrary direct terminal activities.
+The same conclusion holds if only one side is as above and the
+opposite exterior product is a nonnegative combination of those
+allowed in Proposition~\ref{prop:two-tables}.
+\end{corollary}
+\begin{proof}
+On a side of at most eight vertices, all the star and probe
+tests hold by the nine-vertex bound used before
+Corollary~\ref{cor:seven}. The pair sums of $v$ are nonnegative
+by the identification argument in the proof of
+Theorem~\ref{thm:remove-triple}. A nonzero vector with these
+pair sums and $Q(v)=0$ either has one negative coordinate or
+is a positive multiple of a coordinate vector. In either case
+it can be permuted and positively rescaled to the form of
+Lemma~\ref{lem:scalar-shift}, allowing $u=0$ and $c=0$ in the
+coordinate case. Proposition~\ref{prop:null-star} now gives
+\eqref{eq:two-tables}. Return to the common terminal order and
+apply Proposition~\ref{prop:two-tables} by bilinearity.
+\end{proof}
+
+\subsection{A one-sided cubic test}
+
+We can test one side of a three-terminal separation independently
+of the other. Let the first side have tables
+$(1,p,T)$ and $(0,v,d)$ after the normalization of
+Section~\ref{sec:two-tables}. Include the direct terminal edges on
+the second side. Throughout, $Q(x)=\sum_{i<j}x_i x_j$ and $B$ is its
+polarization, so $B(x,x)=2Q(x)$. Suppose the pair sums of $v$ are
+nonnegative and $q=Q(v)>0$. Choose $k$ minimizing $v_k$ and put
+\[
+ u=\max(0,-v_k),\qquad H=\sum_i v_i+u,\qquad r=u^2/q.
+\]
+Write $e_k$ for the $k$th coordinate vector.
+
+\begin{proposition}\label{prop:two-star}
+For a real number $t$ set
+\[
+ P=p-tv,\quad L=P-r e_k,\quad D=d-B(P,v)-u,\quad
+ S=T-td-Q(P),\quad C=S-D/H.
+\]
+Suppose some $t$ satisfies
+\begin{equation}\label{eq:two-star}
+ L\ge0,\qquad D\ge0,\qquad
+ \big(C\le0\ \text{or}\ C(C+Q(L))\le L_1L_2L_3\big).
+\end{equation}
+If the covariance is positive, there is a violation involving the
+second mark after adjoining only direct terminal edges and at most
+two stars to the second side. In particular the sign holds whenever
+the second side has at most seven vertices including the terminals.
+\end{proposition}
+\begin{proof}
+Suppose every such probe test succeeds. Subtracting $t$ times the
+second vector from the first preserves the exterior product. We now
+have the vectors
+\[
+ (1,P,Q(P)+S),\qquad (0,v,B(P,v)+u+D).
+\]
+Let $\delta$ be the nonnegative root of
+$\delta(\delta+Q(L))=L_1L_2L_3$. One can realize the table
+$(1,L,Q(L)+\delta)$ with at most one star. Indeed, when $\delta>0$ its arm at the
+terminal opposite pair $i$ has weight $L_j L_l/\delta$,
+where $j,l$ are the two other indices. When $\delta=0$ use
+direct edges instead.
+
+Replace $S$ by $\delta$ and $D$ by zero in the two displayed vectors.
+For $u=0$ the resulting second vector is a nonnegative combination
+of direct edge derivatives of the first. For $u>0$ write $v=(a,b,-u)$
+after relabelling, so $q=ab-u(a+b)>0$. Use another star as in
+Theorem~\ref{thm:remove-triple}, with arms $bu/q,au/q$ at the ends
+of pair $k$ and a third arm tested at zero activity. Initially this
+star contributes only pair mass $r$ in coordinate $k$.
+Its normalized derivative, multiplied by $ab/u$, has pair vector
+$v$ and connected entry $r(a+b)+u$. Combining with the first star
+adds $B(L,v)$ to that entry. This realizes the two replacement
+vectors, so they give a nonnegative Rayleigh difference. Zero
+probe activities are allowed by continuity.
+
+Write $(1,p',T'),(0,w,d')$ for the second side and $J=\sum_i w_i+d'$.
+The direct probe argument in Theorem~\ref{thm:remove-triple} gives
+$0\le w_j+w_l\le J$, $Q(w)\ge0$ and $0\le B(v,w)\le HJ$.
+Restoring $S,D$ changes the Rayleigh difference by
+\[
+ D\big(J+B(P,w)\big)-(S-\delta)B(v,w)\ge0.
+\]
+Here $B(P,w)\ge0$ and \eqref{eq:two-star} gives
+$S-\delta\le D/H$. The assertion for seven vertices follows from
+the nine-vertex sign.
+\end{proof}
+
+The feasible region $L\ge0$, $D\ge0$ is an interval. On this
+interval $C$ is quadratic and
+\[
+ C+Q(L)=T-td-r\sum_{i\ne k}P_i-D/H
+\]
+is affine. Thus the last test involves a polynomial of degree at most
+three. Its coefficients involve only the first side. In particular,
+in the $(4,3,4)$ case of Corollary~\ref{cor:seven}, a violation
+must fail this test on \emph{both} sides whenever both satisfy the
+preliminary hypotheses.
+
+\begin{corollary}\label{cor:two-star-family}
+Take terminals $1,2,3$ and internal vertices $a,b,c,d$, with
+mark $ab$. Put $8\le Z\le20$, $g=116Z-570$ and set
+\[
+ m=(30,3,3,1,5),\qquad
+ x=\left(\frac{60Z+450}{g},0,0,1,\frac{37Z+180}{g}\right).
+\]
+The edges from $a,b$ to $(1,2,3,c,d)$ have weights $x,m-x$,
+respectively. The terminal rows at $c,d$ are $(30,5,0)$ and
+$(0,5,Z)$, with weight one on $cd$. Multiply all these weights by
+any $\lambda>0$. Then the covariance of $ab$ with any marked edge
+in any second network on at most seven vertices meeting this one
+only at the terminals is nonpositive. For $\lambda\ge1$ equalizing
+the two largest rates as in Lemma~\ref{lem:balanced-arm} gives
+a direction with strictly negative $Q$.
+\end{corollary}
+\begin{proof}
+The weights are nonnegative. The harmonic constraint holds since
+\[
+ gx=5Zm+(3Z-15)(-30,-5,0,37,-1)+15(0,-5,-Z,-1,11+Z).
+\]
+We give the integer coefficient calculation. Write
+$U=(n,X,R)$, $V=(h,Y,R')$ for the two tables in pair order
+$12,13,23$, with the common multiplier $g^4$. There are just
+four edges with denominator $g$ and one further edge depending
+on $Z$. Thus the entries are polynomials of degree at most five
+in $Z$. Put $Z=8+12z/(1+z)$ and further multiply both tables by
+$(1+z)^5$. It suffices to consider $z\ge0$ and take a limit at
+$Z=20$. Positive common multipliers leave the sign unchanged.
+
+Put $v=nY-hX$, $d=nR'-hR$, $q=Q(v)$. For either $u=0$
+or $u=-v_3$ form
+\begin{align*}
+ A&=B(X,v)+n(u-d),\qquad M=2qX-Av-2nu^2e_3,\\
+ E&=4q\big(nR-Q(X)\big)+(A-nu)^2-(nu)^2,\\
+ F&=2nM_1M_2M_3-E\big(qE+Q(M)\big).
+\end{align*}
+The following table lists the full supports of the polynomials
+in $(\lambda,z)$. Every coefficient on each indicated rectangle
+of integer exponents is positive.
+\[
+\begin{array}{c|cc}
+ &\deg_{\lambda}&\deg_z\\ \hline
+ v_1,v_2,v_1+v_3,v_2+v_3 &2\text{--}7&0\text{--}10\\
+ q&4\text{--}14&0\text{--}20\\
+ M_1,M_2&5\text{--}19&0\text{--}25\\
+ M_3&6\text{--}19&0\text{--}25\\
+ F&16\text{--}61&0\text{--}80
+\end{array}
+\]
+For detail, the entries of the initial tables can be obtained by
+summing over acyclic edge sets, recording the induced terminal
+partition and the presence of the mark. Each set contributes
+$g^4$ times the product of its unmarked weights, including the
+factor $\lambda$ per unmarked edge. After the substitution replace
+each power $(Z-8)^j$ by $(12z)^j(1+z)^{5-j}$ and multiply out
+the displayed formulas for $v,q,M,E,F$. The last three rows are
+identical in support for both choices of $u$.
+
+Use $u=\max(0,-v_3)$ (when $u=0$ the chosen index is immaterial) and $t=A/(2nq)$ in
+Proposition~\ref{prop:two-star}. Then $D=0$, $M=2nqL$,
+$E=4n^2qC$ and
+\[
+ F=16n^4q^3\big(L_1L_2L_3-C(C+Q(L))\big).
+\]
+This proves the covariance assertion. For the last claim make the
+additional substitution $\lambda=1+y$. The polynomials
+\[
+ -v_3,\qquad v_2X_1-v_1X_2,\qquad
+ -X_2(v_1+v_3)-X_1v_3
+\]
+have strictly positive coefficients throughout the rectangles
+from $(0,0)$ to $(7,10),(12,15),(12,15)$, respectively, in
+$(y,z)$. Strict positivity persists at the endpoint $Z=20$ by
+the leading coefficients in $z$ after removing the common
+multipliers. Thus the first two rates satisfy
+$v_2/X_2>v_1/X_1>0$ and the third is negative. Lowering $v_2$ to
+$v_1 X_2/X_1$ gives
+$Q=(v_1/X_1)(X_2(v_1+v_3)+X_1v_3)<0$.
+\end{proof}
+
+\subsection{A comparison through the Lorentz cone}
+
+Use the notation of Section~\ref{sec:two-tables} and put $q=Q(v)>0$,
+$\eta=d-B(p,v)$. On each side define
+\[
+ A=p+\frac{\eta}{2q}v,\qquad S=\sigma+\frac{\eta^2}{4q}.
+\]
+Write $\mathcal C=\{x:Q(x)\ge0,\ \sum_i x_i\ge0\}$ and
+$e=(1/2,1/2,1/2)$. The form $2Q(x)=(\sum x_i)^2-\sum x_i^2$
+has signature $(1,2)$. Thus $\mathcal C$ is a Lorentz cone and
+$B(x,y)\ge2\sqrt{Q(x)Q(y)}$ on this cone, by Cauchy--Schwarz.
+As before, primes indicate the other side and $w=v'$.
+
+\begin{proposition}\label{prop:lorentz}
+Suppose $v,w\in\mathcal C$ and $q,q'>0$.
+If $X=e+A+A'\in\mathcal C$ and
+\[
+ 2\sqrt{qq'}\,Q(X)\ge B(v,w)(1/4+S+S'),
+\]
+the marks have nonpositive covariance with arbitrary direct
+terminal activities. In particular it suffices that on each side
+\begin{equation}\label{eq:lorentz}
+ A\in\mathcal C,\qquad 50q\ge9H^2,\qquad S\le1/100.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Translate each first vector by adding $\eta/(2q)$ times its
+second vector. The result is $(1,A,Q(A)+S)$, with
+$d=B(A,v)$. For direct activities $h$ put $Y=X+h$.
+The Rayleigh difference becomes
+\[
+ B(Y,v)B(Y,w)-B(v,w)\big(Q(Y)+1/4+S+S'\big),
+\]
+since $B(e,v)=\sum v_i$ and $Q(e)=3/4$.
+
+For any $Y\in\mathcal C$ we have
+\begin{equation}\label{eq:lorentz-product}
+ B(Y,v)B(Y,w)\ge Q(Y)\big(B(v,w)+2\sqrt{qq'}\big).
+\end{equation}
+Indeed write $a=B(Y,v)$ and $b=B(Y,w)$. If $Q(Y)>0$ then
+$a,b>0$. Apply the reverse Cauchy--Schwarz inequality to
+$Y$ and $bv+aw$ to obtain
+\[
+ a^2 b^2\ge Q(Y)\big(b^2q+a^2q'+ab B(v,w)\big).
+\]
+The arithmetic-geometric mean inequality and division by $ab$
+give \eqref{eq:lorentz-product}. The case $Q(Y)=0$ is immediate.
+Now $Q(Y)\ge Q(X)$, proving the first assertion. Under
+\eqref{eq:lorentz}, $Q(X)\ge3/4$ and $B(v,w)\le HH'$ as in
+Proposition~\ref{prop:two-tables}. The two sides of the required
+inequality are respectively at least and at most $27HH'/100$.
+\end{proof}
+
+\begin{corollary}\label{cor:lorentz}
+Join two copies of the side in Corollary~\ref{cor:shifted}, with
+independent parameters $u,u'\ge0$, by any bijection of their
+terminals. The covariance is nonpositive at every common scale,
+with arbitrary direct terminal activities. The scales may also
+be chosen independently within $[1/8,2]$.
+\end{corollary}
+\begin{proof}
+In pair order $12,13,23$ use the tables $U=(n,P,R)$,
+$V=(m,P',R')$ of one side, with common multiplier $224^6(2+u)$.
+Their entries are integral polynomials of degree at most two in
+$u$, since only $AC$ and the edge from $B$ to terminal $2$
+depend on this parameter. Use $v=nP'-mP$, $d=nR'-mR$,
+$q=Q(v)$ and put
+\[
+ E=nd-B(P,v),\ M=2qP+Ev,\quad
+ K=4q(nR-Q(P))+E^2,\ J=4qQ(P)+n^2d^2-B(P,v)^2 .
+\]
+Thus $M=2nqA$, $K=4n^2qS$, $J=4n^2qQ(A)$.
+
+For $1/8\le\lambda\le2$ substitute
+$\lambda=(1+16t)/(8+8t)$ and clear the denominator to the
+degree of each polynomial in $\lambda$. For the list
+\[
+ v_1,\ v_3,\ -v_2,\ v_1+v_2,\ v_3+v_2,\quad
+ 50q-9(v_1+v_3)^2,\quad 4qn^2-100K,\quad \sum M_i,\quad J
+\]
+the bidegrees in $(t,u)$ are $(7,3)$ for the first five, then
+$(14,6),(23,10),(19,8),(24,10)$, respectively.
+Expansion gives strictly positive coefficients throughout each
+rectangle from $(0,0)$ to the stated bidegree. In particular
+$H=v_1+v_3$ and \eqref{eq:lorentz} holds on each side. The
+upper endpoint follows by continuity. For a common scale
+$\lambda\ge2$ use \eqref{eq:two-tables} on both sides as
+verified in Corollary~\ref{cor:shifted}.
+
+For $0<\lambda<1/8$, the quadratic part in $h$ is nonnegative
+by \eqref{eq:lorentz-product} with $Y=h$. Here $v,w\in\mathcal C$
+and $q,q'>0$ by Corollary~\ref{cor:shifted} and its coefficient
+calculation. For the constant and linear parts substitute
+$\lambda=t/(8+8t)$. To give details of the finite calculation,
+for two tables write
+\[
+ Z_h(U,\widetilde U)=
+ (n+\textstyle\sum P_i+R)\widetilde n+
+ n(\textstyle\sum\widetilde P_i+\widetilde R)+B(P,\widetilde P)
+ +n\widetilde n\textstyle\sum h_i+
+ B(h,\widetilde nP+n\widetilde P)
+\]
+modulo terms of degree at least two in $h$. Form
+$Z_h(V,\widetilde U)Z_h(U,\widetilde V)-
+ Z_h(U,\widetilde U)Z_h(V,\widetilde V)$ with tildes denoting
+the second side. Multiply by $(8+8t)^{22}$, using degrees at
+most six and five for the unmarked and marked tables. The
+coefficients of $1,h_1,h_2,h_3$ have $6\,719$ nonzero terms
+in $(t,u,u')$ in total over the six relative permutations.
+All are positive. This proves the remaining assertion.
+\end{proof}
+
+\subsection{A cone of exterior products}
+
+The previous criteria involve rates or translations. There is also
+a test using the unnormalized masses alone. In the notation of
+Section~\ref{sec:two-tables} number the five terminal states
+$0,1,2,3,4$, with $4$ the connected state. Put
+$W_{ij}=U_iV_j-U_jV_i$ for $i<j$. Consider the cone
+\begin{equation}\label{eq:contact-cone}
+ W_{0i},W_{i4}\ge0\quad(1\le i\le3),\qquad
+ W_{04}\ge |W_{12}|+|W_{13}|+|W_{23}|.
+\end{equation}
+
+\begin{proposition}\label{prop:contact-cone}
+If the two exterior products satisfy \eqref{eq:contact-cone},
+the Rayleigh difference has nonnegative coefficients as a polynomial
+in the three direct terminal activities. The same conclusion holds
+coefficientwise in any additional variables if each coefficient
+vector of each exterior product belongs to this cone.
+\end{proposition}
+
+\begin{proof}
+Write $e_{ij}$ for the coordinate vectors. The cone is generated by
+\[
+ e_{0i},e_{i4}\ (1\le i\le3),\qquad e_{04},\qquad
+ e_{04}\pm e_{ij}\ (1\le i<j\le3).
+\]
+Indeed allocate $|W_{ij}|$ to the corresponding signed vector
+and leave the remaining mass on $e_{04}$. Let $C_{ij}$ be the
+compatibility sum for states $i,j$ in the presence of direct
+activities $h_1,h_2,h_3$. Explicitly
+\[
+ C_{00}=1+\sum h_i+Q(h),\qquad
+ C_{0i}=C_{i0}=1+\sum_{j\ne i}h_j\quad(1\le i\le3).
+\]
+Also $C_{04}=C_{40}=1$. Among entries with both indices positive,
+only the off-diagonal entries of the pair block are nonzero,
+each equal to one. On coordinate vectors $e_{ij},e_{kl}$ the
+Rayleigh difference is $C_{il}C_{jk}-C_{ik}C_{jl}$.
+Substitution on the thirteen generators gives the following
+counts over the $169$ ordered pairs, for each indicated monomial.
+All other coefficients vanish.
+\[
+\begin{array}{c|rrr}
+ &0&1&2\\ \hline
+ 1&93&46&30\\
+ h_i&149&6&14\\
+ h_i^2&165&4&0\\
+ h_i h_j\ (i<j)&168&0&1
+\end{array}
+\]
+For example the mixed coefficient $2$ occurs for the two copies
+of $e_{0k}$ with $k$ the remaining pair. Higher degrees are
+excluded since two distinct rows and two distinct columns occur
+in each minor. Bilinearity proves both assertions.
+\end{proof}
+
+\begin{theorem}\label{thm:contact-cone}
+On each side of three terminals take four vertices $a,b,c,d$ with
+mark $ab$. Give them the respective rows
+\[
+ X,\qquad 3X+Y-Z/2,\qquad Y,\qquad Z
+\]
+to the terminals. Suppose each column satisfies
+\[
+ X_i,Y_i,Z_i\ge0,\qquad
+ 2X_i\le3Y_i,\qquad Z_i\le2Y_i,\qquad
+ 2X_i+Z_i\ge4Y_i .
+\]
+For arbitrary $w,\xi,\eta\ge0$ take the internal activities
+\begin{align*}
+ cd&=4w,& ac&=\tfrac12\sum Y_i+3w+\xi,& bc&=\xi,\\
+ &&ad&=\eta,& bd&=\sum Z_i+12w+7\eta .
+\end{align*}
+The two sides may be chosen independently. For any identification
+of their terminal triples and all nonnegative direct terminal
+activities the marks have nonpositive covariance.
+\end{theorem}
+\begin{proof}
+These are harmonic data with voltages $(3,-1,1,-1/2)$.
+The triangle obtained by fixing $Y_i=2$ has vertices
+\[
+             (3,2,4),\qquad (2,2,4),\qquad (3,2,2)
+\]
+in $(X_i,Y_i,Z_i)$ coordinates. Thus every column is a nonnegative
+combination of these three columns, also when $Y_i=0$. This gives
+nine independent variables for the contacts and three more for
+the interior. All weights are integral linear forms in these
+variables.
+
+Here are details of the finite coefficient calculation on one side.
+Replace each summand of a linear form by a parallel edge. For
+one variable at terminal $i$ with column $(x,y,z)$, the multipliers
+on $ai,bi,ci,di,ac,bd$ are
+$x,3x+y-z/2,y,z,y/2,z$. The remaining lists are $(4,3,12)$
+on $cd,ac,bd$, $(1,1)$ on $ac,bc$ and $(1,7)$ on $ad,bd$.
+Starting with coefficient one on the discrete partition of the
+seven vertices, for each edge $uv$ of weight $l$ retain the current
+polynomials and add $l$ times each old entry with $u,v$ separated
+to the entry joining their blocks. This enumerates every forest
+once. Restrict to the terminals for $U$. For $V$ first discard
+entries with $a,b$ together and identify $a,b$ in the others.
+The numbers of terms in state order are
+\[
+ (1785,2628,2628,2628,6183),\qquad
+ (425,582,582,582,1458).
+\]
+For each exponent $\nu$ form the ten entries
+\[
+ c_{ij}(\nu)=\sum_{\mu+\lambda=\nu}
+  \big(U_i[\mu] V_j[\lambda]-U_j[\mu] V_i[\lambda]\big).
+\]
+The following table counts the nonzero vectors and those violating
+at least one inequality in \eqref{eq:contact-cone}. Degrees outside
+the indicated range have zero vectors.
+\[
+\begin{array}{c|rrrrrrrr}
+ |\nu|&2&3&4&5&6&7&8&9\\ \hline
+ \text{nonzero}&27&216&1017&3600&10614&27243&38061&77545\\
+ \text{violations}&0&0&0&0&0&0&0&0
+\end{array}
+\]
+The cone is invariant under relabelling the terminals.
+Proposition~\ref{prop:contact-cone} therefore applies to the two
+independent collections of coefficients.
+\end{proof}
+
+\subsection{Eliminating the three direct activities}
+
+\begin{corollary}\label{cor:forty}
+In the second alternative of Theorem~\ref{thm:five}, retain its
+ten-vertex hypothesis. Fix the data except for the four ray
+parameters and the three direct terminal activities. At most
+forty linear systems of order at most four decide the sign for
+all seven parameters simultaneously.
+\end{corollary}
+\begin{proof}
+Let $h$ be the three direct activities. Each of the five tests
+is a polynomial $P(h)$ of degree at most two, by the compatibility
+minors in Proposition~\ref{prop:contact-cone}. We first check
+that its homogeneous quadratic part is nonnegative on the
+nonnegative orthant.
+
+For $P_0$ take the two ordinary sides at the origins. For a
+leading coefficient use the pair of operations $(E_\zeta,I_T)$
+on the corresponding side as in Theorem~\ref{thm:five}. Replace
+this ordered pair by $(I_T,-E_\zeta)$, a determinant-preserving
+change. The first table is now a genuine forest table with
+positive discrete mass in every case. The direct probe tests
+of the proof of Theorem~\ref{thm:remove-triple} hold on either
+side. For an ordinary side they use at most seven vertices,
+and for the modified side they follow from
+\cite[Corollary~5.6]{Eight} applied to an exterior edge.
+These tests allow arbitrary direct activities and identification
+of any pair by a limit. In particular, the argument with a
+probe on one pair and large activities on the other two gives
+$Q(v)\ge0$ and nonnegative pair sums, and similarly for $w$.
+Here the argument only requires the inequalities for the
+alternating determinants. The second table need not have
+nonnegative entries.
+
+After normalization, the homogeneous quadratic part is
+\[
+ B(h,v)B(h,w)-Q(h)B(v,w).
+\]
+It is nonnegative by \eqref{eq:lorentz-product}, including
+directions on the boundary of the cone by continuity.
+
+Write the homogenization of $P$ as $x^\top A x$ with $A$
+symmetric and $x=(x_0,h_1,h_2,h_3)$, so $P(h)=(1,h)^\top
+A(1,h)$ with the tuple read as a column. For every index set $S$
+containing $0$ and having nonsingular principal submatrix, solve
+\[
+                        A_{SS}y=-\mathbf 1 .
+\]
+A strictly positive solution gives a negative value by extending
+by zero and rescaling to $x_0=1$. Conversely, if there is a
+negative value, minimize $x^\top A x$ on the nonnegative simplex
+$\sum x_i=1$, choosing a minimizer with smallest support $S$.
+The homogeneous quadratic part excludes $x_0=0$. Stationarity
+on this face gives $A_{SS}x_S=\lambda\mathbf 1$ with
+$\lambda=x^\top A x<0$. Any nonzero kernel vector would sum to
+zero by symmetry and could be followed to a smaller face at
+the same value. Thus $A_{SS}$ is nonsingular and
+$y=x_S/(-\lambda)$ is strictly positive. There are eight choices
+of $S$ per polynomial.
+\end{proof}
+
+The coefficients of these systems still depend on the attachment
+rows, the voltages and the two activities between the interior
+vertices $c,d$ on the respective sides.
 
 \section{A bound in terms of edges outside a cycle}\label{sec:outside}
 We give an activity test independent of the order of cancellation.

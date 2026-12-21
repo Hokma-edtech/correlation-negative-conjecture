@@ -141,6 +141,17 @@ Checking NineBinaryData.lean
 Checking NineCertificate.lean
 Checking FourSegments.lean
 Checking FourSegmentsData.lean
+Checking SplitEnergy.lean
+Checking LinkReduction.lean
+Checking HarmonicLink.lean
+Checking OppositeLink.lean
+Checking NullStar.lean
+Checking TwoStar.lean
+Checking TwoStarFamily.lean
+Checking Lorentz.lean
+Checking LorentzCone.lean
+Checking BoundaryTests.lean
+Checking ContactCone.lean
 Checking Audit.lean
 'ForestReduction.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestReduction.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1051,3 +1062,73 @@ Checking Audit.lean
 'FourSegmentsData.checked' depends on axioms: [propext]
 'FourSegmentsData.count' does not depend on any axioms
 'FourSegmentsData.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitEnergy.zero_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitEnergy.one_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitEnergy.one_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitEnergy.two_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitEnergy.two_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitEnergy.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitEnergy.variance_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitEnergy.variance_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitEnergy.three_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitEnergy.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinkReduction.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinkReduction.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinkReduction.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinkReduction.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinkReduction.square_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinkReduction.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicLink.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicLink.lower_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicLink.lower_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicLink.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OppositeLink.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OppositeLink.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OppositeLink.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OppositeLink.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OppositeLink.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullStar.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullStar.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullStar.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullStar.star_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullStar.discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullStar.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullStar.scalar_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullStar.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullStar.star_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullStar.probe_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullStar.null_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoStar.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoStar.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoStar.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoStar.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoStar.root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoStar.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoStar.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoStar.clearL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoStar.clearE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoStar.clearF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.reverse_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lorentz.applied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryTests.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryTests.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryTests.promoted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryTests.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryTests.double_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryTests.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryTests.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryTests.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryTests.propagate' does not depend on any axioms
+'BoundaryTests.five' depends on axioms: [propext]
+'ContactCone.count' does not depend on any axioms
+'ContactCone.checked' does not depend on any axioms
+'ContactCone.nonnegative' depends on axioms: [propext, Quot.sound]
+'ContactCone.mix_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContactCone.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]

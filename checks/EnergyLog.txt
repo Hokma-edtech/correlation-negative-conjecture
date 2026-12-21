@@ -1,0 +1,6 @@
+One split, vertices 6 projected difference 66279360 path bound 972968
+One split, vertices 8 projected difference 451549513182144 path bound 3476535585666
+One split, vertices 9 projected difference 1969565910104538624 path bound 11491620493571008
+Two splits, vertices 7 projected difference 37528722798/11 energy determinant 145481524992
+Two splits, vertices 8 projected difference 2259303791236660/99 energy determinant 552150724722752
+Two splits, vertices 9 projected difference 36593811756595818823/1980 energy determinant 1294899528535046272

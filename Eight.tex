@@ -43,7 +43,11 @@ containing the two edges. The bound holds for all pairs on at most
 eight vertices, and in every size if deleting the endpoints of the
 two edges leaves a graph of matching number at most one. In
 particular, the correlation inequality holds on every graph with
-a vertex cover of size at most three. We also disprove the cycle
+a vertex cover of size at most three. Splitting a vertex gives a stronger inequality for
+terminal energies. It implies that the normalized energy of any
+number of terminals is nondecreasing in every exterior activity
+when at most seven vertices lie outside the terminals.
+We also disprove the cycle
 sum of squares conjecture attributed to Wagner. On the eight-vertex
 M\"obius ladder the proposed identity fails even with arbitrary real
 vectors in place of signs. Our proof groups cycles through a third
@@ -98,6 +102,12 @@ the strict sign on a common cycle persists for these pairs.
 Together with the incident-edge theorem of Purbhoo
 \cite[Theorem~1.2]{Purbhoo}, this gives nonpositive covariance
 for \emph{every} pair whose common block has at most nine vertices.
+
+The proof on nine vertices also gives a quadratic inequality for
+splitting a vertex, Theorem~\ref{thm:split-energy}. Its
+consequences include monotonicity for terminal energies in
+Corollary~\ref{cor:terminal-energy} and a determinant inequality
+for two disjoint terminal sets in Theorem~\ref{thm:two-energies}.
 
 For the next result there is no restriction on the number of
 vertices. We call a vertex unmarked if it is an endpoint of neither
@@ -953,6 +963,325 @@ Since the determinant never vanishes on the connected positive
 orthant, the inertia is constant. This proves the lemma.
 \end{proof}
 
+\subsection{Splitting a vertex and terminal energies}\label{sec:polar}
+
+Let $M$ be a graph with a distinguished vertex $o$ and a marked
+edge $f$ away from $o$. Write $m_i$ for the activity of $oi$,
+zero if the edge is absent. Split $o$ into $a,b$ with incident
+activities $z_i m_i,(1-z_i)m_i$ at $i$ and add the mark $e=ab$.
+Call the resulting graph $G(z)$. Write $\mathcal P_f$ for the
+unoriented simple paths in $M-o$ containing $f$, and $i(P),j(P)$
+for their ends. In $M/(o,P)$ identify $o$ and all vertices of
+$P$.
+
+\begin{theorem}\label{thm:split-energy}
+Suppose $M$ has at most eight vertices, or the graph obtained from
+$M$ by deleting $o$ and both endpoints of $f$ has matching number
+at most one. For every $z\in\R^{V(M)\setminus\{o\}}$,
+\begin{align*}
+ &\Delta_{ef}(G(z))-
+ \sum_i m_i z_i(1-z_i)\Delta_{oi,f}(M)\\
+ &\qquad\ge
+ \sum_{P\in\mathcal P_f}
+ m_{i(P)}m_{j(P)}(z_{i(P)}-z_{j(P)})^2
+ w^{P\setminus\{f\}} Z_{M/(o,P)}^2.
+\end{align*}
+For $z_i$ outside $[0,1]$ the left side is evaluated polynomially.
+\end{theorem}
+
+\begin{proof}
+For a polynomial $p$ in $z$ use the linear operation
+\[
+ \mathcal D p=p-\sum_i z_i(1-z_i)(\partial_{z_i}p)(0).
+\]
+When only $z_i$ varies, the deleted sum equals
+$(1+x)(Z_M-x\partial_{oi}Z_M)$ with $x=z_i m_i$, since $a$ is
+a leaf after deletion. The contracted sum is $Z_M$. This gives
+$\Delta_{ef}(G(z))=z_i m_i(1+z_i m_i)\Delta_{oi,f}(M)$,
+since the latter difference is independent of $m_i$.
+Thus the left side is $\mathcal D\Delta_{ef}$. We apply
+$\mathcal D$ to the cycle identities, and give the resulting
+inequalities separately.
+
+\smallskip\noindent\emph{Grouping the selected edges at $e$.}
+Call $ai,bi$ the arms at $i$. Group the terms $w^S B_S^2$ by
+forgetting which of $a,b$ is used by each selected arm. All
+extension weights $Z_{G/C}$ are independent of $z$, since the
+cycle contains $e$. The following rules apply also to the signed
+cycle lists with three distinguished edges $e,f,h$ used in the
+proof of Theorem~\ref{thm:nine-positive}. For these lists retain
+$e,f,h$ as representatives of the three paths.
+
+If no arm is selected, the signed sum is homogeneous linear in
+$z$. Indeed interchange the two attachments of the cycle to $a,b$
+and traverse again from $e$. All other components reverse direction
+and order. There are one or two of them, so the sign changes by
+$-1$ in either case. The two attachment products therefore give
+$m_i m_j(z_i-z_j)$ up to sign. The square of the sum, and every quadratic
+form in such sums, is fixed by $\mathcal D$.
+
+If one arm is selected, the remaining attachment enters linearly.
+After omitting the selected activities the two possible lists are
+$v_a=L(m-x)$ and $v_b=-L(x)$, with $x_i=m_i z_i$ and $L$
+a common linear map. Here $L$ omits the attachment at $i$ itself,
+since a cycle using $f$ cannot return immediately to $i$. For the three distinguished edges this sign
+is the reversal sign just computed. For a single square an overall
+sign may be chosen separately on each list. For every quadratic
+form $Q$ independent of $z$,
+\begin{equation}\label{eq:polar-arm}
+ \mathcal D\big(z_i Q(v_a)+(1-z_i)Q(v_b)\big)
+  =Q\big(z_i v_a+(1-z_i)v_b\big).
+\end{equation}
+Indeed the linear part before applying $\mathcal D$ is $z_i Q(Lm)$,
+and the two sides agree by completing the square. The factor $m_i$
+is unchanged.
+
+Two selected arms must use distinct ends of $e$ and distinct
+vertices $i,j$. With both attachments omitted the two lists agree
+up to sign. The replacement of their total weight, apart from
+$m_i m_j$, is
+\[
+ \mathcal D\big(z_i(1-z_j)+(1-z_i)z_j\big)=(z_i-z_j)^2.
+\]
+This proves nonnegativity of every grouped square. In particular
+the complete cycles give exactly the asserted path sum. Under the
+matching hypothesis this suffices, since the proof of
+Theorem~\ref{thm:matching} below establishes the identity $H=0$
+for disjoint marks.
+
+\smallskip\noindent\emph{The comparison on nine vertices.}
+Pad by isolated vertices to order nine. By continuity we may take
+all totals and all background activities away from the two split
+vertices positive. The identities for the grouped terms are polynomial
+and the comparison below uses only these positive data. We check that the proof of
+Theorem~\ref{thm:nine-positive} still bounds the remainder after
+the preceding replacements. Use its notation for a fixed $h$,
+distinguishing its local contact totals $m_k$ from the present
+arm totals. All local totals and all $d_k,D_k,D_*$ are independent
+of $z$. The fourteen sums have no selected arms, so $B^2,A_k,C_k$
+and all quadratic expressions in the fourteen sums are fixed.
+For a contact at $k$ replace the two choices of endpoints $a,b$
+by one choice with their combined weight and vector
+$z_k v_{ak}+(1-z_k)v_{bk}$. Both choices have $\alpha=1$.
+By \eqref{eq:polar-arm} this replaces precisely their contributions
+to $\psi$, to the contact squares and to the quadratic form $Q_k$.
+It preserves their weighted vector sum, hence $v_k$ and $t_k$.
+
+For clarity, consider all applications of Cauchy--Schwarz in that
+comparison. For a prescribed group of contacts, group each choice
+of $a,b$ into a single formal endpoint with the combined weight,
+independently at each contact. Incompatible choices have signed
+sum zero. With one arm, the new signed sum is its weighted average
+as in \eqref{eq:polar-arm}. With two arms, the two compatible
+values are $c,-c$ by reversal and the other two are zero. Their
+weighted average is $(z_i-z_j)c$, whose square is exactly the
+replacement above. If more than two arms would be selected, all choices are
+incompatible. Thus the grouped squares are the squares of
+the new entries, with the full combined contact weights. Summing
+these entries with their weights gives the original signed totals
+$J_k,J_*$ and the corresponding totals for the required paths.
+
+The same rule works with an initial contact fixed in the bound for
+the last square of $Q_k$. Indeed the contact count expressing its
+linear form as a weighted sum over the next contact is linear in
+the initial vector. Average this equality first over the two
+initial endpoints if applicable, then over the next endpoints.
+The resulting entries are precisely the grouped entries just
+described. Counting even the incompatible choices in the weight
+bound is allowed, since the original estimate uses the full
+contact totals. Consequently both this bound and the seminorm
+comparison for $Q_k$ hold with the new nonnegative weights. All
+multiplicities in the allocation of the squares are unchanged,
+since interchanging $a,b$ preserves each allocation. We obtain
+the same lower bound $\sum_h w_h L_h$ for twice the difference
+after removal of the complete cycles. Lemma~\ref{lem:fourteen}
+proves its nonnegativity.
+\end{proof}
+
+\begin{corollary}\label{cor:terminal-energy}
+Let $T$ be a set of terminals of a graph, and let $f$ be an edge
+with both ends outside $T$. Identify all terminals to $o$, obtaining
+a graph $M$ as in Theorem~\ref{thm:split-energy}. For distinct
+$u,v\in T$, let $p_{uv}$ be the weight of forests in which the
+only pair of terminals in the same tree is $u,v$, divided by the
+weight of forests separating all terminals. For arbitrary real
+potentials $\xi_u$,
+\[
+ \partial_f\sum_{\{u,v\}\subseteq T}p_{uv}(\xi_u-\xi_v)^2\ge0 .
+\]
+In particular the conclusion applies to three terminals of
+potentials $r,-1,s$ whenever there are at most seven other vertices.
+\end{corollary}
+
+\begin{proof}
+Let $K_{ij}$ be the probability in $M$ that $i,j$ are in the same
+tree avoiding $o$. Write $l_{ui}$ for the original activities from
+$u$ to the exterior, so $m_i=\sum_u l_{ui}$. Conditioning on the
+forest off $o$ gives
+\[
+ p_{uv}=w_{uv}+\sum_{i,j}l_{ui}l_{vj}K_{ij},\qquad
+ \sum_j K_{ij}m_j=1-K_{ii},\qquad
+ K_{ii}=\partial_{oi}\log Z_M .
+\]
+Indeed the unique tree joining a pair either uses their direct
+edge or attaches them to one exterior component, whose attachment
+factor in the denominator has to be removed.
+
+For $m_i>0$ put $z_i=\sum_u l_{ui}\xi_u/m_i$ and
+$\tau_i=\sum_u l_{ui}(\xi_u-z_i)^2$, setting both to zero
+otherwise. Expanding the squares gives the energy up to a constant
+independent of $f$ as
+\[
+ \frac12\sum_{i,j}m_im_j(z_i-z_j)^2K_{ij}
+       +\sum_i\tau_i(1-K_{ii}).
+\]
+For the split graph with terminal potentials $1,0$ the same formula
+holds with $\tau_i=m_i z_i(1-z_i)$, and the energy is the
+deleted sum divided by $Z_M$, minus one. Its derivative is
+$\Delta_{ef}(G(z))/Z_M^2$. These identities extend polynomially in
+$z$. Thus the derivative in the statement times $Z_M^2$ equals
+the left side of Theorem~\ref{thm:split-energy} plus
+$\sum_i\tau_i\Delta_{oi,f}(M)$. The latter is nonnegative by
+Theorem~\ref{thm:main} or Theorem~\ref{thm:matching}.
+\end{proof}
+
+
+\subsection{Two disjoint terminal sets}
+
+Let $T,T'$ be disjoint sets of at least two terminals with no edges
+between the sets. Denote by $I$ the operation identifying $T$ to a
+single vertex $o$, and by $S_A$ the operation identifying $A$ and
+$T\setminus A$ separately. Use $S_T=S_{\varnothing}=I$. These operations act on
+forest sums and extend by linearity. For potentials $\xi$ on $T$
+define
+\[
+ E_\xi=\frac12\sum_{\{u,v\}\subseteq T}(\xi_u-\xi_v)^2
+ \big(S_{\{u\}}+S_{\{v\}}-S_{\{u,v\}}-I\big).
+\]
+Indeed the forests surviving the two identifications in $S_A$
+either separate all terminals or join exactly one pair across
+the cut. Thus $E_\xi Z$ is the numerator of the terminal energy
+of Corollary~\ref{cor:terminal-energy}. Use primes for the
+operations at $T'$, with merged vertex $o'$.
+
+\begin{theorem}\label{thm:two-energies}
+Suppose the graph $M$ after both identifications has at most seven
+vertices, or deleting $o,o'$ from $M$ leaves a graph of matching
+number at most one. For arbitrary real potentials on both sets,
+\[
+ (E_\xi I'Z)(I E'_\eta Z)-(II'Z)(E_\xi E'_\eta Z)\ge0 .
+\]
+\end{theorem}
+
+\begin{proof}
+First split $o$ and $o'$ in $M$ with fractions $z,z'$ respectively
+and denote the resulting marks by $e,f$. The two operations
+$\mathcal D,\mathcal D'$ of Theorem~\ref{thm:split-energy} act on
+disjoint variables, since the two stars are nonadjacent. We claim
+\[
+ \mathcal D\mathcal D'\Delta_{ef}\ge0.
+\]
+To see this, perform the grouping in the preceding proof at both
+marks. Each signed list with no selection at either mark is bilinear
+in the two rows of fractions by the two reversals. For a list with
+selected arms, fixing the attachments at one mark leaves the same
+three possibilities at the other mark. The extension weights
+depend on neither split. Formula~\eqref{eq:polar-arm} can thus
+be used successively, since taking a weighted average at one
+mark preserves linearity in the remaining attachment at the other.
+For the contact lists with representatives $e,f,h$, reversing
+the attachments at either mark changes the sign. At $f$ this
+simply reverses its representative, leaving the traversal from
+$e$ fixed. For unused individual squares one may choose the signs
+by relabelling the two ends of each mark independently. Consequently
+the new contact entries are joint weighted averages, counting
+incompatible choices as zero, and their squares are precisely the
+twice transformed grouped squares. All total contact weights are
+unchanged. The same Cauchy--Schwarz comparisons and the same
+fourteen-variable form therefore prove the claim. In the matching
+case the grouped squares alone suffice as before.
+
+For the passage to general potentials write $S_z$ for the operation
+of merging $T$ and splitting the resulting vertex with fractions
+$z$, deleting the new mark. Put $A_i=-\partial_{oi}I$.
+The variance calculation of Corollary~\ref{cor:terminal-energy}
+gives, for a constant $c$ depending only on the first set and
+its incident activities,
+\[
+ E_\xi Z=S_z Z+\sum_i\big(\tau_i-m_i z_i(1-z_i)\big) A_i Z+c\,IZ .
+\]
+Indeed the term $1-K_{ii}$ multiplied by $IZ$ is $IZ+A_i Z$.
+This identity holds after every cut on the opposite side, with
+the same $c$. The analogous statements hold with primes.
+
+The expression in the theorem is bilinear in the two energy
+operations and vanishes if one is replaced by its identification.
+For $S_z,S'_{z'}$ it is $\Delta_{ef}$. Replacing $S_z$ by $A_i$
+gives the ordinary difference for $oi,f$ with the first star
+merged, and likewise on the other side. Hence the expression equals
+\[
+ \mathcal D\mathcal D'\Delta_{ef}
+ +\sum_i\tau_i\mathcal D'\Delta_{oi,f}
+ +\sum_j\tau'_j\mathcal D\Delta_{e,o'j}
+ +\sum_{i,j}\tau_i\tau'_j\Delta_{oi,o'j}(M).
+\]
+The single transformations are nonnegative by
+Theorem~\ref{thm:split-energy}. The final differences are
+nonnegative by Theorem~\ref{thm:main} or
+Theorem~\ref{thm:matching}, including when $i=j$.
+\end{proof}
+
+\subsection{Marked triangles on ten vertices}
+
+\begin{corollary}\label{cor:ten-triangle}
+If a violation exists on ten vertices, one exists there with
+neither mark in a triangle. A simple graph with the fewest
+positive edges giving such a violation has at most
+$29$ edges of positive activity, including the marks.
+\end{corollary}
+\begin{proof}
+Combine parallel classes. The marks $ab,f$ are disjoint by
+\cite[Theorem~1.2]{Purbhoo}. Suppose $ac,bc$ are present.
+Take $a,b,c$ as terminals after deleting $ab$. Write $X,Y,Z$
+for their normalized single-pair weights in the order $ab,ac,bc$,
+and $XY+XZ+YZ+\delta$ for their normalized connected weight.
+Let $D$ be the separating mass. The three-point inequality
+\cite[Section~2]{Triangles} gives $\delta\ge0$.
+A prime denotes the derivative in the activity of $f$ at zero.
+Adding an edge on $ac$ or $bc$ just adds its activity to $Y$
+or $Z$ respectively, leaving $\delta,D$ fixed. In particular the
+primes are unchanged by adjusting these two activities.
+
+Put $R=Y+1/2$, $S=Z+1/2$ at zero activity of $f$. The deleted
+and contracted sums for $ab$ are respectively
+$D((1+X)(1+Y+Z)+YZ+\delta)$ and $D(1+Y+Z)$.
+Decrease the two activities so that $R,S$ become $\rho R,\rho S$
+until one edge disappears at $0<\rho_0<1$. Differentiating the
+two sums gives
+\[
+ F(\rho)=\Delta_{ab,f}/D^2
+ =\rho^2 Q+\rho(R+S)\delta'-(\delta+1/4)(Y'+Z'),
+ \quad Q=(R+S)^2X'+S^2Y'+R^2Z'.
+\]
+Here $Q$ is the energy derivative at fixed potentials $(S,-R,0)$.
+It is nonnegative by Corollary~\ref{cor:terminal-energy} if $f$
+avoids $c$. If $f$ meets $c$ the attachment derivative inequality
+of \cite[Section~3]{Triangles} gives the same conclusion.
+Also $Y'+Z'\ge0$ by using potentials $(0,0,1)$.
+Thus
+\[
+ \rho F(1)-F(\rho)=(1-\rho)
+ \big(\rho Q+(\delta+1/4)(Y'+Z')\big)\ge0 .
+\]
+In particular $F(1)<0$ implies $F(\rho_0)<0$.
+This argument, adapted from \cite[Proposition~4.3]{Triangles},
+removes a positive edge without changing the vertex set.
+Interchange the marks when needed. After the removals each of
+the six other vertices has at most one neighbour on each mark,
+and the cross edges between the marks form a matching. The count
+is at most $\binom62+12+2+2=29$.
+\end{proof}
+
 \section{An arbitrary number of vertices}\label{sec:arbitrary}
 
 We now remove the restriction to nine vertices in
@@ -1194,6 +1523,9 @@ calculations and the preparation of the manuscript.
 \begingroup\small
 \begin{thebibliography}{9}
 \setlength{\itemsep}{1pt}\raggedright
+\bibitem{Triangles} I. O. Bado, \emph{Triangle removal and edge correlations
+in random spanning forests}, companion manuscript, 2026.
+\href{https://github.com/Hokma-edtech/correlation-negative-conjecture/blob/main/Submission.pdf}{Full text}.
 \bibitem{CF} Y. Cao and H. Fu, \emph{Negative edge correlation in
 complete bipartite graphs}, 2026.
 \href{https://arxiv.org/abs/2610.36749}{\mbox{arXiv:2610.36749}}.

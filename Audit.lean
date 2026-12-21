@@ -1,3 +1,14 @@
+import SplitEnergy
+import LinkReduction
+import HarmonicLink
+import OppositeLink
+import NullStar
+import TwoStar
+import TwoStarFamily
+import Lorentz
+import LorentzCone
+import BoundaryTests
+import ContactCone
 import FourSegmentsData
 import NineCertificate
 import NineContact
@@ -1082,3 +1093,74 @@ import OrientedStar
 #print axioms FourSegmentsData.checked
 #print axioms FourSegmentsData.count
 #print axioms FourSegmentsData.nonnegative
+
+#print axioms SplitEnergy.zero_contact
+#print axioms SplitEnergy.one_contact
+#print axioms SplitEnergy.one_mean
+#print axioms SplitEnergy.two_contacts
+#print axioms SplitEnergy.two_mean
+#print axioms SplitEnergy.derivative
+#print axioms SplitEnergy.variance_step
+#print axioms SplitEnergy.variance_three
+#print axioms SplitEnergy.three_nonneg
+#print axioms SplitEnergy.transfer
+#print axioms LinkReduction.quadratic
+#print axioms LinkReduction.middle
+#print axioms LinkReduction.defect
+#print axioms LinkReduction.energy
+#print axioms LinkReduction.square_gap
+#print axioms LinkReduction.nonnegative
+#print axioms HarmonicLink.upper
+#print axioms HarmonicLink.lower_four
+#print axioms HarmonicLink.lower_three
+#print axioms HarmonicLink.conditional
+#print axioms OppositeLink.choice
+#print axioms OppositeLink.share
+#print axioms OppositeLink.sum_bound
+#print axioms OppositeLink.upper
+#print axioms OppositeLink.lower
+#print axioms NullStar.direct
+#print axioms NullStar.square
+#print axioms NullStar.translated
+#print axioms NullStar.star_identity
+#print axioms NullStar.discriminant
+#print axioms NullStar.budget
+#print axioms NullStar.scalar_shift
+#print axioms NullStar.slope
+#print axioms NullStar.star_envelope
+#print axioms NullStar.probe_bound
+#print axioms NullStar.null_shift
+#print axioms TwoStar.affine
+#print axioms TwoStar.cubic
+#print axioms TwoStar.append
+#print axioms TwoStar.correction
+#print axioms TwoStar.root_bound
+#print axioms TwoStar.sign
+#print axioms TwoStar.center
+#print axioms TwoStar.clearL
+#print axioms TwoStar.clearE
+#print axioms TwoStar.clearF
+#print axioms Lorentz.expansion
+#print axioms Lorentz.translate
+#print axioms Lorentz.shift
+#print axioms Lorentz.product
+#print axioms Lorentz.comparison
+#print axioms Lorentz.squares
+#print axioms Lorentz.sq
+#print axioms Lorentz.reverse_cauchy
+#print axioms Lorentz.applied
+#print axioms BoundaryTests.increment
+#print axioms BoundaryTests.correction
+#print axioms BoundaryTests.promoted
+#print axioms BoundaryTests.conditional
+#print axioms BoundaryTests.double_split
+#print axioms BoundaryTests.lower
+#print axioms BoundaryTests.upper
+#print axioms BoundaryTests.step
+#print axioms BoundaryTests.propagate
+#print axioms BoundaryTests.five
+#print axioms ContactCone.count
+#print axioms ContactCone.checked
+#print axioms ContactCone.nonnegative
+#print axioms ContactCone.mix_nonneg
+#print axioms ContactCone.mixture
