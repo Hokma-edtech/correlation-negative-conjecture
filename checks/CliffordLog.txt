@@ -1,0 +1,2 @@
+Verified Clifford relations and both inverses in 4 weighted graphs.
+Verified the marked matrix and both derivative forms at all 17 choices of root.

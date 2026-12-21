@@ -1,0 +1,2 @@
+Verified scalar pivots and 716 directed paths, including trivial paths.
+Verified marked matrices and derivatives at all 28 roots in 5 two-layer trees.

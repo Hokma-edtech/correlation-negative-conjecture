@@ -1,0 +1,2 @@
+Verified 12 real-shift residues and corrected forms.
+The sufficient bound passed in 5 cases. The bare form failed in 5.

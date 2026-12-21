@@ -48,9 +48,14 @@ internally disjoint paths between the endpoints of $e$. The first
 case uses complex phases. In the second we eliminate each path
 separately and control the interaction by a sum of quadratic forms.
 The number of paths and all their lengths are arbitrary.
+A Clifford representation gives another exact case when deleting
+one endpoint after removing the two marks leaves a graph with
+neither a $K_4$ nor a three-sun minor.
 We characterize the full conjecture by monotonicity
 of a quadratic form on terminal potentials and derive quantitative
-restrictions on a minimal counterexample. Lean verifies selected
+restrictions on a minimal counterexample. An inverse connection
+matrix isolates the contribution of cycles under vertex identification.
+Lean verifies selected
 steps and a complete three-path case with six variable attachment
 weights and two variable marked weights over the natural numbers.
 \end{abstract}
@@ -86,10 +91,11 @@ every sign is certified on an interval.
 Theorem~\ref{thm:matrix-barrier} shows why matrix stability alone cannot
 give the conjectured constant. The example also explains the role of
 a graph-specific equality condition. We then study exact inequalities
-under gluing. Earlier work includes the wheel case \cite{Bado}, the
+under gluing. Other work includes the wheel case \cite{Bado}, the
 vertex-cover case \cite{Chen}, three-terminal and rank-one reductions
 \cite{three,rank}, and variance identities for four terminals
-\cite{Titov}. We give a direct algebraic proof for a family of pieces
+\cite{Titov}. Purbhoo~\cite{Purbhoo} gives another reduction
+via stable polynomials. We give a direct algebraic proof for a family of pieces
 in Theorem~\ref{exact}. Theorem~\ref{thm:profileglue} allows different
 attachment profiles on the two sides and reduces the sign to smaller
 graphs. Theorem~\ref{thm:pinblock} gives an independent result for graphs
@@ -123,9 +129,48 @@ strictness when the paths and $e$ form the entire remaining graph.
 Section~\ref{sec:limit-path} gives a five-edge example where the
 path identity fails in the direction needed for this proof.
 
+We next use two ways of changing a single vertex. Integrating out
+one coordinate of a random Schr\"odinger operator leaves a graph
+with one random scale. This gives the covariance identity
+in Theorem~\ref{thm:star-cov} and the electrical representation
+in Theorem~\ref{thm:star-network}. Splitting a vertex instead
+gives an exact quadratic response. Theorem~\ref{thm:mixed-sides}
+and Corollary~\ref{cor:split-range} use the terminal method and this response to constrain possible failures. Theorem~\ref{thm:residue}
+proves the sign on arbitrary topologies under a condition on one
+connection probability. Proposition~\ref{prop:defect} reduces the
+complementary case to comparison of two positive semidefinite
+matrices at a real shift. Theorem~\ref{thm:three-residue} evaluates
+the correction on a family of crossed paths with unrestricted weights.
+For longer paths, Proposition~\ref{prop:one-eigenvalue} isolates
+a single possible negative eigenvalue and
+Corollary~\ref{cor:long-crossed} allows four independent local
+attachment fractions.
+
+Finally, we study the pinned form with all test coordinates retained.
+Theorems~\ref{thm:ladder} and~\ref{thm:phaseclass} give a
+representation by orthogonal matrices and identify exactly which
+graphs admit the prescribed cycle products. Differentiating a rung
+gives a further local test in Theorem~\ref{thm:rung}. Extending the connection
+matrix to edge labels then gives an inverse formula in which the
+only unknown block is supported on cycles. Under identification of
+two vertices all explicit terms cancel. The resulting comparison
+in Theorem~\ref{thm:precision} is sufficient for the edge inequality.
+Equation~\eqref{eq:precision-exact} gives an exact test on one vector.
+Theorem~\ref{thm:parallel-rule} gives another exact test by
+splitting a single edge into two parallel copies.
+
 The unrestricted factor $1$ remains open here.
 Problem~\ref{prob:critical} and Corollary~\ref{cor:interior-energy}
 give two equivalent targets for that remaining step.
+
+\paragraph{Guide to the proofs.}
+The estimate $81/80$ uses only Sections~2--3. For the exact sign,
+Section~\ref{sec:terminal-energy} gives the common quadratic form.
+The three equivalent tests developed later are the bivariate density
+test on page~\pageref{thm:star-marginal-criterion}, the matrix
+comparison on page~\pageref{prop:defect}, and the parallel-edge
+test on page~\pageref{thm:parallel-rule}. The reductions for the
+stronger matrix order end on page~\pageref{cor:precision-core}.
 
 \section{Four terminals}
 Loops and zero-weight edges have zero inclusion probability.
@@ -3783,6 +3828,3069 @@ with the endpoints of $e$ in the interiors of two different paths
 and unrestricted attachments. In that configuration the two
 endpoints used in the elimination differ from the two poles.
 
+\section{A positive integral for eliminating a vertex}\label{sec:star-integral}
+
+The matching correction in the matrix polynomial has a probabilistic
+realization by a positive definite matrix on every graph.
+We use the finite-volume random Schr\"odinger operator of Sabot,
+Tarr\`es and Zeng~\cite{STZ}. A single Schur complement replaces
+all edges at a vertex by a complete graph on its neighbours with
+one random scale. This gives a one-dimensional covariance term in
+the edge inequality.
+
+\subsection{An expected determinant}
+
+Discard loops and combine parallel edges. Let $W=(w_{ij})$ have
+zero diagonal and let $n$ be the number of vertices. Write
+$B=\diag(t)-W$ and consider the measure
+\begin{equation}\label{eq:star-law}
+ d\nu_W(t)=(2\pi)^{-n/2}\mathbf 1_{\{B\succ0\}}
+ e^{\sum_{i<j}w_{ij}-\frac12\sum_i t_i}
+ (\det B)^{-1/2}\,dt .
+\end{equation}
+We give the details of its normalization and Laplace transform to
+specify the scaling of the potential.
+
+\begin{proposition}\label{prop:star-det}
+The measure $\nu_W$ is a probability measure. For every real
+symmetric matrix $A$,
+\[
+ \mathbb E_{\nu_W}\det(B+A)
+ =\sum_{F\ {\rm acyclic}} w^F\det(I+C_F A C_F\T),
+\]
+where $C_F$ has one indicator row for each tree of $F$. In
+particular, $\mathbb E_{\nu_W}\det B=Z_G$. Under the probability
+measure $(\det B/Z_G)d\nu_W$, the mean of $(B^{-1})_{ij}$ equals
+$\mathbb P_G(i\leftrightarrow j)$.
+\end{proposition}
+
+\begin{proof}
+Fix a vertex $a$. Set $t_a=s$, $x_j=w_{aj}$ for $j\ne a$ and
+$X=\sum_j x_j$. Write $H=G-a$ and let $H_s$ have the vertices of
+$H$ and activities
+\[
+ (W_s)_{jk}=w_{jk}+x_jx_k/s\qquad(j\ne k).
+\]
+The Schur complement of $s$ in $B$ equals
+$B_s=\diag(t')-W_s$, where $t'_j=t_j-x_j^2/s$. The determinant
+is $s\det B_s$ and the positive definite domain becomes
+$s>0$, $B_s\succ0$. The change of variables has Jacobian one.
+As $X^2=\sum_jx_j^2+2\sum_{j<k}x_jx_k$, it follows that
+\begin{equation}\label{eq:star-schur}
+ d\nu_W(t)=\frac{1}{\sqrt{2\pi s}}
+       e^{-(s-X)^2/(2s)}\,ds\,d\nu_{W_s}(t').
+\end{equation}
+The first factor integrates to one. For $X>0$ average its integral
+with the one obtained by substituting $X^2/s$ for $s$, then use
+$u=\sqrt{s}-X/\sqrt{s}$. For $X=0$ use the Gaussian integral
+directly. Induction on the number of vertices proves normalization.
+
+For $q_i>-1$ conjugation by $\diag(\sqrt{1+q_i})$ and normalization
+at the new weights give
+\begin{align*}
+ \log\mathbb E_{\nu_W}e^{-\frac12\sum_iq_i t_i}
+   &=-\tfrac12\sum_i\log(1+q_i)\\
+   &\quad+\sum_{i<j}w_{ij}\big(1-\sqrt{1+q_i}\sqrt{1+q_j}\big).
+\end{align*}
+Thus $\mathbb E t_i=1+\sum_jw_{ij}$, the covariance for
+$i\ne j$ is $-w_{ij}$, and every joint cumulant on three or more
+distinct coordinates vanishes. For the centered variables this
+means that a product on distinct indices has expectation equal to
+the sum over pairings of the products of $-w_{ij}$. This follows
+also by exponentiating the last display and retaining just the
+squarefree terms.
+
+With $L_W=\diag(W\mathbf 1)-W$, expand the determinant in its
+centered diagonal variables. The pairing formula gives
+\[
+ \mathbb E_{\nu_W}\det(B+A)
+   =\sum_{M\ {\rm matching}}(-1)^{|M|}w^M
+   \det\!\big((I+L_W+A)_{V\setminus V(M)}\big).
+\]
+This is the matching identity of \cite[Lemma~2.1]{IK} for the
+matrix polynomial with all vertices retained. At $A=0$ its value
+is $Z_G$. Differentiation there in a symmetric direction $U$ gives
+$\mathbb E_{\nu_W}[\det B\,\operatorname{tr}(B^{-1}U)]$ on the left
+and $\sum_F w^F\operatorname{tr}(C_F\T C_F U)$ on the right.
+This proves the inverse formula since $(C_F\T C_F)_{ij}$ is the
+indicator of connection in $F$.
+\end{proof}
+
+\subsection{The scale covariance}
+
+Use $x,X,s,H_s$ from the proof. Denote by $P(s)$ the connection
+matrix of $H_s$ with diagonal one. For distinct vertices $k,l$ of
+$H$ let $D(s)=\partial_{w_{kl}}P(s)$. All expressions below use the
+law
+\begin{equation}\label{eq:star-marginal}
+ d\mu(s)=\frac{\sqrt{s}}{\sqrt{2\pi}\,Z_G}
+     e^{-(s-X)^2/(2s)} Z_{H_s}\,ds,\qquad s>0.
+\end{equation}
+
+\begin{theorem}\label{thm:star-cov}
+For $X>0$ the measure $\mu$ is a probability measure and
+\begin{equation}\label{eq:star-first}
+ \mathbb P_G(k\leftrightarrow l)=\mathbb E_\mu P_{kl}(s),\qquad
+ \mathbb P_G(a\leftrightarrow i)=\mathbb E_\mu\frac{(P(s)x)_i}{s},
+\end{equation}
+\begin{equation}\label{eq:star-cross}
+ \partial_{x_i}\mathbb P_G(k\leftrightarrow l)
+ =\mathbb E_\mu\frac{(D(s)x)_i}{s}
+   -\operatorname{Cov}_\mu\left(P_{kl}(s),\frac{(P(s)x)_i}{s}\right).
+\end{equation}
+Here $i$ can be any vertex of $H$. Derivatives at a zero
+activity are taken from the right.
+\end{theorem}
+\begin{proof}
+Multiply~\eqref{eq:star-schur} by $\det B=s\det B_s$ and integrate
+the remaining coordinates. Proposition~\ref{prop:star-det} gives
+\[
+ Z_G=\int_0^\infty \sqrt{\frac{s}{2\pi}}\,
+             e^{-(s-X)^2/(2s)}Z_{H_s}\,ds,
+\]
+which proves the normalization in~\eqref{eq:star-marginal}.
+For every pair $j,k$, adding a single edge between them shows
+$\partial_{w_{jk}}\log Z_G=1-\mathbb P_G(j\leftrightarrow k)$.
+Thus differentiation of the integral in $w_{kl}$ proves the first
+identity in~\eqref{eq:star-first}. The logarithmic derivative in
+$x_i$ of the integrand equals
+\[
+ 1-\frac{X}{s}+\frac{1}{s}\sum_{j\ne i}
+ x_j(1-P_{ij}(s))=1-\frac{(P(s)x)_i}{s}.
+\]
+This gives the second identity. The equality of the mixed
+derivatives of $\log Z_{H_s}$ gives
+\[
+ \partial_{x_i}P_{kl}(s)
+ =\sum_{j\ne i}\frac{x_j}{s}\partial_{(W_s)_{ij}}P_{kl}(s)
+ =\frac{(D(s)x)_i}{s}.
+\]
+Differentiating the first expectation now gives~\eqref{eq:star-cross}.
+All differentiations are justified by the exponential decay at
+both endpoints for $X>0$. Locally the polynomial factors and
+their derivatives grow at most as a fixed power of $s+1/s$, and
+$Z_{H_s}\ge1$.
+\end{proof}
+
+If $G$ is a failing graph with the fewest vertices, all off-diagonal entries of $D(s)$
+are nonnegative for every $s$. Indeed $H_s$ has fewer vertices,
+and a repeated pair gives the square of the disconnection
+probability. In particular
+\[
+ -\frac{d}{ds}P_{kl}(s)=\frac{x\T D(s)x}{2s^2}\ge0.
+\]
+This observation uses minimality in the number of vertices,
+since eliminating a vertex can increase the number of edges.
+Consequently, to exclude a smallest failure one would need to bound
+the covariance in~\eqref{eq:star-cross} by the first expectation.
+The integral identity alone gives no such bound.
+
+\begin{corollary}\label{cor:star-scale}
+Assume the edge inequality for all graphs on fewer than $|V(G)|$
+vertices. Multiply every edge activity at a single vertex $a$ by
+$c>0$. The connection probability of any two other vertices $k,l$
+is nondecreasing in $c$. In particular, for any edge $f$ avoiding
+$a$, its indicator has nonpositive covariance with the degree of
+$a$ in the random forest.
+\end{corollary}
+\begin{proof}
+Write $x$ for the original star vector. Assume $X>0$, since otherwise
+the assertion is immediate. Put $\lambda=c^2/s$ in
+\eqref{eq:star-marginal} for the scaled star. The smaller graph
+has weights $w_{ij}+\lambda x_i x_j$ for $i\ne j$. Denote it by
+$H(\lambda)$, with connection matrix $P^\lambda$. The new probability
+density is proportional to
+\[
+ \lambda^{-5/2}
+ \exp\!\left(-\frac{c^2}{2\lambda}-\frac{X^2\lambda}{2}\right)
+ Z_{H(\lambda)} .
+\]
+All dependence on $c$ in this expression lies in the first
+exponential term. Differentiating the expectation gives
+\[
+ \frac{d}{dc}\mathbb P_G^{(c)}(k\leftrightarrow l)
+ =c\operatorname{Cov}\big(P^\lambda_{kl},-1/\lambda\big)\ge0.
+\]
+The inequality follows by taking two independent copies of
+$\lambda$, since both functions are increasing in the weak sense.
+For the first function use the edge inequality on $H(\lambda)$,
+with the same-pair derivative given by the square of the probability
+of separation. Finally, for $f=kl$ the inclusion probability is
+$w_{kl}^{(f)}(1-\mathbb P_G^{(c)}(k\leftrightarrow l))$,
+where $w_{kl}^{(f)}$ denotes the activity of this copy of the edge.
+Its derivative in $\log c$ is the stated covariance.
+\end{proof}
+
+\section{Random electrical networks and a covariance identity}
+\label{sec:star-network}
+
+We use the determinant integral of Section~\ref{sec:star-integral} to represent the interior
+matrix of Corollary~\ref{cor:interior-energy}. In one set of
+coordinates a fixed environment is an ordinary resistor network.
+In another, its derivative has two additional variance terms.
+Comparing the derivatives gives a covariance identity with a
+nonnegative right-hand side.
+
+\subsection{Positive marks}
+
+Let $J$ have weights $W$ and let every $m_i>0$. Keep
+$B=\diag(t)-W$, write $G=B^{-1}$, and put
+$\rho=\sum_F w^F\prod_{C\in\mathcal C(F)}(1+m(C))$ on $J$.
+Define
+\begin{equation}\label{eq:star-pinned}
+ d\pi_m(t)=\frac{\det B}{\rho}
+   e^{\sum_i m_i-m\T Gm/2}\,d\nu_W(t).
+\end{equation}
+
+\begin{lemma}\label{lem:star-pinned}
+The measure $\pi_m$ is a probability measure, and
+$\mathbb E_{\pi_m}G=M_J(m)$. In particular for $v=Gm$,
+$\mathbb E_{\pi_m}v_i=1-(M_J(m))_{ii}$.
+\end{lemma}
+\begin{proof}
+First omit the factor $\det B/\rho$ from~\eqref{eq:star-pinned}.
+The remaining measure is normalized. Indeed add a vertex with
+incident activities $m$ to~\eqref{eq:star-law} and integrate out
+its diagonal coordinate $s$. Now take the Schur complement of
+$B$ instead of $s$. The extra determinant factor is
+$(s-m\T Gm)^{-1/2}$ on $s>m\T Gm$, and the gamma integral gives
+the claimed exponential. This is the pinned version of the integral
+studied in~\cite{LW}.
+
+In the diagonal scaling argument of Proposition~\ref{prop:star-det}
+the new mark at $i$ is $m_i\sqrt{1+q_i}$. Thus the logarithm of
+the Laplace transform gains the term
+$\sum_i m_i(1-\sqrt{1+q_i})$. The means increase by $m_i$,
+and the mixed cumulants on distinct sites are unchanged. The same
+pairing argument gives
+\[
+ \int \det(B+A)e^{\sum_i m_i-m\T Gm/2}\,d\nu_W(t)
+ =\sum_F w^F\det\!\big(I+C_F(\diag(m)+A)C_F\T\big).
+\]
+Setting $A=0$ gives normalization in~\eqref{eq:star-pinned}.
+Differentiating at zero gives the mean inverse, since the matrix
+inside each determinant at zero is diagonal with entries $1+m(C)$.
+The last assertion follows from the row identity for $M_J(m)$.
+\end{proof}
+
+\subsection{Two derivatives of the same energy}
+
+For a vector $q$ let $z_i=m_iq_i$ and $\zeta_i=m_iq_i^2$.
+Write $V=\diag(v)$ and $\mathcal L=V B V$. Since $G$ has
+nonnegative entries and positive diagonal, all $v_i>0$.
+Entrywise nonnegativity follows, for instance, by expanding the
+inverse of $B=cI-(cI-B)$ for $c$ sufficiently large. We have
+\[
+ \mathcal L_{ij}=-w_{ij}v_i v_j\quad(i\ne j),\qquad
+ \mathcal L\mathbf 1=Vm .
+\]
+Thus $\mathcal L$ is the grounded Laplacian with conductances
+$w_{ij}v_i v_j$ and one boundary edge of conductance $m_i v_i$
+at each $i$. Give these private boundary vertices potentials $q_i$.
+The resulting energy is
+\begin{align}
+ \mathcal A(q)
+ &=\min_h\left\{\sum_{i<j}w_{ij}v_i v_j(h_i-h_j)^2+
+                 \sum_i m_i v_i(h_i-q_i)^2\right\}\notag\\
+ &=\zeta\T v-z\T G z,\qquad h_i=(Gz)_i/v_i .
+ \label{eq:star-electrical}
+\end{align}
+Indeed the minimizing equation is $\mathcal L h=Vz$.
+Put
+\[
+ \sigma_i^2=(G\zeta)_i/v_i-h_i^2 .
+\]
+This is the variance of $q_k$ under the probability weights
+$G_{ik}m_k/v_i$. For $e=ij$ let $b_e=\mathbf e_i-\mathbf e_j$,
+and define
+\[
+ R_e=b_e\T\mathcal L^{-1}b_e,\qquad
+ S_e=G_{ij}+v_i v_j,\qquad
+ U_e=\frac32 v_i v_j R_e-\frac12(v_i/v_j+v_j/v_i).
+\]
+Here $R_e$ is the resistance between $i,j$ when all boundary
+vertices are identified with a common ground. It refers to the
+network including $e$ at its given weight.
+
+\begin{theorem}\label{thm:star-network}
+Let $Q_e$ be the matrix on the left of~\eqref{eq:interior-energy}.
+With expectations and covariances under $\pi_m$,
+\begin{align}
+ Q_e[z]&=\mathbb E\big[v_i v_j(h_i-h_j)^2\big]
+          +\Cov(\mathcal A(q),U_e),\label{eq:star-v}\\
+ Q_e[z]&=\mathbb E\big[v_i v_j\big((h_i-h_j)^2+
+             \sigma_i^2+\sigma_j^2\big)\big]
+          -\Cov(\mathcal A(q),S_e).\label{eq:star-t}
+\end{align}
+In particular, without assuming the conjecture,
+\begin{equation}\label{eq:star-ward}
+ \Cov(\mathcal A(q),S_e+U_e)
+ =\mathbb E\big[v_i v_j(\sigma_i^2+\sigma_j^2)\big]\ge0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:star-pinned},
+\[
+ \mathbb E\mathcal A(q)
+  =\zeta\T(\mathbf 1-\operatorname{diag}M_J)-z\T M_J z .
+\]
+Its derivative in $w_{ij}$ equals $Q_e[z]$ by $z_k^2/m_k=\zeta_k$.
+
+For the first calculation change variables to $v=Gm$.
+The inverse change is $t_i=(m_i+\sum_j w_{ij}v_j)/v_i$.
+Every positive $v$ gives $B\succ0$ by the grounded Laplacian
+formula. The Jacobian matrix of $t$ in $v$ is $-V^{-1}B$, so
+the unnormalized density in $v$ is
+\begin{equation}\label{eq:star-horo}
+ (\det\mathcal L)^{3/2}\prod_k v_k^{-4}
+ \exp\!\left\{-\frac12\sum_k m_k(v_k+v_k^{-1})
+ -\frac12\sum_{k<l}w_{kl}(v_k/v_l+v_l/v_k)\right\}.
+\end{equation}
+This is the positive field in horospherical coordinates associated
+with the arboreal gas, cf.~\cite{BCHS}. At fixed $v$ one has
+$\partial_{w_{ij}}\mathcal L=v_i v_j b_e b_e\T$.
+The logarithmic derivative of~\eqref{eq:star-horo} is therefore
+$U_e$. The derivative of the minimum in~\eqref{eq:star-electrical}
+is $v_i v_j(h_i-h_j)^2$, since the derivative in $h$ vanishes at
+the minimizer. Differentiating the normalized expectation proves
+\eqref{eq:star-v}.
+
+For the second calculation keep $t$ fixed. Then
+$\partial_{w_{ij}}G=G(\mathbf e_i\mathbf e_j\T+
+\mathbf e_j\mathbf e_i\T)G$. The logarithmic derivative of
+$(\det B)^{1/2}\exp(-\sum_k t_k/2-m\T Gm/2)$ is $-S_e$.
+The derivative of the last expression in~\eqref{eq:star-electrical}
+is
+\[
+ (G\zeta)_i v_j+(G\zeta)_j v_i-2(Gz)_i(Gz)_j
+ =v_i v_j\big((h_i-h_j)^2+\sigma_i^2+\sigma_j^2\big).
+\]
+This proves~\eqref{eq:star-t}. Subtraction gives~\eqref{eq:star-ward}.
+
+To justify the derivatives, in $v$ coordinates use
+$\mathcal L\succeq\diag(m_i v_i)$ and the exponential decay in
+$v_i+1/v_i$. At fixed $t$, extend the integrand by zero off
+$B\succ0$. If $\lambda$ is the least eigenvalue of $B\succ0$,
+a corresponding unit eigenvector can be taken nonnegative by
+the Rayleigh quotient. Hence $m\T Gm\ge(\min_i m_i)^2/\lambda$.
+The exponential kills every inverse power of $\lambda$ arising
+in the integrand and its first derivative, so the extension
+contributes no boundary term. The remaining polynomial growth in
+$t$ is integrable against $e^{-\sum_i t_i/2}$ on the positive orthant.
+These estimates are locally uniform in the nonnegative edge
+activities and permit right derivatives at zero.
+\end{proof}
+
+Since $m$ is positive, $z$ is arbitrary. Thus the conjecture is
+equivalent to bounding the possible negative covariance in
+\eqref{eq:star-v} by the mean electrical derivative, for every
+choice of $J,m,e,q$. The nonnegative covariance in
+\eqref{eq:star-ward} controls a different linear combination.
+
+\subsection{Negative association before the determinant tilt}
+\label{sec:star-na}
+
+For nonnegative marks, write
+$d\nu_{W,m}=e^{\sum_i m_i-m\T Gm/2}\,d\nu_W$.
+The following property of this auxiliary field is a direct
+consequence of its Laplace transform.
+
+\begin{proposition}\label{prop:star-na}
+Under $\nu_{W,m}$ the diagonal coordinates are negatively associated.
+Thus for disjoint sets $I,J$ and bounded coordinatewise nondecreasing
+Borel functions $f,g$,
+\[
+ \Cov\big(f(t_I),g(t_J)\big)\le 0 .
+\]
+This also holds in the conditional law given any set of remaining
+coordinates, almost surely.
+\end{proposition}
+\begin{proof}
+We may enlarge $J$ to the complement of $I$, ignoring the extra
+arguments of $g$. Multiply all crossing weights by $a\in[0,1]$,
+adding $(1-a)w_{ij}$ to both endpoint marks for each crossing
+edge $ij$. Denote expectation by $\mathbb E_a$. The two marginals
+are constant and are independent at $a=0$. Indeed, putting
+$r_i=\sqrt{1+q_i}-1$, the Laplace transform from
+Lemma~\ref{lem:star-pinned} satisfies
+\[
+ \mathbb E_a e^{-q\T t/2}
+ =\mathbb E_0 e^{-q\T t/2}
+   \exp\!\left(-a\sum_{i\in I,j\in J}w_{ij} r_i r_j\right).
+\]
+For a bounded Lipschitz function $u$ define
+\[
+ D_i u(t)=\int_0^\infty
+ [u(t+s\mathbf e_i)-u(t)]\frac{e^{-s/2}}{\sqrt{2\pi}\,s^{3/2}}\,ds .
+\]
+On $e^{-q\T t/2}$ for $q\ge0$ this operator acts by multiplication
+by $-r_i$, as follows by differentiating the scalar integral in $q_i$.
+Consequently for $f,g$ polynomial in the variables $1-e^{-t_k/2}$,
+\[
+ \frac{d}{da}\mathbb E_a[f g]=
+ -\sum_{i\in I,j\in J}w_{ij}\mathbb E_a[(D_i f)(D_j g)] .
+\]
+Each factor inside the expectation is nonnegative when the function
+is nondecreasing. Integrating from zero to one proves the assertion
+for these polynomials.
+
+In the new coordinates on the unit cube, extend each bounded monotone
+function to the boundary by its lower and upper bounds on faces
+with a zero coordinate and on the remaining boundary, respectively.
+Its multivariate Bernstein polynomials have the same bounds and
+monotonicity, by coupling the binomial counts with common uniforms.
+They converge at continuity points by the law of large numbers.
+Discontinuities form a Lebesgue null set by slicing along lines in
+direction $\mathbf 1$, since continuity along such a line at an
+interior point implies continuity there by monotonicity.
+Both laws at $a=0,1$ have densities, so bounded convergence applies.
+
+Finally condition on $t_K$ for a third set $K$ and write
+$L=K^c$, $R=B_{KK}^{-1}$, $C=W_{LK}$. By the Schur complement, the
+conditional law on $L$ is another $\nu$ law translated by the diagonal
+of $CRC\T$. Its off-diagonal weights are those of $W_{LL}+CRC\T$
+and its marks are $m_L+CRm_K$. This follows by factoring the
+determinant and completing the inverse quadratic form, and all
+parameters are nonnegative since $R$ is entrywise nonnegative.
+Translation preserves the inequality.
+\end{proof}
+
+The law in Theorem~\ref{thm:star-network} includes the extra
+factor $\det B/\rho$. Moreover its covariance involves observables
+depending on overlapping coordinates. Proposition~\ref{prop:star-na}
+does not give that covariance a sign.
+
+\subsection{A bivariate density criterion after the determinant tilt}
+\label{sec:star-marginal-criterion}
+
+We now allow zero marks in~\eqref{eq:star-pinned}. Normalization still
+follows by the determinant calculation in Lemma~\ref{lem:star-pinned}.
+Call a bivariate density $p$ log-submodular if for $s\le s'$ and
+$t\le t'$,
+\[
+ p(s,t)p(s',t')\le p(s,t')p(s',t).
+\]
+Throughout we take the density from the integral, with value zero
+outside its open support.
+
+\begin{theorem}\label{thm:star-marginal-criterion}
+The following assertions are equivalent.
+\begin{enumerate}
+\item Every finite weighted graph satisfies the edge inequality.
+\item For every finite $W$ and all nonnegative marks $m$, every
+two-coordinate marginal density of $\pi_m$ is log-submodular.
+\item The preceding density property holds for zero marks and
+two nonadjacent vertices of degree two.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For a set $K$ of retained coordinates put $L=K^c$,
+$C=W_{LK}$, $R=B_{KK}^{-1}$, $X=m_K+C\T\mathbf 1$. On
+$B_{KK}\succ0$, the marginal density on $K$ is proportional to
+\begin{equation}\label{eq:star-submodular-marginal}
+ (\det B_{KK})^{1/2}
+ \exp\!\left(-\tfrac12\sum_{i\in K}t_i-\tfrac12 X\T R X\right)
+ \rho(W',m'),
+\end{equation}
+where $W'$ has zero diagonal and off-diagonal entries of
+$W_{LL}+CRC\T$, and $m'=m_L+CRm_K$. For $L=\varnothing$ the last
+factor is one. Indeed the Schur complement gives the shifted variables
+$t'_h=t_h-(CRC\T)_{hh}$ on $L$ and
+$m\T Gm=m_K\T Rm_K+(m')\T(\diag(t')-W')^{-1}m'$.
+Integrating them out contributes the partition function and a factor
+$\exp(-\sum_{h<k}W'_{hk}-\sum_h m'_h)$. Combining the latter with
+the diagonal shift gives the quadratic form in $X$.
+
+Let $i,j\in K$ be distinct. Write $\partial_i=\partial/\partial t_i$
+and let $\xi$ list the edge and mark parameters $(W',m')$.
+Since $\partial_iR=-R\mathbf e_i\mathbf e_i\T R$ and $R$ is
+entrywise nonnegative, each $\partial_i\xi_a\le0$ and each
+$\partial_i\partial_j\xi_a\ge0$. Furthermore
+\[
+ \tfrac12 X\T R X
+ =\sum_a(\xi_a-\xi_a^0)
+    +\tfrac12\operatorname{tr}(CRC\T)+\tfrac12 m_K\T Rm_K ,
+\]
+where $\xi^0$ lists the original parameters on $L$. Both remaining
+quadratic terms have nonnegative mixed partials.
+
+Realize $\rho$ as the forest partition function on $L$ with one
+extra vertex incident to edges of weights $m'_h$. Each tree on $L$
+can use at most one such edge. Thus every first partial of
+$\log\rho$ in $\xi$ is at most one by the disconnection formula.
+By assertion~1 every entry of its Hessian is nonpositive, using
+multiaffinity for the diagonal and continuity for absent edges.
+The chain rule now gives
+\[
+ \partial_i\partial_j \log p_K
+ \le -\tfrac12 R_{ij}^2
+    +\sum_a (\partial_{\xi_a}\log\rho-1)\,
+                   \partial_i\partial_j \xi_a
+    +\sum_{a,b}(\partial_{\xi_a}\partial_{\xi_b}\log\rho)
+                   \partial_i\xi_a\,\partial_j\xi_b
+ \le0 .
+\]
+For $K=\{i,j\}$ integrate over the rectangle. If its lower corner
+is in the support, the whole rectangle is in the support by positive
+definiteness. Otherwise the product on the left of the required
+inequality is zero. This proves assertion~2, which implies assertion~3.
+
+Conversely, take any graph $H$ and any two distinct unordered pairs
+$e,f$ of its vertices. Add two nonadjacent vertices, joining the first
+to the ends of $e$ and the second to the ends of $f$, all four new
+weights equal to one. Set every mark to zero. For the two new
+coordinates $s,t$, formula~\eqref{eq:star-submodular-marginal}
+has separate one-variable factors multiplying
+$Z_H(w+s^{-1}\mathbf e_e+t^{-1}\mathbf e_f)$, where the unit vectors
+now refer to edge activities. Its logarithm has mixed derivative
+\[
+ \frac{1}{s^2t^2}\,
+ (\partial_{w_e}\partial_{w_f}\log Z_H)
+       (w+s^{-1}\mathbf e_e+t^{-1}\mathbf e_f).
+\]
+Assertion~3 makes this nonpositive by taking shrinking rectangles.
+Sending both $s,t$ to infinity proves the edge inequality on $H$.
+Loops and parallel copies follow directly by deletion and addition
+of parallel activities.
+\end{proof}
+
+For a retained pair in an $n$-vertex graph the forward argument only
+uses the edge inequality on at most $n-1$ vertices, or $n-2$ when
+$m=0$. In the reverse argument the two new vertices increase the
+size by two. Thus the zero-mark test returns to the original number
+of vertices and does not close an induction.
+
+\section{Splitting vertices and comparing attachments}\label{sec:changes}
+
+\subsection{A second-order formula for splitting a vertex}\label{sec:star-split}
+
+There is also a finite differential identity for the reverse operation.
+In this subsection $H$ denotes the graph before a vertex is split.
+Let $i$ be a vertex of $H$ with incident weights $z_j=w_{ij}$
+for $j\ne i$, and let $f=kl$ avoid $i$. Choose $0\le x_j\le z_j$.
+Move activity $x_j$ from $ij$ to $aj$, where $a$ is a new vertex,
+and insert $ai$ with activity $y$. Call the resulting graph $G$.
+Define the constant-coefficient operators
+\[
+ L=\sum_{j\ne i}x_j\partial_{w_{ij}},\qquad
+ T=\sum_{\substack{j<h\\j,h\ne i}}x_j x_h\partial_{w_{jh}},
+ \qquad X=\sum_{j\ne i}x_j .
+\]
+Absent edges have activity zero and are included in the derivatives.
+
+\begin{theorem}\label{thm:star-split}
+The partition functions satisfy
+\begin{equation}\label{eq:star-split}
+ Z_G(y)=y Z_H+\big((1+X)(1-L)+T+\tfrac12L^2\big)Z_H.
+\end{equation}
+Write $P_{uv}$ for the connection probabilities on $H$, and put
+$P=P_{kl}$. The Rayleigh difference on $G$ for $ai,f$, divided
+by $Z_H^2$, is
+\begin{equation}\label{eq:star-response}
+ F(x)=\left(1+\sum_{j\ne i}x_jP_{ij}\right)LP
+                 -TP-\tfrac12 L^2P .
+\end{equation}
+In particular $F(x)=F(z-x)$.
+\end{theorem}
+\begin{proof}
+Condition on a forest of $H-i$. Write $C$ for its trees,
+$x_C=\sum_{j\in C}x_j$, $z_C=\sum_{j\in C}z_j$ and
+$U_C=1+z_C$. Suppress the common forest weight. The factor in
+$Z_H$ is $U=\prod_C U_C$. The factor in $Z_G$ is
+\[
+ U\left(1+y+\sum_C\frac{x_C(z_C-x_C)}{U_C}\right).
+\]
+Indeed, apart from the possibility of using $ai$, at most one tree
+may attach to both $a$ and $i$. Every other tree has the same
+choices as before.
+
+Dividing the two derivative contributions by $U$ gives
+\[
+ LZ_H/U=\sum_C x_C/U_C,\qquad
+ L^2Z_H/(2U)=\sum_{C<D}x_C x_D/(U_CU_D)
+\]
+for the fixed forest, with its weight suppressed.
+For $TZ_H$ insert a new edge between distinct trees $C,D$.
+The merged tree has factor $1+z_C+z_D$. Thus after division by
+$U$ the combined second-order and insertion terms contribute
+\[
+ \sum_{C<D}x_C x_D\left(\frac1{U_C}+\frac1{U_D}\right)
+ =\sum_C\frac{x_C(X-x_C)}{U_C}.
+\]
+This proves~\eqref{eq:star-split}.
+
+As $\partial_y Z_G=Z_H$, the normalized difference equals
+$\partial_{w_{kl}}(Z_G/Z_H)$. Use
+$L\log Z_H=X-\sum_j x_j P_{ij}$ and
+$L^2Z_H/Z_H=L^2\log Z_H+(L\log Z_H)^2$.
+All operators commute with $\partial_{w_{kl}}$, which applied to
+$\log Z_H$ gives $1-P$. Substitution yields~\eqref{eq:star-response}.
+Interchanging $a$ and $i$ proves the symmetry.
+\end{proof}
+
+\begin{corollary}\label{cor:star-private}
+If there is a counterexample, take one with the fewest vertices
+and, subject to this, the fewest edges. At each of the two marked
+edges, each endpoint has a neighbour other than the opposite
+endpoint that is not adjacent to that opposite endpoint.
+\end{corollary}
+\begin{proof}
+The marks are disjoint by the incident-edge case. We may discard
+loops and zero activities and combine parallel edges. If a marked
+edge has parallel copies, the sign is unchanged by combining them
+and using their sum as its marked activity, since the Rayleigh
+difference is independent of that activity. Contract $ai$ to
+recover $H$. By minimality all
+$d_j=\partial_{w_{ij}}P$ on $H$ are nonnegative. The linear part
+of~\eqref{eq:star-response} is $LP=\sum_j x_j d_j$. Hence
+\begin{equation}\label{eq:split-radial}
+ F(tx)=t^2F(x)+t(1-t)\sum_jx_jd_j.
+\end{equation}
+In particular $F(x)<0$ implies $x\ne0$. If every $j$ with
+$x_j>0$ also has $z_j>x_j$, take $t=\min_{x_j>0}z_j/x_j>1$.
+The new split is feasible and has fewer positive edges.
+Equation~\eqref{eq:split-radial} gives $F(tx)<0$, a contradiction.
+Use the symmetry of $F$ and repeat for the second marked edge.
+\end{proof}
+
+This radial argument does not allow independent rounding of the
+coordinates. Indeed by multiaffinity in $w_{ij}$,
+$\partial_{w_{ij}}^2 P=-2(1-P_{ij})d_j$.
+The coefficient of $x_j^2$ in~\eqref{eq:star-response} is therefore
+$d_j$, which is nonnegative under the hypotheses of the proof.
+
+\subsection{Different attachment ratios on different components}
+\label{sec:mixed-sides}
+
+The path theorem allows us to select the side on which to impose
+proportionality separately on each component. Write $e=XY$ and
+$f=ab$, and call the components of $G-\{X,Y,a,b\}$ the interior
+components. A component has proportional $X,Y$ attachments if, for
+some $t\in[0,1]$ depending on the component, its two attachment
+weights at every vertex $v$ are $t m_v,(1-t)m_v$, where $m_v$ is
+their sum. This places no restriction on its attachments to $a,b$.
+The definition on the other side is symmetric.
+
+\begin{lemma}\label{lem:one-side}
+Suppose each interior component has proportional $X,Y$ attachments.
+In $G\setminus e$ identify $X,Y$ to a single vertex $h$. If the
+edge inequality in this merged graph holds for $f$ and a probe
+parallel to $hv$ at each interior vertex with $m_v>0$ and
+$0<t<1$, then it holds for $e,f$ in $G$. More precisely, write
+$n+A x+B y+u x y$ for the polynomial in the marked activities.
+At zero marked activities let $\Delta_v$ denote the Rayleigh
+difference of the probe and $f$ in the merged graph. Then
+\begin{equation}\label{eq:one-side}
+ AB-nu\ \ge\ \sum_C t_C(1-t_C)\sum_{v\in C}m_v\Delta_v .
+\end{equation}
+The bound itself holds without assumptions on the probe signs.
+All differences use unnormalized masses.
+\end{lemma}
+\begin{proof}
+Use potentials $1,0$ at $X,Y$ in $G\setminus e$ and differentiate in
+the activity of $f$ at zero. For each interior component $C$ replace
+the attachments from $X,Y$ by attachments of total weight $m_v$
+from a fresh terminal $c_C$ of potential $t_C$. Retain the original
+attachments to $a,b$ directly from $X,Y$. If $E$ and $\widehat E$
+denote the two terminal energies, \eqref{eq:compression-cost} gives
+\[
+ A^2 E'=AB-nu=A^2\widehat E'
+   +\sum_C t_C(1-t_C)\sum_{v\in C}m_v\Delta_v.
+\]
+Indeed the discrete mass before and after this operation equals
+the partition function $A$ of the merged graph. There $1-M_{vv}$
+is the probability of connection of $h$ to $v$, so its derivative
+is $\Delta_v/A^2$.
+
+The component with its attachments now meets only $a,b,c_C$.
+Replace it by a star and a possible direct edge $ab$. To justify
+this choice, write $x,y,h_0$ for its normalized masses of the
+pairs $ac_C,bc_C,ab$ and $d$ for the defect. For $d>0$ put
+\[
+ h_*=\frac{d(xy+d)}{xy-d(x+y)}\le h_0 .
+\]
+The denominator is positive by~\eqref{three}. The arms at $a,b,c_C$
+have weights $xh_*/d,yh_*/d,xy/d$, respectively. They realize
+$x,y,h_*,d$ by the calculation in
+Proposition~\ref{prop:two-attachment}. Add the edge $ab$ of weight
+$h_0-h_*$. For $d=0$ use the three direct edges.
+This substitution preserves all terminal masses up to a common
+factor independent of the marked activity. In particular it
+preserves $\widehat E$.
+
+After deleting the terminals, the remaining graph consists of
+$f$ and a bundle between $a,b$, allowing parallel edges of length
+one. Thus Theorem~\ref{thm:parallel} in its interior matrix form,
+together with \eqref{eq:terminal-M}, yields $\widehat E'\ge0$.
+\end{proof}
+
+\begin{theorem}\label{thm:mixed-sides}
+If a graph with the fewest vertices violating the weighted conjecture
+has a failing pair $XY,ab$, then some interior component has
+nonproportional attachments on both sides.
+\end{theorem}
+\begin{proof}
+Assume each component has proportional attachments on at least
+one side. Select precisely the components on which proportionality
+fails for $a,b$. Each selected component has proportional
+$X,Y$ attachments and at least two vertices. Compress just these
+components as in Lemma~\ref{lem:one-side}, with the remaining
+attachments left at $X,Y$. All diagonal corrections are nonnegative
+by minimality, since identifying $X,Y$ removes a vertex. Make the
+same three-terminal replacements on the selected components.
+
+It remains to prove the derivative sign for the resulting potential
+assignment. Apply the network construction of
+Theorem~\ref{thm:terminal-energy} with poles $X,Y$, retaining $f$
+and adding the other mark between $X,Y$. Each new terminal $c_C$
+has spokes to the two poles with respective activities
+$\lambda t_C,\lambda(1-t_C)$. In this graph every interior
+component has proportional $a,b$ attachments. Indeed, each
+replacement touches $a,b$ at just one interior vertex, either the
+star centre or $c_C$ itself, apart from a possible direct $ab$
+edge. The unselected components already satisfy the condition.
+
+Each replacement uses at most two interior vertices including
+$c_C$. Hence the new graph has at most as many vertices as $G$.
+Apply Lemma~\ref{lem:one-side} with the sides exchanged. Its probe
+inequalities hold by minimality after identifying $a,b$. We have
+therefore obtained the marked edge sign for every $\lambda>0$.
+The leading coefficient argument in
+Theorem~\ref{thm:terminal-energy} gives the desired energy
+derivative sign, a contradiction.
+\end{proof}
+
+\subsection{A sum of two probe differences}\label{sec:crossed-twins}
+
+A comparison of conditional probabilities can give the sign of
+the whole correction even when neither probe has been tested
+individually. Let $hL,hR$ be edges of activities $\lambda s,\lambda v$
+in a graph with another marked edge $f$. Their individual weights
+are combined within each parallel class. Write the forest polynomial
+with $f$ of activity $y$ as
+\[
+ F(\lambda,y)=F_0(y)+\lambda s F_L(y)+\lambda v F_R(y)
+                         +\lambda^2sv F_2(y).
+\]
+The four coefficients correspond to the choices of neither edge,
+just $hL$, just $hR$ and both. Suppose these choices are feasible
+at $y=0$. Set $r_i=F_i'(0)/F_i(0)$.
+
+\begin{lemma}\label{lem:joint-probes}
+Suppose the edge inequality with $f$ holds for $hL$ both after
+deleting and after contracting $hR$, and similarly with $L,R$
+exchanged. Then the unnormalized Rayleigh differences of the two
+probes with $f$ at $\lambda=1$ satisfy
+\[
+ s\Delta_L+v\Delta_R\ge0.
+\]
+\end{lemma}
+\begin{proof}
+Deletion gives $r_0\ge r_L,r_R$. Contraction gives $r_L,r_R\ge r_2$.
+Indeed each sign is the comparison of the two logarithmic derivatives
+in $y$ before and after forcing the tested edge. Thus the logarithmic
+derivatives in $y$ of the three coefficients of $1,\lambda,\lambda^2$
+at zero are decreasing, since the middle one is a weighted mean of
+$r_L,r_R$. Take $s,v>0$ first. With
+$F(\lambda,0)=\sum_i c_i\lambda^i$ and these derivatives denoted by
+$q_i$, evaluation at $(1,0)$ gives
+\[
+ s\Delta_L+v\Delta_R=F_\lambda F_y-F F_{\lambda y}
+ =\sum_{0\le i<j\le2}(j-i)c_i c_j(q_i-q_j)\ge0 .
+\]
+Zero activities follow by continuity.
+\end{proof}
+
+\begin{corollary}\label{cor:crossed-twins}
+In $G-\{a,b\}$ let the block of $e=XY$ consist of $e$, the paths
+$L\,X\,R$ and $L\,Y\,R$, and any number of further internally
+disjoint $L$--$R$ paths of arbitrary lengths. If
+\[
+ w_{LX}w_{RY}=w_{LY}w_{RX},
+\]
+then the sign holds for $e,f=ab$ with arbitrary attachments to
+$a,b$ and arbitrary other blocks.
+\end{corollary}
+\begin{proof}
+Start with the stated block and attachments. We may also allow
+pendant vertices on the block with arbitrary attachments from
+$a,b$ to them. The displayed equality means that the two pairs of
+weights at $L,R$ admit a common fraction $t$ for the attachments
+from $X$, including when one pair vanishes. The only other vertices
+with attachments from $X,Y$ are possible pendant neighbours of
+$X$ or $Y$. Each becomes a singleton interior component with fraction
+zero or one. Thus in~\eqref{eq:one-side} the total correction is
+\[
+ t(1-t)(s\Delta_L+v\Delta_R),
+ \quad s=w_{LX}+w_{LY},\quad v=w_{RX}+w_{RY},
+\]
+where $h$ in Lemma~\ref{lem:joint-probes} is the vertex formed by
+identifying $X,Y$.
+
+After deleting $hR$ and removing $a,b$, the edge $hL$ is a bridge,
+so Theorem~\ref{thm:edgeblock} gives the deletion sign. Contracting
+$hR$ instead turns $hL$ into an edge between the poles of the bundle
+of remaining paths. Theorem~\ref{thm:parallel} gives the contraction
+sign. If there are no remaining paths, the edge is a bridge.
+Interchanging $L,R$ proves the other two comparisons. Pendant
+edges remain pendant throughout the two interior tests. The joint
+probe lemma and~\eqref{eq:one-side} now give the claim.
+
+For arbitrary other blocks first establish the interior inequality
+on the stated block. Add private terminals as in
+Corollary~\ref{cor:interior-energy} and apply the two-pole
+construction of Theorem~\ref{thm:terminal-energy}. After deleting
+the two poles the private terminals still present are pendant
+vertices, as allowed above. Thus the sign holds for every scale
+of the construction. Taking the leading coefficient gives the
+interior inequality on the block. Apply
+Proposition~\ref{prop:pendant} to attach the remaining blocks.
+\end{proof}
+
+\subsection{Normalizing a split on two crossed paths}
+\label{sec:range}
+
+The reflection in Theorem~\ref{thm:star-split} lets us normalize both
+ends of the range of fractions in a single calculation. Use the
+notation $z,x,d$ of that theorem and its corollary. For $z_j>0$
+write $t_j=x_j/z_j$ and set $m=\min t_j$, $M=\max t_j$.
+If $M>m$ put $x^*=(x-mz)/(M-m)$. Then
+\begin{equation}\label{eq:interval}
+ F(x)=(M-m)^2 F(x^*)+(1-M)d^{\mathsf T}x
+                   +m d^{\mathsf T}(Mz-x).
+\end{equation}
+Indeed apply~\eqref{eq:split-radial} first to $x=M u$ and then
+to $z-u=(1-m/M)(z-x^*)$, using the symmetry twice.
+If all fractions equal $M$, one has
+$F(x)=M(1-M)d^{\mathsf T}z$ by $F(z)=F(0)=0$.
+Thus whenever $d\ge0$ entrywise, a negative value survives the
+normalization.
+
+\begin{corollary}\label{cor:split-range}
+Suppose $G-\{a,b\}$ consists of $e=XY$, the paths $LXR,LYR$,
+and a third internally disjoint path of any length from $L$ to $R$.
+For $j\in\{L,R,a,b\}$ let $z_j=w_{Xj}+w_{Yj}$ and put
+$t_j=w_{Xj}/z_j$ when $z_j>0$.
+If $t_L$ or $t_R$ attains either extreme of the defined fractions,
+the edge sign holds for $e,f=ab$. In particular this holds if
+$z_a z_b=0$. To prove the sign throughout this family it suffices
+to consider
+\[
+ t_a=0,\qquad 0<t_L<t_R<1,\qquad t_b=1,
+\]
+up to relabelling.
+\end{corollary}
+\begin{proof}
+If a short path is broken, deleting $a,b,e$ leaves a cactus, so
+we may assume the four short-path weights positive. Merge $X,Y$
+to $h$ and take $x_j=w_{Xj}$. The derivatives $d_a,d_b$ are
+nonnegative by the incident case. For $d_L$, the sign to test is
+that of $hL,f$. We may remove the whole parallel class at $hL$
+by multiaffinity in its total activity. Deleting $a,b$ leaves
+the third path and the pendant edge $hR$. Theorem~\ref{thm:cactus}
+gives the sign, and likewise for $d_R$. Thus every correction in
+\eqref{eq:interval} is nonnegative.
+
+When a short-path fraction is extremal, the normalized split
+breaks a short path. The cactus test therefore proves the claim.
+If neither is extremal, the minimum and maximum must occur at
+$a,b$. The normalized split makes these two fractions zero and
+one. Equal short-path fractions are covered by
+Corollary~\ref{cor:crossed-twins}. Interchanging the names of
+$L,R$ or $a,b$ gives the stated remaining range.
+\end{proof}
+
+\section{An edge across two paths}\label{sec:pole}
+
+Suppose $J$ contains a distinguished edge $e=ij$ and a vertex $v$
+different from $i,j$, and that deleting $v$ and $e$ leaves a tree $H$.
+We assume $i,j$ are nonadjacent in $H$.
+For example, $J-e$ can be a union of arbitrarily many internally
+disjoint paths with common poles, with $i,j$ internal to different
+paths. Either pole can serve as $v$. We give a matrix test of the
+exact sign which uses inversions on $H$ alone. In particular it
+settles the sign for all sufficiently large total attachment weight
+at $v$, uniformly over the proportions from the two terminals.
+
+Use positive tree weights. Give the edges from $v$ to $H$ activities
+$p_\ell\ge0$, with $p\ne0$. The mark vector on $J$ is $(t,r)$,
+where $t\ge0$ and $r$ is strictly positive. In the original graph
+with $f=ab$, these are the total activities from $a,b$ to each
+vertex, and $J$ is the graph after deleting $a,b$. Put $d=p+r$,
+$P=\diag p$, $D=\diag d$, and $W=P+pp^{\mathsf T}$. Let
+\[
+ U_{\ell h}=\prod_{b\in[\ell,h]}\sqrt{w_b/(1+w_b)},\qquad
+ G=(U^{-1}+D)^{-1},\qquad E=\mathbf e_i\mathbf e_j^{\mathsf T}
+                           -\mathbf e_j\mathbf e_i^{\mathsf T},
+\]
+where $[\ell,h]$ is the tree path. The following formulas use a
+formal real parameter $s$, retaining terms up to degree two.
+\begin{align*}
+ U_s&=U+\mathrm i s UEU,\\
+ G_s&=G+\mathrm i s GEG+s^2 GE(U-G)EG,\\
+ N_s&=\operatorname{Re}(\overline{U_s}\circ G_s),\qquad
+ T_s=G_s P U_s,\qquad F_s=G_s(P+PU_sP)G_s .
+\end{align*}
+Define the real form $K_s$ using $Z=\diag z$ by
+\[
+ K_s[z]=\operatorname{Re}\left\{
+ \operatorname{tr}(U_s Z F_s Z)-\operatorname{tr}((ZT_s)^2)
+                 +(\operatorname{tr}(ZT_s))^2\right\}.
+\]
+Write $N_0,N_2,K_0,K_2$ for the constant and quadratic coefficients
+of $N_s,K_s$. For a positive vector $u$ define
+$\mathcal L_u(V)=V+\diag(V_{\ell\ell}/u_\ell)$. Set
+\begin{align*}
+ A&=-\mathcal L_r(N_2),\qquad B=\mathcal L_r(K_2),\qquad
+ C=\mathcal L_r(K_0),\\
+ g_0&=1+\sum_\ell p_\ell-\operatorname{tr}(W N_0),\qquad
+ k=-\operatorname{tr}(W N_2),\\
+ g&=g_0+t,\qquad \mathcal P(t)=g^2 A-g B+k C .
+\end{align*}
+
+\begin{theorem}\label{thm:pole}
+We have $A,C\succ0$, $g_0>1$ and $k>0$. At $t>0$ the interior
+inequality~\eqref{eq:interior-energy} is equivalent to
+$\mathcal P(t)\succeq0$. In particular, define
+\[
+ \lambda=\lambda_{\max}(A^{-1/2} B A^{-1/2}),\qquad
+ \mu=\lambda_{\min}(A^{-1/2} C A^{-1/2}).
+\]
+Then $p_{ef}\le p_ep_f$ whenever
+\begin{equation}\label{eq:pole-bound}
+ g^2-\lambda g+k\mu\ge0 .
+\end{equation}
+This holds for every $t\ge0$ if $\lambda\le 2\sqrt{k\mu}$, and
+otherwise for $g\ge(\lambda+\sqrt{\lambda^2-4k\mu})/2$.
+\end{theorem}
+\begin{proof}
+Insert $e$ on the tree with weight $s^2$. To use the one-cycle
+calculation of Section~\ref{sec:cycle}, give it a phase with cosine
+$s U_{ij}/\sqrt{1+s^2}$ and take all other phases one. The inverse at zero marks is the inverse of
+\[
+ U^{-1}-\mathrm i s E-s^2 EUE+O(s^3).
+\]
+Indeed $U_{ii}=U_{jj}=1$, so $-EUE$ contributes one at the two
+diagonal entries and $-U_{ij}$ at the two mixed entries.
+Expansion gives $U_s$ and, on adding $D$ before inversion, $G_s$.
+In the first expansion the quadratic terms cancel.
+
+Equations~\eqref{eq:cyclefirst} and~\eqref{eq:cycleminor} give
+$N_s$ and $K_s$ in the root elimination at $v$. For the latter
+we have added $(z^{\mathsf T}N_s p)^2$ back to the form $R_*$,
+using $z^{\mathsf T}N_s p=\operatorname{Re}\operatorname{tr}(ZT_s)$.
+By~\eqref{eq:forestelim} the $H$ block of the optional-mark matrix is
+therefore
+\[
+ N_0+s^2 N_2+\frac{K_0+s^2 K_2}{g+k s^2}+O(s^3).
+\]
+Taking the derivative in $s^2$ at zero and including the diagonal
+cost gives $\mathcal P(t)/g^2$ on $H$. For $t>0$, the full matrix
+annihilates $(t,r)$, so it suffices to test vectors with zero
+coordinate at $v$. Both the sign at arbitrary activity of $e$ and
+the case $t=0$ follow as before by the affine quotient and continuity.
+At $t=0$ only the supported coordinates are used. The terminal
+formula~\eqref{eq:terminal-M} then gives the two-edge inequality
+for any split of the total marks between $a,b$.
+
+We establish strict positivity of the leading coefficient by a
+rank-two calculation. Define
+\[
+ \begin{gathered}
+ X=I+D^{1/2}UD^{1/2},\quad Q=\diag(z_\ell/d_\ell),\quad
+ V=X^{1/2}QX^{-1/2},\\
+ L=X^{-1/2}D^{1/2}UEUD^{1/2}X^{-1/2}.
+ \end{gathered}
+\]
+Writing $X_s=I+D^{1/2}U_s D^{1/2}$, one has, through degree two,
+\[
+ \mathcal L_d(N_s)[z]=\operatorname{tr}\big(Q X_s Q(I-X_s^{-1})\big),
+\]
+since $D^{1/2}G_sD^{1/2}=I-X_s^{-1}$. Factoring
+$X_s=X^{1/2}(I+\mathrm i sL)X^{1/2}$ gives
+\[
+ -\mathcal L_d(N_2)[z]
+ =\|VL\|_F^2+\operatorname{tr}(V^{\mathsf T}L V L).
+\]
+The real skew matrix $L$ has rank two. In orthonormal coordinates
+it is $\sigma\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$
+on a plane and zero elsewhere, with $\sigma>0$. Write the two
+corresponding columns of $V$ as
+$\left(\begin{smallmatrix}V_1\\V_2\end{smallmatrix}\right)$
+with $V_1$ of order two. The last display divided by $\sigma^2$ is
+\[
+ \|V_2\|_F^2+(V_{11}-V_{22})^2+(V_{12}+V_{21})^2.
+\]
+Equality forces $V$ to preserve the plane and act there by a scalar.
+Indeed all its eigenvalues are real by similarity to $Q$.
+Thus $Q$ acts by this scalar on the image of the plane under
+$X^{-1/2}$, which contains
+$X^{-1}D^{1/2}U\mathbf e_i=D^{1/2}G\mathbf e_i$.
+Every entry of this vector is positive by the tree cofactor formula.
+Consequently the kernel is precisely $\mathbb R d$, and
+$-(N_2)_{\ell\ell}>0$ for each $\ell$. Increasing the diagonal
+costs from $1/d_\ell$ to $1/r_\ell$ now gives $A\succ0$.
+Also $k=-\mathcal L_d(N_2)[p]+\sum_\ell
+(p_\ell-p_\ell^2/d_\ell)(-(N_2)_{\ell\ell})>0$.
+The identity $g_0=1+r^{\mathsf T}N_0p$ gives $g_0>1$.
+Equation~\eqref{eq:forestskew} gives $K_0\succeq0$, with strictly
+positive diagonal by the term $U\circ(GPG)$. Hence $C\succ0$.
+Finally $\mathcal P(t)\succeq(g^2-\lambda g+k\mu)A$.
+\end{proof}
+
+\paragraph{Eliminating the constant direction.}
+A stronger test can certify the sign simultaneously at all $t$.
+Write $S=\mathcal P(0)$, $L_1=2g_0A-B$ and
+$\mathcal V=\{z:r^{\mathsf T}Az=0\}$.
+Then $\mathcal P(t)\succeq0$ for every $t\ge0$ if and only if
+the following cubic is nonnegative on $\mathcal V$ at all $t\ge0$,
+\begin{equation}\label{eq:pole-cubic}
+ S+t\left(S+L_1-\frac{k}{g_0^2}Crr^{\mathsf T}C\right)
+       +t^2(A+L_1)+t^3 A .
+\end{equation}
+Indeed $Sr=0$ by the row identity with zero mark at $v$.
+Since $N_2d+\diag N_2=0$, one has $A[r]=k$. The same row identity
+for the optional-mark matrix gives $C[r]=g_0(g_0-1)$, as follows.
+On $H$ that matrix has block $N_0+K_0/g_0$ at zero pole mark.
+Multiplying by $r$ and adding the diagonal gives
+$K_0 r+\diag K_0=g_0 N_0 p$, so $Cr=g_0N_0p$.
+Using $Sr=0$ we obtain
+\[
+ \mathcal P(t)[r]=kt(1+t),\qquad
+ z^{\mathsf T}\mathcal P(t)r=-tk z^{\mathsf T}Cr/g_0
+ \quad(z\in\mathcal V).
+\]
+Take the Schur complement of the $r$ direction at $t>0$ and
+multiply by $1+t$. This gives~\eqref{eq:pole-cubic}. At zero
+the equivalence is immediate from $Sr=0$.
+
+For a concrete example take the three paths
+\[
+ (v,0,6,1,7,5),\qquad(v,2,3,5),\qquad(v,4,8,5)
+\]
+and $e=13$. Give all path edges weight one and set $r_\ell=1$
+on the nine vertices other than $v$. Here $g_0=702/313$ and
+$k=45979/2743132$. The matrix $L_1$ has negative determinant,
+so testing all coefficients of $\mathcal P(t)$ separately fails.
+Yet all four coefficients in~\eqref{eq:pole-cubic} are positive
+definite on $\mathcal V$. The script \texttt{PoleCheck.py} verifies
+their 32 positive pivots in rational arithmetic. Thus the two
+marked activities, all ten attachment proportions, and the total
+activity at $v$ are free.
+
+\subsection{A simultaneous factorization for a general interior}
+\label{sec:pole-triangle}
+
+The quadratic dependence on the pole mark has a consequence that
+does not require a tree. Let $J$ be arbitrary, take $v$ off the
+edge $e$ of activity $\omega$, and again write the marks as $(t,r)$
+with $r>0$. Define $H$ by deleting $v,e$. The root elimination
+\eqref{eq:forestelim} with the edge restored to $H$ gives the block
+on vertices other than $v$ in the form
+\[
+ N(\omega)+\frac{K(\omega)}{g_0(\omega)+t}.
+\]
+Here $N(\omega)$ is the optional-mark matrix with marks $d=p+r$,
+$W=P+pp^{\mathsf T}$ as above, $K(\omega)=K_W$ in the notation
+of the root elimination and
+$g_0(\omega)=1+\sum p_\ell-\operatorname{tr}(W N(\omega))$.
+Define $A,B,C,g_0,k$ as above with subscripts $0,2$ on $N,K$
+now meaning value and first derivative in $\omega$ at zero.
+Thus $k=g_0'(0)$ and $g_0=g_0(0)>0$. The same differentiation
+gives the polynomial $\mathcal P(t)$ without using any formula for
+the derivatives. In particular $A[r]=k$ by the row identity,
+and $C\succeq0$ since $K(0)/g_0^2$ is the restriction of the
+negative mark derivative at $v$, positive semidefinite by
+\cite[Proposition 2.6]{IK}.
+
+\begin{theorem}\label{thm:pole-triangle}
+For fixed data as above, the interior inequality for every $t>0$
+is equivalent to $A,S\succeq0$, where $S=\mathcal P(0)$,
+together with the existence of real matrices $L_0,L_1$ satisfying
+\begin{equation}\label{eq:pole-split}
+ (k C)^{1/2}=L_0+L_1,\qquad
+ L_0^{\mathsf T}L_0\preceq S,\qquad
+ L_1^{\mathsf T}L_1\preceq g_0^2 A .
+\end{equation}
+In particular the same two matrices work for all pole activities
+and all test vectors.
+\end{theorem}
+\begin{proof}
+The endpoint signs are necessary by taking $t$ to zero and infinity.
+They imply $k\ge0$. Eliminate $B$ using $S$ to get
+\[
+ \mathcal P(t)=\frac{g}{g_0}S+gtA-\frac{kt}{g_0}C .
+\]
+Consequently positivity for every $t>0$ requires exactly
+\[
+ k C[z]\le S[z]+g_0^2 A[z]+\frac{g_0}{t}S[z]+g_0 t A[z]
+\]
+for each $z$ and each $t>0$. Taking the infimum, including a limit
+if one of the two forms vanishes, gives the triangle inequality
+\begin{equation}\label{eq:pole-triangle}
+ \sqrt{k C[z]}\le\sqrt{S[z]}+g_0\sqrt{A[z]}\qquad\text{for every }z .
+\end{equation}
+
+We give the linear factorization argument explicitly. For real
+square matrices $D,F_0,F_1$ of the same order, suppose
+$\|Dz\|\le\|F_0z\|+\|F_1z\|$ for all $z$. We claim that
+$D=U_0 F_0+U_1 F_1$ for contractions $U_0,U_1$. The set of such
+sums is compact and convex. Its support function at $Y$ for the
+trace inner product is
+\[
+ \sum_{j=0}^1\operatorname{tr}H_j,\qquad
+ H_j=(Y F_j^{\mathsf T} F_j Y^{\mathsf T})^{1/2},
+\]
+by singular value decomposition. We show that
+$\operatorname{tr}(D Y^{\mathsf T})$ is bounded by this sum.
+
+First take $Y,F_0,F_1$ invertible. There is a common basis $u_i$
+such that $H_j=\sum_i h_{ji}u_i u_i^{\mathsf T}$ with $h_{ji}>0$.
+Indeed take the images under $H_0^{1/2}$ of an orthonormal eigenbasis
+of $H_0^{-1/2}H_1 H_0^{-1/2}$. For its dual basis $v_i$, so that
+$v_i^{\mathsf T}u_l=\delta_{il}$, put $z_i=Y^{\mathsf T}v_i$.
+Then $Y=\sum_i u_i z_i^{\mathsf T}$ and
+$\|F_j z_i\|=\|H_j v_i\|=h_{ji}\|u_i\|$. Hence
+\[
+ \operatorname{tr}(D Y^{\mathsf T})
+ =\sum_i u_i^{\mathsf T}Dz_i
+ \le\sum_{i,j}h_{ji}\|u_i\|^2
+ =\sum_j\operatorname{tr}H_j.
+\]
+For singular $F_j$ replace them by
+$(F_j^{\mathsf T}F_j+\varepsilon I)^{1/2}$, which only increases
+the norms on the right. Approximate $Y$ by invertible matrices
+and pass to the limit. Separation proves the claim.
+Taking $D=(k C)^{1/2}$, $F_0=S^{1/2}$ and $F_1=g_0 A^{1/2}$
+now proves~\eqref{eq:pole-split}. The converse is the ordinary
+triangle inequality.
+\end{proof}
+
+Each upper bound on $L_j^{\mathsf T}L_j$ is a linear matrix
+inequality by a Schur complement with an identity block.
+Thus one can seek a single semidefinite feasibility certificate
+for the entire half-line of activities, even in the presence of
+negative polynomial coefficients. If the interior inequality holds
+on the smaller graph with $v$ deleted, $A\succeq0$ follows by
+increasing the diagonal costs from $1/d_\ell$ to $1/r_\ell$.
+The missing step for general graphs is to establish the remaining
+endpoint sign and construct the two contractions.
+
+The certificate can also be written without square roots. It
+suffices and is necessary to find a real matrix $D$ satisfying
+\begin{equation}\label{eq:pole-lmi}
+ \begin{pmatrix} S&D\\D^{\mathsf T}&A\end{pmatrix}\succeq0,
+ \qquad 2g_0 A-B+D+D^{\mathsf T}\succeq0.
+\end{equation}
+Indeed~\eqref{eq:pole-split} gives $D=L_0^{\mathsf T}L_1/g_0$.
+The first bound follows by adding positive semidefinite diagonal
+blocks to the Gram matrix of $[L_0\ L_1/g_0]$. For the second,
+multiply by $g_0$ and use $g_0(2g_0 A-B)=S+g_0^2 A-kC$,
+then expand $kC=(L_0+L_1)^{\mathsf T}(L_0+L_1)$.
+Conversely evaluate the first block matrix at $(z,-tz)$ and add
+$t$ times the second form at $z$. The result is $\mathcal P(t)[z]$.
+
+\section{A connection criterion without a topological hypothesis}
+\label{sec:residue}
+
+Write the tested edges as $e=vi$ and $f=ab$, with four distinct
+endpoints. Delete $a,b$ and combine parallel edges to obtain $J$.
+Give $J$ the total attachment marks $m_u=w_{au}+w_{bu}$. We take
+$e$ to be the only copy between $v$ and $i$. Parallel copies do
+not affect the sign, since shifting the activity of a variable
+in a multiaffine polynomial does not change its Rayleigh difference
+with another variable. In $J-e$ add one new vertex $o$ with edges
+$ou$ of weights $m_u$. Let
+\[
+ q=\PP(v\not\leftrightarrow i)
+ \quad\text{in this augmented graph},\qquad
+ \sigma_v=\sum_{u\ne i}w_{vu}\quad\text{in }J-e.
+\]
+
+\begin{theorem}\label{thm:residue}
+The inequality $p_{ef}\le p_ep_f$ holds whenever
+\begin{equation}\label{eq:residue}
+ q\le \frac{1}{1+\sigma_v}.
+\end{equation}
+Either endpoint of $e$ can serve as $v$, and the two tested edges
+can be interchanged. In particular the following condition on the
+incident weights alone suffices,
+\begin{equation}\label{eq:residue-local}
+ \frac{1}{1+m_v}+\frac{1}{1+m_i}\le \frac{1}{1+\sigma_v}.
+\end{equation}
+The rest of the graph and the split of each mark between $a,b$
+are unrestricted.
+\end{theorem}
+\begin{proof}
+First use positive marks. Give $e$ the variable activity $x$.
+The denominator of the optional-mark matrix $M(x)$ is the forest
+partition function with the apex $o$. This is because each tree
+of a forest in $J$ can take at most one attachment to $o$.
+Consequently the denominator is proportional to $1+qx$, since
+$e$ can be added exactly when its ends are disconnected.
+With $T=M'(0)$, we have the rational identity
+\[
+ M(x)=M(0)+\frac{x}{1+qx}T .
+\]
+
+Put $H=J-v$ and write $p$ for the edge weights from $v$ into
+$H$ at $x=0$, so $p_i=0$. Write $r=m|_H$, $p(x)=p+x\mathbf e_i$
+and $W(x)=\diag p(x)+p(x)p(x)^{\mathsf T}$. Use $N(x),K_{W(x)}(x)$
+from the root elimination~\eqref{eq:forestelim} on $H$, evaluated
+at the diagonal shift $\diag(r+p(x))$. Let $a_*=N(0)_{ii}$
+and $b_*=M(0)_{vv}$. The elimination gives
+\begin{equation}\label{eq:residue-block}
+ M(x)_{vv}=b_*\frac{1+a_*x}{1+qx},\qquad
+ M(x)_{H,H}=N(x)+M(x)_{vv} K_{W(x)}(x).
+\end{equation}
+Indeed the partition function on $H$ is proportional to
+$1+a_*x$ by affinity in the $i$th mark.
+
+We have $q>a_*$. To see this, $-T_{vv}=b_*(q-a_*)$ has the
+sign of the Rayleigh difference for $vi,vo$ in the augmented graph.
+Delete these two edges and use the three-terminal masses
+$1,X,Y,H_0,T_0$ at $v,i,o$ with $H_0$ the single pair $io$.
+Here $H_0>0$ because $m_i>0$. The Rayleigh difference, divided by
+the squared discrete mass, is
+\[
+ (1+Y+H_0)(1+X+H_0)-(1+X+Y+H_0+T_0)
+ =H_0+H_0^2-d>0,
+\]
+since $d\le H_0$ by~\eqref{three}.
+
+Thus $N,K$ are regular at the negative point $x_*=-1/q$.
+Multiply~\eqref{eq:residue-block} by $1+qx$ and set $x=x_*$ to get
+\begin{equation}\label{eq:residue-identity}
+ -T_{H,H}=b_*(q-a_*)K_{W(x_*)}(x_*).
+\end{equation}
+This turns the desired derivative into a mixed derivative at a
+single real shift of the smaller graph.
+
+Under~\eqref{eq:residue} we have $x_*\le-1-\sigma_v$.
+In particular $W(x_*)\succeq0$. Indeed, discard the zero coordinates
+of $p$ other than $i$. On the support of $p$ the block is
+$\diag p+pp^{\mathsf T}\succ0$ and its Schur complement at $i$
+is $x_*+x_*^2/(1+\sigma_v)\ge0$. This also gives the result when
+the support is empty. For each real $y$, decompose $W(x_*)$ into
+positive rank-one directions and use~\eqref{true} on $H$ with
+the other direction $yy^{\mathsf T}$. The shift is real and the
+partition function on $H$ is nonzero. Summing the resulting
+inequalities gives $K_{W(x_*)}(x_*)[y]\ge0$.
+
+Hence $-T_{H,H}\succeq0$ even before adding the diagonal term
+in~\eqref{eq:interior-energy}. The full matrix there annihilates
+$m$ and $m_v>0$, so testing its principal block on $H$ suffices.
+The derivative at arbitrary $x\ge0$ differs from $T$ only by the
+positive factor $(1+qx)^{-2}$. This proves the sign for positive
+marks. To allow zeros, increase all marks slightly. The separation
+probability $q$ is nonincreasing in the two endpoint marks by
+the adjacent-edge sign. For other marks no such monotonicity is
+needed. First increase both endpoint marks to make the inequality
+strict, then perturb the remaining marks and pass to the limit.
+Strict decrease upon increasing $m_v$ holds once $m_i>0$, by the
+three-terminal calculation above.
+
+Finally $q$ is bounded by the sum of the probabilities that $v$ or
+$i$ is disconnected from $o$. For each $u=v,i$ a forest separating
+$u$ from $o$ can be enlarged by $uo$, multiplying its weight by
+$m_u$. This injection gives the upper bound $1/(1+m_u)$ on the
+corresponding separation probability, proving~\eqref{eq:residue-local}.
+\end{proof}
+
+\subsection{The single negative direction}\label{sec:defect}
+
+The same evaluation at negative activity gives a smaller matrix
+test in the complementary range. Here $H$ is any weighted graph,
+$i$ one of its vertices, $r>0$ and $p\ge0$ with $p_i=0$.
+Let $N(x)$ and $K_Y(x)$ have the meaning in
+\eqref{eq:residue-block}, for any symmetric direction $Y$.
+Write $\sigma=\sum p_j$, $a_*=N(0)_{ii}$, and consider only
+numbers $s$ satisfying
+\begin{equation}\label{eq:defect-domain}
+ 1\le s<\min(1+\sigma,1/a_*),\qquad
+ 1+r^{\mathsf T}N(-s)(p-s\mathbf e_i)<0 .
+\end{equation}
+Set $c=s/(1+\sigma)$ and
+\begin{align*}
+ W_+&=\sum_j p_j(\mathbf e_j-c\mathbf e_i)
+                 (\mathbf e_j-c\mathbf e_i)^{\mathsf T}
+             +(p-\sigma c\mathbf e_i)(p-\sigma c\mathbf e_i)^{\mathsf T},\\
+ \mathcal B(Y)&=K_Y(-s)+\diag\big((K_Y(-s))_{jj}/r_j\big).
+\end{align*}
+Both $W_+$ and $\mathbf e_i\mathbf e_i^{\mathsf T}$ are positive
+semidefinite, and $\mathcal B$ preserves positive semidefiniteness
+by~\eqref{true}. The point $-s$ is regular by $s<1/a_*$.
+
+\begin{proposition}\label{prop:defect}
+The full weighted conjecture is equivalent to
+\begin{equation}\label{eq:defect-test}
+ \mathcal B(W_+)\succeq s(1-c)\,
+                   \mathcal B(\mathbf e_i\mathbf e_i^{\mathsf T})
+\end{equation}
+for all the data in~\eqref{eq:defect-domain}.
+\end{proposition}
+\begin{proof}
+With positive marks in Theorem~\ref{thm:residue} take $s=1/q$.
+Then $s\ge1$ and $s<1/a_*$ by strictness. The root elimination
+denominator satisfies
+\[
+ g(x)=1+m_v+r^{\mathsf T}N(x)(p+x\mathbf e_i)
+\]
+by the row identity, which continues to real shifts by rationality.
+Thus $g(-s)=0$ gives the strict inequality in~\eqref{eq:defect-domain}.
+The range $s\ge 1+\sigma$ is already settled by the theorem.
+Expanding the squares gives
+\[
+ W(-s)=W_+-s(1-c)\mathbf e_i\mathbf e_i^{\mathsf T}.
+\]
+Consequently the principal block of~\eqref{eq:interior-energy}
+after removing $v$ is exactly the difference in~\eqref{eq:defect-test}
+times $b_*(q-a_*)>0$. This proves sufficiency since the full form
+annihilates the marks.
+
+Conversely, given data in~\eqref{eq:defect-domain}, adjoin $v$
+with activities $p$ and give it mark
+$m_v=-1-r^{\mathsf T}N(-s)(p-s\mathbf e_i)>0$. The denominator
+on $H$ is nonzero at $-s$, while $g(-s)=0$. The extended partition
+function therefore vanishes there, so its separation probability
+at zero is $1/s$. Apply Corollary~\ref{cor:interior-energy}
+and the same residue identity to obtain~\eqref{eq:defect-test}.
+\end{proof}
+
+\paragraph{Why the diagonal correction matters.}
+Take $v=0$, $i=1$, the three unit edges $02,03,12$ and four unit
+marks. The partition function after insertion of $01$ is $82+46x$.
+For $H$ in the order $1,2,3$, direct counting gives
+\[
+ 82^2(-T_{H,H})=
+ \begin{pmatrix}580&-32&-282\\-32&68&-26\\-282&-26&88\end{pmatrix}.
+\]
+Indeed each numerator counts forests in which the two vertices
+are in the same tree away from the apex. Separate those counts
+according to the absence or presence of $01$, obtaining $a,b$
+respectively. The scaled entry is $46a-82b$. The displayed
+matrix takes value $-472$ at $(1,1,3)^{\mathsf T}$.
+Doubling its diagonal gives positive leading principal minors
+of all three orders. Thus dropping the diagonal term from
+$\mathcal B$ would already fail on this path. This example leaves
+the comparison~\eqref{eq:defect-test} itself open.
+
+\subsection{Three neighbours and a real trace}
+\label{sec:three-residue}
+
+The matrix $W(x_*)$ may have one negative eigenvalue. The next
+argument retains that eigenvalue throughout the calculation.
+
+\begin{theorem}\label{thm:three-residue}
+Suppose $H=J-v$ is connected and unicyclic. Let $S$ be the
+neighbours of $v$ in $J$, including $i$, and suppose $|S|=3$.
+Assume that $H-S$ is a forest and that, for each component,
+all its edges to $S$
+meet a single vertex of the component. Then $p_{ef}\le p_ep_f$
+for all nonnegative activities and all terminal attachments.
+\end{theorem}
+
+For example, take three internally disjoint paths from $L$ to $R$.
+The first is $L,v,R$. The second runs through $i$, with length
+one or two on each side of $i$. The third has length one or two.
+The theorem applies to the edge $e=vi$ with arbitrary attachments
+from $a,b$. Even the split fractions on edges incident with $v,i$
+are unrestricted.
+
+\begin{proof}
+It suffices to take all the indicated weights and marks positive.
+Use $x_*=-1/q$, $w=p(x_*)$, $P=\diag w$ and $R=\diag r$.
+Use the unicyclic matrix $U$ from Section~\ref{sec:cycle} and set
+\[
+ G_0=(U^{-1}+R)^{-1},\qquad G=(U^{-1}+R+P)^{-1}.
+\]
+Both inverses are positive definite. Indeed, the single negative
+update of the positive definite precision at $x=0$ gives a
+determinant ratio $1+a_*x_*>0$. The unicyclic identities extend
+to these shifts by rationality. In particular the denominator
+in the root elimination vanishes at $x_*$, so
+\begin{equation}\label{eq:realtrace-root}
+ 1+m_v+\operatorname{Re}\operatorname{tr}(U R G P)=0
+\end{equation}
+by $g=1+m_v+r^{\mathsf T}N(x_*)w$.
+
+Write $K=K_{W(x_*)}(x_*)$ and $Y=\diag y$ for a real test vector.
+By~\eqref{eq:cyclefirst} and~\eqref{eq:cycleminor} the required
+form is
+\begin{align}
+ \Psi&=K[y]+\sum_j K_{jj}y_j^2/r_j \notag\\
+ &=\operatorname{tr}\big(G(P+PUP)G Y(U+R^{-1})Y\big)
+ -\operatorname{Re}\operatorname{tr}\big((YGPU)^2\big)
+ +\operatorname{Re}\big((\operatorname{tr}(YGPU))^2\big).
+ \label{eq:realtrace-psi}
+\end{align}
+Here we restored $(\operatorname{Re}\operatorname{tr}(YGPU))^2$
+to the reduced form, and the last two terms cancel on each
+coordinate vector.
+
+\paragraph{Spectral coordinates.}
+Put
+\[
+ R'=U^{1/2}RU^{1/2},\quad P'=U^{1/2}PU^{1/2},\quad
+ B=U^{1/2}YU^{1/2},\quad D=I+R',\quad X=D+P'.
+\]
+Define
+\[
+ \begin{gathered}
+ A=D^{1/2}X^{-1}P'D^{-1/2}=I-D^{1/2}X^{-1}D^{1/2},
+ \qquad Z=(R')^{1/2}A(R')^{1/2},\\
+ C=(R')^{-1/2}D^{-1/2} B D^{1/2}(R')^{-1/2}.
+ \end{gathered}
+\]
+The Hermitian matrix $A$ has the same inertia as $P'$, since it
+is obtained by applying $u\mapsto u/(1+u)$ to
+$D^{-1/2}P'D^{-1/2}$ with eigenvalues above $-1$. Thus $Z$
+has two positive eigenvalues $\alpha,\beta$ and one negative
+eigenvalue $-\gamma$. By~\eqref{eq:realtrace-root},
+\[
+ \operatorname{tr}Z=\operatorname{tr}(R'X^{-1}P')=-1-m_v,\qquad
+ \gamma=1+\alpha+\beta+m_v .
+\]
+In these variables
+\begin{equation}\label{eq:realtrace-form}
+ \Psi=\operatorname{tr}\big(C^*Z(I+Z)C\big)
+   -\operatorname{Re}\operatorname{tr}\big((ZC)^2\big)
+   +\operatorname{Re}\big((\operatorname{tr}(ZC))^2\big).
+\end{equation}
+Indeed $X^{-1}P'(I+P')X^{-1}=D^{-1/2}(A+AR'A)D^{-1/2}$,
+and $I+(R')^{-1}=D(R')^{-1}$. These give the first term.
+Cyclic permutation gives
+$\operatorname{tr}((YGPU)^j)=\overline{\operatorname{tr}((ZC)^j)}$
+for $j=1,2$.
+
+\paragraph{A real trace on the range.}
+Let $E$ insert the three coordinates in $S$ and put
+$F=(R')^{1/2}D^{-1/2}U^{1/2}E$. Then
+\[
+ \operatorname{ran} Z=\operatorname{ran}F,\quad
+ F^*F=E^{\mathsf T}(U-G_0)E,\quad
+ F^*CF=E^{\mathsf T}G_0 Y U E .
+\]
+The first equality follows from the formula for $A$ as a function
+of $D^{-1/2}P'D^{-1/2}$. For the orthogonal projection $\Pi$
+onto that range we claim
+\begin{equation}\label{eq:realtrace-claim}
+ \operatorname{Im}\operatorname{tr}(\Pi C)=0.
+\end{equation}
+Indeed the trace equals $\operatorname{tr}(Y U E(F^*F)^{-1}E^{\mathsf T}G_0)$.
+On $S$ the matrix after $Y$ has block
+\[
+ U_{SS}(U_{SS}-(G_0)_{SS})^{-1}(G_0)_{SS}
+ =\big((G_0)_{SS}^{-1}-U_{SS}^{-1}\big)^{-1},
+\]
+which is Hermitian. For a component $T$ outside $S$, the rows
+$U_{TS}$ are obtained from $U_{SS}$ by left multiplication by
+$-((U^{-1})_{TT})^{-1}(U^{-1})_{TS}$, and similarly for $G_0$
+with $R_{TT}$ added to the inverted block. The connecting block
+$(U^{-1})_{TS}$ is supported on one row. Each vertex in $T$
+therefore gives the same row functional on $S$ in both formulas
+up to real factors, after choosing the phases on the tree $T$ to be one.
+Consequently each diagonal entry on $T$ is a real multiple of a
+Hermitian quadratic form in the displayed block on $S$.
+This proves~\eqref{eq:realtrace-claim}.
+
+\paragraph{The scalar inequalities.}
+Work in an orthonormal eigenbasis of $Z$, with eigenvalues $\lambda_j$.
+For each off-diagonal pair $u=C_{jk},v'=C_{kj}$ the contribution is
+\[
+ \lambda_j(1+\lambda_j)|u|^2+
+ \lambda_k(1+\lambda_k)|v'|^2-
+ 2\lambda_j\lambda_k\operatorname{Re}(uv').
+\]
+The diagonal coefficients are nonnegative and the determinant
+$\lambda_j\lambda_k(1+\lambda_j+\lambda_k)$ is nonnegative because
+$\gamma\ge1+\alpha+\beta$.
+
+Let $x,y',z$ be the real parts of the diagonal entries in the three
+nonzero eigendirections. Their contribution is
+\[
+ \alpha x^2+\beta (y')^2-\gamma z^2+
+ (\alpha x+\beta y'-\gamma z)^2
+ \ \ge\ \left(\frac{\gamma^2}{1+\alpha+\beta}-\gamma\right)z^2
+ \ \ge\ 0
+\]
+by Cauchy--Schwarz. The imaginary parts are $u,v',-u-v'$ by
+\eqref{eq:realtrace-claim}. Put $t=m_v$. Their contribution is
+$\sum_j\lambda_j(1+2\lambda_j)(\operatorname{Im}C_{jj})^2
+-(\sum_j\lambda_j\operatorname{Im}C_{jj})^2$.
+Substituting $\gamma=1+\alpha+\beta+t$ gives
+\[
+ ((\beta+t)u-(\alpha+t)v')^2+\beta u^2+\alpha(v')^2
+ +t(u+v')^2+4t(\alpha+\beta+t)uv'.
+\]
+Equivalently its two diagonal coefficients are
+$(\beta+t)(1+\beta+t)$ and $(\alpha+t)(1+\alpha+t)$
+and its off-diagonal coefficient is
+$-\alpha\beta+(\alpha+\beta)t+t^2+t$.
+Its determinant is
+\[
+ \alpha\beta(1+\alpha+\beta)
+ +t\big(4\alpha\beta(\alpha+\beta)+\alpha^2+6\alpha\beta+
+        \beta^2+\alpha+\beta\big)
+ +t^2(4\alpha\beta+\alpha+\beta)\ge0 .
+\]
+Thus $\Psi\ge0$. By~\eqref{eq:residue-identity} and the row
+identity this proves~\eqref{eq:interior-energy} at zero activity
+of $e$. The affine quotient and the terminal formula give the claim.
+\end{proof}
+
+\subsection{One possible negative eigenvalue on longer paths}
+\label{sec:one-eigenvalue}
+
+We retain positive marks and assume only that $H=J-v$ is connected
+and unicyclic. In particular the number of neighbours of $v$ is
+arbitrary. Use the spectral coordinates of the preceding proof.
+Write $C(y)$ to indicate the linear dependence on the test vector,
+and define a real vector $l$ and a real symmetric matrix $B_0$ by
+\[
+ l^{\mathsf T}y=\operatorname{Im}\operatorname{tr}(ZC(y)),\qquad
+ B_0[y]=\Psi(y)+(l^{\mathsf T}y)^2.
+\]
+
+\begin{proposition}\label{prop:one-eigenvalue}
+The matrix $B_0$ is positive semidefinite and $l$ belongs to its
+range. The interior matrix in~\eqref{eq:interior-energy} has at
+most one negative eigenvalue. It is positive semidefinite if and only if
+\begin{equation}\label{eq:one-eigenvalue}
+ l^{\mathsf T}B_0^\dagger l\le 1 ,
+\end{equation}
+where $B_0^\dagger$ is the inverse on the range and zero on the kernel.
+\end{proposition}
+\begin{proof}
+The derivation through~\eqref{eq:realtrace-form} applies verbatim
+with any number of positive eigenvalues $\alpha_j$ and exactly
+one negative eigenvalue $-\gamma$, where
+$\gamma=1+m_v+\sum_j\alpha_j$. It uses no assumption on $H-S$.
+All off-diagonal contributions are nonnegative by the same
+two-by-two determinant calculation. For the real parts of the
+diagonal, Cauchy--Schwarz gives
+\[
+ \sum_j\alpha_j x_j^2-\gamma z^2+
+  \left(\sum_j\alpha_j x_j-\gamma z\right)^2
+ \ge \left(\frac{\gamma^2}{1+\sum_j\alpha_j}-\gamma\right)z^2\ge0.
+\]
+Here $z$ is the real part in the negative eigendirection.
+For the imaginary parts, adding $(l^{\mathsf T}y)^2$ leaves exactly
+\[
+ \sum_j\lambda_j(1+2\lambda_j)
+                 (\operatorname{Im}C(y)_{jj})^2\ge0
+\]
+over all eigenvalues. The coefficient is strictly positive on
+each nonzero eigendirection, so $B_0[y]=0$ entails $l^{\mathsf T}y=0$.
+This proves the range assertion. Subtracting $ll^{\mathsf T}$ can
+create at most one negative eigenvalue. On the range, conjugation
+by the inverse square root gives the criterion~\eqref{eq:one-eigenvalue}.
+By~\eqref{eq:residue-identity} the principal block of the
+interior form is a positive multiple of $B_0-ll^{\mathsf T}$.
+The omitted direction is null after a change of basis, since
+the full form annihilates the marks and $m_v>0$. The same conclusion
+holds at every nonnegative activity of $e$ by the affine quotient.
+\end{proof}
+
+\begin{corollary}\label{cor:long-crossed}
+Suppose $J-e$ consists of three internally disjoint $L$--$R$
+paths of arbitrary lengths. The endpoints $v,i$ of $e$ are interior
+vertices on different paths. Let $S$ consist of $i$ and the two
+path neighbours of $v$. If
+\[
+ \frac{w_{aj}}{w_{aj}+w_{bj}}
+\]
+is constant wherever defined outside $S\cup\{v\}$, the edge sign
+holds. The four remaining fractions are unrestricted.
+\end{corollary}
+\begin{proof}
+For positive marks set $z_j=w_{aj}$ and
+$y=z|_H-(z_v/m_v)r$. The trace
+$\operatorname{Im}\operatorname{tr}(\Pi C(y))$ vanishes.
+Indeed the block on $S$ in the proof of~\eqref{eq:realtrace-claim}
+is Hermitian for every placement of the three neighbours, so
+a vector supported on $S$ contributes zero. The vector $r$
+also contributes zero because $C(r)=I$. The ratio assumption
+places $y$ in the sum of these two subspaces. The last step of
+Theorem~\ref{thm:three-residue} now gives $\Psi(y)\ge0$.
+Here $H$ is connected and unicyclic since removing $v$ breaks
+exactly one of the three paths.
+
+To pass from that test to the actual terminal energy, each
+$-(T_e)_{jj}$ must be nonnegative. Use the probe from the merged
+apex to $j$ as in Theorem~\ref{thm:ratio-compression}.
+After deleting the apex, $j$ and $e$, the remaining graph is a
+cactus, since deleting any vertex of the three paths destroys
+at least one route. Theorem~\ref{thm:cactus} gives the required
+diagonal signs. The difference between the terminal derivative
+and the interior form at $z$ is therefore
+$\sum_j (-(T_e)_{jj})(z_j-z_j^2/m_j)\ge0$.
+The row identity justifies the shift from $z$ to $y$.
+Zero marks follow by adding small positive marks in the common
+ratio where required and taking limits.
+\end{proof}
+
+For unrestricted fractions on the longer paths,
+\eqref{eq:one-eigenvalue} gives a single scalar comparison.
+The spectral argument proves positivity of $B_0$ but does not
+bound this scalar by one.
+
+\section{Orthogonal phases and graph minors}\label{sec:orthogonal}
+
+\subsection{Moving the distinguished vertex by a Clifford representation}
+\label{sec:clifford}
+
+The choice of vertex whose deletion leaves a forest can be separated
+from the choice of mark to be differentiated. We use real symmetric
+matrix blocks to realize the skew square in~\eqref{eq:forestskew}.
+
+\begin{theorem}\label{thm:clifford}
+Suppose that in each block of $H$ one can delete a vertex to leave
+a forest. Then~\eqref{eq:strongpin} holds at every vertex $b$ of $H$,
+for all real vectors $x,y$ and all nonnegative marks. In particular,
+for disjoint marked edges $ab,ij$, the edge inequality holds if
+$G-a$ has this block property, where $G$ omits both marks.
+\end{theorem}
+
+The deleted vertex in a block can be unrelated to the four endpoints.
+In particular any number of internally disjoint paths with common
+endpoints is allowed. For such a block the derivative can be taken
+at an interior vertex of any path.
+
+\begin{proof}
+By the vertex-sum argument of Theorem~\ref{thm:pinblock}, it suffices
+to work with a graph $H$ having a vertex $o$ such that $J=H-o$ is a
+forest. A single vertex is immediate. Use the notation of
+Section~\ref{sec:forestpin} with $o$ in place of the root $b$.
+Write $C=G_0$, $W=P+P\alpha P$ and $Z=GP\alpha$. Then
+$F=GWG$ and $v_i=Z_{ii}$. Expanding the skew square
+in~\eqref{eq:forestskew} gives
+\begin{equation}\label{eq:cliff-root}
+ K_B=\alpha\circ F+vv^{\mathsf T}-Z\circ Z^{\mathsf T}.
+\end{equation}
+Indeed the two terms of the square are
+$\operatorname{tr}(\alpha XGP\alpha PGX)$ and
+$-\operatorname{tr}((XGP\alpha)^2)$. These identities hold even for
+vanishing $p_i$ by continuity.
+
+\paragraph{A real block resolvent.}
+Choose Euclidean vectors $u_i$ with Gram matrix $W$ and let
+$\Gamma$ be a real linear map on their span with symmetric matrix
+values of common size $d$, satisfying
+\[
+ \Gamma(u)\Gamma(v)+\Gamma(v)\Gamma(u)=2\langle u,v\rangle I_d.
+\]
+For instance, on the real exterior algebra with its orthonormal
+wedge basis, take exterior multiplication by $u$ plus its adjoint.
+For $\tau=d^{-1}\operatorname{tr}$ one obtains
+\begin{align*}
+ \tau(\Gamma(u)\Gamma(v))&=\langle u,v\rangle,\\
+ \tau(\Gamma(u)\Gamma(v)\Gamma(w)\Gamma(z))
+  &=\langle u,v\rangle\langle w,z\rangle
+    -\langle u,w\rangle\langle v,z\rangle
+    +\langle u,z\rangle\langle v,w\rangle .
+\end{align*}
+Both follow by moving the first factor to the end and using cyclicity.
+
+Let $Q$ be the block column with blocks $\Gamma(u_i)$ and set
+\[
+ \mathsf D=
+ \begin{pmatrix}
+ (1+\sum p_i)I_d & -Q^{\mathsf T}\\
+ -Q & (D+P)\otimes I_d
+ \end{pmatrix},\qquad
+ \mathsf U=\mathsf D^{-1},\qquad
+ \mathsf G=(\mathsf D+\operatorname{diag}(r)\otimes I_d)^{-1}.
+\]
+The Schur complement at $o$ for the last inverse is $gI_d$,
+since $Q^{\mathsf T}(G\otimes I_d)Q=\operatorname{tr}(GW)I_d$
+and $\operatorname{tr}(GW)=\operatorname{tr}(BN)$. At zero marks
+it is $I_d$, by $CW=\alpha P$ and $\alpha_{ii}=1$. Thus both
+matrices being inverted are positive definite.
+
+Write $S_i=\sum_j C_{ij}u_j$ and $T_i=\sum_j G_{ij}u_j$.
+Block inversion yields
+\[
+ \mathsf G_{oo}=I_d/g,\qquad \mathsf G_{io}=\Gamma(T_i)/g,
+ \qquad \mathsf G_{ij}=G_{ij}I_d+\Gamma(T_i)\Gamma(T_j)/g.
+\]
+For $\mathsf U$ replace $(G,T,g)$ by $(C,S,1)$. The three Gram
+matrices of $(S,S),(T,T),(T,S)$ are $\alpha-C,F,Z$, respectively,
+by $CWC=\alpha-C$ and $WC=P\alpha$. In particular
+$\mathsf U_{ii}=I_d$ for every $i$, including $o$.
+
+We claim that the whole optional-mark matrix of $H$ is
+\begin{equation}\label{eq:cliff-resolvent}
+ M_{ij}=\tau(\mathsf U_{ji}\mathsf G_{ij}).
+\end{equation}
+At $o$ the formulas give $1/g$ and $v_i/g$ as required. For $i,j\in J$,
+the term with $G_{ij}I_d$ gives $\alpha_{ij}G_{ij}=N_{ij}$.
+The remaining numerator is
+\[
+ C_{ij}F_{ij}+
+ \tau(\Gamma(S_j)\Gamma(S_i)\Gamma(T_i)\Gamma(T_j))
+ =\alpha_{ij}F_{ij}-Z_{ij}Z_{ji}+v_iv_j.
+\]
+This equals $(K_B)_{ij}$ by~\eqref{eq:cliff-root}. The root
+elimination formula now proves~\eqref{eq:cliff-resolvent}.
+
+\paragraph{Differentiation at any vertex.}
+Fix $b$ independently of $o$. For each $i$ let $V_i=\mathsf G_{ib}$,
+and let $V(x)$ denote the block column with blocks $x_iV_i$.
+Differentiation at $b$ and twice in direction $x$ gives
+\[
+ K_b[y]=\tau(V(y)^{\mathsf T}\mathsf U V(y)),\quad
+ L_b[x]=\tau(V(x)^{\mathsf T}\mathsf G V(x)),\quad
+ (k_b)_i=\tau(V_i^{\mathsf T} V_i).
+\]
+The second formula uses $M_{bb}=\tau(\mathsf G_{bb})$.
+For positive marks write $\mathsf R=\operatorname{diag}(r)\otimes I_d$.
+For any two columns $A,B$ of this block size,
+\[
+ \tau(A^{\mathsf T}\mathsf G A)\le
+ \tau(B^{\mathsf T}\mathsf U B)+
+ \tau((A-B)^{\mathsf T}\mathsf R^{-1}(A-B)).
+\]
+Indeed the right side is minimized at $B=\mathsf U^{-1}\mathsf G A$
+by completion of the square. Taking $A=V(x)$ and $B=V(y)$ proves
+\eqref{eq:strongpin}. Zero marks follow by continuity with the stated
+convention. Proposition~\ref{prop:pinned} gives the edge assertion.
+\end{proof}
+
+\subsection{Two copies of a tree}\label{sec:ladder}
+
+For a finite tree $T$, let $T\square K_2$ consist of two copies of
+$T$ and an edge joining the two copies of each vertex. We call such
+an edge a rung and its two endpoints a column. The edges inside
+each copy of $T$ are the rail edges. Activities on the two copies
+are independent parameters.
+
+\begin{theorem}\label{thm:ladder}
+Suppose each block of $H$ is a minor of $T\square K_2$ for some
+finite tree $T$, which may depend on the block. Then
+\eqref{eq:strongpin} holds for every choice of $b,x,y$ and all
+nonnegative marks. Consequently the exact edge inequality holds for
+$ab,ij$ when $H=G-a$ has this property, where $G$ omits both marks.
+\end{theorem}
+
+This includes arbitrarily long ladders. The feedback-vertex case
+of Theorem~\ref{thm:clifford} is recovered by contracting one
+whole copy of $T$ and allowing deletions. Subdivisions of the product
+are permitted as well. To subdivide a rail edge, subdivide the
+corresponding edge of $T$, delete the extra rungs and contract
+unwanted segments on the other rail. To subdivide a rung, replace
+it by the path out and back along a pendant chain in $T$, using
+only its last rung. Any excess edges on this path can be contracted.
+
+\begin{proof}
+We first work on the whole product with positive edge activities.
+We will establish~\eqref{eq:cliff-resolvent} directly. Use the
+symmetric Clifford matrices of Section~\ref{sec:clifford} and
+$\tau=d^{-1}\operatorname{tr}$ as there. For each edge use
+$s_e=\sqrt{w_e(1+w_e)}$, $\theta_e=w_e/s_e$. Denote by $t_v$ the
+parameter $\theta$ of rung $v$. For columns $v,w$, let $a_{vw}$
+be the product of the parameters on both copies of the tree path
+from $v$ to $w$, with $a_{vv}=1$. Choose unit vectors $q_v$ with
+\[
+ \langle q_v,q_w\rangle=t_vt_w a_{vw}\qquad(v\ne w).
+\]
+Their Gram matrix is positive definite, since $(a_{vw})$ is the
+tree covariance of Section~\ref{sec:forestpin} with the product
+of the two rail parameters on each tree edge, and the added
+diagonal has entries $1-t_v^2>0$.
+
+Assign the orthogonal matrix $Q_v=\Gamma(q_v)$ to rung $v$ and
+identity matrices to the rail edges. Denote these matrices by $O_e$,
+and their ordered product along a path $P$ by $O_P$. Every simple
+cycle uses precisely two rungs. Indeed its projection to $T$ is
+a connected subtree. Across the cut of any projected tree edge
+the cycle must use both rail edges. Thus the subtree has maximum
+degree two, and only the end columns of this path can use rungs.
+Consequently every simple cycle $C$ satisfies
+\[
+ (O_C+O_C^{\mathsf T})/2=\theta_C I_d,
+ \qquad \theta_C=\prod_{e\in C}\theta_e .
+\]
+
+\paragraph{The inverse as a path sum.}
+Form the real symmetric block matrix $\mathsf D$ with diagonal
+$(1+\sum_{j} w_{ij})I_d$ and entries $-s_{ij}O_{ij}$ on edges,
+zero elsewhere. Set $\mathsf A=\mathsf D+\operatorname{diag}(r)\otimes I_d$.
+For each vertex subset $S$ let $f_S$ be the expected determinant
+of the corresponding principal submatrix in the independent-sign
+model of Section~\ref{sec:forestpin}, with marks $r$. Here
+$f_\varnothing=1$. Each $f_S$ is positive by the matching formula,
+since it counts marked forests on $S$ with the boundary weights
+added to their marks. We claim $\mathsf A_S\succ0$ and
+\begin{equation}\label{eq:ladder-path}
+ (\mathsf A_S^{-1})_{ij}=
+ \frac{1}{f_S}\sum_{P:i\to j\text{ in } S}
+        s_P O_P f_{S\setminus V(P)}
+\end{equation}
+over simple paths, including just the trivial path when $i=j$.
+
+Induct on $|S|$. After eliminating $S\setminus\{i\}$ the pivot is
+$(f_S/f_{S\setminus\{i\}})I_d$. Indeed, substitute the path
+formula on the smaller set into the Schur complement. The
+trivial paths contribute the transpositions $-s_{ij}^2$ times
+the respective complementary factors. Each longer path closes a
+cycle through $i$, with its reverse giving the sum $-2s_C\theta_C$
+times the complementary factor. This is exactly the determinant
+expansion in the sign model along the permutation cycle containing
+$i$, because signs on that cycle are independent of the other
+vertices. This proves the pivot formula, positivity and the
+diagonal inverse formula. The off-diagonal inverse formula follows
+from the same block inversion, with a first edge appended to each
+path on the smaller set.
+
+Put $\mathsf U=\mathsf D^{-1}$ and $\mathsf G=\mathsf A^{-1}$.
+The diagonal blocks of $\mathsf U$ are $I_d$, since at zero marks
+the single-mark derivative of the forest polynomial is its value.
+The sign-model cofactor for $M_{ij}$ has the expansion
+\eqref{eq:ladder-path} with $O_P$ replaced by $\theta_P$ on the
+full vertex set. Thus~\eqref{eq:cliff-resolvent} will follow from
+\begin{equation}\label{eq:ladder-target}
+ \tau(\mathsf U_{ji}O_P)=\theta_P
+ \qquad\text{for each simple path }P:i\to j .
+\end{equation}
+
+\paragraph{Merging a leaf column.}
+All remaining eliminations in this proof are at zero marks.
+Let $w$ be a leaf column with neighbour $v$. The path through $w$
+joining the two vertices of $v$ has parameter $z=\alpha t_w\beta$,
+where $\alpha,\beta$ are the upper and lower rail parameters.
+It has phase $Q_w$. Eliminating a degree-two vertex replaces
+successive parameters $a,b$ by $ab$ and multiplies the corresponding
+phases in order. Indeed the pivot is
+$(1-a^2b^2)/((1-a^2)(1-b^2))$ and the new coupling has magnitude
+$ab/(1-a^2b^2)$ with diagonal contribution
+$a^2b^2/(1-a^2b^2)$ at each endpoint. Put
+\[
+ w(t)=t^2/(1-t^2),\qquad s(t)=t/(1-t^2).
+\]
+Combining the resulting path with rung $v$ gives
+\[
+ w(t')=w(t_v)+w(z),\qquad
+ q'=\frac{s(t_v)q_v+s(z)q_w}{s(t')}.
+\]
+Since $\langle q_v,q_w\rangle=t_v z$, the new vector has norm one.
+Its inner product with $q_u$ for every other retained column is
+$t't_u a_{vu}$. Thus the Schur complement is the same construction
+on the smaller product with $q',t'$ at $v$, and its inverse agrees
+with $\mathsf U$ on the retained vertices.
+
+Write $E$ for the span of the retained vectors, including $q'$.
+The orthogonal projections of $q_v,q_w$ onto $E$ are respectively
+$(t_v/t')q'$ and $(z/t')q'$. This follows by taking inner products
+with $q'$ and all other retained vectors, using $s(t)t=w(t)$.
+Let $Q'=\Gamma(q')$. In normalized traces against any element of
+the algebra generated by $\Gamma(E)$ one can consequently replace
+\begin{equation}\label{eq:ladder-project}
+ Q_v\mapsto(t_v/t')Q',\qquad Q_w\mapsto(z/t')Q',\qquad
+ Q_w Q_v\mapsto zt_v I_d .
+\end{equation}
+Indeed a generator from $E^\perp$ has zero trace against this algebra
+by reflecting $E^\perp$ and using the induced orthogonal change of
+basis on the exterior algebra. The two perpendicular remainders
+are collinear, as both old vectors lie in $E+\mathbb R q_v$,
+so their product is scalar. The scalar left in the third replacement
+therefore equals $\langle q_w,q_v\rangle$. The same rule applies
+in reverse order.
+
+If neither endpoint of $P$ lies in the leaf column, $P$ either
+avoids the leaf or uses the whole three-edge detour instead of
+rung $v$. It cannot use both. By~\eqref{eq:ladder-path}, the inverse
+entry on the retained vertices belongs to the retained algebra.
+The first two replacements in~\eqref{eq:ladder-project} therefore
+reduce~\eqref{eq:ladder-target} to the corresponding identity on
+the smaller product, with exactly the required change in path
+parameter.
+
+\paragraph{Removing an endpoint column.}
+After all columns off the tree path between the two endpoint
+columns are removed, the base tree is a path. A single remaining
+column gives~\eqref{eq:ladder-target} by inversion of one rung.
+Otherwise $P$ traverses each successive rail cut exactly once,
+since it must cross it an odd number of times and the cut has size
+two. Take $i$ to be the upper vertex of the first column $w$, and
+write $A,B$ for the upper and lower vertices of the next column $v$.
+Eliminating the interior of the detour as before gives
+\[
+ \mathsf U_{ij}=p\mathsf U_{Aj}+qQ_w\mathsf U_{Bj},\qquad
+ p=\frac{\alpha(1-t_w^2\beta^2)}{1-z^2},\quad
+ q=\frac{t_w\beta(1-\alpha^2)}{1-z^2}.
+\]
+These coefficients are obtained by eliminating the lower vertex
+of $w$ first, then using the row at $i$. In particular
+$p+qz=\alpha$ and $pz+q=t_w\beta$.
+
+Write $O_P=Y O_{P'}$ with $Y$ the product of the rungs used in
+$w,v$, and $P'$ the remaining path, starting at $A$ or $B$.
+The following table gives the contributions to
+$\tau(\mathsf U_{ji}O_P)/\theta_{P'}$ before multiplying by $p,q$.
+\[
+\begin{array}{c|c|cc}
+ Y&\text{start of }P'&\mathsf U_{Aj}&Q_w\mathsf U_{Bj}\\
+ \hline
+ I_d&A&1&z\\
+ Q_v&B&t_v&zt_v\\
+ Q_w&B&z&1\\
+ Q_wQ_v&A&zt_v&t_v
+\end{array}
+\]
+Indeed apply~\eqref{eq:ladder-project} to $Y$ or $Q_wY$ and
+use induction on the remaining product, prepending its new rung
+to $P'$ whenever the start must change sides. This prepending
+is legal since $P'$ does not visit the other vertex of $v$.
+The two identities for $p,q$ give~\eqref{eq:ladder-target} in all
+four rows. This completes the proof of~\eqref{eq:cliff-resolvent},
+so the differentiation argument in Section~\ref{sec:clifford}
+gives~\eqref{eq:strongpin}.
+
+\paragraph{Passing to minors.}
+Edge deletion follows by continuity. For contraction, let the edge
+weight tend to infinity, holding all other parameters fixed.
+Dividing numerator and denominator of each entry of $M$ by this
+weight shows convergence to the contracted matrix pulled back to
+the old vertices, with marks added at identification. The same
+holds for all mark derivatives used here, since the limiting
+denominator is positive. If $b$ is the contracted vertex, use either
+preimage as the distinguished vertex before contraction. Split the
+mark at the contracted vertex equally between its two preimages
+and split both test coordinates equally as well. The two costs
+then sum to the original cost, and the quadratic forms converge
+to the desired ones by the chain rule. Isolated vertices can be
+discarded. This proves the assertion for minors and the vertex-sum
+argument proves it for the stated blocks.
+\end{proof}
+
+\subsection{A dimension-independent obstruction}\label{sec:volume}
+
+The block construction above suggests replacing unit complex phases
+by orthogonal matrices of unbounded size. Here is a limit of that
+strategy. Write $\operatorname{sym} A=(A+A^{\mathsf T})/2$.
+Consider the prescription
+\begin{equation}\label{eq:orth-cycle}
+ \operatorname{sym}\!\prod_{ij\in C}O_{ij}
+     =\left(\prod_{ij\in C}\theta_{ij}\right)I
+\end{equation}
+for every oriented simple cycle, with ordered products and
+$O_{ji}=O_{ij}^{\mathsf T}$. The blocks constructed in
+Section~\ref{sec:clifford} satisfy this prescription when $H-o$
+is a forest. Indeed, take the identity on the forest and
+$O_{oi}=\Gamma(u_i)/\sqrt{p_i(1+p_i)}$ on the incident edges of
+positive weight. Each such matrix is orthogonal since
+$W_{ii}=p_i(1+p_i)$. The two generators on a cycle give the
+required scalar by $W_{ij}=p_i p_j\alpha_{ij}$ for $i\ne j$.
+
+\begin{proposition}\label{prop:volume}
+If a graph contains a subdivision of $K_4$ with positive finite
+edge weights, no orthogonal matrices of any common positive dimension
+satisfy~\eqref{eq:orth-cycle}.
+\end{proposition}
+
+\begin{proof}
+Products on the six subdivided edges reduce the problem to $K_4$.
+Write $a,b,c$ for the three parameters $\theta$ on the spokes
+from vertex $0$ to vertices $1,2,3$, and $l,m,n$ for the parameters
+on the oriented edges $12,23,31$. They are all in $(0,1)$.
+Independent orthogonal changes of basis at the vertices make the
+three spoke matrices identities. Write the remaining matrices as
+\[
+ l(ab I+X),\qquad m(bc I+Y),\qquad n(ca I+Z).
+\]
+The triangles through $0$ make $X,Y,Z$ skew-symmetric. For
+$(X_1,X_2,X_3)=(X,Y,Z)$, orthogonality and the three four-cycles
+give
+\[
+ X_i X_j+X_j X_i=-2B_{ij}I,\qquad
+ B=\operatorname{adj}(C)+
+      \operatorname{diag}(l^{-2}-1,m^{-2}-1,n^{-2}-1),
+\]
+where
+\[
+ C=\begin{pmatrix}1&ac&bc\\ ac&1&ab\\ bc&ab&1\end{pmatrix}.
+\]
+For example $B_{11}=l^{-2}-a^2b^2$ and
+$B_{12}=-ac(1-b^2)$ follow from edge $12$ and cycle $01230$.
+The matrix $C$ equals $vv^{\mathsf T}+\operatorname{diag}(1-v_i^2)$
+for $v=(c,a,b)^{\mathsf T}$, hence it is positive definite. Thus
+$B\succ\operatorname{adj}(C)\succ0$ and
+$\det B>(\det C)^2$.
+
+On the other hand, expanding the outer triangle gives
+\[
+ \operatorname{sym}(XYZ)=
+ (1-a^2b^2-b^2c^2-c^2a^2+2a^2b^2c^2)I=(\det C)I .
+\]
+For any three matrices with the displayed skew and anticommutator
+relations, $\operatorname{sym}(XYZ)^2=(\det B)I$. Indeed the
+symmetric part of the triple product is alternating and trilinear
+on their span, since swapping two adjacent factors adds a scalar
+multiple of a skew matrix. Applying $B^{-1/2}$ to the list gives
+three anticommuting skew matrices squaring to $-I$. Their product
+is symmetric and squares to $I$. Undoing the change of basis
+multiplies the alternating product by $\sqrt{\det B}$. This
+contradicts the strict determinant inequality.
+\end{proof}
+
+The obstruction concerns the representation alone. On $K_4$ itself
+the full inequality~\eqref{eq:strongpin} holds at every vertex.
+After removing $b$ there are three coordinates, so for positive
+marks every vector on them differs from a multiple of $r'$ by a
+vector of support at most two. The proof of
+Theorem~\ref{thm:cactus} applies to the reduced form at every such
+vector. The root identity and continuity give the assertion.
+
+\subsection{Which graphs admit the orthogonal phases?}\label{sec:phaseclass}
+
+Write $S_3$ for the \emph{three-sun}, obtained from a triangle
+by adding a different vertex adjacent to the two ends of each side.
+We characterize the scope of~\eqref{eq:orth-cycle} exactly.
+
+\begin{theorem}\label{thm:phaseclass}
+For a finite simple graph $H$ the following are equivalent.
+\begin{enumerate}
+\item Each block of $H$ is a minor of $T\square K_2$ for some tree $T$.
+\item In one fixed positive dimension, for every assignment of
+$\theta_e\in(0,1)$ there are orthogonal matrices satisfying
+\eqref{eq:orth-cycle}.
+\item For some assignment of $\theta_e\in(0,1)$ there are orthogonal
+matrices of some positive dimension satisfying~\eqref{eq:orth-cycle}.
+\item $H$ has neither $K_4$ nor $S_3$ as a minor.
+\end{enumerate}
+In particular, excluding these two minors in $H=G-a$ suffices
+for the edge inequality of Theorem~\ref{thm:ladder}.
+\end{theorem}
+
+\begin{proof}
+The construction in Section~\ref{sec:ladder} gives (2) on the
+whole product. Property (2) passes to minors. Deletion is immediate.
+For contraction choose the desired parameters on the surviving
+edges, let the contracted parameter tend to one and change bases
+at the vertices to make its matrix the identity. Pass to a convergent
+subsequence in a finite product of orthogonal groups. Each simple
+cycle in the contraction lifts to one before contraction, inserting
+the contracted edge if necessary. The limit therefore has the
+desired cycle products. Every simple cycle lies in one block, so
+taking direct sums of repeated copies to make the dimensions agree
+gives (1)$\Rightarrow$(2). Clearly (2) implies (3).
+
+\paragraph{Three pairs of routes.}
+Suppose three sides of a cycle are each replaced by a pair of
+internally disjoint routes. The pairs occur in cyclic order and
+are joined by fixed connecting paths, which may have length zero.
+All parts are disjoint except for the stated endpoint identifications.
+We show that this configuration precludes (3).
+
+On one pair write $U,V$ for the two forward matrix products and
+$a,b$ for the route parameters. By the cycle consisting of the two
+routes, $\operatorname{sym}(UV^{\mathsf T})=abI$. Thus on their
+real span each $X=xU+yV$ satisfies
+\[
+ XX^{\mathsf T}=\|X\|^2I,\qquad
+ \|X\|^2=x^2+2abxy+y^2.
+\]
+This is a Euclidean norm since $0<ab<1$. The linear functional
+$\ell(X)=ax+by$ has norm strictly between zero and one, since
+$\|X\|^2-\ell(X)^2=(1-a^2)x^2+(1-b^2)y^2$.
+Choose an orthonormal pair $A,R$ with $\ell(A)>0$ and $\ell(R)=0$.
+Both matrices are orthogonal and $RA^{\mathsf T}$ is skew-symmetric.
+
+Do this on each pair, then absorb the matrix of the following
+connecting path into both $A_i,R_i$ by right multiplication. Write
+$Q=A_1 A_2 A_3$. Multilinearity of the eight cycle equations, one
+for each choice of routes, gives
+$\operatorname{sym}Q=hI$ for some $h>0$, the product of the three
+positive functional values and all connecting parameters. Replacing
+any nonempty selection of the $A_i$ by the $R_i$ gives zero
+symmetric part. Equivalently,
+\[
+ \operatorname{sym}(J_{i_1}\cdots J_{i_k}Q)=0
+ \quad (i_1<\cdots<i_k,\ k\ge1),
+\]
+where $J_i$ is $R_i A_i^{\mathsf T}$ conjugated by
+$A_1\cdots A_{i-1}$. The $J_i$ are skew-symmetric and orthogonal.
+Taking transposes for $k=1,2,3$ successively gives
+\[
+ J_i Q=Q^{-1}J_i,\qquad
+ J_j J_i=-Q^2 J_i J_j\quad(i<j),\qquad
+ J_3 J_2 J_1=J_1 J_2 J_3.
+\]
+Yet reordering the reversed product by the pair relations yields
+\[
+ J_3 J_2 J_1=-Q^2 J_2 J_3 J_1
+ =Q^2 J_2 Q^2 J_1 J_3
+ =J_2 J_1 J_3=-Q^2 J_1 J_2 J_3.
+\]
+Hence $Q^2=-I$, incompatible with $\operatorname{sym}Q=hI$.
+In particular $S_3$ fails (3). Together with Proposition~\ref{prop:volume}
+and minor closure of (2), this proves (2)$\Rightarrow$(4).
+
+\paragraph{A decomposition into cycles and parallel edges.}
+It remains to deduce (1) from either (3) or (4).
+Both hypotheses exclude a $K_4$ minor. Indeed, any $K_4$ minor
+contains a subdivision model in the original graph, by joining
+the three attachment points in each branch set to their median
+in a spanning tree of that set. We may work on a single block
+with at least three vertices.
+
+We give the decomposition argument to specify exactly which
+separations matter. A connected network with terminals $s,t$
+whose closure by the edge $st$ is free of cut vertices and
+$K_4$ minors is built from edges by series and parallel composition.
+For a proof, induct on the number of edges. Apart from a single
+edge, a terminal edge can be split off in parallel. At a cut
+vertex the two terminals must be in different components of its
+deletion, and there are exactly two components since the closure
+has no cut vertex. This gives series composition. Otherwise, in
+the absence of a terminal edge, there are two internally disjoint
+$s$--$t$ paths by Menger's theorem. If the interiors are connected
+in the graph with $s,t$ deleted, a shortest joining path, the two
+paths and $st$ give a $K_4$ subdivision. Hence deleting $s,t$
+leaves several components, yielding parallel composition. In each
+split the pieces with their terminal edges added are minors of the
+closure, since the outside supplies a path between their terminals.
+They have no cut vertex, since any excursion outside the piece
+after deleting a vertex can be replaced by the added edge or
+omitted if it returns at the same terminal. This proves the induction.
+
+Take the ends of an edge of the block as terminals and split off
+that edge first. Flatten consecutive compositions of the same
+kind. This gives a tree of cycle nodes and parallel nodes. A series
+list gives a cycle by adding one virtual edge for the parent.
+At a parallel node the parent is another parallel edge, except
+at the root. Children consisting of single edges are ordinary
+edges in the node, and each adjacency of two nodes pairs two
+virtual edges. The original block is recovered by identifying
+their ends as prescribed and deleting the paired edges. If the
+root has just two edges, use its ordinary edge as the closing edge
+of the adjacent cycle and remove the root. Every parallel node
+now has at least three edges, counting virtual ones.
+
+No cycle node has three or more parallel neighbours. Otherwise
+choose three such virtual edges on that cycle. Each of the three
+adjacent parallel nodes supplies two internally disjoint routes,
+by using two edges other than the one back to the cycle and
+expanding them to paths. Expand each other virtual edge of the
+cycle to just one path. The resulting configuration is excluded
+by (3) by the calculation above. It is also excluded by (4),
+since contracting the connecting paths and shortening each
+pair of routes to lengths one and two gives an $S_3$ minor.
+At least one route per pair has length at least two by simplicity.
+
+\paragraph{Building the minor.}
+A lone cycle is a minor of a sufficiently long ladder, retaining
+only the end rungs. Otherwise take one column for each parallel
+node, keeping a rung exactly when the node has an ordinary edge.
+A cycle node with two parallel neighbours joins two such columns.
+After removing its virtual edges, the two arcs prescribe rail
+lengths, possibly zero on one side. Join the columns by a chain
+of at least that many steps on each rail, delete the intermediate
+rungs and contract surplus rail edges on each side independently.
+The matching of the two ends can be chosen consistently by
+orienting the columns outwards from one root, since the node
+graph is a tree. A cycle node with one parallel neighbour
+prescribes a path joining the two ends of that column. Use a
+new pendant chain, keeping just the last new rung and contracting
+surplus edges. All these chains together form a tree $T$, and the
+specified minor of $T\square K_2$ recovers the block. This proves
+(1) and completes the equivalences.
+\end{proof}
+
+\subsection{Differentiating a rung}\label{sec:rung}
+
+We now apply the block resolvent to the graph with \emph{both}
+poles removed. The key is to vary one Clifford generator so that
+the quadratic coefficient of the unmarked inverse vanishes.
+
+\begin{theorem}\label{thm:rung}
+Use $J,X,e$ as in Theorem~\ref{thm:edgeblock}. Adjoin to $X$
+a new two-edge path parallel to $e$, with a fresh internal vertex.
+If the resulting graph has neither $K_4$ nor $S_3$ as a minor, then
+$(X,e)$ satisfies~\eqref{eq:interior-energy} and $p_{ef}\le p_ep_f$.
+More generally the same conclusion holds when $X$ is a minor of
+a two-layer tree in which $e$ survives as an original rung.
+\end{theorem}
+
+For example $X$ can be a ladder on seven columns with $e$ its
+middle rung. The graph $X-e$ contains two vertex-disjoint theta
+graphs. Both poles can be attached to all vertices of the ladder
+with independently chosen activities.
+
+\begin{proof}
+We prove the interior inequality on the whole product first. Fix
+the other weights and write $s=t^2$ for the activity of rung
+$e=uv$ at column $v_0$. Work at $t=0$ with all other weights and
+all marks positive. This suffices, since every entry of $M$ is a
+ratio of affine functions of $s$ with the same positive denominator
+$\rho(s)$. Hence $T_e(s)=T_e(0)\rho(0)^2/\rho(s)^2$.
+
+Use the construction of Section~\ref{sec:ladder}, taking the
+limit at zero for the deleted rung. Let $U$ be the unmarked
+inverse at zero. All simple paths from $u$ to $v$ use exactly
+one other rung, since closing the path by $e$ gives a simple
+cycle. Thus~\eqref{eq:ladder-path} gives
+$U_{uv}=U_{vu}=\Gamma(q)$ for a vector $q$ in the span of the
+other generators' vectors. For each other column $j$, take the
+path out to $j$, across its rung and back.
+Equation~\eqref{eq:ladder-target} gives
+$\langle q,q_j\rangle=t_j a_{v_0j}$.
+Choose a unit vector $q_\perp$ perpendicular to all these vectors
+and assign to the varying rung the vector
+\[
+ q_{v_0}(t)=\theta_e q+
+ \sqrt{1-\theta_e^2\|q\|^2}\,q_\perp,
+ \qquad \theta_e=t/\sqrt{1+t^2}.
+\]
+For small $t\ge0$ this realizes exactly the required Gram data.
+Let $A$ have blocks $-\Gamma(q_\perp)$ in positions $uv,vu$ and
+zero elsewhere. The precision matrix has expansion
+\[
+ \mathsf D(t)=U^{-1}+tA+t^2 AUA+O(t^3).
+\]
+Indeed the two diagonal blocks of $AUA$ on $u,v$ are identities
+and its off-diagonal blocks are $-\Gamma(q)$ by anticommutation.
+
+Scale the coordinates by the marks. More precisely, for
+$B=\operatorname{diag}(\sqrt{m_i})\otimes I_d$ replace $U,A$
+by $BUB,B^{-1}AB^{-1}$ and the precision by $B^{-1}\mathsf D(t)B^{-1}$.
+The expansion is unchanged in form. The marks now add the identity,
+and $U_{ii}=m_i I_d$. Write $G=(U^{-1}+I)^{-1}$. Expanding the
+unmarked and marked inverses in these coordinates gives
+\[
+ U(t)=U-tUAU+O(t^3),\qquad
+ G(t)=G-tGAG-t^2 GA(U-G)AG+O(t^3).
+\]
+The coefficient of $t^2$ in
+$\tau(U(t)_{ji}G(t)_{ij})$ is $T'_{ij}=m_i m_j (T_e)_{ij}$
+by~\eqref{eq:cliff-resolvent}. Put $Y=GA(U-G)AG$.
+Since $U(t)_{ii}=m_i I_d$ is constant, $T'_{ii}=-m_i\tau(Y_{ii})$.
+
+Given the test vector $z$, write $x_i=z_i/m_i$ and
+$Z=\operatorname{diag}(x)\otimes I_d$. Set
+\[
+ W=I+U,\qquad V=W^{1/2}ZW^{-1/2},\qquad
+ L=W^{-1/2}UAUW^{-1/2}.
+\]
+Writing $\mathcal T=d^{-1}\operatorname{tr}$ on the full block
+matrix, the quadratic form in~\eqref{eq:interior-energy} is
+\begin{align*}
+ -T'[x]-\sum_i T'_{ii}x_i^2/m_i
+  &=\mathcal T\big(WZYZ-UAUZGAGZ\big)\\
+  &=\mathcal T\big((VL)^{\mathsf T}VL-V^{\mathsf T}LVL\big).
+\end{align*}
+Indeed $G=UW^{-1}$ and $U-G=UW^{-1}U$ give
+$Y=W^{-1/2}L^2W^{-1/2}$ and $GAG=W^{-1/2}LW^{-1/2}$.
+
+To see the sign, all nonzero eigenvalues of $L$ have the same
+absolute value. Let $E$ embed the two blocks $u,v$ and put
+$A_0=E^{\mathsf T}AE$. Factoring
+$L=(W^{-1/2}UE)(A_0E^{\mathsf T}UW^{-1/2})$ shows that its
+nonzero eigenvalues occur in $A_0E^{\mathsf T}(U-G)E$.
+Write $Q=\Gamma(q_\perp)$. By~\eqref{eq:ladder-path}, every
+$uv$ path in the deleted graph contributes a single generator
+to both inverses, and diagonal blocks are scalar. Thus
+\[
+ A_0=-\frac1{\sqrt{m_um_v}}\begin{pmatrix}0&Q\\Q&0\end{pmatrix},
+ \qquad E^{\mathsf T}(U-G)E=
+ \begin{pmatrix}aI_d&S\\S&bI_d\end{pmatrix},
+\]
+where $S$ is a linear combination of the other generators.
+Consequently $QS=-SQ$, $S^2=c I_d$ for a scalar $c$, and the
+product of the displayed matrices squares to
+$(ab-c)I_{2d}/(m_um_v)$. In an orthonormal eigenbasis of $L$,
+with eigenvalues $\lambda_i$ and entries $V_{ij}$ in that basis,
+the required expression is
+\[
+ d^{-1}\sum_{i,j}\lambda_j(\lambda_j-\lambda_i)V_{ij}^2\ge0.
+\]
+Each summand is nonnegative by the common absolute value.
+
+The result passes to minors retaining the rung. As in
+Section~\ref{sec:ladder}, edge deletion is a limit at zero and
+contraction a limit at infinity. Splitting the mark and the test
+coordinate equally preserves the diagonal cost on identification.
+Derivatives in $s$ converge by the same coefficientwise limits.
+Parallel edges may be combined since their activities add.
+The reduction to $X$ now follows from Proposition~\ref{prop:pendant}
+and the terminal formula as in Theorem~\ref{thm:edgeblock}.
+
+Finally suppose the stated graph with the extra path excludes the
+two minors. Simplify parallel edges while keeping $e$. If only
+the single edge remains, it is itself a rung. Otherwise use the
+decomposition of Theorem~\ref{thm:phaseclass} with the ends of $e$
+as terminals, splitting off $e$ and the extra path at the root.
+There is at least one further route in the block, so the root is
+a parallel node with ordinary edge $e$. Its column retains precisely
+that rung. Delete the extra path in the minor model to finish.
+\end{proof}
+
+\section{Edge coordinates and vertex identification}\label{sec:extended}
+
+\subsection{Substitution with probes inside a piece}\label{sec:substitution}
+
+There is a stronger form of the replacement principle in which
+all interior probe directions are retained. Its proof uses a
+symmetric matrix on a graph with two designated vertices.
+Throughout this subsection the forest law has no distinguished
+edges inserted. We call the two vertices \emph{poles}.
+
+\paragraph{A symmetric form of the pinned test.}
+In a graph $G$ with poles $a,b$, put $t=\PP(a\leftrightarrow b)$
+and assume $0<t<1$. Write $C$ for the matrix of connection
+probabilities and $\widetilde C$ for the corresponding matrix
+on $G/ab$, pulled back to the original vertex set. Let
+$v=C_{\cdot a}$, $\widetilde v=\widetilde C_{\cdot a}$ and
+$\beta=\widetilde v-v$. Define
+\[
+ F_{ab}(G)=C-\widetilde C+v\beta^{\mathsf T}+\beta v^{\mathsf T}.
+\]
+Its $a$-row vanishes. Its restriction to the other indices is
+$D_b/(1-t)$ in the notation of Proposition~\ref{prop:pinned}.
+Indeed inserting $ab$ with activity $s$ replaces $C$ by
+$(C+s(1-t)\widetilde C)/(1+s(1-t))$. This also defines $F_{ab}$
+when $t=0$.
+
+For a test vector $x$, consider the random variable
+\[
+ U(x)=\sum_{K}\left(\sum_{i\in K}x_i\right)^2,
+\]
+where $K$ ranges over the trees. In the law conditioned on the
+poles being separate let $\ell,r$ be the sums of $x$ on the
+trees of $a,b$ and write $L=\mathbb E\ell$, $R=\mathbb E r$.
+In the law conditioned on the poles being together let $g$ be
+the mean sum of $x$ on their common tree. Put
+\[
+ V_0=\mathbb E[U(x)\mid a\not\leftrightarrow b]-L^2-R^2,\qquad
+ V_1=\mathbb E[U(x)\mid a\leftrightarrow b]-g^2.
+\]
+Write $d=g-L-R$ and evaluate $J=2\operatorname{Cov}(\ell,r)$ in the separated law.
+The quantities $d,V_0,V_1,J$ do not depend on the coordinates at
+the two poles. Define the symmetric quadratic form
+\begin{equation}\label{eq:poleform}
+ S_{ab}(G)[x]=t(V_1-V_0-d^2)-J.
+\end{equation}
+We have the exact identity
+\begin{equation}\label{eq:polesquare}
+ F_{ab}(G)[x]=S_{ab}(G)[x]+2t(1-t)(g-L)^2 .
+\end{equation}
+Indeed $C[x]=(1-t)(V_0+L^2+R^2)+t(V_1+g^2)$,
+$\widetilde C[x]=V_0+(L+R)^2+J$,
+$v^{\mathsf T}x=(1-t)L+tg$ and
+$\widetilde v^{\mathsf T}x=L+R$. Substitution proves the formula.
+Changing $x_b$ changes $g-L$ by the same amount. Thus $S_{ab}$
+is the Schur complement of the $b$ entry of $F_{ab}$ and
+$F_{ab}\succeq0$ is independent of the order of the poles.
+
+For a single coordinate $i$ distinct from the poles, the diagonal
+of $S_{ab}$ has a familiar interpretation. Write $X,Y,H,T$ for the
+normalized masses of the pairs $ai,bi,ab$ and the triple, respectively.
+With $\epsilon=T-XY-H(X+Y)$, direct substitution gives
+\[
+ S_{ab}(G)_{ii}
+  =\frac{2(XYH-\epsilon T)}{(1+X+Y)(H+T)(1+X+Y+H+T)} .
+\]
+Hence all diagonal signs follow from~\eqref{three}.
+
+\begin{theorem}\label{thm:substitution}
+Let $G=H\cup Y$ with disjoint edge sets and shared vertices
+precisely $c,d$. Suppose $a,b$ lie in $H$ and
+$t_Y=\PP_Y(c\leftrightarrow d)>0$. Set $h=t_Y/(1-t_Y)$.
+Let $X$ be $H$ with one extra edge $w=cd$ of activity $h$.
+Let $\widehat X$ have a two-edge path $c,k,d$ in place of $w$,
+of any positive activities $u,v$ with $uv/(1+u+v)=h$.
+For every $x$ on $G$ there is a vector $\widehat x$ on
+$\widehat X$, linear in $x$, such that
+\begin{equation}\label{eq:substitution}
+ F_{ab}(G)[x]=F_{ab}(\widehat X)[\widehat x]
+   +\frac{\PP_X(w)-\PP_{X/ab}(w)}{t_Y}\,S_{cd}(Y)[x|_Y].
+\end{equation}
+Here probabilities of $w$ are probabilities of inclusion.
+In particular $F_{ab}(\widehat X)\succeq0$ and
+$F_{cd}(Y)\succeq0$ imply $F_{ab}(G)\succeq0$.
+\end{theorem}
+
+\begin{proof}
+Include the coordinates at $c,d$ in the exterior vector and
+set them to zero in the test on $Y$. Use the preceding quantities
+$L,R,g,V_0,V_1,J$ for this test on $Y$, with $c,d$ as poles,
+and write $z=g-L-R$. Let $y=x|_H+L e_c+R e_d$.
+The exterior forest is sampled by drawing a forest in $X$,
+then replacing $w$ by a sample of $Y$ in its together law
+if $w$ is present and its separated law otherwise. This follows
+by factoring out the separated mass of $Y$.
+
+Write $p=\PP_X(w)$ and let $B$ be the event that $w$ is absent
+but $c,d$ are connected in $X$. Then
+$\PP_X(B)=1-p-p/h$, since all forests with $c,d$ separate
+admit insertion of $w$. For this exterior sample define
+\[
+ W=\sum_K\left(y(K)+z\,\mathbf1_{\{w\in K\}}\right)^2
+\]
+with $K$ ranging over its trees and $y(K)$ their coordinate sums.
+Taking expectations over $Y$ gives
+\begin{align*}
+ C_G[x]
+ &=\mathbb E_X W+(1-p)V_0+p V_1+\PP_X(B)J\\
+ &=\mathbb E_X W+V_0+J+
+        p\left(z^2+S_{cd}(Y)[x|_Y]/t_Y\right).
+\end{align*}
+Indeed the two separate boundary sums enter the same square
+precisely on $B$ when $w$ is absent. Moreover,
+$v_G^{\mathsf T}x$ is the expectation of
+$y(K_a)+z\,\mathbf1_{\{w\in K_a\}}$ for the tree $K_a$ of $a$.
+Both calculations apply unchanged after identifying $a,b$ in $H$,
+adding the test coordinates on identification. They also apply if
+that identification makes $w$ a loop.
+
+For the two-edge path, the conditional means for the unit test
+at $k$ are $l=u/(1+u+v)$, $r=v/(1+u+v)$ and $g_*=1$.
+The corresponding $S$ vanishes by the diagonal calculation,
+or directly since $lr=h(1-l-r)$. Set
+\[
+ \widehat x_k=\frac{z}{1-l-r},\qquad
+ \widehat x|_H=y-\widehat x_k(l e_c+r e_d).
+\]
+This preserves $y,z$, hence also both expectations of $W$
+and the two linear responses at the first pole. The constant
+$V_0+J$ cancels in the difference with the identified graph.
+Subtracting the two formulas for $F_{ab}$ proves~\eqref{eq:substitution}.
+
+Finally, $F_{ab}(\widehat X)\succeq0$ implies the desired
+edge sign for $ab$ and either path edge by
+Proposition~\ref{prop:pinned}. If $a,b$ are already disconnected
+with probability one, inserting $ab$ simply joins two components
+and the sign is equality. If the tested edges are incident, use
+the incident inequality. Increasing $u$ strictly increases $h$
+and the extracted factor $1+u+v$ is independent of the activity
+of $ab$. The same sign therefore holds for $ab,w$ in $X$,
+which says $\PP_X(w)\ge\PP_{X/ab}(w)$. Formula~\eqref{eq:substitution}
+now proves the assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:subdivision-closure}
+For a graph with designated poles, require $F$ to be positive
+semidefinite for all positive activities after subdividing every
+edge once. This property is preserved by substituting a graph
+with the same property in place of any edge, using the endpoints
+of that edge as its poles and retaining the exterior poles.
+It also implies positivity for every subdivision of the graph,
+including the original graph.
+\end{corollary}
+\begin{proof}
+For substitution apply Theorem~\ref{thm:substitution} to the
+once-subdivided result. Its two tests are exactly on the
+once-subdivided factors, with a choice of path activities
+representing $h$ in the exterior. If the inserted poles are in different components, then
+the separated law is unconditional, $J=0$ by independence
+and the same computation gives $F_{ab}(G)[x]=F_{ab}(H)[y]$.
+Positivity on $H$ follows by sending both path activities
+to zero in the once-subdivided exterior. For a path between two poles the property holds by
+Theorem~\ref{thm:forestpin}. Consequently arbitrary subdivisions
+are obtained by substituting paths and then suppressing unwanted
+subdivisions. To suppress a subdivision let one incident activity
+tend to infinity and give the new vertex test coordinate zero.
+Both the original and the identified laws then converge to the
+respective contractions. Isolated components are immaterial.
+\end{proof}
+
+\subsection{An inverse matrix supported on cycles}\label{sec:precision}
+
+The once-subdivided test admits a formulation on the original graph.
+We use positive activities on a loopless multigraph, retaining the
+labels of parallel edges. For test coordinates $x$ on vertices and
+$z$ on edges, put
+\[
+ X_K=\sum_{i\in V(K)}x_i+\sum_{g\in E(K)}z_g,\qquad
+ \mathcal C_G[x,z]=\mathbb E_G\left[\sum_K X_K^2+
+                                         \sum_{g\in F}z_g^2\right].
+\]
+Thus the vertex block is the connection matrix, the mixed entries
+are probabilities that a vertex and an edge lie in the same tree
+and the edge block $W$ consists of same-tree probabilities for
+distinct edges with diagonal $2\PP_G(g)$. This matrix is positive
+definite by the empty forest and the single-edge forests. We
+call its inverse the precision matrix.
+
+For nonadjacent vertices $a,b$, let $G'=G/ab$, write $s$ for the
+identified vertex and let $P$ duplicate its coordinate at $a,b$,
+leaving all other coordinates, including the edges, unchanged.
+Put $C=\mathcal C_G$, $C'=\mathcal C_{G'}$, $v=C e_a$ and
+$\beta=P C' e_s-v$. The extended form is
+\[
+ \mathcal F_{ab}= C-P C' P^{\mathsf T}
+                    +v\beta^{\mathsf T}+\beta v^{\mathsf T}.
+\]
+This is the test of Corollary~\ref{cor:subdivision-closure} at
+fixed effective activities. Indeed, apply the two-edge path
+calculation of Theorem~\ref{thm:substitution} independently to every
+edge. Conditional on the exterior forest, the path interiors are
+independent. Each contributes its effective test coordinate $z_g$
+to the tree containing $g$ when $g$ is present. After taking
+expectations, the extra contribution to the squared form is the
+constant $V_0+J$ of that path plus $\PP_G(g) z_g^2$. The constants
+cancel on taking the difference with the identified graph.
+Mixed products between different paths use only their conditional
+means. Each change of variables is invertible, since $1-l-r>0$
+and the remaining vertex coordinates are translated by linear
+functions of the path coordinates. Consequently positivity of
+$\mathcal F_{ab}$ is equivalent to positivity of the ordinary pinned
+form on the once-subdivided graph.
+
+Let $L_G$ be the weighted Laplacian and $B$ the unsigned
+vertex-edge incidence matrix. Write $D$ for the diagonal matrix
+with entries $1+1/(2w_g)$. Define the matrix $A$ on edge labels
+by the following event. For $g=ij$, the endpoints $i,j$ lie in
+the same tree but $g$ is absent. If $k\ne g$, also require that
+$k$ belong to this tree. Let $A_{gk}$ be its probability.
+
+\begin{theorem}\label{thm:precision}
+The matrix $R_G=A W^{-1}$ is symmetric and
+\begin{equation}\label{eq:precision}
+ \mathcal C_G^{-1}=
+ \begin{pmatrix}
+ I+L_G/2&-B/2\\
+ -B^{\mathsf T}/2&D+R_G
+ \end{pmatrix}.
+\end{equation}
+In particular the row and column of $R_G$ at any bridge vanish.
+For distinct nonadjacent $a,b$ one has
+\begin{equation}\label{eq:precision-order}
+ \mathcal F_{ab}\succeq0\quad\Longleftrightarrow\quad
+ R_{G/ab}\succeq R_G .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Take a label $\lambda$ which may be a vertex or an edge. For
+$g=ij$ incident to $i$, let $E_{ig,\lambda}$ be the event that
+the path from $i$ towards $\lambda$ in its tree starts with $g$.
+For an edge label take the path up to and including that edge,
+so the event is empty if the label is absent. Then
+\begin{equation}\label{eq:first-edge}
+ w_g(C_{i\lambda}-C_{j\lambda})-C_{g\lambda}
+       =-2\PP(E_{ig,\lambda}).
+\end{equation}
+For $\lambda\ne g$, only forests separating $i,j$ contribute
+to the difference on the left. By deleting $g$, the mixed term
+$C_{g\lambda}$ is $w_g$ times the sum of the probabilities
+that $i,j$ are separate and $\lambda$ lies in the tree
+of one specified endpoint, summed over both endpoints. Subtraction
+leaves $-2w_g$ times the probability for the endpoint $j$.
+Inserting $g$ gives the claim.
+For $\lambda=g$ the identity follows from the doubled diagonal.
+Summing over first edges gives
+$\sum_{g\ni i}\PP(E_{ig,\lambda})=C_{i\lambda}-\mathbf1_{i=\lambda}$.
+These are the vertex rows in~\eqref{eq:precision}.
+
+For the edge rows, take $\lambda=k$ an edge label.
+The same deletion argument gives
+\[
+ -\tfrac12(C_{ik}+C_{jk})+
+               (1+1/(2w_g)) C_{gk}=\mathbf1_{g=k}-A_{gk}.
+\]
+Indeed for $g\ne k$, the contribution of the two separated trees
+cancels. Of the forests joining $i,j$ in the tree of $k$, only those
+missing $g$ remain, with a minus sign. For $k=g$, the left side is
+$(1+1/w_g)\PP_G(g)=1-A_{gg}$ by deletion. The mixed block of the
+inverse is already fixed by symmetry. Its lower-right block must
+therefore be $D+AW^{-1}$, proving the first assertion.
+
+Set $T=P-v e_s^{\mathsf T}$. Since $T^{\mathsf T} e_a=0$ and
+$C^{-1}v=e_a$, we have
+\[
+ \mathcal F_{ab}= C-vv^{\mathsf T}-TC'T^{\mathsf T},\qquad
+ T^{\mathsf T}C^{-1}T=P^{\mathsf T}C^{-1}P-e_s e_s^{\mathsf T}.
+\]
+Thus $\mathcal F_{ab}\succeq0$ precisely
+when $C'^{-1}-T^{\mathsf T}C^{-1}T\succeq0$. Indeed apply the two
+Schur complements to the block matrix with first diagonal block
+$C$, second diagonal block $\operatorname{diag}(1,C'^{-1})$ and
+off-diagonal block $(v,T)$. The Schur complement of $C$ has a zero
+first row and column. On identifying $a,b$, incidence columns add
+at the new vertex and the Laplacian transforms by the same
+congruence. The vertex identity acquires one extra $e_s e_s^{\mathsf T}$,
+which cancels the displayed correction. Thus the remaining matrix
+is exactly $\operatorname{diag}(0,R_{G'}-R_G)$.
+\end{proof}
+
+The matrix $A$ has a description by subgraphs with one cycle.
+Multiplying $A_{gk}$ by $w_g Z_G$ gives the total weight of all
+spanning subgraphs with exactly one cycle, with $g$ on that cycle
+and $k$ in its component. Indeed, insert $g$ in the defining event.
+The implication $R_{G/ab}\succeq R_G$ for general graphs is an
+open sufficient condition. It would give the original edge sign
+for nonadjacent poles by the pinned test. Other edges parallel
+to the marked edge can be removed because the Rayleigh difference
+is independent of that activity.
+
+\paragraph{An exact criterion on the edge block.}
+One need not prove the full matrix order. For $f=ab$, $e=ij$
+with distinct endpoints and $v_i v_j>0$, let
+\[
+ x=v_j e_i-v_i e_j,\qquad y=C'P^{\mathsf T}x,\qquad
+ r=Cx-Ty .
+\]
+Only the two vertex coordinates of $x$ can be nonzero. Write
+$y_E$ for the edge block of $y$. The identity
+\begin{equation}\label{eq:precision-exact}
+ \frac{2v_i v_j}{1-C_{ab}}\,
+ \left.\frac{\partial}{\partial w_f}
+        \PP(i\leftrightarrow j)\right|_{w_f=0}
+ = r^{\mathsf T} C^{-1} r+
+   y_E^{\mathsf T}(R_{G'}-R_G)y_E
+\end{equation}
+follows by completing the square. Indeed $v^{\mathsf T}x=0$ gives
+$T^{\mathsf T}x=P^{\mathsf T}x$. The first term on the right plus
+$y^{\mathsf T}(C'^{-1}-T^{\mathsf T} C^{-1}T)y$ reduces to
+$x^{\mathsf T}(C-PC'P^{\mathsf T})x$. Both diagonal differences
+at $i,j$ vanish, giving the displayed left side by the insertion
+formula. Hence it suffices, and is necessary, to bound the negative
+part of the second term by the first. Positive approximations
+of the other edges allow vanishing connection probabilities
+in the universal problem.
+
+\paragraph{Cycle coordinates and vertex sums.}
+Write $\Omega=\operatorname{diag}(w_g)$ on edge labels.
+The one-cycle description shows that the range of
+$\Omega R_G\Omega=\Omega A W^{-1}\Omega$ lies in the linear span
+of the unsigned indicators of simple cycles, counting a parallel
+pair as a cycle. By symmetry the form $R_G[y_E]$ therefore depends
+only on the sums $\sum_{g\in\gamma}y_g/w_g$ over those cycles.
+The span for $G$ is contained in the span for $G/ab$. A simple
+cycle through both poles splits into two cycles on identification,
+and every other cycle remains a cycle.
+
+If $G$ is a vertex sum of $G_1,G_2$ at a vertex $i$, then
+\[
+ R_G=R_{G_1}\oplus R_{G_2}.
+\]
+Indeed the forests of the two parts are independent. The cross
+block of $\mathcal C_G$ between the labels exclusive to the two
+parts is the outer product of their columns at $i$, since the
+two labels can be in the same tree only through $i$. The
+$i$ diagonal is one. Block multiplication now gives
+$\mathcal C_G^{-1}=\mathcal C_{G_1}^{-1}+\mathcal C_{G_2}^{-1}
+-e_i e_i^{\mathsf T}$ with each inverse extended by zero.
+Taking edge blocks proves the assertion.
+
+For a single cycle $\gamma$ this gives a rank-one calculation,
+\begin{equation}\label{eq:single-cycle-precision}
+ R_\gamma[y_E]=
+ \frac{\big(\sum_{g\in\gamma}y_g/w_g\big)^2}
+      {2\big(\prod_{g\in\gamma}(1+1/w_g)-1-
+                         \sum_{g\in\gamma}1/w_g\big)}.
+\end{equation}
+To see this, every entry of $\Omega A$ is
+$\prod_{g\in\gamma}w_g/Z_\gamma$. For each fixed $k$,
+\[
+ Z_\gamma\sum_{i\in\gamma}\frac{W_{ik}}{w_i}
+ =2\sum_{\substack{H\subseteq\gamma\\|\gamma\setminus H|\ge2}}w^H .
+\]
+Remove $i$ from a forest in which $i,k$ belong to the same tree.
+If $k$ is absent from the resulting $H$, this was the doubled
+diagonal term. If $k$ is present, $i$ can be either of the two
+distinct missing edges bordering the path containing $k$.
+This gives the formula on using $R_\gamma W=A$. In particular
+the precision correction on a cactus is the sum of
+\eqref{eq:single-cycle-precision} over its cycles.
+
+\subsection{Parallel edges recover the exact sign}\label{sec:parallel-rule}
+
+Split one edge $h=ij$ of $H$ of activity $w$ into two parallel
+labels $h_1,h_2$ with activities $\alpha w,\beta w$,
+where $\alpha,\beta>0$ and $\alpha+\beta=1$. Call the resulting
+graph $G$ and put $p=\PP_H(h\in F)$. Let $M$ sum the two
+coordinates and preserve the other labels. Then
+\begin{equation}\label{eq:parallel-precision}
+ R_G[u]=R_H[Mu]+2u_1u_2+
+   \frac12\left(\frac1p-\frac1w\right)
+      \frac{(\beta u_1-\alpha u_2)^2}{\alpha\beta},
+\end{equation}
+where $u_j=u_{h_j}$. In fact, conditional on using $h$, its
+label is sampled with probabilities $\alpha,\beta$. In the
+coordinates $\bar z=\alpha z_1+\beta z_2$ and $d=z_1-z_2$, the
+form $\mathcal C_G$ is therefore the direct sum of
+$\mathcal C_H$ and $2p\alpha\beta d^2$. The factor two comes
+from the doubled diagonal. The dual coordinates are
+$u_1+u_2$ and $\beta u_1-\alpha u_2$, since
+$z_1=\bar z+\beta d$ and $z_2=\bar z-\alpha d$.
+Subtracting the two diagonal terms $D$ in~\eqref{eq:precision}
+gives~\eqref{eq:parallel-precision}.
+
+For nonadjacent poles $a,b$, put
+$\Delta R_G=R_{G/ab}-R_G$ and $p'=\PP_{H/ab}(h\in F)$.
+Applying~\eqref{eq:parallel-precision} before and after
+identification gives
+\[
+ \Delta R_G[u]=\Delta R_H[Mu]+
+ \frac12\left(\frac1{p'}-\frac1p\right)
+      \frac{(\beta u_1-\alpha u_2)^2}{\alpha\beta}.
+\]
+Let $N,A,B,U$ denote the coefficients of $1,w,w_f,ww_f$ in
+the forest polynomial of $H+f$, with $f=ab$.
+Since $p=wA/(N+wA)$ and $p'=wU/(B+wU)$, this gives
+\begin{equation}\label{eq:parallel-rayleigh}
+ 2wAU\alpha\beta\,\Delta R_G[e_{h_1}-e_{h_2}]
+       =AB-NU .
+\end{equation}
+All factors on the left outside the form are positive since
+the two distinct nonparallel marked edges alone form a forest.
+
+\begin{theorem}\label{thm:parallel-rule}
+The universal edge inequality is equivalent to
+testing $\Delta R_G[e_{h_1}-e_{h_2}]\geq0$ for every positively
+weighted loopless multigraph, every pair of nonadjacent poles
+and every pair of parallel labels $h_1,h_2$. It is enough to test
+equal splits $\alpha=\beta=1/2$.
+\end{theorem}
+
+\begin{proof}
+The forward implication follows by merging the labels and applying
+\eqref{eq:parallel-rayleigh}. For the converse, the two marked
+edges may share an endpoint. If they are parallel the joint
+coefficient vanishes. Otherwise remove $f$ and any other copies
+parallel to $f$, since their total activity does not affect the
+Rayleigh difference. Split the remaining marked edge in half and
+apply~\eqref{eq:parallel-rayleigh} in reverse. Zero activities on
+unmarked edges are equivalent to deleting them.
+\end{proof}
+
+\subsection{The precision order under series reduction}\label{sec:series-rule}
+
+Use the normalized matrix $Q_H=\Omega_H R_H\Omega_H$.
+Replace a single edge $h=ij$ of activity $w$ in $H$ by a
+path $P$ with new internal vertices and positive activities
+$w_1,\ldots,w_k$. Denote the result by $G$. Assume
+\[
+ 1+\frac1w=\prod_{l=1}^k(1+1/w_l),\qquad
+ s=\sum_{l=1}^k 1/w_l,\qquad \sigma=1/w-s .
+\]
+Let $\Phi$ copy the coordinate $h$ to every edge of $P$,
+preserving other coordinates. Write $e=e_h$.
+
+\begin{theorem}\label{thm:series-rule}
+With $Q=Q_H$, one has $1+2\sigma e^{\mathsf T}Qe>0$ and
+\begin{equation}\label{eq:series-rule}
+ Q_G=\Phi\left(
+      Q-\frac{2\sigma Qe e^{\mathsf T} Q}
+                  {1+2\sigma e^{\mathsf T}Qe}
+           \right)\Phi^{\mathsf T}.
+\end{equation}
+In particular for distinct nonadjacent vertices $a,b$ of $H$,
+\[
+ R_{G/ab}\succeq R_G
+   \quad\Longleftrightarrow\quad R_{H/ab}\succeq R_H .
+\]
+\end{theorem}
+
+\begin{proof}
+Call the vertices of $H$ and its edges other than $h$ the exterior
+labels, denoted by $J$. Extend $A$ to vertex columns by taking
+$A_{g\lambda}$ to be the probability that $g$ is absent and
+both endpoints lie in the tree of $\lambda$. The edge rows
+of~\eqref{eq:precision} give $R C_{E,J}=A_{E,J}$, using the same
+deletion identity for vertex columns as for distinct edge labels.
+Here $C=\mathcal C$ and $E$ denotes the edge labels of the graph
+in question. Thus, on putting $Y=\Omega^{-1}C_{E,J}$ and
+$U=\Omega A_{E,J}$ for each graph, we have $QY=U$.
+
+A forest of $G$ projects to a forest of $H$ by retaining $h$ exactly
+when the path is complete. Each incomplete path is allowed when
+$h$ is absent. Its total weight, summed over all incomplete choices,
+is $\prod_l w_l/w$, and the complete path has $w$ times that weight.
+This projection also applies to subgraphs with exactly one cycle.
+The cycle uses either all or none of the path edges, and connectivity
+between exterior labels is unchanged. The common normalization
+therefore gives $U_G=\Phi U_H$ by the one-cycle description.
+Moreover $Q_G=\Phi K\Phi^{\mathsf T}$ for some symmetric $K$,
+since every cycle indicator lies in the range of $\Phi$.
+
+For an incomplete path, the expected sum of reciprocal activities
+along the initial run of present edges from $i$ is
+\[
+ c=w\sum_l\frac1{w_l}
+       \left(\prod_{r>l}(1+1/w_r)-1\right)=1-ws=w\sigma
+\]
+by telescoping. The run from $j$ has the same expectation.
+For a complete path the sum is $s$. Conditioning on the projected
+forest therefore gives, for $\lambda\in J$,
+\[
+ (\Phi^{\mathsf T}Y_G)_{h\lambda}=
+ c(C^H_{i\lambda}+C^H_{j\lambda})+(s-2c)C^H_{h\lambda}
+ =\frac{C^H_{h\lambda}}w+2c A^H_{h\lambda}.
+\]
+Here $C^H=\mathcal C_H$ and the last equality uses the edge
+row identity for $h\ne\lambda$. The other rows agree with $Y_H$.
+Consequently
+\[
+ \Phi^{\mathsf T}Y_G=(I+2\sigma ee^{\mathsf T}Q)Y_H,
+ \qquad
+ K(I+2\sigma ee^{\mathsf T}Q)Y_H=QY_H .
+\]
+The matrix $Y_H$ has full row rank. Indeed, a dependence would
+give a nonzero vector supported on the edges whose image under
+$C^H$ is supported on $h$. This is impossible since the $h$
+column of $(C^H)^{-1}$ has a nonzero vertex block by
+\eqref{eq:precision}. Thus $K(I+2\sigma ee^{\mathsf T}Q)=Q$.
+
+Multiplying this identity by $e$ shows that
+$1+2\sigma e^{\mathsf T}Qe$ cannot vanish. Its sign is positive
+by continuously varying the reciprocal activities towards
+$(1/w,0,\ldots,0)$ while keeping their displayed product constraint.
+For instance vary $\log(1+1/w_l)$ linearly to the corresponding
+limit values. The denominator tends to one. Solving for $K$
+now proves~\eqref{eq:series-rule}.
+
+Finally, when $t=2\sigma>0$ the transformation $Q\mapsto K$
+and its inverse have the variational expressions
+\[
+ K[u]=\min_{r\in\mathbb R}\{Q[u+re]+r^2/t\},\qquad
+ Q[u]=\max_{r\in\mathbb R}\{K[u+re]-r^2/t\}.
+\]
+Both follow by completing the square, since
+$1-tK_{hh}=1/(1+tQ_{hh})>0$. Both preserve matrix order.
+Identification of $a,b$ commutes with the path substitution,
+$\Phi^{\mathsf T}$ is surjective and the activities on each graph
+are unchanged by identification. These facts yield the claimed
+equivalence. For a path of length one the transformation is the
+identity.
+\end{proof}
+
+\paragraph{A path joining the two poles.}
+Suppose instead that $h=ab$, $k\geq2$, and that
+$H_0=H\setminus h$ has no edge between the poles. Write
+$H'=H_0/ab$ and $E_0=E(H_0)$. Then
+\begin{equation}\label{eq:pole-path}
+ R_{G/ab}\succeq R_G
+ \quad\Longleftrightarrow\quad Q_{H'}\succeq Q_H[E_0,E_0].
+\end{equation}
+Indeed $G/ab$ is a vertex sum of $H'$ and a single cycle. By
+\eqref{eq:single-cycle-precision}, putting $t=2\sigma>0$ gives
+\[
+ Q_{G/ab}-Q_G=
+ \Phi\left(\operatorname{diag}(Q_{H'},1/t)-K\right)\Phi^{\mathsf T},
+ \qquad K=Q_H-\frac{tQ_H ee^{\mathsf T}Q_H}{1+t(Q_H)_{hh}}.
+\]
+The last pivot in parentheses is $1/(t(1+t(Q_H)_{hh}))>0$.
+Its Schur complement cancels the rank-one correction exactly,
+giving~\eqref{eq:pole-path}.
+
+In particular the precision order for $H_0$ implies the order
+for $G$. To see this, let $p=\PP_H(h\in F)$, $C_0=\mathcal C_{H_0}$,
+$C'=\mathcal C_{H'}$, $u=C'e_s$ for the identified vertex $s$,
+and let $P_0$ duplicate that vertex. Conditioning on the presence
+of $h$ gives
+\[
+ \mathcal C_H=
+ \begin{pmatrix}
+ (1-p)C_0+pP_0 C' P_0^{\mathsf T} & pP_0u\\
+ p u^{\mathsf T}P_0^{\mathsf T} & 2p
+ \end{pmatrix}.
+\]
+The Schur complement of $2p$ is
+$M=(1-p)C_0+pP_0 T P_0^{\mathsf T}$, where
+$T=C'-uu^{\mathsf T}/2$ has inverse
+$T^{-1}=C'^{-1}+e_s e_s^{\mathsf T}$. For a vector $x$ supported
+on $E_0$, write $x=P_0 x'$ with $x'$ supported on the same labels.
+Taking the supremum over $z$ in
+$2x^{\mathsf T}z-M[z]$, and maximizing the two summands separately,
+gives
+\[
+ M^{-1}[x]\leq (1-p) C_0^{-1}[x]+p T^{-1}[x'] .
+\]
+Subtracting the common diagonal edge term and rescaling yields
+\[
+ Q_H[E_0,E_0]\preceq(1-p)Q_{H_0}+p Q_{H'} .
+\]
+Hence if $Q_{H_0}\preceq Q_{H'}$, then~\eqref{eq:pole-path}
+applies. A counterexample to the precision order with the fewest edges therefore
+contains no path between the poles whose internal vertices all
+have degree two.
+
+\subsection{Equivalence with adding one edge}\label{sec:leaf-rule}
+
+There is a second interpretation of the precision order. Start
+with a loopless graph $H$, two distinct vertices $i,b$ and a
+new edge $h=ib$ of arbitrary activity $w>0$. The graph $H$
+may already contain edges between $i,b$. Let $H'$ identify
+$i,b$ and discard the resulting loops. Write $E_0=E(H')$,
+so the labels of these loops are omitted from $E_0$.
+
+\begin{theorem}\label{thm:leaf-rule}
+The following comparisons are equivalent for each $w>0$,
+\[
+ R_{H+h}\succeq R_H\oplus 0
+ \quad\Longleftrightarrow\quad R_{H'}\succeq R_H[E_0,E_0].
+\]
+In particular, the sign of the first matrix difference is
+independent of the activity of the added edge.
+\end{theorem}
+
+\begin{proof}
+Use the extended form $\mathcal F^H_{ib}$, with the duplication
+matrix inserting zeros on discarded loop labels. The proof
+of~\eqref{eq:precision-order} still applies with the right side
+restricted to $E_0$. Indeed the incidence columns at discarded
+edges are omitted, and each such edge contributes zero to the
+Laplacian after identification.
+
+Make a graph $G$ by adding a leaf $a$ to $H$ at $i$ with
+activity $w$. Then $G/ab=H+h$ and $R_G=R_H\oplus0$.
+For a probe $x$ on $H$, let $A,B$ be its mean tree sums at
+$i,b$ and $U$ its mean tree sum at the merged vertex in $H'$.
+Let $x'$ denote the probe in $H'$ obtained by summing its two
+vertex coordinates and deleting the discarded edge coordinates.
+Put
+\[
+ c=\PP_H(i\leftrightarrow b),\quad p=\frac{w}{1+w},\quad
+ r=\PP_{H+h}(h\in F)=\frac{p(1-c)}{1-pc}.
+\]
+Write $y$ for the coordinate at $a$ and $z$ for its edge
+coordinate. We claim the identity
+\begin{equation}\label{eq:leaf-rule}
+ \mathcal F^G_{ab}[x,y,z]=
+ r\,\mathcal F^H_{ib}
+ \left[x+\frac{1-p}{1-c}(A+z)e_b\right].
+\end{equation}
+The left side is independent of $y$ since the pinned row is zero.
+Set $y=0$. Conditioning on the new edge gives
+\begin{align*}
+ \mathcal C_G[x,0,z]&=\mathcal C_H[x]+2p z A+2p z^2,\\
+ \mathcal C_{H+h}[x,z]&=(1-r)\mathcal C_H[x]+
+          r(\mathcal C_{H'}[x']+2z U+2z^2).
+\end{align*}
+The two mean tree sums at the pole before and after identification
+are $p(A+z)$ and $(1-r)B+r(U+z)$. Substituting these values
+in the definition of the extended form yields~\eqref{eq:leaf-rule}
+by expansion, using
+\[
+ \mathcal F^H_{ib}[x+t e_b]-\mathcal F^H_{ib}[x]
+ =2t\big((1-2c)A+B-(1-c)U\big)+2t^2c(1-c).
+\]
+The substitution onto the probes of $H$ is surjective by taking
+$z=-A$. Since $c<1$, we have $r>0$ and the two positivity tests
+are equivalent.
+\end{proof}
+
+Thus one may test the universal order by adding single edges.
+If the base graph already has edges between the poles, merge
+these into one parallel class. Formula~\eqref{eq:parallel-precision}
+shows that this leaves the principal block on $E_0$ unchanged.
+The convexity bound following~\eqref{eq:pole-path} then reduces
+the comparison to the graph with this class deleted.
+In particular neither pole can be a leaf in a counterexample
+with the fewest edges.
+
+\paragraph{A minimal witness.} The following reduction concerns the stronger matrix inequality.
+It does not assert a restriction on minimal counterexamples to
+the scalar edge inequality.
+
+\begin{corollary}\label{cor:precision-core}
+If the precision order fails, choose a witness $G,a,b$ with
+nonadjacent poles and as few edges as possible, dropping isolated
+vertices. Then $G+ab$ is simple and $3$-vertex-connected.
+\end{corollary}
+
+\begin{proof}
+The poles lie in the same component, since otherwise identification
+is a vertex sum and gives equality. Set $K=G+ab$. By additivity
+of $R$ on disjoint unions and vertex sums, any block of $K$ other
+than the one containing $ab$ can be discarded. Thus $K$ is
+$2$-vertex-connected.
+
+Every loopless graph with fewer edges than $G$ satisfies the hypothesis of
+Corollary~\ref{cor:subdivision-closure} for any designated poles.
+Indeed, for nonadjacent poles this follows from minimality and
+Theorem~\ref{thm:precision}. For adjacent poles first delete
+all edges joining them. By minimality and Theorem~\ref{thm:series-rule} the order holds after subdividing the remaining edges once. We
+then restore the deleted edges as paths of length two. Each
+restoration preserves the precision order by~\eqref{eq:pole-path}
+and the bound following it. The ordinary pinned form is a
+restriction of the extended form.
+
+Suppose $K$ is an edge-disjoint union of two graphs $H,Y$
+meeting exactly at vertices $c,d$, with at least two edges on
+each side and $ab$ in $H$. Both $Y$ and $X=(H\setminus ab)+cd$
+have fewer edges than $G$. Designate $c,d$ in $Y$ and $a,b$
+in $X$. Substituting $Y$ for the new edge of $X$ recovers $G$,
+contradicting Corollary~\ref{cor:subdivision-closure} and
+Theorem~\ref{thm:precision}.
+
+Such a decomposition exists for any parallel pair, by taking
+the pair on one side. It also exists for a two-vertex cut
+in a simple $2$-vertex-connected graph, since each component
+remaining after the cut attaches to both cut vertices.
+A triangle is excluded since $G$ would be a tree and $G/ab$
+a single cycle, for which the comparison holds by
+\eqref{eq:single-cycle-precision}.
+\end{proof}
+
+\subsection{Contraction and a lower bound on the precision}
+\label{sec:order}
+
+We now combine the representation on two copies of a tree with
+the inverse formula. In this subsection an edge subdivision
+introduces one new vertex on the edge.
+\begin{corollary}\label{cor:order}
+Let $G$ be a simple graph with positive weights and suppose $G-a$
+has neither a $K_4$ nor a three-sun minor. Then
+\[
+ R_{G/ab}\succeq R_G\succeq 0
+\]
+for every $b\ne a$ nonadjacent to $a$. The second inequality holds
+also when $a$ has no nonneighbour. If $C_V$ denotes the vertex
+connection matrix of $G$ and $p_g=w_g/(1+w_g)$, then
+\begin{equation}\label{eq:bethe}
+ C_V^{-1}\succeq H,\qquad
+ H_{ii}=1+\sum_{g\ni i}\frac{p_g^2}{1-p_g^2},\qquad
+ H_{ij}=-\frac{p_{ij}}{1-p_{ij}^2}\quad(i\ne j),
+\end{equation}
+where $p_{ij}=0$ on nonedges.
+\end{corollary}
+\begin{proof}
+Subdivide every edge of $G$, representing its weight by any two
+positive activities with that effective weight. Deleting $a$
+leaves the subdivision of $G-a$ with pendant edges. Each block
+is still a minor of a product as in Theorem~\ref{thm:ladder}.
+Indeed, in a minor model subdivide one representing edge per
+edge of the minor before carrying out the contractions.
+Subdivisions of the whole product are allowed by the construction
+following that theorem. Pendant edges constitute separate blocks.
+Consequently the strong pinned inequality holds at $b$ on this
+graph. Taking equal vectors in~\eqref{eq:strongpin} and applying
+Theorem~\ref{thm:precision} gives the first inequality.
+
+To prove the second, first separate the ends at $a$ of all its
+incident edges, giving each a distinct leaf, and retain $a$ as
+an isolated vertex. Identify these leaves with $a$ one at a time.
+At each step deleting $a$ leaves $G-a$ with some pendant edges,
+and the next leaf is nonadjacent to $a$. Thus $R$ increases in
+the positive semidefinite order at every identification. Initially
+it is $R_{G-a}$ extended by zero on the new bridges. Repeat on
+$G-a$, which still excludes the two minors, and induct down to
+an edgeless graph.
+
+Finally the Schur complement of the edge block in~\eqref{eq:precision}
+gives
+\[
+ C_V^{-1}=I+L_G/2-\tfrac14 B(D+R_G)^{-1}B^{\mathsf T}
+ \succeq I+L_G/2-\tfrac14 B D^{-1} B^{\mathsf T}.
+\]
+The last expression has precisely the entries in~\eqref{eq:bethe}.
+\end{proof}
+
+The parameters $p_g$ in this corollary are the inclusion probabilities
+on a tree with the same edge activities. On a forest the comparison
+is an equality, since all edges are bridges. For unrestricted graphs
+the exact remaining test in~\eqref{eq:precision-exact} is
+\[
+ y_E^{\mathsf T}(R_G-R_{G/ab})y_E\le r^{\mathsf T}C^{-1}r .
+\]
+The inclusion of the cycle spans alone gives no comparison of the
+two quadratic forms on the common span.
+
 \section*{Verification and availability}
 The source, programs and verification logs are available in the
 \href{https://github.com/Hokma-edtech/correlation-negative-conjecture}{companion repository}.
@@ -3880,6 +6988,50 @@ energy under a common attachment ratio. For Theorem~\ref{thm:corner}
 and Corollary~\ref{cor:star-bound}, \texttt{Corner.lean} checks
 the algebra from the conditional moment, Hessian and root bounds.
 
+The module \texttt{StarSplit.lean} checks the component sums and
+the differential and radial identities, while \texttt{SplitRange.lean}
+checks the two successive rescalings. The module \texttt{MixedSides.lean}
+verifies the compression algebra and the joint derivative comparison.
+The modules \texttt{Pole.lean} and \texttt{TrianglePole.lean} check
+the scalar identities used in the spectral, cubic and triangle
+criteria. The integral formulas, the spectral construction and the
+separation argument are proved on paper. The programs
+\texttt{StarCheck.py} and \texttt{PoleCheck.py} use independent
+forest enumeration and exact rational arithmetic.
+The residue and rank-one decomposition are checked in
+\texttt{Residue.lean}. The theorem \texttt{ResidueExample.obstruction}
+checks the path calculation of Section~\ref{sec:defect} directly
+from the graph, including the corrected leading principal minors.
+The program \texttt{ResidueCheck.py} tests the shifted identities
+on twelve examples. The spectral proof in
+Theorem~\ref{thm:three-residue} is on paper, with its two-by-two
+determinant and imaginary-part inequality checked in
+\texttt{TraceForm.lean}.
+
+For the orthogonal representation, \texttt{Clifford.lean} checks
+the four-factor trace and derives the sign from a resolvent with
+matching data. The modules \texttt{Ladder.lean}, \texttt{Volume.lean}
+and \texttt{ThreeSun.lean} verify the scalar reductions, the determinant
+obstruction and the noncommutative reordering. The graph decomposition
+and construction of the representation are on paper. The programs
+\texttt{CliffordCheck.py} and \texttt{LadderCheck.py} verify examples
+by exact matrix arithmetic. For the rung,
+\texttt{Rung.lean} verifies the compression square and the sum over
+the eigenbasis. The graph calculations are tested in
+\texttt{RungCheck.py}. Finally, \texttt{Substitution.lean}
+and \texttt{Precision.lean} check the algebra of substitution, the
+first-edge identities and the equivalence of the two quadratic tests
+given their adjoint relations. The construction from the graph and
+the general sign of the residual are separate issues. The former is
+proved above and tested by \texttt{SubstitutionCheck.py} and
+\texttt{PrecisionCheck.py}. The latter remains open. The parallel
+identity is checked after clearing denominators in
+\texttt{ParallelRule.lean}. The programs \texttt{ParallelRuleCheck.py}
+and \texttt{SeriesRuleCheck.py} compare the transformations against
+direct enumeration. For the addition of a leaf,
+\texttt{LeafRule.lean} checks the identity after clearing denominators
+and \texttt{LeafRuleCheck.py} tests the matrix formula.
+
 \paragraph{Use of AI tools.}
 OpenAI Codex assisted with the literature search, mathematical exploration,
 preparation of the text and implementation of the verification programs.
@@ -3916,6 +7068,8 @@ approximate negative correlation in random spanning forests}, 14 December 2026.
 \bibitem{LL} J. Leake and A. Li, \emph{Beyond the Bochner method: Optimal
 spectral gaps for block dynamics of spin systems like the $O(N)$ model}, 2026.
 \href{https://arxiv.org/abs/2611.05228}{arXiv:2611.05228}.
+\bibitem{Purbhoo} K. Purbhoo, \emph{Negative correlation for spanning
+forests}, 2026. \href{https://arxiv.org/abs/2612.21051}{arXiv:2612.21051}.
 \bibitem{three} S. Schubr, \emph{Negative edge correlation across a
 three-terminal forest interface}, version 15, 16 December 2026.
 \href{https://doi.org/10.5281/zenodo.25313022}{doi:10.5281/zenodo.25313022}.
@@ -3933,6 +7087,20 @@ and \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1068}{con
 and a cyclic two-hub extension, OpenRSI Physics Commons,
 \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2143}{review 2143},
 December 2026.
+\bibitem{STZ} C. Sabot, P. Tarr\`es and X. Zeng,
+The vertex reinforced jump process and a random Schr\"odinger
+operator on finite graphs, \emph{Ann. Probab.} \textbf{45} (2017), 3967--3986.
+ \href{https://arxiv.org/abs/1507.04660}{arXiv:1507.04660}.
+
+\bibitem{BCHS} R. Bauerschmidt, N. Crawford, T. Helmuth and A. Swan,
+Random spanning forests and hyperbolic symmetry,
+\emph{Comm. Math. Phys.} \textbf{381} (2021), 1223--1261.
+\href{https://arxiv.org/abs/1912.04854}{arXiv:1912.04854}.
+\bibitem{LW} G. Letac and J. Weso\l owski, Multivariate reciprocal
+inverse Gaussian distributions from the Sabot--Tarr\`es--Zeng integral,
+\emph{J. Multivariate Anal.} \textbf{175} (2020), 104559.
+\href{https://arxiv.org/abs/1709.04843}{arXiv:1709.04843}.
+
 \end{thebibliography}
 \endgroup
 \end{document}

@@ -1,0 +1,2 @@
+Verified all entries of 12 two-pole substitution identities.
+The interface shares zero, one or both of the exterior poles.

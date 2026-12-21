@@ -1,0 +1,2 @@
+Verified all 14 rung choices on 5 two-layer trees.
+Compression squares, forest derivatives, energy kernels and positivity agree exactly.

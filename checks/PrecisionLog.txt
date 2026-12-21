@@ -1,0 +1,2 @@
+Verified 24 precision matrices, 12 contractions and 12 forest residuals.
+Verified 6 extended forms against full path subdivisions.

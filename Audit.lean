@@ -1,3 +1,20 @@
+import StarSplit
+import MixedSides
+import Rung
+import ThreeSun
+import Clifford
+import Ladder
+import Volume
+import Pole
+import TrianglePole
+import Substitution
+import Precision
+import ParallelRule
+import Residue
+import ResidueExample
+import TraceForm
+import LeafRule
+import SplitRange
 import ThreePaths
 import Obstacle
 import BundleSign
@@ -194,3 +211,84 @@ import OrientedStar
 #print axioms ThreePaths.enumeration
 #print axioms ThreePaths.expansion
 #print axioms ThreePaths.negative
+
+#print axioms StarSplit.pair_weight
+#print axioms StarSplit.pairs_sum
+#print axioms StarSplit.component_sum
+#print axioms StarSplit.response
+#print axioms StarSplit.diagonal
+#print axioms StarSplit.radial
+#print axioms StarSplit.extrapolate
+#print axioms StarSplit.scale_order
+#print axioms MixedSides.star_with_direct_edge
+#print axioms MixedSides.correction_nonneg
+#print axioms MixedSides.identity
+#print axioms MixedSides.compensation
+#print axioms MixedSides.two_stages
+#print axioms MixedSides.reduced_size
+#print axioms MixedSides.joint_identity
+#print axioms MixedSides.joint_sign
+#print axioms Pole.skew_plane
+#print axioms Pole.constant
+#print axioms Pole.cubic
+#print axioms Pole.threshold
+#print axioms Pole.sign_of_cubic
+#print axioms PoleTriangle.identity
+#print axioms PoleTriangle.suffices_for_all
+#print axioms PoleTriangle.at_minimum
+#print axioms ForestSubstitution.pole_square
+#print axioms ForestSubstitution.diagonal
+#print axioms ForestSubstitution.path
+#print axioms ForestSubstitution.averaging
+#print axioms ForestSubstitution.lift
+#print axioms ForestSubstitution.identity
+#print axioms ForestSubstitution.nonnegative
+#print axioms ForestPrecision.first_edge
+#print axioms ForestPrecision.vertex_row
+#print axioms ForestPrecision.edge_row
+#print axioms ForestPrecision.diagonal_row
+#print axioms ForestPrecision.projection
+#print axioms ForestPrecision.cancellation
+#print axioms ForestPrecision.residual
+#print axioms ForestPrecision.reverse_residual
+#print axioms ForestPrecision.order_iff
+#print axioms ForestPrecision.direction_iff
+#print axioms ForestParallel.split_variance
+#print axioms ForestParallel.split_dual
+#print axioms ForestParallel.split_diagonal
+#print axioms ForestParallel.parallel_identity
+#print axioms ForestParallel.parallel_iff
+#print axioms Residue.identity
+#print axioms Residue.defect
+#print axioms Residue.coefficient
+#print axioms Residue.direction
+#print axioms Residue.adjacent
+#print axioms Residue.sign
+#print axioms ForestLeaf.shift
+#print axioms ForestLeaf.pullback
+#print axioms TraceForm.diagonal
+#print axioms TraceForm.determinant
+#print axioms TraceForm.off_diagonal
+#print axioms TraceForm.imaginary_nonneg
+#print axioms ForestRung.compression
+#print axioms ForestRung.scalar
+#print axioms ForestRung.eigenbasis
+#print axioms ResidueExample.counts
+#print axioms ResidueExample.obstruction
+#print axioms ForestThreeSun.reorder
+#print axioms ForestThreeSun.zero_symmetric_part
+#print axioms ForestThreeSun.obstruction
+#print axioms ForestClifford.four_trace
+#print axioms ForestClifford.entry
+#print axioms ForestClifford.strong_pin
+#print axioms ForestClifford.negative_of_resolvent
+#print axioms ForestLadder.series
+#print axioms ForestLadder.parallel
+#print axioms ForestLadder.endpoint
+#print axioms ForestLadder.prefixes
+#print axioms CliffordVolume.outer_cycle
+#print axioms CliffordVolume.volume_identity
+#print axioms CliffordVolume.strict
+#print axioms SplitRange.interval_identity
+#print axioms SplitRange.interval_lower
+#print axioms SplitRange.normalized_failure

@@ -38,6 +38,23 @@ Checking Bridge.lean
 Checking Obstacle.lean
 Checking BundleSign.lean
 Checking ThreePaths.lean
+Checking StarSplit.lean
+Checking MixedSides.lean
+Checking Rung.lean
+Checking ThreeSun.lean
+Checking Clifford.lean
+Checking Ladder.lean
+Checking Volume.lean
+Checking Pole.lean
+Checking TrianglePole.lean
+Checking Substitution.lean
+Checking Precision.lean
+Checking ParallelRule.lean
+Checking Residue.lean
+Checking ResidueExample.lean
+Checking TraceForm.lean
+Checking LeafRule.lean
+Checking SplitRange.lean
 Checking Audit.lean
 'ForestReduction.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestReduction.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -202,3 +219,83 @@ Checking Audit.lean
 'ThreePaths.enumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePaths.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePaths.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarSplit.pair_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarSplit.pairs_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarSplit.component_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarSplit.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarSplit.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarSplit.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarSplit.extrapolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarSplit.scale_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedSides.star_with_direct_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedSides.correction_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedSides.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedSides.compensation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedSides.two_stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedSides.reduced_size' depends on axioms: [propext, Quot.sound]
+'MixedSides.joint_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedSides.joint_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pole.skew_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pole.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pole.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pole.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pole.sign_of_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleTriangle.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleTriangle.suffices_for_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleTriangle.at_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSubstitution.pole_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSubstitution.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSubstitution.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSubstitution.averaging' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSubstitution.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSubstitution.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSubstitution.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPrecision.first_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPrecision.vertex_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPrecision.edge_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPrecision.diagonal_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPrecision.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPrecision.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPrecision.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPrecision.reverse_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPrecision.order_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestPrecision.direction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestParallel.split_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestParallel.split_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestParallel.split_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestParallel.parallel_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestParallel.parallel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residue.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residue.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residue.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residue.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residue.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residue.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestLeaf.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestLeaf.pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceForm.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceForm.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceForm.off_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceForm.imaginary_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestRung.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestRung.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestRung.eigenbasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueExample.counts' depends on axioms: [propext]
+'ResidueExample.obstruction' depends on axioms: [propext]
+'ForestThreeSun.reorder' depends on axioms: [propext]
+'ForestThreeSun.zero_symmetric_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestThreeSun.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestClifford.four_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestClifford.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestClifford.strong_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestClifford.negative_of_resolvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestLadder.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestLadder.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestLadder.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestLadder.prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordVolume.outer_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordVolume.volume_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordVolume.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitRange.interval_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitRange.interval_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitRange.normalized_failure' depends on axioms: [propext, Classical.choice, Quot.sound]

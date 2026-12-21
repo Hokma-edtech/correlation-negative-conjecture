@@ -27,6 +27,15 @@ For a finite multigraph, choose an unrooted spanning forest with probability pro
 | Theorem 10.1 and Corollary 10.2 | The exact sign holds when the remaining block consists of the mark and internally disjoint paths between its endpoints. The paper characterizes strictness for a bundle with no other blocks. | [BundleSign.lean](BundleSign.lean) derives the graph inequality from projected data and a matching identity. The general construction of the data is on paper. |
 | Proposition 10.3 | Three two-edge paths of unit edge weight, six independent attachment weights and two variable marked weights. | [ThreePaths.lean](ThreePaths.lean) proves the sign directly from the edge list for all eight nonnegative integer parameters. |
 | Section 10.6 | The path identity fails as a lower bound on a five-edge piece. Its exact remainder in one direction is $-16/14415$. | [Obstacle.lean](Obstacle.lean) and [ObstacleCheck.py](ObstacleCheck.py) compute this obstruction independently. |
+| Theorem 11.2 and Corollary 11.3 | Eliminating a vertex by a random Schrödinger operator leaves one random scale. Assuming the sign on smaller graphs gives monotonicity when scaling a whole star. | [StarCheck.py](StarCheck.py) compares the integrals with exact forest counts. The probability argument is on paper. |
+| Theorem 12.2, Proposition 12.3 and Theorem 12.4 | A random electrical network gives two derivative formulas. The auxiliary potential before determinant weighting is conditionally negatively associated. After weighting, a bivariate marginal test is equivalent to the conjecture. | The proof uses a Schur complement and an interpolation of Laplace transforms. The two measures are different. |
+| Section 13 | A minimal failure needs an interior component with nonproportional attachments on both sides. The section proves two crossed-path results by compression and rescaling. | [StarSplit.lean](StarSplit.lean), [MixedSides.lean](MixedSides.lean) and [SplitRange.lean](SplitRange.lean) check the scalar and finite sum arguments. |
+| Theorems 14.1 and 14.2 | A pole parameter gives an explicit large-activity threshold and a semidefinite test for the entire half-line. | [Pole.lean](Pole.lean) and [TrianglePole.lean](TrianglePole.lean) check the scalar steps. [PoleCheck.py](PoleCheck.py) verifies 32 positive pivots for a crossed example. |
+| Theorem 15.1 and Proposition 15.2 | A separation-probability bound proves the exact sign for arbitrary topology. The remaining comparison is between positive semidefinite matrices at a real shift. | [Residue.lean](Residue.lean) checks the decomposition. [ResidueExample.lean](ResidueExample.lean) counts a path on which dropping the diagonal correction gives a negative value. [ResidueCheck.py](ResidueCheck.py) checks twelve examples. |
+| Theorem 15.3, Proposition 15.4 and Corollary 15.5 | A spectral argument handles short crossed paths with arbitrary attachments. When deleting the chosen endpoint leaves a connected unicyclic graph, at most one negative eigenvalue is possible. | [TraceForm.lean](TraceForm.lean) checks the two-dimensional determinant and inequality. The spectral representation and range argument are on paper. |
+| Theorems 16.1–16.5 | The sign holds if deleting one endpoint after removing the marks leaves a graph excluding the complete graph on four vertices and the three-sun as minors. A separate local result applies to a surviving rung of a two-layer tree. | [Clifford](Clifford.lean), [Ladder](Ladder.lean), [Volume](Volume.lean), [ThreeSun](ThreeSun.lean) and [Rung](Rung.lean) verify algebraic steps. The graph characterization is on paper. |
+| Theorems 17.1, 17.3 and 17.4 | An inverse matrix on vertices and edge labels isolates a cycle term. Testing differences of parallel labels is equivalent to the conjecture. | [Substitution.lean](Substitution.lean), [Precision.lean](Precision.lean) and [ParallelRule.lean](ParallelRule.lean) check identities and the quadratic comparison given the stated adjoint data. |
+| Theorems 17.5–17.6 and Corollaries 17.7–17.8 | Series reduction and a leaf identity reduce the stronger matrix order to simple 3-connected graphs after adding the pole edge. The order holds in the indicated excluded-minor class. | [LeafRule.lean](LeafRule.lean) checks the leaf identity. [SeriesRuleCheck.py](SeriesRuleCheck.py) and [LeafRuleCheck.py](LeafRuleCheck.py) compare the formulas with exact counts. |
 
 ## Applying the local test
 
@@ -38,7 +47,9 @@ For example, take a chain of cycles meeting at cut vertices, join its ends by $e
 
 For instance, join $L,R,a,b$ to each of three vertices and add $LR,ab$. In either deletion order the remaining interior is a theta graph. When the six edges from $L,R$ have weight one, Proposition 10.3 gives a three-square decomposition with a 66-term nonnegative remainder.
 
-Theorem 10.1 does not settle a general theta interior where the endpoints of the retained edge lie strictly inside different paths. The negative remainder in Section 10.6 concerns only a proposed extension of the path identity. It gives no counterexample to the forest inequality.
+**Crossed paths.** Suppose deleting $a,b,e$ leaves three internally disjoint paths between $L$ and $R$, with $e=vi$ joining internal vertices on different paths. Theorem 15.3 gives the sign at arbitrary weights when the first path is $L,v,R$, each side of $i$ on the second path has length one or two and the third path has length one or two. Corollary 15.5 allows all lengths when the attachment fractions from $a$ are constant outside $v,i$ and the two path neighbours of $v$. With unrestricted lengths and fractions, the scalar test in equation (104) remains open. The negative values in Sections 10.6 and 15.1 concern auxiliary estimates.
+
+**A topology-independent test.** For $e=vi$ and $f=ab$, remove $e$ and identify $a,b$, discarding loops. Combine copies of the two marked edges before applying the test. Let $q$ be the probability that $v,i$ are disconnected in this graph. Let $\sigma_v$ be the total weight from $v$ to vertices other than $i,a,b$ in the original graph. The sign holds when $(1+\sigma_v)q\le 1$. Either endpoint and either order of the marks may be used.
 
 ## Equivalent open inequalities
 
@@ -68,6 +79,18 @@ $$
 
 There is also a single-direction formulation. For $f=ab$ and $e=ij$, at zero marked activities let $v_i,v_j$ denote the probabilities of connection to $a$. Put $q=v_j e_i-v_i e_j$. Equation (16) identifies $q^{\mathsf T}D_b q$ with $2v_i v_j$ times the derivative of the connection probability between $i$ and $j$ in the activity of $f$. For positive connection masses, this is an **equivalence**. Positive approximations handle vanishing masses in the universal question.
 
+### The remaining matrix comparison
+
+Proposition 15.2, equation (99), gives an equivalent target after deleting one endpoint. At the real shift determined by the root of the partition function, the input direction has a decomposition
+
+$$
+W=W_+-s(1-c)e_i e_i^{\mathsf T},\qquad s=1/q,\qquad c=s/(1+\sigma_v).
+$$
+
+The map $\mathcal B$ in Section 15.1 is positive. For $c<1$ the needed estimate is $\mathcal B(W_+)\succeq s(1-c)\mathcal B(e_i e_i^{\mathsf T})$ for all data in (98). Positivity of the two sides separately does not compare them. The negative input has rank one. Its image need not have rank one.
+
+Section 17 gives an independent formulation. Write $R_G$ for the edge correction in the inverse of the extended connection matrix. For nonadjacent poles $a,b$ the full order $R_{G/ab}\succeq R_G$ is sufficient. Equation (120) shows that the original conjecture needs only the directions $e_{h_1}-e_{h_2}$ from splitting an edge into two parallel copies. The minimality conclusion of Corollary 17.7 concerns the full order.
+
 ## What Lean verifies
 
 The conclusion of `ExactTerminal.negative` holds for **any finite list** of admissible rational pieces and any two nonnegative rational marked weights. The constructors in [Stars.lean](Stars.lean) encode single stars, aligned double stars, and three-contact tables satisfying the two inequalities in equation (11) of the manuscript. The latter inequalities are hypotheses on the local data. The star tables come from direct enumeration in [StarsEnumeration.lean](StarsEnumeration.lean). The product in [RankConvolution.lean](RankConvolution.lean) merges blocks and rejects cycles for all 225 ordered partition pairs.
@@ -80,7 +103,7 @@ The conclusion of `ExactTerminal.negative` holds for **any finite list** of admi
 
 The theorem `ThreePaths.negative` has no such hypotheses. It verifies the graph enumeration, expands the polynomial and proves nonnegativity for all six attachment weights and both marked weights in the natural numbers. The six path edges are fixed at weight one.
 
-The audit builds 40 Lean files and prints the axiom dependencies of 163 distinct declarations. They use at most `propext`, `Classical.choice` and `Quot.sound`. The exact graph examples include [12 forests](ForestPinCheck.py), [14 unicyclic interiors](CycleCheck.py), [four cacti with nonzero correction](CactusCheck.py) and [two-pole and vertex-sum checks](TerminalCheck.py).
+The audit builds 57 Lean files and prints the axiom dependencies of 243 distinct declarations. They use at most `propext`, `Classical.choice` and `Quot.sound`. The exact graph examples include [12 forests](ForestPinCheck.py), [14 unicyclic interiors](CycleCheck.py), [four cacti with nonzero correction](CactusCheck.py) and [two-pole and vertex-sum checks](TerminalCheck.py).
 
 ## Reproduction
 
@@ -102,12 +125,23 @@ python3 TerminalCheck.py
 python3 ParallelCheck.py
 python3 BridgeCheck.py
 python3 ObstacleCheck.py
+python3 StarCheck.py
+python3 PoleCheck.py
+python3 ResidueCheck.py
+python3 CliffordCheck.py
+python3 LadderCheck.py
+python3 RungCheck.py
+python3 SubstitutionCheck.py
+python3 PrecisionCheck.py
+python3 ParallelRuleCheck.py
+python3 SeriesRuleCheck.py
+python3 LeafRuleCheck.py
 python3 RCcheck.py
 pdflatex -halt-on-error ForestCorrelations.tex
 pdflatex -halt-on-error ForestCorrelations.tex
 ```
 
-[Verification logs](checks/) include the Lean audit and outputs from the fourteen Python programs. No numerical optimizer or graph sample is used in the interval covering proof.
+[Verification logs](checks/) include the Lean audit and outputs from the 25 Python programs. No numerical optimizer or graph sample is used in the interval covering proof.
 
 ## Related documents
 
