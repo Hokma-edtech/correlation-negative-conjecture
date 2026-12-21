@@ -1,0 +1,9 @@
+Z = t**5 + 23*t**4 + 193*t**3 + 705*t**2 + 990*t + 198
+Q = 2*t**4 + 37*t**3 + 225*t**2 + 465*t + 93
+Smallest coefficient of (Q Z' - Z Q') / t: 2
+t = 2, s = 6942/2251
+t = 3, s = 2805/779
+Minor 1, degree 17, smallest coefficient 24.
+Minor 2, degree 36, smallest coefficient 20.
+Minor 3, degree 55, smallest coefficient 16.
+Minor 4, degree 74, smallest coefficient 12.

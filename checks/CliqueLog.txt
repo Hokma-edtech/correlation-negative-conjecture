@@ -1,0 +1,6 @@
+2 normalized difference 12
+3 normalized difference 1228/3
+4 normalized difference 206591/4
+5 normalized difference 21974772857/450
+6 normalized difference 838389250946983/8100
+74 contracted instances checked exactly

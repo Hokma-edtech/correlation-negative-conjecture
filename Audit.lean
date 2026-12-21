@@ -1,3 +1,12 @@
+import FourResponse
+import LeafTransfer
+import Clique
+import Axis
+import Rail
+import DetThree
+import Endpoint
+import Response
+import CubicPivot
 import StarSplit
 import MixedSides
 import Rung
@@ -292,3 +301,61 @@ import OrientedStar
 #print axioms SplitRange.interval_identity
 #print axioms SplitRange.interval_lower
 #print axioms SplitRange.normalized_failure
+
+#print axioms Clique.last_gap
+#print axioms Clique.last_pos
+#print axioms Clique.normalize
+#print axioms Clique.omissions
+#print axioms Clique.lower
+#print axioms Axis.determinant
+#print axioms Axis.remainder
+#print axioms Axis.quotient
+#print axioms Axis.tangent
+#print axioms Axis.certificate
+#print axioms ForestRail.cancel_odd
+#print axioms ForestRail.compression
+#print axioms ForestRail.insertion
+#print axioms ForestRail.cut_hessian
+#print axioms ForestRail.trace_sum
+#print axioms DetThree.turn
+#print axioms DetThree.recombine
+#print axioms DetThree.completion
+#print axioms DetThree.sign
+#print axioms Endpoint.root
+#print axioms Endpoint.line
+#print axioms Endpoint.direction
+#print axioms Endpoint.columns
+#print axioms Endpoint.rank_bound
+#print axioms Endpoint.block
+#print axioms Endpoint.cost
+#print axioms Endpoint.transport
+#print axioms Endpoint.diagonal_slack
+#print axioms Endpoint.improved_cost
+#print axioms Response.orthogonal
+#print axioms Response.spoke
+#print axioms Response.diagonal
+#print axioms Response.strict_total
+#print axioms Response.corrected
+#print axioms Response.curvature
+#print axioms Response.residue
+#print axioms ForestCubicPivot.pivot
+#print axioms ForestCubicPivot.translate
+#print axioms ForestCubicPivot.diagonal
+#print axioms ForestCubicPivot.volume
+#print axioms ForestCubicPivot.coefficient
+#print axioms ForestCubicPivot.chain_bound
+#print axioms ForestCubicPivot.discriminant
+#print axioms ForestLeafTransfer.star
+#print axioms ForestLeafTransfer.collect
+#print axioms ForestLeafTransfer.shift
+#print axioms ForestLeafTransfer.margin
+#print axioms ForestLeafTransfer.discriminant
+#print axioms ForestLeafTransfer.residual
+#print axioms ForestLeafTransfer.transfer
+#print axioms FourResponse.expand
+#print axioms FourResponse.minor
+#print axioms FourResponse.ends
+#print axioms FourResponse.strict
+#print axioms FourResponse.negative
+#print axioms FourResponse.cycle_identity
+#print axioms FourResponse.cycle_negative

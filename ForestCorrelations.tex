@@ -50,14 +50,16 @@ separately and control the interaction by a sum of quadratic forms.
 The number of paths and all their lengths are arbitrary.
 A Clifford representation gives another exact case when deleting
 one endpoint after removing the two marks leaves a graph with
-neither a $K_4$ nor a three-sun minor.
+neither a $K_4$ nor a three-sun minor. They also suffice when imposed on $X$ alone. For a complete block with edge weights
+$u_i u_j$ outside $e$, successive contractions give the sign
+even with arbitrary attachments to $a,b$.
 We characterize the full conjecture by monotonicity
 of a quadratic form on terminal potentials and derive quantitative
 restrictions on a minimal counterexample. An inverse connection
 matrix isolates the contribution of cycles under vertex identification.
-Lean verifies selected
-steps and a complete three-path case with six variable attachment
-weights and two variable marked weights over the natural numbers.
+Lean verifies selected steps and proves the sign from graph counts
+on four vertices with six variable weights and on a three-path graph
+with eight variable weights, all over the natural numbers.
 \end{abstract}
 
 \section{Introduction}
@@ -142,15 +144,16 @@ complementary case to comparison of two positive semidefinite
 matrices at a real shift. Theorem~\ref{thm:three-residue} evaluates
 the correction on a family of crossed paths with unrestricted weights.
 For longer paths, Proposition~\ref{prop:one-eigenvalue} isolates
-a single possible negative eigenvalue and
-Corollary~\ref{cor:long-crossed} allows four independent local
-attachment fractions.
+a single possible negative eigenvalue. A determinant of order three
+settles arbitrary path lengths on one side of a common neighbour
+in Theorem~\ref{thm:open-gap}.
 
-Finally, we study the pinned form with all test coordinates retained.
+We also study the pinned form with all test coordinates retained.
 Theorems~\ref{thm:ladder} and~\ref{thm:phaseclass} give a
 representation by orthogonal matrices and identify exactly which
 graphs admit the prescribed cycle products. Differentiating a rung
-gives a further local test in Theorem~\ref{thm:rung}. Extending the connection
+and joining two such representations give the local test in
+Theorem~\ref{thm:rail} for every edge of the block. Extending the connection
 matrix to edge labels then gives an inverse formula in which the
 only unknown block is supported on cycles. Under identification of
 two vertices all explicit terms cancel. The resulting comparison
@@ -159,9 +162,20 @@ Equation~\eqref{eq:precision-exact} gives an exact test on one vector.
 Theorem~\ref{thm:parallel-rule} gives another exact test by
 splitting a single edge into two parallel copies.
 
+Theorem~\ref{thm:clique} iterates a compression on complete interiors
+with multiplicative weights. The resulting lower bound counts all orders
+of contraction. Finally, Theorem~\ref{thm:response-inertia} connects the
+number of negative eigenvalues before diagonal correction to the sign
+after correction. Theorem~\ref{thm:axis} reduces this sufficient
+condition to two convex matrix functions.
+Proposition~\ref{prop:zero-inertia} gives a sufficient test on four
+vertices of the original graph. The determinant in that test factors
+exactly on a four-edge background.
+
 The unrestricted factor $1$ remains open here.
-Problem~\ref{prob:critical} and Corollary~\ref{cor:interior-energy}
-give two equivalent targets for that remaining step.
+Problem~\ref{prob:critical}, Corollary~\ref{cor:interior-energy}
+and Proposition~\ref{prop:defect} give equivalent targets for that
+remaining step.
 
 \paragraph{Guide to the proofs.}
 The estimate $81/80$ uses only Sections~2--3. For the exact sign,
@@ -4697,7 +4711,8 @@ If neither is extremal, the minimum and maximum must occur at
 $a,b$. The normalized split makes these two fractions zero and
 one. Equal short-path fractions are covered by
 Corollary~\ref{cor:crossed-twins}. Interchanging the names of
-$L,R$ or $a,b$ gives the stated remaining range.
+$L,R$ or $a,b$ gives the stated remaining range. Theorem~\ref{thm:open-gap}
+below settles that range by a different method.
 \end{proof}
 
 \section{An edge across two paths}\label{sec:pole}
@@ -5435,6 +5450,375 @@ For unrestricted fractions on the longer paths,
 The spectral argument proves positivity of $B_0$ but does not
 bound this scalar by one.
 
+\subsection{A determinant test for three neighbours}
+\label{sec:det-three}
+
+We keep the unicyclic setting of Section~\ref{sec:one-eigenvalue}
+and assume that $v$ has exactly three neighbours, including $i$.
+Use an orthonormal basis of $\operatorname{ran} Z$ followed by a
+basis of its orthogonal complement. Write $Z_1$ and $C_{11}$ for
+the leading three-by-three blocks of $Z$ and $C(y)$. Set
+\[
+ N=Z_1 C_{11},\qquad A=I+Z_1^{-1},\qquad
+ \Phi(N)=\operatorname{tr}(N^* A N)+2\operatorname{Re}\operatorname{tr}(\operatorname{adj} N).
+\]
+Here the adjugate is the classical matrix of cofactors, transposed.
+By~\eqref{eq:realtrace-form},
+\[
+ \Psi(y)=\Phi(N)+\operatorname{tr}\big(C_{12}^* Z_1(I+Z_1) C_{12}\big)
+ \ge \Phi(N).
+\]
+Indeed $(\operatorname{tr}N)^2-\operatorname{tr}(N^2)=
+2\operatorname{tr}(\operatorname{adj} N)$ in order three.
+
+\begin{proposition}\label{prop:det-three}
+If $\det N$ is real, then $\Phi(N)\ge0$.
+If $\Phi(N)<0$, the two Hermitian matrices
+\[
+ (N-N^*)/(2\mathrm i),\qquad (AN-N^*A)/(2\mathrm i)
+\]
+are definite with the same sign.
+\end{proposition}
+\begin{proof}
+Let $N=H U_1$ be a polar decomposition, $H\succeq0$ and $U_1$
+unitary. If $\det N$ is real we can choose $\det U_1=\pm1$,
+including in the singular case by completing the partial isometry
+on its kernel. Then $\operatorname{adj}U_1$ is unitary of determinant
+one. Its eigenvalues are $e^{\mathrm i\theta_j}$ with angles summing
+to zero modulo $2\pi$.
+
+Denote the eigenvalues of $Z_1$ by $\lambda_1=\alpha,\lambda_2=\beta$,
+$\lambda_3=-\gamma$, where $\gamma\ge1+\alpha+\beta$.
+Write $h_j\ge0$ for the eigenvalues of $H$. After ordering $h_j$
+and independently ordering the angles, we have
+\[
+ \Phi(N)\ge \sum_{j=1}^3(1+\lambda_j^{-1})h_j^2+
+ 2\sum_{j=1}^3 h_{j+1} h_{j+2} \cos\theta_j ,
+\]
+using cyclic indices. For the first term apply the eigenvalue
+rearrangement bound to $\operatorname{tr}(A H^2)$. For the second
+apply it to the product of $\operatorname{adj}H$ and the Hermitian
+part of $\operatorname{adj}U_1$. In both cases the trace is a
+weighted sum of products of eigenvalues, with weights the squared
+moduli of entries of a unitary matrix. The matrix of weights is
+doubly stochastic, so the sum is at least its minimum over permutations.
+
+Choose $\phi_{j+1}-\phi_{j+2}=\theta_j$ modulo $2\pi$, which is
+possible by the angle sum. With $z_j=h_j e^{\mathrm i\phi_j}$
+the lower bound is
+\[
+ |z_1+z_2+z_3|^2+\frac{|z_1|^2}{\alpha}
+     +\frac{|z_2|^2}{\beta}-\frac{|z_3|^2}{\gamma}
+ \ge |z_3|^2\left(\frac1{1+\alpha+\beta}-\frac1\gamma\right)
+ \ge0
+\]
+by Cauchy--Schwarz.
+
+Suppose now that $\Phi(N)<0$. Write $\det N=\rho e^{\mathrm i d}$,
+so $\rho>0$ and $\sin d\ne0$. For a complex unit vector $u$ take
+\[
+ W=e^{-\mathrm i d}(I-uu^*)+e^{\mathrm i d} uu^* .
+\]
+This is unitary with determinant $e^{-\mathrm i d}$.
+Thus $\Phi(NW)\ge0$. The first term of $\Phi$ is unchanged and
+$\operatorname{adj}W=I+(e^{-2\mathrm i d}-1)uu^*$, giving
+\[
+ 0<\Phi(NW)-\Phi(N)=4\rho\sin d\,
+             \operatorname{Im}(u^*N^{-1}u).
+\]
+This makes the imaginary Hermitian part of $N^{-1}$ definite.
+It is the negative of the congruence of $(N-N^*)/(2\mathrm i)$
+by $N^{-1}$. Thus $(N-N^*)/(2\mathrm i)$ has the sign of
+$-\sin d$. Since $A\succ0$, we may also apply this result to
+$\widetilde N=A^{-1/2}N^* A^{1/2}$. Indeed $\Phi(\widetilde N)=\Phi(N)$
+by cyclicity of trace and invariance of the second term under
+similarity and adjoint. Its determinant is conjugated, and its
+imaginary Hermitian part equals the negative congruence of
+$(AN-N^*A)/(2\mathrm i)$ by $A^{-1/2}$. This gives the second sign.
+\end{proof}
+
+\begin{theorem}\label{thm:open-gap}
+Suppose $H=J-v$ is connected and unicyclic and that $v$ has
+exactly three neighbours. If two of them are consecutive on the
+cycle of $H$, the edge sign holds for
+all activities and arbitrary attachments.
+\end{theorem}
+\begin{proof}
+Take positive weights and marks and use the coordinate insertion
+$E$ and the matrix $F$ from the proof of
+Theorem~\ref{thm:three-residue}. Put
+\[
+ J_0=E^{\mathsf T}UE,\quad L_0=E^{\mathsf T}G_0 E,\quad V=J_0-L_0,
+ \qquad B=L_0^{-1}E^{\mathsf T}G_0 Y U E J_0^{-1}.
+\]
+The columns of $FV^{-1/2}$ are orthonormal and span the range of
+$Z$. In that basis
+\[
+ C_{11}=V^{-1/2}L_0 B J_0 V^{-1/2}.
+\]
+Thus $\det N$ is a real multiple of $\det B$.
+
+To see the structure of $B$, write
+$T=UEJ_0^{-1}$ and $T'=G_0 E L_0^{-1}$, so $B=(T')^*YT$.
+Both matrices restrict to the identity on $S$. On a component
+$D$ of $H-S$, their rows are
+\[
+ T_D=-((U^{-1})_{DD})^{-1}(U^{-1})_{DS},\qquad
+ T'_D=-((U^{-1})_{DD}+R_{DD})^{-1}(U^{-1})_{DS}.
+\]
+Choose all phases one except on the cycle edge with both endpoints
+in $S$. That edge appears in neither of the two displayed blocks of
+$U^{-1}$. Thus $T,T'$ and $B$ are all real.
+Proposition~\ref{prop:det-three} gives $\Psi(y)\ge0$ for every
+$y$. The residue identity~\eqref{eq:residue-identity} and the row
+identity prove the sign, with zero activities allowed by continuity.
+\end{proof}
+
+For a crossed edge $vi$ in three internally disjoint paths from $L$
+to $R$, the theorem applies whenever $v$ and $i$ are both adjacent
+to $L$. The two distances to $R$ and the whole third path are
+unrestricted. It also applies when one path is $L,v,R$ and
+another is the single edge $LR$, with $i$ anywhere inside the
+third path. These statements allow arbitrary attachment ratios.
+
+\begin{corollary}\label{cor:det-zero}
+Suppose again that $H=J-v$ is connected and unicyclic and $v$
+has three neighbours. Suppose the cycle contains an arc $u,k,w$
+with $u,w\in S$, $k\notin S$ and $k$ of degree two in $H$.
+If $m_v=0$, then $p_{ef}\le p_ep_f$. In particular, for three
+paths the conclusion holds when $v$ is adjacent to $L$, $i$ is
+two edges from $L$ on another path and neither $a$ nor $b$ is
+attached to $v$. The two distances to $R$ and the third path may
+be arbitrary.
+\end{corollary}
+\begin{proof}
+Take $r>0$. The residue formula on $H$ remains valid at $m_v=0$
+since $m_i>0$ still ensures $q>a_*$. We have $C(r)=I$ and
+$\operatorname{tr}Z=-1$. Expanding~\eqref{eq:realtrace-form} gives
+\[
+ \Psi(y-\tau r)-\Psi(y)
+ =(1+\operatorname{tr}Z)
+  \big(\tau^2\operatorname{tr}Z-2\tau\operatorname{Re}
+         \operatorname{tr}(ZC(y))\big)=0 .
+\]
+Choose $\tau=y_k/r_k$ and place the only nontrivial phase on $uk$.
+In the preceding block formulas only the row $k$ of $T,T'$ can
+be nonreal, since $k$ forms a singleton component of $H-S$.
+Its contribution to $B$ for $y-\tau r$ is zero. Thus $\det N$
+for this shifted vector is real, proving $\Psi(y)\ge0$.
+
+By~\eqref{eq:residue-identity}, the restriction of the interior
+form to $H$ is therefore positive semidefinite. Its diagonal gives
+$-(T_e)_{jj}\ge0$ for all $j\in H$. This restriction suffices
+because $m_v=0$ means $w_{av}=w_{bv}=0$, so both vectors $z,h$
+in~\eqref{eq:terminal-M} vanish at $v$. The derivative there is
+bounded below by the restricted form at $z|_H$ using
+$h_j\ge z_j^2/r_j$. The affine quotient gives the sign at every
+nonnegative activity of $e$, and continuity allows zeros in $r$.
+\end{proof}
+
+\begin{corollary}\label{cor:one-arc}
+Let $v,i$ lie inside different paths of a three-path graph as in
+Corollary~\ref{cor:long-crossed}, and suppose $v$ is adjacent to $L$.
+Let $I$ be the vertices strictly between $L$ and $i$ on the path
+through $i$. The edge sign holds whenever the fractions
+$w_{aj}/(w_{aj}+w_{bj})$ agree wherever defined on $I\cup\{v\}$.
+All other fractions and all path lengths subject to the stated
+adjacency are unrestricted.
+\end{corollary}
+\begin{proof}
+For positive marks let $\theta$ be the common fraction.
+In the terminal test take $z_j=w_{aj}$, $h_j=w_{aj}$ and
+$y=z|_H-\theta r$. The shift subtracts $\theta m$ from $z$ in
+the interior quadratic form, which annihilates $m$. Thus the
+coordinate at $v$ vanishes and $y$ is zero on $I$.
+
+Both $L$ and $i$ belong to $S$. Put the only nontrivial phase
+on the first edge of the arc from $L$ to $i$. If $I$ is empty,
+Theorem~\ref{thm:open-gap} applies directly. Otherwise $I$ is a
+component of $H-S$. The block formulas for $T,T'$ show that their
+only possibly nonreal rows lie in $I$. Hence $(T')^*YT$ is real.
+Proposition~\ref{prop:det-three} proves the interior inequality on
+the required test vector. As in Corollary~\ref{cor:long-crossed},
+the diagonal signs follow from Theorem~\ref{thm:cactus} after
+deleting the apex and the probed vertex, since its deletion breaks
+one path. The additional diagonal cost in the terminal derivative
+is therefore nonnegative. Finally, missing marks can be approached
+by positive marks in the common ratio on $I\cup\{v\}$ and arbitrary
+ratios elsewhere. This includes $m_v=0$, in which case agreement
+is required only on $I$.
+\end{proof}
+
+\subsection{A two-by-two pencil on the remaining tree}
+\label{sec:tree-pencil}
+
+For a crossed edge $vi$, deleting both endpoints leaves a tree.
+We now exploit the second definiteness obstruction in
+Proposition~\ref{prop:det-three} to work directly on that tree.
+
+\begin{theorem}\label{thm:five-mark}
+Suppose that $J-e$ consists of three internally disjoint paths
+from $L$ to $R$, and $v,i$ are interior vertices of different
+paths. If at most three vertices outside $\{v,i\}$ carry positive
+total attachment weight, then $p_{ef}\le p_ep_f$ under the
+following condition. At each pole, at least one of the two segments
+from that pole to $v$ and $i$ has no attachment strictly inside it.
+In particular, this condition holds for all attachments whenever
+$v$ is adjacent to $L$ and $i$ is adjacent to $R$. The lengths,
+the positive weights and the splits of the attachments are arbitrary.
+\end{theorem}
+
+\begin{proof}
+We first work with positive weights and marks everywhere.
+Let $T=J-\{v,i\}$ and let $X,Q$ insert the two coordinates of
+the path neighbours of $v,i$, respectively, in $T$, ordered
+from $L$ to $R$. Thus $X$ and $Q$ each have two columns.
+Let $p,q$ on $T$ be the corresponding edge weights from $v,i$,
+extended by zero. Write $r_T$ for the restriction of the marks
+to $T$. Let $U_T$ be the zero-mark tree matrix with entries
+given by the products of the $\theta$'s along the paths of $T$.
+Put
+\[
+ A_0=(U_T^{-1}+\diag q)^{-1},\qquad
+ B_0=(U_T^{-1}+\diag(p+q+r_T))^{-1},
+\]
+and define
+\[
+ D(z)=\det\big(Q^{\mathsf T} B_0(\diag z) A_0 X\big).
+\]
+For any test vector $y$ on $H=J-v$, we claim
+\begin{equation}\label{eq:tree-pencil}
+ D(y|_T-\tau r_T)=0\ \text{for some real }\tau
+ \quad\Longrightarrow\quad \Psi(y)\ge0.
+\end{equation}
+
+Choose all edge phases real except on one of the two edges from
+$i$. As before, $P$ on $H$ contains the two positive weights
+from $v$ and the negative pole activity at $i$. Write
+$P=E P_S E^{\mathsf T}$. In the basis used in
+Theorem~\ref{thm:open-gap} one has
+\[
+ Z_1=V^{1/2}(P_S^{-1}+L_0)^{-1}V^{1/2}.
+\]
+Indeed apply the inverse update formula to
+$I-D^{1/2}(D+P')^{-1}D^{1/2}$ in the spectral coordinates
+of Section~\ref{sec:three-residue}, where $D=I+R'$.
+It gives $Z=F(P_S^{-1}+L_0)^{-1}F^*$.
+Consequently
+\begin{align*}
+ V^{1/2}(I+Z_1)C_{11}V^{1/2}
+ &=\big(I+V(P_S^{-1}+L_0)^{-1}\big) E^{\mathsf T}G_0 Y U E\\
+ &=(I+J_0 P_S)E^{\mathsf T} G Y U E\\
+ &=E^{\mathsf T}(U-U R G)Y U E .
+\end{align*}
+For the second equality use $V=J_0-L_0$ and
+$E^{\mathsf T}G=(I+L_0 P_S)^{-1}E^{\mathsf T}G_0$.
+The last follows by multiplying the inverse identity for $G$.
+
+Take a nonzero real vector $a$ in the kernel of the two-by-two
+matrix in~\eqref{eq:tree-pencil}. Choose $b$ on $S$ with its
+two path coordinates equal to $a$ and the $i$ coordinate chosen
+so that $u=UEb$ has $u_i=0$. This is possible since $U_{ii}=1$.
+From the $T$ rows of $U^{-1}u=Eb$ we get $u|_T=A_0 X a$,
+a real vector. The principal block of $G^{-1}$ on $T$ is
+$B_0^{-1}$, and its column to $i$ there has the form $-Qd$
+for a complex two-vector $d$. Block inversion gives
+\[
+ G_{TT}=B_0+G_{ii}B_0 Qd d^*Q^{\mathsf T}B_0.
+\]
+The kernel condition says
+$Q^{\mathsf T}B_0(Y-\tau R)_{TT}u|_T=0$. Hence
+$u^*R G(Y-\tau R)u$ is real, because the rank-one correction
+vanishes and the remaining matrices on $T$ are real.
+Also $u^*R G R u$ and $u^*Y u$ are real. Thus the imaginary
+Hermitian part of $(I+Z_1)C_{11}=AN$ vanishes on the nonzero
+vector $V^{1/2}b$. Proposition~\ref{prop:det-three} proves
+\eqref{eq:tree-pencil}.
+
+\paragraph{The signs of the coefficients.}
+Cauchy--Binet gives $D(z)=\sum_{j<k} c_{jk}z_j z_k$.
+For pairs in the original attachment support we have
+\[
+ c_{jk}=\det((B_0Q)_{\{j,k\},:})\det((A_0X)_{\{j,k\},:})\ge0 .
+\]
+To verify the sign, the paths between the two contacts of $X$
+and between the two contacts of $Q$ intersect in the third
+$L$--$R$ path and are oriented the same way there.
+For a positive definite inverse tree precision such as $A_0$
+or $B_0$, the ratio of the entries in the two contact columns
+depends only on the projection of a vertex onto the contact path.
+Indeed at a separating vertex $s$ the inverse entries satisfy
+$K_{jk}=K_{js}K_{sk}/K_{ss}$, by block inversion. All entries
+are positive, for example by the tree cofactor formula.
+The ratio of the first to the second column is strictly decreasing
+along the contact path. Across consecutive vertices $s,t$ the
+ratio is multiplied by $K_{st}^2/(K_{ss}K_{tt})<1$.
+Consider only pairs $j,k$ with positive attachment weights in
+the original data. Their projections are ordered compatibly by
+the hypothesis. Indeed they can be ordered along the path from
+the chosen attached segment at $L$ through the third path to
+the chosen segment at $R$. Projecting this path onto either of
+the contact paths preserves the weak order. Thus the determinants
+have the same sign whenever both are nonzero.
+
+\paragraph{Three supported coordinates.}
+Now allow zero marks, retaining positive marks at $v,i$ for the
+moment. Fix any vector on the supported coordinates of $H$.
+Perturb the zero marks to $\varepsilon>0$. Compute $D$ with the
+perturbed marks, but initially retain only the terms with both
+indices in the original support on $T$. If there are three such
+indices, take $\tau$ at the median of their three values $y_j/r_j$.
+All products $(y_j-\tau r_j)(y_k-\tau r_k)$ are nonpositive there.
+They are nonnegative at the minimum of the three ratios.
+Thus the restricted polynomial has a real zero between these two
+values. With one or two indices the minimum itself works.
+With none take $\tau=0$. The chosen zero is bounded independently
+of $\varepsilon$.
+
+Extend the test vector at the newly marked vertices by
+$y_j=\tau\varepsilon$. These coordinates contribute zero to the
+full polynomial in~\eqref{eq:tree-pencil}, so the interior
+inequality holds on this test by the residue identity.
+Pass to the limit. Each added diagonal cost is $O(\varepsilon)$
+since the entries of the connection derivative are continuous.
+The interior inequality therefore holds on every supported test
+vector zero at $v$. The row identity restores that coordinate,
+since its mark is positive. The supported form suffices for the
+terminal formula as before. Finally continuity allows zero marks
+at $v,i$ and zero edge weights.
+\end{proof}
+
+\begin{corollary}\label{cor:opposite-segments}
+In the same three paths, allow arbitrary attachments along the
+segment from $L$ to $v$ and along the segment from $i$ to $R$,
+including their endpoints, with no other attachments.
+Then the sign holds without any bound on the number of marked
+vertices.
+\end{corollary}
+\begin{proof}
+In the preceding limit argument let $I,J'$ be the two sets of
+originally marked vertices in $T$ on these segments. All rows
+of $B_0 Q$ on $I$ are positive multiples of a common row $b$,
+since the projections onto the contact path for $Q$ are all $L$.
+Likewise the rows of $A_0 X$ on $J'$ are positive multiples of
+a row $a$ corresponding to $R$. One may take $b=(B_0Q)_{L,:}$
+and $a=(A_0X)_{R,:}$. Write the multipliers as $s_j,t_k$,
+respectively. The restricted polynomial now factors as
+\[
+ \left(\sum_{j\in I}s_j
+       \det\begin{pmatrix}(A_0X)_{j,:}\\a\end{pmatrix}\,z_j\right)
+ \left(\sum_{k\in J'}t_k
+       \det\begin{pmatrix}b\\(B_0Q)_{k,:}\end{pmatrix}\,z_k\right).
+\]
+Indeed the within-set determinants vanish, and each cross coefficient
+is the indicated product. The two displayed row determinants
+are nonnegative by the projection argument above. If either factor
+vanishes identically there is nothing to solve. Otherwise take
+$z=y|_T-\tau r_T$ and choose $\tau$ to annul the first factor.
+This is a weighted average of the original ratios $y_j/r_j$ and
+remains bounded in the perturbation. The same limit proves the claim.
+\end{proof}
+
 \section{Orthogonal phases and graph minors}\label{sec:orthogonal}
 
 \subsection{Moving the distinguished vertex by a Clifford representation}
@@ -6124,6 +6508,253 @@ as terminals, splitting off $e$ and the extra path at the root.
 There is at least one further route in the block, so the root is
 a parallel node with ordinary edge $e$. Its column retains precisely
 that rung. Delete the extra path in the minor model to finish.
+\end{proof}
+
+\subsection{Joining two columns and differentiating a rail}
+\label{sec:rail}
+
+The choice of a rung in Theorem~\ref{thm:rung} can be removed.
+The proof uses two different choices of basis at a cut vertex.
+One makes an unmarked inverse block scalar on the left, the other
+a marked inverse block scalar on the right.
+
+\begin{theorem}\label{thm:rail}
+Use $J,X,e$ as in Theorem~\ref{thm:edgeblock}. If $X$ has neither
+$K_4$ nor $S_3$ as a minor, then $(X,e)$ satisfies
+\eqref{eq:interior-energy} and $p_{ef}\le p_ep_f$. The other
+blocks and all terminal attachments are unrestricted.
+\end{theorem}
+
+\begin{proof}
+Combine parallel classes while retaining the tested edge.
+By Theorem~\ref{thm:phaseclass} and the minor argument in
+Section~\ref{sec:rung}, it suffices to treat an arbitrary rail
+edge of a two-layer tree. We prove a gluing statement that produces
+these edges. Take two full products $X_1,X_2$ with selected rungs
+$uw,wv$, identifying just the vertex $w$. On $H=X_1\cup X_2$
+we test a new edge $uv$ at activity zero. Use positive marks and
+weights. We first describe the mixed derivatives that will be
+needed.
+
+\paragraph{Identities at the cut.}
+Let $D_{ij}$ be the matrix derivative in direction
+$(\mathbf e_i\mathbf e_j^{\mathsf T}
++\mathbf e_j\mathbf e_i^{\mathsf T})/2$. For the full matrix
+forest polynomial $R$ of $H$ at the diagonal marks write
+\[
+ M_{ij}=D_{ij}\log R,\qquad
+ L_{ij;kl}=D_{ij}D_{kl}\log R,\qquad
+ g=M_{ww},\qquad K_{w,ij}=-\partial_w M_{ij}.
+\]
+Here $\partial_i=D_{ii}$. Within the first side we have
+\begin{equation}\label{eq:rail-side}
+ L_{ij;uv}=(M_{wv}/g)L_{ij;uw}\qquad(i,j\in X_1),
+\end{equation}
+and analogously within the second side. Across the cut,
+for $i\in X_1-\{w\}$ and $j\in X_2-\{w\}$,
+\begin{equation}\label{eq:rail-cross}
+ -2L_{ij;uv}=M_{iu}M_{vj}-K_{w,iu}K_{w,vj}/g^2+2M_{ij}M_{uv}.
+\end{equation}
+
+To verify these formulas allow arbitrary symmetric perturbations
+within either side, splitting the mark at $w$. With $R_h$ the two
+side polynomials and $B_h=\partial_w R_h$, the identity is
+\[
+ R=B_1 B_2 d_0,\qquad d_0=R_1/B_1+R_2/B_2-1,\qquad g=1/d_0.
+\]
+Indeed for each forest the two component matrices in the determinant
+share a single coordinate, the tree of $w$. Eliminating the other
+coordinates adds the two pivots there and subtracts one. The same
+elimination gives $M_{uv}=M_{uw}M_{wv}/g$ with $M_{wv}/g$
+independent of the first side. More explicitly, the mixed cofactor
+between $u,v$ is the product of the two cofactors to $w$,
+so $M_{wv}/g=(D_{wv}R_2)/B_2$. These formulas persist after
+summing since forests on the two sides can be chosen independently.
+Differentiation gives~\eqref{eq:rail-side} and
+$L_{iu;vj}=-K_{w,iu}K_{w,vj}/g^2$.
+At diagonal marks, in a single forest put
+$N_{ij}=\mathbf1_{C_i=C_j}/(1+m(C_i))$.
+Its normalized second derivative for $ij;uv$ is
+$N_{ij}N_{uv}-(N_{iu}N_{jv}+N_{iv}N_{ju})/2$.
+By the cut, $N_{ij}N_{uv}=N_{iv}N_{ju}$ since both require
+all four vertices in one tree. Thus $D_{ij}D_{uv}R=
+-D_{iu}D_{vj}R/2$, giving~\eqref{eq:rail-cross}.
+
+\paragraph{An identity for a varying edge.}
+Use unscaled inverse blocks $U,G$ for the unmarked and marked
+matrices, with $M_{ij}=\tau(U_{ji}G_{ij})$ and scalar diagonal
+blocks. Let $A$ have blocks $J_0,J_0^{\mathsf T}$ at $uv,vu$
+and zero elsewhere. We will prove
+\begin{align}
+ -2L_{ij;uv}
+ &=\tau\big((UAU)_{ji}(GAG)_{ij}\big)\notag\\
+ &\quad+\tau\big(U_{ji}
+   (G_{iu}U_{uv}G_{vj}+G_{iv}U_{vu}G_{uj})\big).
+ \label{eq:rail-matching}
+\end{align}
+Provided $J_0$ is orthogonal with
+$J_0 U_{vu} J_0=-U_{uv}$ and $J_0 G_{vu} J_0=-G_{uv}$,
+this is equivalent to
+\begin{equation}\label{eq:rail-derivative}
+ (T_e)_{ij}=\tau\big((UAU)_{ji}(GAG)_{ij}
+                   -U_{ji}(GA(U-G)AG)_{ij}\big).
+\end{equation}
+Indeed the coefficient of the new edge in the full matrix
+polynomial is $(\partial_u+\partial_v-2D_{uv}-\partial_u\partial_v)R$
+by the matching formula. Differentiate its ratio to $R$ to get
+\[
+ (T_e)_{ij}=(1-M_{vv})\partial_u M_{ij}
+  +(1-M_{uu})\partial_v M_{ij}
+  -\partial_u\partial_v M_{ij}-2L_{ij;uv}.
+\]
+Substituting $\partial_u G_{ij}=-G_{iu}G_{uj}$ proves the equivalence.
+
+On one full product, for an extra edge parallel to its selected rung,
+\eqref{eq:rail-derivative} holds by the expansion of
+Section~\ref{sec:rung}. We spell out why the existing rung causes
+no difficulty. Before changing bases write $U_{uv}=\Gamma(q)$
+for the two ends of the rung, using~\eqref{eq:ladder-path}.
+Equation~\eqref{eq:ladder-target} gives the same inner products
+of $q$ with all rung vectors as before, now including the selected
+rung itself. Introduce the extra rung of activity $t^2$ with
+the vector of Section~\ref{sec:rung}, using a fresh perpendicular
+unit vector. Merge it with the old rung by the parallel formula
+in Section~\ref{sec:ladder}. The coupling vectors add, their
+parameters combine by addition of activities, and all prescribed
+inner products with the remaining columns are preserved. The new
+precision thus has expansion $U^{-1}+tA+t^2 AUA+O(t^3)$.
+In particular $(UAU)_{ii}=0$ on this single product.
+
+\paragraph{Two Clifford families.}
+Use the same reference unit vector $q_0$ for both products.
+On each product change basis by $\Gamma(q_0)$ throughout the
+layer opposite $w$. A rung matrix, in one of its orientations,
+is now a scalar plus a skew generator
+$\Gamma(h)\Gamma(q_0)$ with $h\perp q_0$. Choose the two families
+of perpendicular vectors in mutually orthogonal spaces.
+Their skew generators anticommute between the two families.
+We use the exterior realization on the joint space and write
+$\widehat D$ for the automorphism changing the signs of all skew
+generators. With one further fresh unit vector take $J_0$ to be
+its skew generator. Thus $J_0^2=-I$, $J_0^{\mathsf T}=-J_0$ and
+$J_0^{\mathsf T} D J_0=\widehat D$ on the two old algebras.
+For a scalar plus a single skew generator,
+$\widehat D=D^{\mathsf T}$. Normalized traces factor between
+the two algebras,
+$\tau(D_1 D_2)=\tau(D_1)\tau(D_2)$.
+Indeed in an orthonormal basis any nonconstant monomial in
+distinct skew generators changes at least one exterior basis index
+and has zero trace. This also allows a lone factor from one
+family in a trace to be replaced by its scalar trace, even in
+the presence of the fresh generator.
+
+On $H$ add the two precision matrices at $w$, subtracting one
+identity block, and add all marks for the marked inverse. This
+gives positive definite matrices by the pivot formula at the cut.
+At zero marks the restricted inverse on each side is its own
+unmarked inverse, since the pivot from the other side is $I_d$.
+For the marked inverse the opposite side adds a scalar mark at
+$w$, by the same pivot formula with the two side values of
+$R_h/B_h$. Thus on either side the inverse blocks are precisely
+those of a full product with the effective mark. Across the cut
+\[
+ U_{ij}=U_{iw}U_{wj},\qquad G_{ij}=G_{iw}G_{wj}/g .
+\]
+Trace factorization and the cut identities now give
+$M_{ij}=\tau(U_{ji}G_{ij})$ everywhere, also for varying marks.
+
+Before the change of basis each inverse entry between the ends of
+a rung is a single generator by~\eqref{eq:ladder-path}. Choose
+$q_0$ on the first side along the vector of the \emph{unmarked}
+entry $U_{uw}$, and on the second side along the vector of the
+\emph{marked} entry $G_{wv}$. These choices are independent before
+embedding. A zero vector allows any choice. Keep these
+bases fixed when taking derivatives in the marks. The trace identities
+hold in a neighbourhood for those same bases. We obtain
+\[
+ U_{uw}=aI_d,\qquad G_{wv}=bI_d,\qquad
+ U_{wv}=B,\qquad G_{uw}=C,
+\]
+where $B,C$ are each a scalar plus a skew generator in the second
+and first family respectively. Consequently
+$U_{uv}=aB$ and $G_{uv}=bC/g$.
+
+\paragraph{Matching within each side.}
+For $i,j\in X_1$ the restriction of $UAU$ has the same expression
+as for the local edge $uw$ with the block $J_0 B^{\mathsf T}$
+in place of $J_0$. The corresponding block for $GAG$ is $bJ_0/g$.
+Inside the trace replace $B$ by $\tau(B)I_d$. Both terms on the
+right of~\eqref{eq:rail-matching} are therefore their local
+counterparts multiplied by $b\tau(B)/g=M_{wv}/g$. This is exactly
+\eqref{eq:rail-side}, since the side Hessian is evaluated at its
+effective mark. On $X_2$ the blocks for the local edge $wv$ are
+$aJ_0$ and $C^{\mathsf T}J_0/g$, giving the factor
+$a\tau(C)/g=M_{uw}/g$. In particular, on either side
+$\tau((UAU)_{ii}(GAG)_{ii})=0$ by the local diagonal identity.
+
+\paragraph{Matching across the cut.}
+For $i$ in the first side and $j$ in the second abbreviate
+\[
+ \begin{array}{c|cccc}
+ &iw&wj&iu&vj\\ \hline
+ U&L&R_0&l&h\\
+ G&F&H_0&f&k
+ \end{array}
+ \qquad
+ D=L^{\mathsf T}F,\quad E=H_0R_0^{\mathsf T}.
+\]
+Then
+\begin{align*}
+ (UAU)_{ij}&=lJ_0h-a LB J_0R_0,\\
+ (GAG)_{ij}&=fJ_0k-(b/g^2)FJ_0 C H_0 .
+\end{align*}
+In the trace of the first transposed times the second,
+the product of the leading terms is $M_{iu}M_{vj}$.
+Pairing the first leading term with the second trailing term gives
+\[
+ -\frac b{g^2}\tau(\widehat{l^{\mathsf T}F}C)
+                       \tau(H_0h^{\mathsf T})
+ =-K_{w,iu}K_{w,vj}/g^2,
+\]
+since $\widehat C=C^{\mathsf T}$ and
+$K_{w,iu}=\tau(l^{\mathsf T}FC^{\mathsf T})$.
+The other mixed product is
+$-a\tau(L^{\mathsf T}f)\tau(R_0^{\mathsf T}Bk)$, cancelling
+the term with $G_{iu}U_{uv}G_{vj}$ in~\eqref{eq:rail-matching}.
+The two remaining terms add to
+\[
+ \frac{ab}{g^2}\big(\tau(B\widehat D C E)
+                 +\tau(D B^{\mathsf T} C E)\big)
+ =\frac{2ab}{g^2}\tau(B)\tau(C)\tau(D)\tau(E)
+ =2M_{ij}M_{uv}.
+\]
+For the middle equality write $B=\tau(B)I_d+B_1$. The terms
+with $B_1$ cancel by $DB_1=B_1\widehat D$. The scalar terms
+use trace factorization and $C+\widehat C=2\tau(C)I_d$.
+This proves~\eqref{eq:rail-matching} by~\eqref{eq:rail-cross}.
+
+\paragraph{The sign and the rail model.}
+The off-diagonal block of $U-G$ at $uv$ is a scalar plus a skew
+generator, since it equals $aB-bC/g$. In particular its product
+with its transpose is scalar, and both relations $J_0 U_{vu} J_0=-U_{uv}$ and
+$J_0 G_{vu} J_0=-G_{uv}$ hold by anticommutation.
+Equation~\eqref{eq:rail-derivative} and the vanishing diagonal
+trace above are exactly the inputs to the square calculation in
+Section~\ref{sec:rung}. The same compression still squares to
+a scalar matrix. Indeed after scaling by the marks, write the
+off-diagonal block as $S$. Then $J_0 S^{\mathsf T}J_0=-S$ and
+$SS^{\mathsf T}$ is scalar, giving the assertion by multiplying
+the two-by-two block matrices. The eigenbasis calculation gives
+\eqref{eq:interior-energy}.
+
+Finally split the base tree at the edge of the desired upper rail.
+Use its left half as $X_1$ with terminal column $u,w$.
+For $X_2$ add a pendant column $v,w$ to the right half at the
+cut end. Identify just the two copies of $w$ and test $uv$.
+Delete the pendant rung $vw$ and contract the upper rail joining
+$v$ to the right half. The lower pendant rail now gives exactly
+the opposite rail, and $uv$ is the required tested edge.
+The passage to minors completes the proof.
 \end{proof}
 
 \section{Edge coordinates and vertex identification}\label{sec:extended}
@@ -6891,6 +7522,988 @@ the exact remaining test in~\eqref{eq:precision-exact} is
 The inclusion of the cycle spans alone gives no comparison of the
 two quadratic forms on the common span.
 
+\section{A complete interior with multiplicative weights}
+\label{sec:clique}
+
+There is a class of arbitrarily large dense graphs on which the
+compression of Lemma~\ref{lem:one-side} can be iterated to the
+last two vertices. The attachments to the two poles need not be
+proportional, and no uniformity of the optional marks is needed.
+
+\begin{theorem}\label{thm:clique}
+Let $f=ab$, let $V=V(G)\setminus\{a,b\}$, $n=|V|\ge2$, and take
+$e=XY$ with $X,Y\in V$. Give each $j\in V$ a number $u_j\ge0$.
+Suppose that for distinct $j,k\in V$, apart from the tested pair,
+the total weight between them is
+\[
+ w_{jk}=u_j u_k .
+\]
+The attachments $p_j=w_{aj}$ and $q_j=w_{bj}$ are arbitrary, as
+are the activities of the tested edges. Then $p_{ef}\le p_ep_f$.
+For positive $u_j$ and positive tested activities the inequality is
+strict exactly when $p_j q_k>0$ for some $j\ne k$.
+
+More precisely, let $\Delta$ be the unnormalized Rayleigh
+difference after removing both tested edges. Put
+\[
+ U=\sum_{j\in V}u_j,\quad P=\sum_{j\in V}p_j,\quad Q=\sum_{j\in V}q_j.
+\]
+Define
+\[
+ D(p,q,r,s)=(ps-qr)^2+ps(1+p+s)+qr(1+q+r).
+\]
+For $n\ge3$ and $u_j>0$ we have
+\begin{equation}\label{eq:clique}
+ \frac{\Delta}{u_X u_Y\prod_{j\ne X,Y}u_j^2}
+ \ \ge\ (n-3)!\sum_{k\ne X,Y}
+   \frac{D(P-p_k,Q-q_k,p_k,q_k)}{(U-u_k)u_k}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We can remove other copies of the two tested edges, since the
+Rayleigh difference is independent of the total activity in each
+of those two classes. When $n=2$ the background has just the four
+attachments $p,q$ at one vertex and $r,s$ at the other. Its forest
+mass is $(1+p)(1+q)(1+r)(1+s)-pqrs$. The two single-contraction
+masses are $(1+p+r)(1+q+s)$ and $(1+p+q)(1+r+s)$, and the
+double-contraction mass is $1+p+q+r+s$. Taking the difference
+gives exactly $D(p,q,r,s)$.
+
+For $n\ge3$ assume all $u_j>0$. Identify $X,Y$ to $h$ and set
+\[
+ u_h=u_X+u_Y,\quad p_h=p_X+p_Y,\quad q_h=q_X+q_Y .
+\]
+The interior still has multiplicative weights. At each remaining
+vertex $j$ the fraction going to $X$ was $u_X/u_h$.
+Lemma~\ref{lem:one-side} gives the unconditional estimate
+\[
+ \Delta\ge\frac{u_Xu_Y}{u_h}
+      \sum_{j\ne X,Y} u_j \Delta_{hj},
+\]
+where the new pair is $hj,ab$ in the merged graph. The probe
+parallel to $hj$ has the same difference as a tested edge with
+its parallel class removed. Divide by the denominator on the left
+of~\eqref{eq:clique}. Each summand becomes exactly the normalized
+difference on the smaller graph, since
+\[
+ \frac{u_Xu_Y u_j}{u_h}
+   \left(u_hu_j\prod_{k\notin\{X,Y,j\}}u_k^2\right)
+   =u_Xu_Y\prod_{k\ne X,Y}u_k^2 .
+\]
+Thus each step contributes a sum with coefficient one. The process
+chooses the remaining vertices in all possible orders. When $k$ is
+last the two vertices are $k$ and the merger of all other vertices,
+so the normalized terminal value is the summand in~\eqref{eq:clique}.
+There are $(n-3)!$ orders ending at $k$. This proves the estimate.
+Continuity gives the sign for all nonnegative parameters.
+
+If a positive product $p_jq_k$ with $j\ne k$ uses a vertex
+outside $\{X,Y\}$, the corresponding last-vertex term is positive.
+If such a product exists only on $X,Y$, all other attachments
+vanish. The unmarked interior then meets the four-vertex graph
+only at $X,Y$. Its two-terminal reduction multiplies $\Delta$ by
+the square of its positive separating mass and adds only a parallel
+edge to $e$. Strictness follows from $D>0$. Conversely, in the absence
+of such a product, deleting $f$ leaves its endpoints disconnected
+or joined only through one common attachment vertex. In the latter
+case the triangle through $f$ meets the interior at a cut vertex.
+In both cases the two indicators are independent.
+\end{proof}
+
+In particular, the result allows every interior edge weight to be
+one, with independent choices of the two attachments at each vertex.
+
+\begin{corollary}\label{cor:clique-block}
+For the sign alone the weight hypothesis of Theorem~\ref{thm:clique}
+need hold only on the block of $e$ in $G-\{a,b\}$. The other blocks
+and the terminal attachments are unrestricted.
+\end{corollary}
+\begin{proof}
+First prove the interior matrix inequality on the weighted block.
+Use one private terminal per vertex with its prescribed mark,
+normalize the potentials to $[0,1]$ by translation and scaling,
+and introduce two isolated terminals of potentials one and zero.
+Connect the private terminals to these two poles by the construction
+of Theorem~\ref{thm:terminal-energy}. Delete the poles and the
+two endpoints of the current probe when applying
+Lemma~\ref{lem:one-side}. Every private terminal at a deleted endpoint
+is now isolated and has ratio zero or one. It requires no probe.
+The remaining clique vertices with their private terminals have
+proportional attachments as before, since the private terminals
+there have zero weight to either deleted endpoint. The only
+required probes are thus at remaining clique vertices. After
+merging, the same description holds with possibly several private
+terminals per vertex. With two clique vertices left, all components
+have ratios zero or one and the lemma gives the sign directly.
+Induction proves the sign for every positive scale in the terminal
+construction. Take the leading coefficient as in
+Corollary~\ref{cor:interior-energy} to obtain the matrix inequality.
+The argument of Proposition~\ref{prop:pendant} attaches the remaining
+blocks without changing any weight inside the given block.
+\end{proof}
+
+\section{The derivative before diagonal correction}\label{sec:derivative}
+\subsection{One negative eigenvalue before diagonal correction}
+\label{sec:response-inertia}
+
+Here we use the full derivative on $J$, including the two endpoints
+of $e=vi$. Write
+\[
+ D=-\partial_{w_e}M_J(m),\qquad h=D[m],\qquad
+ D[x,y]=x\T D y .
+\]
+The row identity gives $Dm=-\diag D$, with $\diag D$ denoting
+the vector of diagonal entries. In particular
+$h=-\sum_jm_jD_{jj}$. As before, we can set $w_e=0$.
+
+\begin{theorem}\label{thm:response-inertia}
+For positive marks the interior inequality~\eqref{eq:interior-energy}
+holds if $D$ has at most one negative eigenvalue and $h\le0$.
+If $D$ has at most one negative eigenvalue for every positive mark
+vector on this fixed $J,e$, the interior inequality holds for every
+positive mark vector, with no additional scalar test. Consequently
+the edge sign then holds for all terminal attachments, including
+zero activities.
+\end{theorem}
+\begin{proof}
+We first prove the strict inequalities
+\begin{equation}\label{eq:response-spokes}
+ \alpha=D_{vv}>0,\qquad
+ \beta_j=D[\mathbf e_j-\mathbf e_v]>0\quad(j\ne v).
+\end{equation}
+The first follows from the incident-edge argument for $vi,vo$ in
+Theorem~\ref{thm:residue}, where $o$ is the apex carrying the marks.
+For the second use
+\[
+ M[\mathbf e_j-\mathbf e_v]
+ =\partial_{w_{vj}}\log\rho+
+     \frac{\partial_{m_v}\partial_{m_j}\rho}{\rho}.
+\]
+Indeed the first term is the probability that $v,j$ are disconnected
+in the augmented graph. This is the two-vertex formula in the proof
+of Proposition~\ref{prop:pinned}. The first term is nonincreasing in
+$w_e$ by the incident case, with the same-pair derivative equal to
+minus the squared separation probability.
+
+The numerator in the second term is the partition function after
+contracting $vo$ and $jo$. The logarithmic derivative of the ratio in
+$w_e$ is the change in the separation probability for $e$ under these
+two contractions. Contracting $vo$ strictly decreases that probability,
+since the change is $-\alpha/M_{vv}$. After this contraction the
+second contracted edge also meets $e$, so the next change is
+nonpositive by the incident case. This proves~\eqref{eq:response-spokes}.
+
+Suppose now that $D$ has at most one negative eigenvalue. A vector $V$
+with $D[V]\le0$ and $DV\ne0$ has a nonnegative orthogonal complement
+for this form. Indeed if $D[z]<0$ and $D[z,V]=0$, replace $V$ when
+necessary by a small perturbation orthogonal to $z$ with strictly
+negative value. Such a perturbation exists since one can project a
+vector pairing nontrivially with $V$ off $z$ without changing its
+pairing with $V$. This would give a negative plane.
+
+Assume $h\le0$ and put $V=m+2\mathbf e_v$, $U=m+2\mathbf e_j$
+for $j\ne v$. Then
+\[
+ D[V]=D[U]=h,\quad D[V,m]=h-2\alpha,\quad
+ D[V,U]=h-2\beta_j,\quad D[m,U]=h-2D_{jj}.
+\]
+Both pairings with $V$ are strictly negative. For
+$\lambda=(h-2\alpha)/(h-2\beta_j)>0$, the vector $m-\lambda U$
+is orthogonal to $V$. Hence
+\[
+ 0\le D[m-\lambda U]=h(1-\lambda)^2+4\lambda D_{jj}.
+\]
+It follows that every $D_{jj}\ge0$ and thus $h<0$ by $\alpha>0$.
+For any $z$ project off $m$ in the form $D$, obtaining
+\[
+ D[z]\ge \frac{D[z,m]^2}{h}
+ =-\frac{(\sum_j D_{jj}z_j)^2}{\sum_j m_jD_{jj}}
+ \ge -\sum_j D_{jj}z_j^2/m_j .
+\]
+This proves the interior inequality.
+
+Finally suppose the inertia bound holds for every positive $m$.
+Keep both endpoint marks positive and scale all other marks by
+$u\in[0,1]$. At $u=0$, $h<0$ since both endpoint diagonal entries
+are strictly positive. For $u>0$ the preceding argument excludes
+$h=0$, so continuity keeps $h<0$ throughout. Apply the first
+assertion and pass to the limit for zero attachments.
+\end{proof}
+
+\subsection{A sufficient matrix bound at the real shift}
+\label{sec:response-criterion}
+
+Use the notation of Theorem~\ref{thm:residue} with $m>0$ and
+$s=1/q>1$. Evaluate $N$ and all $K$ on $H$ at $-s$. Put
+\[
+ C_z=K_{zz\T}-(Nz)(Nz)\T,\qquad
+ S=(s-1)K_{\diag p}-C_p .
+\]
+\begin{proposition}\label{prop:response-criterion}
+If $S\succeq0$ then $D$ has at most one negative eigenvalue.
+In particular $S\succeq0$ and $h\le0$ imply the edge sign for
+every split of the marks.
+\end{proposition}
+\begin{proof}
+First $C_z\succeq0$ for every real $z$. Indeed
+$N=N(0)+s K_{\mathbf e_i\mathbf e_i\T}(0)/(1-sa_*)\succ0$
+by affinity in the mark and matrix stability. The empty forest
+makes $N(0)$ positive definite. The quadratic polynomial
+$K_{zz\T}[y+t z]$ is nonnegative by~\eqref{true}. Since a mixed
+second derivative of the determinant polynomial in directions
+$zz\T$ and $(y+t z)(y+t z)\T$ is independent of $t$, its value is
+\[
+ K_{zz\T}[y]+2t(y\T Nz)(z\T Nz)+t^2(z\T Nz)^2 .
+\]
+Minimization proves the claim for $z\ne0$, and $z=0$ is immediate.
+
+Write $w=p-s\mathbf e_i$. The full residue calculation gives
+\[
+ \frac{D}{b_*(q-a_*)}=
+ \begin{pmatrix}1&(Nw)\T\\ Nw&K_{\diag w+ww\T}\end{pmatrix}.
+\]
+For the mixed block use $M_{H,v}(x)=M_{vv}(x)N(x)p(x)$
+before taking the residue as in~\eqref{eq:residue-identity}.
+In the Schur complement of the upper left entry complete the square
+in the quadratic map $z\mapsto C_z$ to obtain
+\[
+ K_{\diag w}+C_w=
+ \frac{S+sC_{p-(s-1)\mathbf e_i}}{s-1}
+    -s(N\mathbf e_i)(N\mathbf e_i)\T .
+\]
+This is a positive semidefinite form minus one rank-one form.
+The result follows by Theorem~\ref{thm:response-inertia}.
+\end{proof}
+
+\begin{corollary}\label{cor:response-five}
+Let $J$ be a complete graph on five vertices with every edge
+other than $e$ of weight one. Give all vertices the common mark
+$t\ge2$. The edge sign holds for arbitrary splits of the marks
+and arbitrary nonnegative activities of the two tested edges.
+\end{corollary}
+\begin{proof}
+This also follows from Theorem~\ref{thm:clique} for every $t\ge0$.
+We give an independent verification of the sufficient matrix bound
+for $t\ge2$. Here $\rho_J=Z+w_e Q$, where direct enumeration gives
+\begin{align*}
+ Z&=t^5+23t^4+193t^3+705t^2+990t+198,\\
+ Q&=2t^4+37t^3+225t^2+465t+93 .
+\end{align*}
+Thus $h=t(Q/Z)'<0$ since $(QZ'-ZQ')/t$ has positive coefficients.
+On $H$ order $i$ first, put $p=(0,1,1,1)\T$, and denote its partition
+function at marks $(t+x,t+1,t+1,t+1)$ by $R(x)$. With $s=Z/Q$
+the matrix $Q^3 R(-s)^2 S$ has polynomial entries.
+The following are the degrees and smallest coefficients of its
+leading principal minors after substituting $t=2+u$.
+\[
+ \begin{array}{c|rrrr}
+ \text{order}&1&2&3&4\\ \hline
+ \text{degree}&17&36&55&74\\
+ \text{smallest coefficient}&24&20&16&12
+ \end{array}
+\]
+For reproducibility, \texttt{ResponseCheck.py} computes these integers
+by summing over acyclic subsets of the six edges of $H$. For a forest
+with tree indicators $b_j$ and factors $d_j=1+b_j\T m_H$, its
+contribution to $R N$ is $\sum_j b_j b_j\T\prod_{k\ne j}d_k$.
+For the mixed derivative in directions $W,yy\T$ the contribution is
+\[
+ \sum_{j<k}
+ \big(W[b_j](b_k\T y)^2+W[b_k](b_j\T y)^2
+      -2(b_j\T Wb_k)(b_j\T y)(b_k\T y)\big)
+ \prod_{l\ne j,k}d_l .
+\]
+Use $W=\diag p,pp\T$ and the quotient rule to compute $R^2 S$
+at $s=-x$, of degree at most three in $x$. Substituting $x=-Z/Q$
+and clearing $Q^3$ gives the stated check. Thus $S\succ0$ by
+Sylvester's criterion. At $t=2,3$ the values $s=6942/2251,2805/779$
+are both below $1+\sigma_v=4$, outside~\eqref{eq:residue} for either
+endpoint.
+\end{proof}
+
+\subsection{Moving both endpoint marks at the pole}
+\label{sec:endpoint-slide}
+
+The negative root need not stay fixed when the marks change.
+There are lines in the two endpoint marks along which the entire
+residue matrix increases in the positive semidefinite order.
+The comparison uses the graph with \emph{both} endpoints deleted.
+
+Write $e=vi$ and $H=J-\{v,i\}$. In this subsection $a,b$ denote
+the marks at $v,i$, not vertices. Fix the marks $r>0$ on $H$
+and the attachment vectors $p,l$ from $v,i$ into $H$, respectively.
+Use the matrices $N,K$ of~\eqref{eq:forestelim} on $H$ at the
+diagonal shift $\diag(r+p+l)$, and put
+\[
+ D=Z_H(r+p+l),\qquad W(c)=\diag c+cc^{\mathsf T},\qquad
+ \mathcal L_r(U)=U+\diag(U_{jj}/r_j).
+\]
+Here $Z$ denotes the forest partition function with optional marks.
+With $a=b=0$ and $e$ removed, add the apex $o$ for $r$.
+Write $1,x,y,z,T_0$ for the normalized three-terminal masses,
+in the order discrete, $vo,io,vi$, all together. The discrete mass
+is $D$, as seen by identifying all three terminals. Put
+\[
+ d=T_0-xy-xz-yz,\quad h=\sqrt{d+1/4},\quad
+ X=x+a+1/2,\quad Y=y+b+1/2,\quad u=X+Y.
+\]
+By~\eqref{three}, $0\le d\le\min(x,y)$, so $X\ge h+a$ and
+$Y\ge h+b$. Indeed $d(x+y)\le xy$ when $z>0$, and $d=0$ otherwise.
+Adding the three terminal edges with weights $a,b,\omega$ gives
+\[
+ Z_J(\omega)/D=(1+x+a)(1+y+b)+d+u(z+\omega)=u(s+\omega),
+ \qquad s=z+k,\quad k=\tfrac12+\frac{XY+h^2}{u}.
+\]
+The matrix
+\[
+ S=\left. Z_J(\omega) M_J(\omega)/D\right|_{\omega=-s}
+\]
+is evaluated after cancelling the denominator. By the affine
+quotient used in Theorem~\ref{thm:residue}, $S=-us^2 M'_J(0)$.
+Thus for $m=(a,b,r)>0$ the interior test is equivalent to
+$\mathcal L_m(S)\succeq0$. At zero marks we restrict this form to
+the positive coordinates. Write $F(a,b)=\mathcal L_r(S_{HH})$.
+The row identity gives $Sm+\diag S=0$.
+
+\begin{theorem}\label{thm:endpoint-slide}
+Set $\rho=(X-h)/(Y+h)$. Decrease $(a,b)$ to
+$(a',b')=(a-\rho t,b-t)$ for $t\ge0$ with $a',b'\ge0$.
+Use primes for the new values. Then $k-k'=\rho t/(1+\rho)$ and
+\begin{equation}\label{eq:endpoint-slide}
+ S-S'=\frac{t}{1+\rho}
+ \begin{pmatrix}
+ 1&-\rho&(Nc)^{\mathsf T}\\
+ -\rho&\rho^2&-\rho(Nc)^{\mathsf T}\\
+ Nc&-\rho Nc&K_W
+ \end{pmatrix}\succeq0,\quad
+ c=p-\rho l,\quad W=\diag(p+\rho^2 l)+cc^{\mathsf T}.
+\end{equation}
+The same assertion holds with the endpoint names exchanged.
+\end{theorem}
+\begin{proof}
+Put $A=X+1/2-k$, $B=Y+1/2-k$. Along this line
+$X'-h=\rho(Y'+h)$, so
+\[
+ B=\frac{Y^2-h^2}{u}=\frac{Y-h}{1+\rho},\qquad
+ B-B'=\frac{t}{1+\rho},\qquad
+ A-A'=\frac{\rho^2t}{1+\rho}.
+\]
+This proves the formula for $k-k'$. The two diagonal entries of
+$S$ at $v,i$ are $B,A$, respectively, by differentiating $Z_J/D$
+in the marks while holding $\omega$ fixed. Its $vi$ entry is
+$z-s=-k$, since the numerator counts forests joining $v,i$
+away from the apex.
+
+For the other entries, work first with the matrix polynomial
+$Z_J M_J/D$ at an independent activity $\omega$.
+On $H$ its coefficient of $a$ (as a polynomial in $a$ alone) is
+\[
+ (1+y+b+z+\omega)N+K_{W(l)}.
+\]
+Indeed forcing $vo$ identifies $v$ with the apex. This leaves
+marks $r+p$ on $H$, a root $i$ with attachments $l$ and mark
+$b+\omega$, and the displayed expression follows from
+\eqref{eq:forestelim}. The coefficient of $a$ in the $H,i$ column
+is $Nl$. The formulas with $v,i$ exchanged give the coefficients
+of $b$. The coefficient of $\omega$ is obtained by merging $v,i$,
+with attachments $p+l$ and mark $a+b$. It equals
+$uN+K_{W(p+l)}$ on $H$ and $N(p+l)$ in each endpoint column
+restricted to $H$. A column at either endpoint is independent
+of its own mark, since its distinguished tree carries no mark.
+Consequently, after subtracting $(Z_J/D)N$ on $H$ and setting
+$\omega=-s$, the following three expressions are constant in $a,b$:
+\[
+ S_{HH}-a K_{W(l)}-b K_{W(p)}+sK_{W(p+l)},\quad
+ S_{Hv}-b Np+sN(p+l),\quad S_{Hi}-a Nl+sN(p+l).
+\]
+Subtraction gives~\eqref{eq:endpoint-slide}, using linearity in
+the direction and the identity
+\[
+ (1+\rho)(W(p)+\rho W(l))-\rho W(p+l)=W.
+\]
+
+Finally $K_{cc^{\mathsf T}}\succeq(Nc)(Nc)^{\mathsf T}$.
+To see this, use~\eqref{true} with directions $cc^{\mathsf T}$
+and $(y+\lambda c)(y+\lambda c)^{\mathsf T}$ for any vector $y$.
+Affinity in a rank-one direction gives
+$K_{cc^{\mathsf T}}c=(c^{\mathsf T}Nc)Nc$, directly by
+differentiating $D_{cc^{\mathsf T}}\log Z_H$ in that direction
+and polarizing the rank-one identity. Equivalently the mixed
+determinant coefficient is invariant under $y\mapsto y+\lambda c$.
+If $c\ne0$, minimize the resulting quadratic in $\lambda$,
+using $N\succ0$ from the empty forest. The case $c=0$ is immediate.
+The additional direction $\diag(p+\rho^2 l)$ is positive semidefinite,
+so the displayed block form dominates the square of the column
+$(1,-\rho,Nc)^{\mathsf T}$. This proves the assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:endpoint-axis}
+For fixed $H,p,l,r$, the following are equivalent.
+\begin{enumerate}
+\item The interior inequality holds whenever at least one endpoint
+mark vanishes, on the support of the marks.
+\item At every pair of positive endpoint marks the interior form
+is nonnegative for potentials with equal values at $v,i$.
+\end{enumerate}
+Moreover, if the first condition holds, then the \emph{full}
+interior inequality holds whenever
+\begin{equation}\label{eq:endpoint-band}
+ a\ge\frac{(X-h)(Y-h)}{Y+h}
+ \qquad\text{or}\qquad b\ge\frac{(Y-h)(X-h)}{X+h}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+An equal potential can be shifted to zero at both endpoints.
+The resulting test is precisely $F(a,b)\succeq0$, since the
+vector in the interior form is the potential multiplied by the
+marks. On either axis this same test is the entire supported
+inequality, since one can shift the potential to zero at the
+only marked endpoint, if any. By~\eqref{eq:endpoint-slide},
+$F(a,b)\succeq F(a',b')$. Increase $t$ until one coordinate
+vanishes. This proves one implication, and continuity proves
+the converse.
+
+Suppose the first bound in~\eqref{eq:endpoint-band} holds strictly.
+Use $t=b$ so that $b'=0$ and $a'=a-\rho b>0$ by $Y-h\ge b$.
+Then
+\[
+ a' B-a B'=\frac{b}{1+\rho}\big(a-\rho(Y-h)\big)\ge0 .
+\]
+On $\{v\}\cup H$, the matrix $\mathcal L_m(S)$ differs from
+its supported counterpart at $(a',0)$ by the corresponding block
+of $S-S'$, the nonnegative diagonal correction on $H$, and the
+entry $B/a-B'/a'\ge0$ at $v$. It is therefore positive semidefinite.
+The omitted coordinate can be restored by the row identity.
+Equality follows by increasing $a$ slightly, since
+$1-(Y-h)/(Y+h)>0$. Interchange $v,i$ for the other bound.
+\end{proof}
+
+\paragraph{A larger range from the diagonal term.}
+The first bound of~\eqref{eq:endpoint-band} may be relaxed.
+With $\rho$ as in Theorem~\ref{thm:endpoint-slide}, set
+\[
+ M_* = \sum_{j\in H}\frac{(p_j-\rho l_j)^2}{p_j+\rho^2l_j},
+ \qquad a'=a-\rho b ,
+\]
+where $0/0$ contributes zero. Under the axis hypothesis, the full
+inequality holds if
+\begin{equation}\label{eq:endpoint-extra}
+ a'>0,\qquad a'\left(1+\frac{a}{1+M_*}\right)
+        \ge \rho(y+1/2-h).
+\end{equation}
+There is a symmetric test with the endpoints exchanged.
+Indeed, for $M_*>0$, Cauchy--Schwarz gives
+$W\succeq(1+1/M_*)cc^{\mathsf T}$. On a vector $(u_v,u_i,w)$
+the block in~\eqref{eq:endpoint-slide}, without its positive scalar
+factor, is therefore bounded below by
+\[
+ \big(u_v-\rho u_i+w^{\mathsf T}Nc\big)^2+
+ \frac{(w^{\mathsf T}Nc)^2}{M_*}
+ \ \ge\ \frac{(u_v-\rho u_i)^2}{1+M_*}.
+\]
+The last bound still holds if $M_*=0$, since $c=0$.
+Repeat the proof with $t=b$, testing only $u_i=0$. The net coefficient
+at $v$ is now bounded below by
+\[
+ \frac{B}{a}-\frac{B'}{a'}+\frac{b}{(1+\rho)(1+M_*)}
+ =\frac{b}{(1+\rho)aa'}
+ \left[a'\left(1+\frac{a}{1+M_*}\right)-\rho(y+1/2-h)\right].
+\]
+This is nonnegative by~\eqref{eq:endpoint-extra}. In fact the
+first test of~\eqref{eq:endpoint-band} and its refinement
+\eqref{eq:endpoint-extra} require the supported sign only on
+$b'=0$. The exchanged tests require it only on $a'=0$.
+
+\paragraph{Example with crossed paths.}
+Consider the block consisting of $e=vi$, the two paths $L v R$
+and $L i R$ and one further internally disjoint $L$--$R$ path of
+any length. The axis hypothesis can be verified without a spectral
+representation. Suppose the mark at $v$ is zero. Add private terminals
+only at the marked vertices, as in Corollary~\ref{cor:interior-energy},
+and apply Theorem~\ref{thm:terminal-energy}. In this construction
+$v$ has only the two neighbours $L,R$ besides $i$. Merge $v,i$
+and call the resulting vertex $h_0$. For each of the two probes
+$h_0L,h_0R$, deleting its parallel class and the two poles leaves
+a forest with possible pendant edges, so both linear coefficients
+in~\eqref{eq:split-radial} are nonnegative by Theorem~\ref{thm:cactus}.
+Increase the two fractions assigned to $v$ proportionally until
+one equals one. This breaks the path through $i$. After removing
+the marked edges and poles the resulting interior is a cactus with
+possible pendant edges, so the normalized split has the sign.
+Equation~\eqref{eq:split-radial} transfers it to the original split.
+If any of the four path weights vanishes the cactus test applies
+directly. Taking the leading coefficient proves the axis claim.
+The other axis follows by exchanging the paths. Thus
+Corollary~\ref{cor:endpoint-axis} applies for arbitrary remaining
+marks, including zeros by continuity.
+
+\subsection{A convex test on each axis}
+\label{sec:axis}
+
+There is an exact reduction of the inertia condition to the two
+axes. It does not require the restrictions in~\eqref{eq:endpoint-band}.
+The resulting matrix functions have explicit positive semidefinite
+second derivatives.
+
+\begin{theorem}\label{thm:axis}
+Fix $H,p,l,r$ as in Theorem~\ref{thm:endpoint-slide}.
+The matrix $S$ has at most one negative eigenvalue for all positive
+endpoint marks if and only if this holds on both nonnegative axes.
+On either axis its two-by-two endpoint block has one eigenvalue of
+each sign. The Schur complement $G(t)$ of this block, with $t$ the
+variable mark, is convex in the positive semidefinite order.
+More precisely, there are a symmetric $G_0$, positive semidefinite
+$L,R_0$, a column $w$ and scalars $u_0>0$, $0\le\theta<u_0$,
+$B_0\ge0$ such that
+\begin{equation}\label{eq:axis}
+ G(t)=G_0+t L-\frac{t B_0}{u_0+t}R_0
+      -\frac{t\theta}{(u_0-\theta)(u_0-\theta+t)}ww^{\mathsf T}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+From any interior point move along the line in
+Theorem~\ref{thm:endpoint-slide} to the first axis reached.
+The matrix at the original point is a positive semidefinite
+increment of the one on the axis. The converse follows from
+continuity of eigenvalues.
+
+Take $a=t$, $b=0$ and put
+\[
+ \alpha=1+x+t,\quad \beta=1+y,\quad u=\alpha+\beta-1=u_0+t,
+ \qquad \delta=\beta^2-\beta-d,\quad
+ \theta=\frac{\delta}{\beta+d}.
+\]
+The endpoint block and its determinant are
+\[
+ Z=\begin{pmatrix}B&-k\\-k&A\end{pmatrix},
+ \quad k=\frac{\alpha\beta+d}{u},\quad
+ B=\beta-k=\delta/u,\quad A=\alpha-k,\quad
+ \det Z=-k-d<0.
+\]
+Here $\delta\ge0$ by $d\le y$, and
+$u(k+d)=(\beta+d)(u-\theta)>0$.
+Write $B_0=\delta/u_0$, so $k-k(0)=t B_0/u$.
+
+Let $U$ have rows $(Np)^{\mathsf T},(Nl)^{\mathsf T}$ and set
+$V=S_{\{v,i\},H}-ZU$, with rows $v_1^{\mathsf T},v_2^{\mathsf T}$.
+The coefficient identities in the proof of
+Theorem~\ref{thm:endpoint-slide} show that $V$ is constant. On
+writing $R(c)=K_{W(c)}-(Nc)(Nc)^{\mathsf T}$ for $c\ge0$,
+those identities also give
+\[
+ (S_{HH}-U^{\mathsf T} ZU)(t)-(S_{HH}-U^{\mathsf T} ZU)(0)
+  =t R(l)-\frac{tB_0}{u}R(p+l).
+\]
+Both matrices on the right before taking their difference are
+positive semidefinite by the rank-one bound in that proof.
+
+It remains to account for $-V^{\mathsf T} Z^{-1}V$, since the
+two cross terms in the Schur complement are constant. Direct division
+gives
+\begin{align*}
+ -Z^{-1}
+ &=\frac1{(\beta+d)(u-\theta)}
+  \begin{pmatrix}\alpha^2-\alpha-d&\alpha\beta+d\\
+                  \alpha\beta+d&\delta\end{pmatrix}\\
+ &=C+\frac{t}{\beta+d}\mathbf e_1\mathbf e_1^{\mathsf T}
+    +\frac{\theta}{u-\theta}
+     \binom{-d/(\beta+d)}1\binom{-d/(\beta+d)}1^{\mathsf T}
+\end{align*}
+for a constant symmetric $C$. Indeed the numerator at $u=\theta$
+is $\delta$ times the indicated outer product. This proves
+\eqref{eq:axis} with $G_0=G(0)$ and
+\[
+ L=R(l)+\frac{v_1v_1^{\mathsf T}}{\beta+d},
+ \quad R_0=R(p+l),\qquad w=v_2-\frac{d}{\beta+d}v_1.
+\]
+The two non-affine scalar factors in~\eqref{eq:axis}, including
+their minus signs, are convex. Exchanging $v,i$ proves the other case.
+\end{proof}
+
+In particular, for any $\tau\ge0$ a sufficient certificate on an
+entire axis is
+\[
+ G'(\tau)\succeq0,\qquad G(\tau)-\tau G'(\tau)\succeq0 .
+\]
+Indeed the tangent line bounds $G$ from below. There is also an
+exact scalar test in each fixed direction $z$. The derivative
+of $G(t)[z]$ is
+\[
+ L[z]-\frac{u_0B_0 R_0[z]}{(u_0+t)^2}
+      -\frac{\theta(w^{\mathsf T}z)^2}{(u_0-\theta+t)^2}.
+\]
+If it starts nonnegative, check $t=0$. If it starts negative and
+$L[z]>0$, check its unique positive zero. If it starts negative
+and $L[z]=0$, check the limit at infinity. The inertia condition
+is equivalent to passing these tests for all $z$ on both axes
+by the Schur complement law of inertia. If this holds for every
+positive $r$, Theorem~\ref{thm:response-inertia} proves the edge sign.
+The universal nonnegativity of these Schur complements is a
+sufficient condition whose necessity for the conjecture is unknown.
+
+It does not suffice to treat the function as increasing. For
+example, take the path $v,j,k,i$ with successive weights $3,1,1$,
+interior marks $(1,2)$ at $j,k$ and endpoint marks $(t,0)$.
+Direct evaluation of~\eqref{eq:axis} gives
+\[
+ G(0)_{jj}=\frac{20058}{594797},\qquad
+ G'(0)_{jj}=-\frac{885580371}{101080991774}.
+\]
+Thus this direction has negative initial slope even on a path.
+The script \texttt{AxisCheck.py} checks both fractions using
+forest counts.
+
+\subsection{A cubic bound from two endpoints and one probe}
+\label{sec:cubic-pivot}
+
+We derive an estimate for the interior test
+\eqref{eq:interior-energy}. It uses all real symmetric shifts of
+a three-dimensional compression. Take the variable edge $e=ij$
+absent, fix positive marks $m$ on $J$ and let $y$ be a real probe
+vanishing at $i,j$. Write $B=(e_i,e_j,y)$ and
+\[
+ f(X)=\frac{\Ray_J(\diag m+B X B^{\mathsf T})}{Z_*},
+ \qquad X=\begin{pmatrix}H&u\\u^{\mathsf T}&z\end{pmatrix}.
+\]
+Here $\Ray_J$ denotes~\eqref{polynomial} on all vertices with
+the unnormalized forest weights. The positive constant $Z_*$
+is the mixed derivative in the two endpoint diagonal entries
+of the numerator at zero. It is positive by the empty forest.
+We write $\operatorname{adj}$ for the adjugate.
+
+By expansion in minors $f$ is a linear combination of
+$1$, the entries of $X$, the entries of $\operatorname{adj}X$
+and $\det X$. The coefficient of $\det H$ is one. Hence
+$f(H,0,0)=\det(H+L)-D$ for a symmetric matrix $L$ of order two
+and a scalar $D$. Translate $H$ by $-L$ and replace the last
+probe by $y-U_1e_i-U_2e_j$ to obtain the normal form
+\begin{equation}\label{eq:cubic-normal}
+ f_*(X)=\det H-D+2V^{\mathsf T}u+c z+
+ z\operatorname{tr}((\operatorname{adj} S)H)
+ -u^{\mathsf T}(\operatorname{adj} S)u+N\det X.
+\end{equation}
+Indeed if $A$ is the coefficient matrix paired by trace with
+$\operatorname{adj}X$ after translation, take $U=-A_{1:2,3}$.
+The change of probe replaces $A$ by $P^{-1} A P^{-\mathsf T}$
+for $P=\left(\begin{smallmatrix} I&-U\\0&1\end{smallmatrix}\right)$.
+Since $A_{33}=1$, this new coefficient is
+$\operatorname{diag}(S,1)$. The formula also works for a
+zero or dependent probe.
+
+\begin{theorem}\label{thm:cubic-pivot}
+With $\kappa=c+DN$ one has
+\begin{equation}\label{eq:cubic-volume}
+ W=\begin{pmatrix}\operatorname{adj} S&-V\\-V^{\mathsf T}&D\end{pmatrix}
+ \succeq0,\qquad
+ \kappa^2\le4\det W=4(D\det S-V^{\mathsf T}S V).
+\end{equation}
+Let $q$ be the separation probability of $i,j$ in the graph
+with the apex, $\lambda=1/q$, $d=(1,-1)^{\mathsf T}$ and
+$Z=\operatorname{adj}(L-\lambda dd^{\mathsf T})$. For endpoint
+coordinates $x=(x_1,x_2)^{\mathsf T}$ let
+$\xi=x_1 e_i+x_2 e_j+y$. Then
+\begin{equation}\label{eq:cubic-sign}
+ \lambda f(0)(-T_e)[\xi]
+ = Z[x+U]+2V^{\mathsf T}(x+U)+\operatorname{tr}(ZS)+\kappa.
+\end{equation}
+All coefficients except the scalar $c$ are determined by
+$f(H,0,0)$, the quadratic and cubic coefficients and the
+two linear coefficients in $u$.
+\end{theorem}
+
+\begin{proof}
+Write $\partial_a$ for differentiation in direction $aa^{\mathsf T}$.
+The inequality~\eqref{true} applies after translation and congruence.
+We first show that it also applies to the polynomial
+\[
+ g(X)=-z f_*\left(\begin{pmatrix}
+ H-uu^{\mathsf T}/z & u/z\\ u^{\mathsf T}/z&-1/z
+ \end{pmatrix}\right).
+\]
+Denote the displayed matrix argument by $T$. At a regular point
+write $M$ for the matrix gradient of $\log|f_*|$ at $T$ and
+$K_a[b]=-\partial_a\partial_b\log|f_*|$ there. The rank-one
+affinity gives
+\[
+ K_a[b+ta]=K_a[b]+2t(a^{\mathsf T}Ma)(a^{\mathsf T}Mb)
+                         +t^2(a^{\mathsf T}Ma)^2 .
+\]
+The left side is nonnegative for every real $t$, so
+$K_a[b]\ge (a^{\mathsf T}Mb)^2$. If $a^{\mathsf T}Ma=0$,
+use continuity in $a$ when $M\ne0$. When $M=0$ this bound
+already follows from~\eqref{true}.
+
+Put $P_z=\left(\begin{smallmatrix}I&-u/z\\0&1/z\end{smallmatrix}\right)$,
+$A=P_z a$, $B'=P_z b$ and $h=a_3b_3/z$.
+Direct differentiation gives
+$\partial_a T=AA^{\mathsf T}$ and
+$\partial_a\partial_b T=-h(AB'^{\mathsf T}+B'A^{\mathsf T})$.
+Consequently
+\[
+ -\partial_a\partial_b\log|g|=
+ h^2+2h A^{\mathsf T}MB'+K_A[B']\ge0 .
+\]
+The polynomial inequality follows everywhere by continuity.
+Substitution in~\eqref{eq:cubic-normal} gives
+\[
+ g(X+Ne_3 e_3^{\mathsf T})=-\det X+\operatorname{tr}(WX)+\kappa.
+\]
+Rotate to diagonalize $W$, with eigenvalues $w_1,w_2,w_3$,
+and restrict $X$ to a diagonal matrix with entries $z_1,z_2,z_3$.
+The Rayleigh difference for the first two coordinates is
+$w_1w_2+w_3z_3^2+\kappa z_3$. Nonnegativity for every real $z_3$
+and cyclic permutation prove~\eqref{eq:cubic-volume}, including
+singular cases.
+
+For the edge calculation let $f_+$ be the same normalized
+polynomial after giving $ij$ activity $s$, with the old $Z_*$.
+Then
+\begin{equation}\label{eq:edge-operator}
+ f_+(X)=f(X)+s(\partial_{(d,0)}f(X)-\partial_{e_1}\partial_{e_2}f(X)).
+\end{equation}
+Indeed take one forest and its matrix $I+C_\pi M C_\pi^{\mathsf T}$
+in~\eqref{polynomial}. If the endpoints are together both terms
+in parentheses vanish. Otherwise merge their rows and columns by
+addition. The determinant of this congruence is the derivative
+in the difference direction, by expansion in cofactors. The two
+diagonal units have become two at the merged index. Subtracting
+one removes the principal minor deleting both indices, which is
+the mixed derivative. This gives exactly the determinant after
+adding the edge.
+
+At $s=-\lambda$ the constant term $f_+(0)$ is zero, and the
+derivative in the probe direction is $\lambda f(0)(-T_e)[\xi]$
+by affinity in $s$. In~\eqref{eq:cubic-normal} the edge operator
+at this value translates $H$ by $-\lambda dd^{\mathsf T}$ and
+adds $\lambda(1+Nz)$. The zero constant term says
+$\det(L-\lambda dd^{\mathsf T})+\lambda=D$.
+The probe in the new coordinates is $(x+U,1)$.
+Taking its rank-one derivative now gives~\eqref{eq:cubic-sign}.
+\end{proof}
+
+Thus the replacement $\kappa\mapsto-2\sqrt{\det W}$ in
+\eqref{eq:cubic-sign} gives a lower bound using fewer coefficients.
+For the corrected form in~\eqref{eq:interior-energy} add the
+same bound evaluated at each coordinate probe with multiplier
+$\xi_j^2/m_j$. The term $\kappa$ need not be nonnegative.
+For the path $0,2,3,1$ with successive activities $3,1,1$,
+marks $(1,2,7,7)$ in vertex order and poles $0,1$,
+expansion of the eight forests gives
+\[
+ \kappa(y)=\frac{90y_2^2+366y_2y_3+180y_3^2}{4\cdot59^3}.
+\]
+In particular the value at $(y_2,y_3)=(1,-1)$ is negative,
+even after including the diagonal correction on these coordinates.
+
+\subsection{A transfer through a vertex of degree two}
+\label{sec:leaf-transfer}
+
+Let $e=ij$ be the tested interior edge. Suppose that in $J-e$
+the only neighbour of $i$ is $c$, through an edge of weight $w>0$.
+Write $t>0$ for the mark at $i$ and $r>0$ for the other marks.
+Set
+\[
+ d=1+w+t,\qquad \tau=w/d,\quad \rho=t/d,
+ \qquad H=J-i,\qquad r'=r+(wt/d)e_c.
+\]
+On $H$ at marks $r'$ write $N$ for the optional-mark matrix,
+$q$ for the probability that $c,j$ are separate in the graph
+with the apex, and $n=N_{cj}$. A tested edge $cj$ is taken
+as an additional label if it is already present.
+
+\begin{proposition}\label{prop:leaf-transfer}
+Suppose the interior inequality~\eqref{eq:interior-energy}
+holds for $cj$ on $H$ at $r'$. Then it holds for $ij$ on $J$
+at $(t,r)$ whenever
+\begin{equation}\label{eq:leaf-transfer}
+ 2\tau(1-n+\sqrt q)\le (1-N_{jj})(1+\tau),
+ \qquad t/(1+w)\le\sqrt q .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $Q$ for $-T_{cj}$ on $H$, $Q'$ for $-T_{ij}$ on $J$.
+Use $K_c,K_j$ for the negative mark derivatives of $N$,
+$K_{cj}$ for the negative derivative in the symmetric direction
+$(e_c e_j^{\mathsf T}+e_j e_c^{\mathsf T})/2$.
+Elimination of $i$ gives
+\begin{equation}\label{eq:leaf-transfer-id}
+ Q'_{HH}=\tau(1-\rho)Q+
+          \rho\big((1+\tau)K_j-2\tau K_{cj}\big).
+\end{equation}
+Indeed, let $F$ be the matrix polynomial of $H$ with marks $r'$,
+allowing an additional symmetric shift. At zero edge activity
+the polynomial on $J$ is $d F$ for shifts supported on $H$.
+Its derivative in $ij$, divided by $d$, is
+\[
+ F/d+\tau\,\partial_{cj}^{\rm edge} F
+       +\rho\partial_j F-\tau\rho\partial_c F
+       +\tau\rho\partial_c\partial_j F.
+\]
+To check this, a forest containing $ij$ either omits $ic$
+and transfers mark $t$ to $j$, or uses $ic$ and transfers
+$t$ to the merged vertex $cj$. In the first case subtract
+$wt/d$ from the mark at $c$, and in the second case add
+$t-wt/d$ to the merged vertex. The mixed derivative from this
+last term uses
+$\partial_c\partial_{cj}^{\rm edge}F=\partial_c\partial_j F$
+by~\eqref{eq:edge-operator}. Using the edge operator once more
+and taking negative shift derivatives of the quotient by $F$
+proves~\eqref{eq:leaf-transfer-id}.
+
+For a real probe $y$ abbreviate
+$A=K_c[y], B=K_j[y], U=K_{cj}[y]$, and put
+$\beta=1-N_{jj}$, $\gamma=1-N_{cc}$,
+$T=Q[y]-\beta A-\gamma B+2U$.
+The edge operator gives $T=\partial_c\partial_j\partial_y\log F$,
+where $\partial_y$ denotes the rank-one direction $yy^{\mathsf T}$.
+For $s,h$ real, the rank-one inequality~\eqref{true} gives
+\begin{equation}\label{eq:leaf-discriminant}
+ (sT-2(s+h)U)^2\le
+ 4AB\big(s^2(q+\beta\gamma)+2sh(1-n)+h^2\big).
+\end{equation}
+Indeed shift the $c$ mark by $x$ and put $u=x/(1+xN_{cc})$.
+The negative mixed log derivative at this shift in directions
+$y$ and $s e_j+(s+h)x e_c$ equals
+\[
+ s^2 B+u\big(2s(s+h)U-s^2 T\big)
+   +u^2 A\big(s^2(q+\beta\gamma)+2sh(1-n)+h^2\big).
+\]
+This follows by rank-one affinity, using
+$q+\beta\gamma=1-2n+K_c[e_j]$.
+The quadratic is nonnegative for all real $u$ by continuity.
+Its discriminant proves~\eqref{eq:leaf-discriminant} for
+$s\ne0$, and then for all $s$.
+
+Take $h=\tau\rho$ and $s=h/\sqrt q$.
+The first condition in~\eqref{eq:leaf-transfer} gives
+\[
+ s^2(q+\beta\gamma)+2sh(1-n)+h^2
+ \le s\beta\big(s\gamma+\rho(1+\tau)\big).
+\]
+By~\eqref{eq:leaf-discriminant} and the arithmetic-geometric
+mean inequality, $sQ+\rho((1+\tau)K_j-2\tau K_{cj})\succeq0$.
+The second condition gives $s\le\tau(1-\rho)$.
+Apply the diagonal correction with marks $r$ to
+\eqref{eq:leaf-transfer-id}. The remaining multiple of $Q$
+is nonnegative after correction by the hypothesis on $H$,
+since $Q$ has nonnegative diagonal and $r\le r'$.
+The full corrected matrix annihilates $(t,r)$, so its
+principal block on $H$ suffices.
+\end{proof}
+
+\subsection{A sufficient test using no marks}
+\label{sec:zero-inertia}
+
+For the universal question one can test inertia directly on the
+original graph. Remove the tested edge $e=vi$ and keep every vertex,
+including the endpoints of the other tested edge. Reinsert $e$ with
+activity $t$. Set
+\[
+ C_{jk}=\left.\frac{d}{dt}\PP_t(j\leftrightarrow k)\right|_{t=0},
+ \qquad c_j=C_{vj},\quad d_j=C_{ij},\quad
+ q=\PP_0(v\not\leftrightarrow i).
+\]
+We have $C_{vi}=q^2>0$ and $c_j,d_j\ge0$ by the incident-edge
+inequality. Let $T$ be the vertices other than $v,i$. Define on $T$
+\begin{equation}\label{eq:zero-schur}
+ H_{jk}=c_jd_k+c_kd_j-q^2 C_{jk}.
+\end{equation}
+
+\begin{proposition}\label{prop:zero-inertia}
+The matrix $-C$ has at most one negative eigenvalue if and only
+if $H\succeq0$. For any distinct $j,k\in T$ the nonnegativity of
+just the principal minor of order two at $j,k$ implies
+\begin{equation}\label{eq:zero-bounds}
+ (\sqrt{c_jd_k}-\sqrt{c_kd_j})^2
+ \le q^2 C_{jk}
+ \le (\sqrt{c_jd_k}+\sqrt{c_kd_j})^2 .
+\end{equation}
+Consequently a proof of these minor inequalities for all graphs
+would suffice for the weighted conjecture.
+\end{proposition}
+\begin{proof}
+At zero marks the optional-mark matrix is the connection matrix,
+so the uncorrected derivative is $-C$. Its endpoint block has
+zero diagonal and both off-diagonal entries equal to $-q^2$.
+It has one negative eigenvalue, and its Schur complement is
+$H/q^2$. This proves the first claim. Since $C_{jj}=0$, the minor
+condition is
+\[
+ (c_jd_k+c_kd_j-q^2 C_{jk})^2\le4c_jd_jc_kd_k .
+\]
+Taking square roots proves the bounds including when some entries
+vanish. The lower bound gives $C_{jk}\ge0$, which is precisely
+the sign required for $vi,jk$ by the connection derivative formula
+in Proposition~\ref{prop:pinned}.
+\end{proof}
+
+This test asks for more than the sign of a single derivative.
+It avoids a uniform estimate in the positive marks at the expense
+of working on the graph with the two additional vertices present.
+Neither the minor bound nor the full inertia condition is assumed
+in the unconditional graph results above.
+
+\paragraph{An order-four determinant.}
+For $j\ne k$ set $I=(v,i,j,k)$, and write $Z$ for the forest
+mass before inserting $vi$. Taking determinants of the endpoint
+block and its Schur complement gives the particularly simple test
+\[
+ \det C_{I,I}=-\det H_{\{j,k\},\{j,k\}}\le0.
+\]
+Here the equality is unconditional and the inequality is the proposed
+test. It can be evaluated entirely in integers by using
+$\widehat C=Z^2 C$ at integer weights.
+
+For example let $v=0,i=1,j=2,k=3$ and take just the edges
+$02,03,12,13$ of weights $p,q',r,s$. Set $X=1+p+r$,
+$Y=1+q'+s$. In this example
+\[
+ Z=(1+p)(1+q')(1+r)(1+s)-pq'rs .
+\]
+In lexicographic order the six off-diagonal entries of
+$\widehat C$ are
+\[
+ X^2Y^2,\quad r(r+1)Y^2,\quad s(s+1)X^2,\quad
+ p(p+1)Y^2,\quad q'(q'+1)X^2,\quad D(p,q',r,s),
+\]
+where $D$ is the four-attachment polynomial of
+Theorem~\ref{thm:clique}. To see this, sum the forest weights
+for the fifteen proper subsets of these four edges. The numerator
+of each derivative is $Z$ times the connected mass after joining
+$0,1$ over eligible forests, minus the eligible mass times the
+original connected mass. Expansion gives
+\[
+ \det\widehat C=-4pq'rs\,X^4Y^4 Z .
+\]
+The factorization is valid for real weights by polynomial identity.
+In particular it gives the sign for every nonnegative choice of
+the four weights and both tested activities.
+
+\paragraph{Finite checks.}
+For the determinant test fix the first pair as $01$ and the
+second as $23$, allowing a background copy of $23$.
+The script \texttt{FourResponseCheck.py} lists each forest once
+and records the total mass, the mass separating $0,1$, and the
+five remaining connected masses before and after inserting $01$.
+Starting with the coefficient array, it evaluates one variable
+at a time by $A+wB$. The twelve counts are packed in disjoint
+integer fields. For $m$ available edges and weights in
+$\{0,\dots,b-1\}$ every count is bounded by $b^m$, since this
+already bounds the sum over all subsets. The integer field size
+is chosen strictly above this bound. The resulting families comprise $6\,093\,689$ assignments.
+\[
+ \begin{array}{c|c|r}
+ \text{vertices}&\text{background weights}&\text{assignments}\\ \hline
+ 5&0,1,2,3&262\,144\\
+ 6&0,1,2&4\,782\,969\\
+ 7&0,1&1\,048\,576
+ \end{array}
+\]
+All determinants are nonpositive. Relabelling allows any ordered
+choice of four distinct vertices. These checks concern the
+stronger determinant inequality only on the stated grids.
+
 \section*{Verification and availability}
 The source, programs and verification logs are available in the
 \href{https://github.com/Hokma-edtech/correlation-negative-conjecture}{companion repository}.
@@ -7031,6 +8644,33 @@ and \texttt{SeriesRuleCheck.py} compare the transformations against
 direct enumeration. For the addition of a leaf,
 \texttt{LeafRule.lean} checks the identity after clearing denominators
 and \texttt{LeafRuleCheck.py} tests the matrix formula.
+
+The module \texttt{DetThree.lean} checks the scalar rotation and
+squares in the determinant argument. The module \texttt{Rail.lean}
+checks the noncommutative cancellation and compression together with
+the scalar identities at a cut. The construction of the bases is
+proved on paper. The module \texttt{Clique.lean} proves the four-edge
+identity, the normalization and the factorial lower bound by induction
+on the contraction tree, assuming the one-step estimate proved in
+Lemma~\ref{lem:one-side}.
+
+The modules \texttt{Response.lean}, \texttt{Endpoint.lean} and
+\texttt{Axis.lean} check the orthogonality and diagonal estimates,
+the endpoint increments, the rational decomposition and the tangent
+inequality. The module \texttt{CubicPivot.lean} checks the scalar
+determinant, derivative and discriminant calculations.
+The scalar transfer estimate through a vertex of degree two
+is checked in \texttt{LeafTransfer.lean}. For these
+results the passage from graph polynomials to the algebraic data and
+the spectral arguments are on paper. Exact calculations on examples
+are in the corresponding Python programs. Finally, \texttt{FourResponse.negative}
+derives the graph sign from four incident signs and the determinant
+test on enumerated graph counts. The theorem
+\texttt{FourResponse.cycle\_negative} verifies all these hypotheses
+directly for the four-edge background and arbitrary natural weights
+on all six edges. Its proof includes the determinant factorization.
+The larger grids are checked separately in Python. The universal
+determinant estimate remains open.
 
 \paragraph{Use of AI tools.}
 OpenAI Codex assisted with the literature search, mathematical exploration,

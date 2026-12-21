@@ -1,0 +1,3 @@
+n=5, weights 0..3: 262144 tests, 229068 negative determinants, 33076 zero
+n=6, weights 0..2: 4782969 tests, 4309776 negative determinants, 473193 zero
+n=7, weights 0..1: 1048576 tests, 808896 negative determinants, 239680 zero

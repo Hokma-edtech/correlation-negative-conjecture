@@ -1,0 +1,7 @@
+3 vertices, d=1/9, both slide identities verified
+4 vertices, d=0, both slide identities verified
+4 vertices, d=808/2523, both slide identities verified
+5 vertices, d=26105/77284, both slide identities verified
+5 vertices, d=332361/952576, both slide identities verified
+6 vertices, d=3670383/9517225, both slide identities verified
+Checked 12 matrix differences over the rationals modulo the quadratic relation for h.

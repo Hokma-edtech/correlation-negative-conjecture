@@ -1,0 +1,12 @@
+interior size 1 defect 0 second shift 0
+interior size 1 defect 0 second shift 0
+interior size 1 defect 2/25 second shift 12/37
+interior size 1 defect 2/25 second shift 1/8
+Path example, initial value 20058/594797 initial derivative -885580371/101080991774
+interior size 2 defect 45/784 second shift 488/1193
+interior size 2 defect 45/784 second shift 984/1417
+interior size 3 defect 234561/846400 second shift 7110840/3186841
+interior size 3 defect 234561/846400 second shift 270160/563027
+interior size 4 defect 10108969/21734244 second shift 288192654/102225427
+interior size 4 defect 10108969/21734244 second shift 72160695/64635721
+40 exact Schur complement identities checked

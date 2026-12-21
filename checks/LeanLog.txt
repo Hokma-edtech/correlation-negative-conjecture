@@ -55,6 +55,15 @@ Checking ResidueExample.lean
 Checking TraceForm.lean
 Checking LeafRule.lean
 Checking SplitRange.lean
+Checking Rail.lean
+Checking DetThree.lean
+Checking Endpoint.lean
+Checking Response.lean
+Checking CubicPivot.lean
+Checking Axis.lean
+Checking Clique.lean
+Checking LeafTransfer.lean
+Checking FourResponse.lean
 Checking Audit.lean
 'ForestReduction.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestReduction.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -299,3 +308,60 @@ Checking Audit.lean
 'SplitRange.interval_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SplitRange.interval_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SplitRange.normalized_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clique.last_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clique.last_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clique.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clique.omissions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clique.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestRail.cancel_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestRail.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestRail.insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestRail.cut_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestRail.trace_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DetThree.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DetThree.recombine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DetThree.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DetThree.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.diagonal_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.improved_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.spoke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.strict_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCubicPivot.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCubicPivot.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCubicPivot.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCubicPivot.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCubicPivot.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCubicPivot.chain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCubicPivot.discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestLeafTransfer.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestLeafTransfer.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestLeafTransfer.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestLeafTransfer.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestLeafTransfer.discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestLeafTransfer.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestLeafTransfer.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourResponse.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourResponse.minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourResponse.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourResponse.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourResponse.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourResponse.cycle_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourResponse.cycle_negative' depends on axioms: [propext, Classical.choice, Quot.sound]

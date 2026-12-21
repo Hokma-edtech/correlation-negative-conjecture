@@ -1,0 +1,1 @@
+Verified 30 cubic bounds and edge derivatives, including 5 path defects.

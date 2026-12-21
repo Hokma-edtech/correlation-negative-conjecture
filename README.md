@@ -33,9 +33,17 @@ For a finite multigraph, choose an unrooted spanning forest with probability pro
 | Theorems 14.1 and 14.2 | A pole parameter gives an explicit large-activity threshold and a semidefinite test for the entire half-line. | [Pole.lean](Pole.lean) and [TrianglePole.lean](TrianglePole.lean) check the scalar steps. [PoleCheck.py](PoleCheck.py) verifies 32 positive pivots for a crossed example. |
 | Theorem 15.1 and Proposition 15.2 | A separation-probability bound proves the exact sign for arbitrary topology. The remaining comparison is between positive semidefinite matrices at a real shift. | [Residue.lean](Residue.lean) checks the decomposition. [ResidueExample.lean](ResidueExample.lean) counts a path on which dropping the diagonal correction gives a negative value. [ResidueCheck.py](ResidueCheck.py) checks twelve examples. |
 | Theorem 15.3, Proposition 15.4 and Corollary 15.5 | A spectral argument handles short crossed paths with arbitrary attachments. When deleting the chosen endpoint leaves a connected unicyclic graph, at most one negative eigenvalue is possible. | [TraceForm.lean](TraceForm.lean) checks the two-dimensional determinant and inequality. The spectral representation and range argument are on paper. |
+| Theorem 15.7 and Corollaries 15.8–15.9 | A real determinant suffices for the sign when deleting an endpoint leaves a unicyclic graph and the endpoint has three neighbours. Two of those neighbours consecutive on the cycle suffice for all splits. | [DetThree.lean](DetThree.lean) checks the scalar argument after polar decomposition. |
+| Theorem 15.10 and Corollary 15.11 | Deleting both endpoints of a crossed edge gives a tree and a two-by-two determinant. This yields the stated support conditions, including attachments on two opposite segments of arbitrary length. | Tree projection and the limiting argument are on paper. |
 | Theorems 16.1–16.5 | The sign holds if deleting one endpoint after removing the marks leaves a graph excluding the complete graph on four vertices and the three-sun as minors. A separate local result applies to a surviving rung of a two-layer tree. | [Clifford](Clifford.lean), [Ladder](Ladder.lean), [Volume](Volume.lean), [ThreeSun](ThreeSun.lean) and [Rung](Rung.lean) verify algebraic steps. The graph characterization is on paper. |
+| Theorem 16.6 | In the graph left by deleting the two poles, it suffices that the block of the tested edge exclude $K_4$ and the three-sun as minors. This holds for every position of the tested edge. | [Rail.lean](Rail.lean) checks algebra at the cut. [RailCheck.py](RailCheck.py) tests 270 matrix entries and their derivatives. |
 | Theorems 17.1, 17.3 and 17.4 | An inverse matrix on vertices and edge labels isolates a cycle term. Testing differences of parallel labels is equivalent to the conjecture. | [Substitution.lean](Substitution.lean), [Precision.lean](Precision.lean) and [ParallelRule.lean](ParallelRule.lean) check identities and the quadratic comparison given the stated adjoint data. |
 | Theorems 17.5–17.6 and Corollaries 17.7–17.8 | Series reduction and a leaf identity reduce the stronger matrix order to simple 3-connected graphs after adding the pole edge. The order holds in the indicated excluded-minor class. | [LeafRule.lean](LeafRule.lean) checks the leaf identity. [SeriesRuleCheck.py](SeriesRuleCheck.py) and [LeafRuleCheck.py](LeafRuleCheck.py) compare the formulas with exact counts. |
+| Theorem 18.1 and Corollary 18.2 | The sign holds for a complete block with multiplicative edge weights outside the tested edge. For a complete interior, (130) gives a lower bound summed over all orders of contraction. | [Clique.lean](Clique.lean) proves the induction given the compression inequality. [CliqueCheck.py](CliqueCheck.py) tests 74 contracted instances. |
+| Theorem 19.1 and Proposition 19.2 | An inertia bound before diagonal correction implies the sign. A sufficient comparison at the negative root is checked on a complete graph on five vertices in Corollary 19.3. | [Response.lean](Response.lean) and [ResponseCheck.py](ResponseCheck.py). |
+| Theorem 19.4, Corollary 19.5 and Theorem 19.6 | The normalized residue increases along specified lines in the two endpoint marks. The inertia condition reduces to two convex matrix functions, one per axis. | [Endpoint.lean](Endpoint.lean) and [Axis.lean](Axis.lean) check scalar steps. [EndpointCheck.py](EndpointCheck.py) and [AxisCheck.py](AxisCheck.py) verify the formulas on graph counts. |
+| Theorem 19.7 and Proposition 19.8 | A three-coordinate compression yields a cubic discriminant bound. A degree-two transfer works under (140). | [CubicPivot.lean](CubicPivot.lean), [LeafTransfer.lean](LeafTransfer.lean), [CubicPivotCheck.py](CubicPivotCheck.py) and [LeafTransferCheck.py](LeafTransferCheck.py). |
+| Proposition 19.9 | A nonpositive order-four determinant suffices. The factorization on four vertices gives the exact sign for every choice of the six weights. | [FourResponse.lean](FourResponse.lean) proves the graph implication and the full four-vertex case for natural weights. [FourResponseCheck.py](FourResponseCheck.py) tests 6,093,689 assignments on larger graphs. |
 
 ## Applying the local test
 
@@ -43,11 +51,13 @@ Let the two marks be disjoint edges $e$ and $f=ab$. For Theorem 9.4, delete $a,b
 
 For example, take a chain of cycles meeting at cut vertices, join its ends by $e$, and connect $a,b$ to the chain in any way. The test allows any number of cycles, of any lengths.
 
+**The multiplicative weight test** uses the same block $X$. Suppose its edge weights satisfy $w_{jk}=u_j u_k$ except at $e$, where the activity is free. All equal internal activities are allowed. The attachments to $a,b$ and all the other blocks are unrestricted. If $X$ is the entire interior and all $u_j$ and both tested activities are positive, the covariance is strictly negative exactly when $w_{aj}w_{bk}>0$ for some distinct $j,k$.
+
 **The parallel-path test** uses the same block. If $e=LR$ and $X-e$ is a union of internally vertex-disjoint paths joining $L$ to $R$, Theorem 10.1 applies with arbitrary nonnegative weights. It allows a theta graph with three such paths, or any larger number, without a common attachment ratio. For a graph consisting only of the paths, $e$, the two terminals and their incident edges, assume the path and marked activities are positive. The inequality is strict precisely when some positive edges $ai,bj$ have $i\ne j$.
 
 For instance, join $L,R,a,b$ to each of three vertices and add $LR,ab$. In either deletion order the remaining interior is a theta graph. When the six edges from $L,R$ have weight one, Proposition 10.3 gives a three-square decomposition with a 66-term nonnegative remainder.
 
-**Crossed paths.** Suppose deleting $a,b,e$ leaves three internally disjoint paths between $L$ and $R$, with $e=vi$ joining internal vertices on different paths. Theorem 15.3 gives the sign at arbitrary weights when the first path is $L,v,R$, each side of $i$ on the second path has length one or two and the third path has length one or two. Corollary 15.5 allows all lengths when the attachment fractions from $a$ are constant outside $v,i$ and the two path neighbours of $v$. With unrestricted lengths and fractions, the scalar test in equation (104) remains open. The negative values in Sections 10.6 and 15.1 concern auxiliary estimates.
+**Crossed paths.** Suppose deleting $a,b,e$ leaves three internally disjoint paths between $L$ and $R$, with $e=vi$ joining internal vertices on different paths. Theorem 15.7 gives the sign for arbitrary weights and splits when $v,i$ are both adjacent to $L$. Their distances from $R$ and the length of the third path are arbitrary. Corollary 15.9 only needs $v$ adjacent to $L$ if the attachment fractions at $v$ and strictly between $L$ and $i$ coincide. Corollary 15.5 allows all lengths when the attachment fractions from $a$ are constant outside $v,i$ and the two path neighbours of $v$. With unrestricted lengths and fractions, the scalar test in equation (104) remains open. The negative values in Sections 10.6 and 15.1 concern auxiliary estimates.
 
 **A topology-independent test.** For $e=vi$ and $f=ab$, remove $e$ and identify $a,b$, discarding loops. Combine copies of the two marked edges before applying the test. Let $q$ be the probability that $v,i$ are disconnected in this graph. Let $\sigma_v$ be the total weight from $v$ to vertices other than $i,a,b$ in the original graph. The sign holds when $(1+\sigma_v)q\le 1$. Either endpoint and either order of the marks may be used.
 
@@ -89,7 +99,19 @@ $$
 
 The map $\mathcal B$ in Section 15.1 is positive. For $c<1$ the needed estimate is $\mathcal B(W_+)\succeq s(1-c)\mathcal B(e_i e_i^{\mathsf T})$ for all data in (98). Positivity of the two sides separately does not compare them. The negative input has rank one. Its image need not have rank one.
 
-Section 17 gives an independent formulation. Write $R_G$ for the edge correction in the inverse of the extended connection matrix. For nonadjacent poles $a,b$ the full order $R_{G/ab}\succeq R_G$ is sufficient. Equation (120) shows that the original conjecture needs only the directions $e_{h_1}-e_{h_2}$ from splitting an edge into two parallel copies. The minimality conclusion of Corollary 17.7 concerns the full order.
+Section 17 gives an independent formulation. Write $R_G$ for the edge correction in the inverse of the extended connection matrix. For nonadjacent poles $a,b$ the full order $R_{G/ab}\succeq R_G$ is sufficient. Equation (122) shows that the original conjecture needs only the directions $e_{h_1}-e_{h_2}$ from splitting an edge into two parallel copies. The minimality conclusion of Corollary 17.7 concerns the full order.
+
+### A sufficient determinant test
+
+Keep all the vertices and differentiate the connection probabilities in the activity of $vi$ at zero. Let $C_{jk}$ denote these derivatives. For any other pair $jk$ it suffices to show
+
+$$
+\det C_{\{v,i,j,k\},\{v,i,j,k\}}\le 0 .
+$$
+
+The incident signs and a two-by-two Schur complement give both bounds in (144). The universal determinant bound remains unproved. The [exact counts](checks/FourResponseLog.txt) cover all choices of the background weights 0–3 on five vertices, 0–2 on six vertices and 0–1 on seven vertices, including a possible parallel copy of $jk$. The first pair is fixed as 01 and the second as 23 by relabelling.
+
+An independent sufficient condition on the smaller graph uses (135). It requires positivity of two Schur complements on the half-line for all positive remaining marks. Each scalar direction is convex. The example in [AxisCheck.py](AxisCheck.py) has a negative initial derivative, so checking the initial value alone would require another argument.
 
 ## What Lean verifies
 
@@ -103,7 +125,9 @@ The conclusion of `ExactTerminal.negative` holds for **any finite list** of admi
 
 The theorem `ThreePaths.negative` has no such hypotheses. It verifies the graph enumeration, expands the polynomial and proves nonnegativity for all six attachment weights and both marked weights in the natural numbers. The six path edges are fixed at weight one.
 
-The audit builds 57 Lean files and prints the axiom dependencies of 243 distinct declarations. They use at most `propext`, `Classical.choice` and `Quot.sound`. The exact graph examples include [12 forests](ForestPinCheck.py), [14 unicyclic interiors](CycleCheck.py), [four cacti with nonzero correction](CactusCheck.py) and [two-pole and vertex-sum checks](TerminalCheck.py).
+The theorem [FourResponse.cycle_negative](FourResponse.lean) starts with the four edges joining $\{0,1\}$ to $\{2,3\}$, with probes 01 and 23. All six weights are arbitrary natural numbers. The graph enumeration supplies all entries of the derivative matrix. The theorem FourResponse.negative on general graphs takes the four incident signs and the determinant inequality as hypotheses.
+
+The audit builds 66 Lean files and prints the axiom dependencies of 300 distinct declarations. They use at most `propext`, `Classical.choice` and `Quot.sound`. The exact graph examples include [12 forests](ForestPinCheck.py), [14 unicyclic interiors](CycleCheck.py), [four cacti with nonzero correction](CactusCheck.py) and [two-pole and vertex-sum checks](TerminalCheck.py).
 
 ## Reproduction
 
@@ -136,12 +160,20 @@ python3 PrecisionCheck.py
 python3 ParallelRuleCheck.py
 python3 SeriesRuleCheck.py
 python3 LeafRuleCheck.py
+python3 RailCheck.py
+python3 CliqueCheck.py
+python3 ResponseCheck.py
+python3 EndpointCheck.py
+python3 AxisCheck.py
+python3 CubicPivotCheck.py
+python3 LeafTransferCheck.py
+python3 FourResponseCheck.py
 python3 RCcheck.py
 pdflatex -halt-on-error ForestCorrelations.tex
 pdflatex -halt-on-error ForestCorrelations.tex
 ```
 
-[Verification logs](checks/) include the Lean audit and outputs from the 25 Python programs. No numerical optimizer or graph sample is used in the interval covering proof.
+[Verification logs](checks/) include the Lean audit and outputs from the 33 Python programs. No numerical optimizer or graph sample is used in the interval covering proof.
 
 ## Related documents
 

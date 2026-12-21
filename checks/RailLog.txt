@@ -1,0 +1,2 @@
+Verified 270 matrix entries and their edge derivatives in 6 glued graphs.
+Both alignments, compression squares, diagonal cancellations and energy signs agree exactly.

@@ -1,0 +1,1 @@
+Verified 24 transfers, 48 discriminants and 24 sufficient tests.
